@@ -88,8 +88,8 @@ function show() {
   $("result").hidden = false; $("slideout").textContent = cash(o.budget).replace(".00", "");
   if (pillMode) preview(); else serve(p.meals.length ? p.meals : mealsFor(h).slice(0, o.dinners), o.span);
   $("sum").textContent = pillMode ? `${cash(p.total)} in all` : `${cash(p.total)} for ${SPANS[o.span][1]}`;
-  $("sumnote").textContent = (p.over ? `That's ${cash(p.total - p.limit)} more than planned, and nothing cheaper passes. Take something out or raise the budget.` : `${cash(o.budget - p.total)} is left for ${pillMode || p.freshInCart ? "" : "fresh vegetables, "}${costs}.`) + ` It read ${p.checked} products and kept out ${p.kept}.`;
-  $("trim").textContent = p.trimmed.length ? "To fit the budget: " + p.trimmed.join(", ").toLowerCase() + "." : ""; $("trim").hidden = !p.trimmed.length;
+  $("sumnote").textContent = (p.over ? `That's ${cash(p.total - p.limit)} more than planned, and nothing cheaper passes. Take something out or raise the budget.` : `${cash(o.budget - p.total)} is left for ${p.nearby?.length ? "meat from nearby, " : ""}${pillMode || p.freshInCart ? "" : "fresh vegetables, "}${costs}.`) + ` It read ${p.checked} products and kept out ${p.kept}.`;
+  $("trim").textContent = p.trimmed.length ? (p.trimmed.every(t => t.startsWith("A little extra")) ? "" : "To fit the budget: ") + p.trimmed.map(t => t.startsWith("A little extra") ? t : t.toLowerCase()).join(", ").replace(/^./, x => (p.trimmed[0].startsWith("A little extra") ? x.toUpperCase() : x)) + "." : ""; $("trim").hidden = !p.trimmed.length;
   const names = by.map(([s]) => SHOPS[s].name), other = [...new Set(Object.values(p.options).flat().map(c => c.shop))].filter(s => !by.some(([b]) => b === s)).map(s => SHOPS[s].name);
   $("yours").hidden = !by.length; $("yourshead").textContent = by.length > 1 ? `You have ${by.length} carts` : "You have 1 cart";
   $("shopnote").textContent = by.length > 1 ? "Each shop has its own checkout and delivery, so open and pay for each one separately."

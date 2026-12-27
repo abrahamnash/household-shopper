@@ -1,6 +1,6 @@
 # How it was tested
 
-Results for version 0.7.2, on 27 December 2026. The tests cover the checker, which is the code that decides what may go in a cart.
+Results for version 0.7.3, on 27 December 2026. The tests cover the checker, which is the code that decides what may go in a cart.
 
 | Test | What it checks | Result |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Of the main names it still misses, some aren't allergens under Canadian rules, s
 
 ## Checked by hand
 
-On 27 December 2026 the web page's searches ran against all the shops, and a cart link was opened at each of the four in Canada and the USA. The items, quantities and prices matched. Nothing was ordered.
+On 27 December 2026 the web page's searches ran against all the shops, and a cart link was opened at each of the four in Canada and the USA. The UK carts weren't opened at first, and one of them failed: Whole Food Earth keeps its basket on another address. After the fix, the carts for Whole Food Earth, Planet Organic and Eversfield Organic opened with the right items and prices. Nothing was ordered.
 
 ## Mistakes found along the way
 

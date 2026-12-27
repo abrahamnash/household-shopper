@@ -7,7 +7,7 @@ import shopper as L
 
 RUN = """
 const fs=require('fs'),d=JSON.parse(fs.readFileSync(0,'utf8')),dir=process.argv[1];
-const S=new Function(['gate','marks','shop','supps'].map(f=>fs.readFileSync(dir+'/'+f+'.js','utf8')).join('')+';return {makeGate,consider,plan,considerSupp,planSupps,searches,searchQuery,SUPPS,NEEDS,addTyped,strength,freshFor}')();
+const S=new Function(['gate','marks','shop','supps'].map(f=>fs.readFileSync(dir+'/'+f+'.js','utf8')).join('')+';return {makeGate,consider,plan,considerSupp,planSupps,carts,cartLink,pageLink,SHOPS,searches,searchQuery,SUPPS,NEEDS,addTyped,strength,freshFor}')();
 const g=S.makeGate(d.a,d.l,d.p,d.w);let id=100;
 const node=(title,price,description='')=>({title,handle:'x',vendor:'Shop',description,requiresSellingPlan:false,variants:{nodes:[{id:'gid://x/'+(++id),title:'Default Title',availableForSale:true,price:{amount:String(price)}}]}});
 const look=(h,k,shop,t,p,x)=>S.consider(g,h,k,shop,node(t,p||2,x),'2026-12-27'), pill=(h,k,shop,t,p,x)=>S.considerSupp(g,h,k,shop,node(t,p||9,x),'2026-12-27');
@@ -41,6 +41,24 @@ class UnitedKingdom(unittest.TestCase):
     def test_fresh_food_is_only_searched_where_a_shop_sells_it(self):
         got = js("return ['CA','US','GB'].map(c=>S.searches(H(c),O(1)).some(k=>k.startsWith('v_')))")
         self.assertEqual(got, [False, False, True])
+
+    def test_links_go_to_the_address_that_holds_the_basket(self):
+        got = js("""const l=[{c:{id:'7'},n:2}];return [S.cartLink('wholefoodearth.com',l),S.pageLink('wholefoodearth.com','kale'),S.cartLink('goodnessme.ca',l),S.pageLink('goodnessme.ca','kale'),look(H('GB'),'v_kale','wholefoodearth.com','Curly Kale (250g)').url]""")
+        self.assertEqual(got, ["https://checkout.wholefoodearth.com/cart/7:2", "https://wholefoodearth.com/p/kale", "https://goodnessme.ca/cart/7:2?storefront=true",
+                               "https://goodnessme.ca/products/kale", "https://wholefoodearth.com/p/x"])
+
+    def test_no_cart_is_too_small_for_the_shop_to_take(self):
+        week, month, roomy = js("""return [[1,160],[30/7,900],[1,900]].map(([w,b])=>{const h=H('GB'),s='www.eversfieldorganic.co.uk',f={};
+          for(const k of S.searches(h,O(w)))f[k]=[look(h,k,'www.planetorganic.com','none')].filter(Boolean);
+          f.beef=[look(h,'beef',s,'Organic Beef Mince, 400g',7.99)];f.chicken=[look(h,'chicken',s,'Organic Chicken Thighs, 600g',9.44)];f.rice=[look(h,'rice','www.planetorganic.com','Brown Rice 500g',2.35)];f.blackbeans=[look(h,'blackbeans','www.planetorganic.com','Black Beans 400g',1.5)];f.tomatoes=[look(h,'tomatoes','www.planetorganic.com','Chopped Tomatoes 400g',1.5)];
+          const p=S.plan(f,h,{...O(w),...(b===160?{people:1,dinners:2,budget:30}:{budget:b})});return {meat:p.lines.filter(l=>l.c.shop===s).reduce((t,l)=>t+l.c.price*l.n,0),near:p.nearby,local:p.local,why:p.missing.map(m=>m.why).join(' ')}})""")
+        self.assertEqual(week["meat"], 0)
+        self.assertEqual(sorted(week["near"]), ["beef mince", "chicken thighs"])
+        self.assertIn("chicken thighs", week["local"])
+        self.assertIn("£35 minimum", week["why"])
+        self.assertGreaterEqual(month["meat"], 35)
+        self.assertEqual(month["near"], [])
+        self.assertTrue(roomy["meat"] == 0 or roomy["meat"] >= 35)
 
     def test_british_names_are_searched_in_britain_only(self):
         ca, gb = js("return ['CA','GB'].map(c=>S.searchQuery(['beef','dish','tp'],c))")

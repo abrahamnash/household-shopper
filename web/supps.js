@@ -68,7 +68,7 @@ function considerSupp(gate, h, key, shop, p, today) {
   if (key === "multi" && group.some(([g]) => (g === "woman" && about.includes("man") && !about.includes("woman")) || (g === "man" && about.includes("woman") && !about.includes("man")))) return null;
   // The checker refuses anything called a supplement, because food carts shouldn't hold one. Here the person asked for it, so only the label is judged.
   const clean = t => t.replace(/dietary supplements?|natural health products?|\bNPN\b[\s#:]*\d*/gi, " "), ingredients = clean(labelFrom(p.description.replace(/(Ingredients:?) (?:Suggested Use|Directions)/g, "$1")));
-  let r = gate.checkItem({ name: clean(full), ingredients, page_text: clean(pageText(p.description)) || title, kind: null, label_market: SHOPS[shop].country, label_source: `https://${shop}/products/${p.handle}`, label_checked: today }, h, today), note = [];
+  let r = gate.checkItem({ name: clean(full), ingredients, page_text: clean(pageText(p.description)) || title, kind: null, label_market: SHOPS[shop].country, label_source: pageLink(shop, p.handle), label_checked: today }, h, today), note = [];
   if (r.verdict === "ASK" && r.reasons.filter(x => x.verdict === "ASK").every(x => x.person_can_settle && /ingredient/i.test(x.why))) { r = { ...r, verdict: "OK" }; note.push("The shop doesn't show an ingredient list."); }
   const pill = x => key === "d3k2" && !/\b(i\.?u|u\.?i)\b/i.test(x) ? null : strength(x, n.unit), dose = n.unit ? pill(full) ?? pill(p.description) : null, // a lone microgram figure could be the K2
      below = STANDARDS.slice(0, 3).filter(([, x]) => x.test(ingredients)).map(([w]) => w), marks = marksOn(`${full} . ${p.description}`, "supp"), good = marks.map(m => [m.label, m.score]).sort((a, b) => b[1] - a[1]), count = pills(full);
@@ -77,7 +77,7 @@ function considerSupp(gate, h, key, shop, p, today) {
   if (key === "multi" && group.length) note.unshift(`Made for ${group.map(g => g[2]).join(", ")}.`);
   if (n.unit) note.push(dose ? `${dose.toLocaleString("en-CA")} ${unitName} shown.` : "Check the strength on the bottle.");
   if (h.country === "CA" && !/\bNPN\b/.test(p.description)) note.push("Look for an NPN on the bottle.");
-  return { key, shop, id: v.id.split("/").pop(), name: full, brand: p.vendor || "", price: +v.price.amount, img: photoUrl(p), size: null, count, url: `https://${shop}/products/${p.handle}`,
+  return { key, shop, id: v.id.split("/").pop(), name: full, brand: p.vendor || "", price: +v.price.amount, img: photoUrl(p), size: null, count, url: pageLink(shop, p.handle),
     verdict: r.verdict, why: r.reasons.filter(x => x.verdict === r.verdict && x.verdict !== "OK").map(x => x.why), note: note.join(" "), below, marks: marks.map(m => m.id), good: good.map(g => g[0]), score: good.reduce((t, g) => t + g[1], 0),
     fit: key === "multi" ? (group.some(([g]) => !about.includes(g)) ? 3 : .7 ** group.length) : key === "omega" && /vitamin d|\bd3\b/i.test(title) ? 1.4 : n.typed && /\+|&|\bwith\b|\bplus\b|complex/i.test(title) ? 1.6 : 1 };
 }

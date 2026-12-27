@@ -3,10 +3,10 @@ const SHOPS = {
   "goodnessme.ca": { name: "Goodness Me!", country: "CA", supps: true, about: "Check they deliver chilled food to you." },
   "lamoisson.com": { name: "La Moisson", country: "CA", supps: true, about: "Free delivery across Canada from $95 when checked in December 2026." },
   "www.vitacost.com": { name: "Vitacost", country: "US", supps: true, about: "Free US shipping from $25 when checked in December 2026." },
-  "grasslandbeef.com": { name: "US Wellness Meats", country: "US", about: "They warn that orders under 7 lb may thaw on the way, so buy meat for several weeks at once." },
-  "wholefoodearth.com": { name: "Whole Food Earth", country: "GB", fresh: true, about: "Free standard delivery from £35 on the UK mainland when checked in December 2026. They don't list Northern Ireland as standard." },
+  "grasslandbeef.com": { name: "US Wellness Meats", country: "US", min: { grams: 3175, say: "US Wellness Meats warns that orders under 7 lb may thaw on the way" }, about: "Free delivery from 15 lb when checked in December 2026." },
+  "wholefoodearth.com": { name: "Whole Food Earth", country: "GB", fresh: true, basket: "checkout.wholefoodearth.com", page: "/p/", about: "Free standard delivery from £35 on the UK mainland when checked in December 2026. Northern Ireland and remote areas are priced at checkout. This link opens their payment page, so check the list there before you pay." },
   "www.planetorganic.com": { name: "Planet Organic", country: "GB", supps: true, about: "Delivery £5, or free from £75, when checked in December 2026." },
-  "www.eversfieldorganic.co.uk": { name: "Eversfield Organic", country: "GB", about: "Chilled delivery, free from £80, when checked in December 2026. Order meat for a few weeks at once." },
+  "www.eversfieldorganic.co.uk": { name: "Eversfield Organic", country: "GB", min: { cost: 35, say: "Eversfield Organic has a £35 minimum order" }, about: "£35 minimum. Delivery from £5.99, or free from £90, when checked in December 2026. Choose a delivery date in their basket." },
   "www.metabolics.com": { name: "Metabolics", country: "GB", supps: true, only: "supps", skip: /^(US|AU) /, about: "Free delivery from £50 when checked in December 2026." },
   "igennus.com": { name: "Igennus", country: "GB", supps: true, only: "supps", about: "Check the delivery cost at checkout." } };
 
@@ -159,7 +159,7 @@ function consider(gate, h, key, shop, p, today) {
   if (!n.must.test(title) || (n.not && n.not.test(full)) || !n.tabs && !n.any && NEVER.test(title)) return null;
   // Loose fresh food from a shop that sells it is judged as itself, so a serving idea on its page doesn't hold it up.
   const whole = n.veg ? n.veg.replace(/^bell /, "") : SHOPS[shop].fresh && n.bare?.[0].test(title) ? n.bare[1] : "", ingredients = whole ? "" : labelFrom(p.description), item = { name: whole || full, ingredients, page_text: whole ? title : pageText(p.description) || title, kind: n.home ? "household" : ingredients ? null : "plain_food",
-    label_market: SHOPS[shop].country, label_source: `https://${shop}/products/${p.handle}`, label_checked: today };
+    label_market: SHOPS[shop].country, label_source: pageLink(shop, p.handle), label_checked: today };
   if (n.notIn && n.notIn.test(ingredients) || n.mild && !(MILD.test(`${title} ${p.vendor}`) && !/parfum|\bfragrance\b(?!.?free)|essential oil/i.test(ingredients))) return null;
   let r = gate.checkItem(item, h, today);
   // With no allergy in the house, a missing ingredient list is shown to the person instead of stopping the item.
@@ -244,14 +244,32 @@ function planWith(found, h, o, changes, skip) {
     if (!extra) break;
     trimmed.push(NEEDS[extra.key].veg ? `Left ${label(extra.key).toLowerCase()} for you to buy nearby` : `Left out ${label(extra.key).toLowerCase()}`); lines = lines.filter(l => l !== extra);
   }
+  // A shop that won't take, or shouldn't send, a small order: buy more to freeze if the money allows, and otherwise leave it for the butcher.
+  const nearby = [];
+  for (const shop of new Set(lines.map(l => l.c.shop))) {
+    const min = SHOPS[shop].min, here = () => lines.filter(l => l.c.shop === shop), size = () => here().reduce((t, l) => t + l.n * (min.cost ? l.c.price : l.c.size || 0), 0), goal = min?.cost || min?.grams;
+    if (!min || size() >= goal) continue;
+    const start = size(), extra = here().filter(l => FREEZE.includes(l.key) && changes.n?.[l.key] == null).sort((a, b) => a.c.price - b.c.price), before = extra.map(l => l.n);
+    for (let i = 0; extra.length && size() < goal && goal <= start * 2.5; i++) { const l = extra[i % extra.length]; if (o.budget > 0 && total() + l.c.price > limit) break; l.n++; }
+    if (size() >= goal) { trimmed.push(`A little extra meat to freeze, because ${min.say}`); continue; }
+    extra.forEach((l, i) => { l.n = before[i]; });
+    for (const l of here()) {
+      const c = ok[l.key].filter(x => !SHOPS[x.shop].min).sort((a, b) => worth(a, l.want, o.care) - worth(b, l.want, o.care))[0];
+      if (c) { l.c = c; [l.n, l.later] = split(l.key, c, l.want, o.weeks); } else { nearby.push(label(l.key).toLowerCase()); lines = lines.filter(x => x !== l); }
+    }
+    if (nearby.length) missing.push({ key: shop, label: nearby.join(" and ").replace(/^./, x => x.toUpperCase()), why: `${min.say}, and this shop is too small for that. Get them from a butcher or farm nearby, or shop for longer to reach it.` });
+  }
+  nearby.forEach(f => local.add(f));
   for (const l of lines) if (NEEDS[l.key].veg) { inCart.add(NEEDS[l.key].veg); if (o.weeks <= 1) local.delete(NEEDS[l.key].veg); }
   for (const k of Object.keys(need)) if (!ok[k]?.length && !NEEDS[k].veg) {
     const why = (held[k] || []).find(c => c.why.length || c.below.length);
     if (veg.includes(k)) local.add(k === "peas" ? "green peas" : k); else missing.push({ key: k, label: label(k), why: why ? (why.why[0] || `Only found with ${why.below.join(" and ")}.`) : "None of these shops had one that fits.", url: why?.url, name: why?.name });
   }
   const all = Object.values(found).flat();
-  return { meals, lines, options: ok, freshInCart: inCart.size, local: [...local], missing, total: total(), limit, over: o.budget > 0 && total() > limit, trimmed: [...new Set(trimmed)], checked: all.length, kept: all.filter(c => c.verdict !== "OK" || c.below.length).length };
+  return { meals, lines, options: ok, freshInCart: inCart.size, nearby, local: [...local], missing, total: total(), limit, over: o.budget > 0 && total() > limit, trimmed: [...new Set(trimmed)], checked: all.length, kept: all.filter(c => c.verdict !== "OK" || c.below.length).length };
 }
 function carts(lines) { const by = {}; for (const l of lines) (by[l.c.shop] ??= []).push(l); return by; }
-const cartLink = (shop, lines, count = "n") => `https://${shop}/cart/${lines.map(l => `${l.c.id}:${l[count]}`).join(",")}?storefront=true`;
+// Some shops keep their basket on another address, which only accepts a link straight to its checkout page.
+const cartLink = (shop, lines, count = "n") => `https://${SHOPS[shop].basket || shop}/cart/${lines.map(l => `${l.c.id}:${l[count]}`).join(",")}${SHOPS[shop].basket ? "" : "?storefront=true"}`;
+const pageLink = (shop, handle) => `https://${shop}${SHOPS[shop].page || "/products/"}${handle}`;
 const searchQuery = (keys, country) => `{${keys.flatMap(k => { const n = needFor(k, country); return [[k, n.q], ...(n.q2 ? [[k + "2", n.q2]] : [])]; }).map(([k, q]) => `${k}:search(query:${JSON.stringify(q)},first:8,types:PRODUCT,unavailableProducts:HIDE){nodes{... on Product{title vendor handle description requiresSellingPlan featuredImage{url(transform:{maxWidth:320,maxHeight:320})} variants(first:3){nodes{id title availableForSale price{amount}}}}}}`).join(" ")}}`;
