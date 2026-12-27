@@ -1,6 +1,6 @@
 # How it was tested
 
-Results for version 0.7.1, on 27 December 2026. The tests cover the checker, which is the code that decides what may go in a cart.
+Results for version 0.7.2, on 27 December 2026. The tests cover the checker, which is the code that decides what may go in a cart.
 
 | Test | What it checks | Result |
 | --- | --- | --- |

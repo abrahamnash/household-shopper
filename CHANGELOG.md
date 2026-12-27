@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.2
+
+- Looks for British, Canadian and European marks as well as American ones: EU Ecolabel, Nordic Swan, Blue Angel, COSMOS, Allergy UK, EU organic codes, Demeter, Ocean Wise, certified gluten-free marks such as the Crossed Grain, and UK herbal registration. The guide lists the ones from your part of the world first.
+
 ## 0.7.1
 
 - A tight budget no longer swaps in a multivitamin made for someone else.

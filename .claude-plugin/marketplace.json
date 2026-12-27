@@ -10,7 +10,7 @@
       "name": "household-shopper",
       "source": "./",
       "description": "Plan, check and fill a healthy food and household shop.",
-      "version": "0.7.1"
+      "version": "0.7.2"
     }
   ]
 }

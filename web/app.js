@@ -143,7 +143,12 @@ function listText() {
   return rows.join("\n").trim();
 }
 $("copy").onclick = async () => { try { await navigator.clipboard.writeText(listText()); $("copy").textContent = "Copied"; } catch (e) { $("copy").textContent = "Couldn't copy"; } setTimeout(() => { $("copy").textContent = "Copy this list"; }, 2500); };
-$("marks").append(...[["home", "Home"], ["food", "Food"], ["supp", "Supplements"]].map(([at, name]) => { const d = el("div"); d.append(el("h3", name)); for (const m of MARKS.filter(x => x.at.includes(at))) { const q = el("p"); q.append(m.url ? out(m.label[0].toUpperCase() + m.label.slice(1), m.url) : el("strong", m.label[0].toUpperCase() + m.label.slice(1)), ". " + m.means); d.append(q); } return d; }));
+const near = { CA: ["CA", "US"], US: ["US", "CA"], GB: ["GB", "EU"] };
+function guide() { // marks from the person's own part of the world come first
+  const rank = m => { const i = near[place()].indexOf(m.from); return !m.from ? 1.5 : i < 0 ? 3 : i; };
+  $("marks").replaceChildren(...[["home", "Home"], ["food", "Food"], ["supp", "Supplements"]].map(([at, name]) => { const d = el("div"); d.append(el("h3", name));
+    for (const m of MARKS.filter(x => x.at.includes(at)).sort((a, b) => rank(a) - rank(b))) { const q = el("p"), label = m.label[0].toUpperCase() + m.label.slice(1); q.append(m.url ? out(label, m.url) : el("strong", label), m.from ? ` (${FROM[m.from]}). ` : ". ", m.means); d.append(q); } return d; }));
+}
 
 /* Feedback, and a payment link once there is one. Both are set in web/launch.json. */
 $("feedback").href = LAUNCH.feedback;
@@ -179,7 +184,7 @@ function setMode() {
 function changed() {
   const s = +$("span").value; if (s !== span) { if (!supps()) $("budget").value = Math.round(num("budget", 30, 6000) * s / span / 10) * 10; span = s; } // a longer shop needs a bigger budget
   if (inPounds(place()) !== inPounds(home)) { const by = inPounds(place()) ? .64 : 1 / .64, to = v => Math.max(30, Math.round(v * by / 5) * 5); $("budget").value = to(num("budget", 30, 6000)); for (const m of ["food", "supps"]) if (m !== mode()) budgets[m] = to(+budgets[m]); } // pounds go further than dollars
-  home = place(); $("sign").textContent = sign(); setMode();
+  home = place(); $("sign").textContent = sign(); setMode(); guide();
   for (const k of Object.keys(NAMES.home)) $("home-" + k).nextElementSibling.textContent = place() === "GB" && UK[k]?.label || NAMES.home[k];
   const u = others().unsure; $("otherNote").textContent = u.length ? u.join(" ") : "Separate foods with commas.";
   if (!$("result").hidden) { $("status").textContent = "You changed something. Fill the carts again to update them."; $("result").hidden = $("bar").hidden = true; }
