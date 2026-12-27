@@ -1,6 +1,6 @@
 {
   "name": "household-shopper",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Plans healthy food and household shops around allergies, budget and area in Canada and the USA, checks every product with a code-based safety gate, and fills carts for you to pay.",
   "author": {
     "name": "Abraham Nash",

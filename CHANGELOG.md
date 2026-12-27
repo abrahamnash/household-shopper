@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+
+- "Wild" is shown only for fish and berries, and "glass" only for food containers.
+
 ## 0.6.0
 
 - Looks for independent marks and puts them first: EWG Verified, EPA Safer Choice, MADE SAFE, ECOLOGO, certified organic, Regenerative Organic, MSC, NSF for Sport, USP, IFOS and more. A guide explains each one, and links let people check a product themselves.

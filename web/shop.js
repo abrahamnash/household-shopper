@@ -122,7 +122,7 @@ function consider(gate, h, key, shop, p, today) {
   if (dried) note = [note, "Dried, so soak them the night before."].filter(Boolean).join(" ");
   if (!known && size) note = [note, "Pack size not shown, so check the amount."].filter(Boolean).join(" ");
   const below = STANDARDS.filter(([, re]) => re.test(ingredients) && !n.home).map(([w]) => w), marks = marksOn(`${full} . ${p.description}`, n.home ? "home" : "food");
-  let good = GOOD.filter(([w, re]) => (n.home ? HOME_GOOD : FOOD_GOOD).includes(w) && re.test(full + " " + (n.home ? p.description : p.description.slice(0, 600)))).map(([w, , s]) => [w, s]);
+  let good = GOOD.filter(([w, re]) => (n.home ? HOME_GOOD : FOOD_GOOD).includes(w) && !(w === "wild" && !["salmon", "sardines", "berries"].includes(key)) && !(w === "glass" && key !== "storage") && re.test(full + " " + (n.home ? p.description : p.description.slice(0, 600)))).map(([w, , s]) => [w, s]);
   if (marks.some(m => m.id === "organic" || m.id === "roc")) good = good.filter(([w]) => w !== "organic");
   good = [...marks.map(m => [m.label, m.score]), ...good].sort((a, b) => b[1] - a[1]);
   return { key, shop, id: v.id.split("/").pop(), name: full, brand: p.vendor || "", price: +v.price.amount, img: photoUrl(p), size: size && dried ? size * 2.4 : size, known: !!known, url: item.label_source,

@@ -119,6 +119,14 @@ class Planner(unittest.TestCase):
         self.assertEqual(pick(1, ["nut_free"]), "2")  # the almond one is verified and cheaper, but this house avoids nuts
         self.assertEqual(pick(0, ["nut_free"]), "1")  # lowest cost means lowest cost
 
+    def test_praise_only_where_it_makes_sense(self):
+        """Seen live: coconut milk called wild, and a cleaner called glass because it cleans glass."""
+        run = "const fs=require('fs'),d=JSON.parse(fs.readFileSync(0,'utf8'));const S=new Function(['gate','marks','shop'].map(f=>fs.readFileSync(process.argv[1]+'/'+f+'.js','utf8')).join('')+';return {makeGate,consider}')();const g=S.makeGate(d.a,d.l,d.p,d.w);console.log(JSON.stringify(d.c.map(([k,t,x])=>S.consider(g,{country:'CA',people:[]},k,'goodnessme.ca',{title:t,vendor:'V',handle:'h',description:x,variants:{nodes:[{id:'a/1',title:'Default Title',price:{amount:'5'}}]}},'2026-12-27').good)))"
+        cases = [["coconut", "Coconut Milk, 400 mL", "From wild gardens."], ["salmon", "Wild Pink Salmon, 160 g", "Wild."], ["cleaner", "All Purpose Cleaner Unscented, 800 mL", "Shines glass."]]
+        data = {"a": L.ALLERGENS, "l": L.LIFE, "p": L.PLAIN, "w": sorted(L.LABEL_WORDS), "c": cases}
+        r = subprocess.run(["node", "-e", run, str(ROOT / "web")], input=json.dumps(data), capture_output=True, text=True)
+        self.assertEqual(json.loads(r.stdout), [[], ["wild"], ["fragrance-free"]])
+
     def test_reads_pack_sizes(self):
         code = "const fs=require('fs');const S=new Function(fs.readFileSync(process.argv[1],'utf8')+';return sizeOf')();console.log(JSON.stringify(JSON.parse(process.argv[2]).map(x=>S(...x))))"
         asked = [["Hens, 6 Extra Large Eggs", "count"], ["Eggs, 12 one", "count"], ["Large Eggs, 12", "count"], ["Tissue, 12 Double Rolls", "count"], ["Oats, 32 oz (907 g)"], ["Beef - 1 lb."], ["Beans, 540ml"]]

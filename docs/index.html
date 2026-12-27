@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kUi06vpYWECFvOA7PTH4jPUPHTwuoHBummcMu8o6MU8='; style-src 'sha256-xOQO8QccmdV4p/kcXmv5/gBe2kZUPwr1gSF36FSKbXI='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nDDJanl/VYh5MvrNZ1e+GssYq+Ixs9QhAwjKnnK2zqk='; style-src 'sha256-xOQO8QccmdV4p/kcXmv5/gBe2kZUPwr1gSF36FSKbXI='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Household Shopper</title>
 <meta name="description" content="A week, two weeks or a month of functional medicine groceries, checked for your allergies and budget, already in real shop carts. Canada and USA.">
@@ -439,7 +439,7 @@ const MARKS = [
   { id: "msc", label: "MSC fishery", at: ["food"], score: .4, re: /\bMSC\b|marine stewardship council/, means: "Wild fish from a well-managed fishery.", url: "https://www.msc.org/" },
   { id: "mercury", label: "low mercury limit", at: ["food"], score: .4, re: /low(est)?\W+mercury\W+limit|tested\W+(for|to)\W+[\w\s.]{0,30}mercury/i, means: "The brand tests its fish and sets its own mercury limit.", url: "" },
   { id: "glyphosate", label: "glyphosate-free", at: ["food"], score: .4, re: /glyphosate\W+(residue\W+)?free/i, means: "Tested, or promised by the maker, to have no residue of a common weedkiller.", url: "https://detoxproject.org/" },
-  { id: "bpa", label: "BPA-free can", at: ["food"], score: .4, re: /\b(bpa|bisphenol[\s-]*a(\s*\(bpa\))?)\W{0,2}\s*free\b|\bnon[\s-]*bpa\b|\b(without|no) bpa\b/i, means: "The maker says the can lining has no BPA.", url: "" },
+  { id: "bpa", label: "BPA-free pack", at: ["food"], score: .4, re: /\b(bpa|bisphenol[\s-]*a(\s*\(bpa\))?)\W{0,2}\s*free\b|\bnon[\s-]*bpa\b|\b(without|no) bpa\b/i, means: "The maker says the can or pack has no BPA.", url: "" },
   { id: "nongmo", label: "Non-GMO Project", at: ["food"], score: .3, re: /non.?gmo project\W+verified/i, means: "Checked for genetically modified ingredients. Certified organic food already rules these out.", url: "https://www.nongmoproject.org/" },
   { id: "tested", label: "independently tested", at: ["supp"], score: 1.2, re: /\bNSF\b\W{0,3}\s*(contents\W+)?certified\W+(for\W+)?(sport|contents)|\bNSF\b\W{0,3}\s*contents certified|certified for sport|\bUSP\b\W{0,3}\s*verified|\bIFOS\b|informed.?(choice|sport)/i, means: "NSF, USP, IFOS or Informed Sport has tested that what's on the label is in the bottle.", url: "https://www.usp.org/verification-services/verified-mark" },
   { id: "says-tested", label: "says third-party tested", at: ["supp"], score: .4, re: /third.?party\W+tested/i, means: "The brand says an outside lab tests it, without naming a scheme.", url: "" },
@@ -573,7 +573,7 @@ function consider(gate, h, key, shop, p, today) {
   if (dried) note = [note, "Dried, so soak them the night before."].filter(Boolean).join(" ");
   if (!known && size) note = [note, "Pack size not shown, so check the amount."].filter(Boolean).join(" ");
   const below = STANDARDS.filter(([, re]) => re.test(ingredients) && !n.home).map(([w]) => w), marks = marksOn(`${full} . ${p.description}`, n.home ? "home" : "food");
-  let good = GOOD.filter(([w, re]) => (n.home ? HOME_GOOD : FOOD_GOOD).includes(w) && re.test(full + " " + (n.home ? p.description : p.description.slice(0, 600)))).map(([w, , s]) => [w, s]);
+  let good = GOOD.filter(([w, re]) => (n.home ? HOME_GOOD : FOOD_GOOD).includes(w) && !(w === "wild" && !["salmon", "sardines", "berries"].includes(key)) && !(w === "glass" && key !== "storage") && re.test(full + " " + (n.home ? p.description : p.description.slice(0, 600)))).map(([w, , s]) => [w, s]);
   if (marks.some(m => m.id === "organic" || m.id === "roc")) good = good.filter(([w]) => w !== "organic");
   good = [...marks.map(m => [m.label, m.score]), ...good].sort((a, b) => b[1] - a[1]);
   return { key, shop, id: v.id.split("/").pop(), name: full, brand: p.vendor || "", price: +v.price.amount, img: photoUrl(p), size: size && dried ? size * 2.4 : size, known: !!known, url: item.label_source,
