@@ -12,9 +12,11 @@ Only when asked. The idea, shared by functional medicine and by ordinary caution
 
 ## What to look for
 
+Count a mark only when the shop says the product itself has it. "According to EWG", "made with EWG Verified ingredients" and an EWG letter grade are not EWG Verified. EWG is a campaigning charity, not a regulator, and some scientists think its lists are too cautious, so treat the mark as a preference and never as a safety promise. Look the product up in EWG's own guide before you rely on it. Body wash and shampoo follow the same rules as hand soap.
+
 | Item | Prefer | Watch for |
 | --- | --- | --- |
-| Cleaners, laundry, dishes | USA: EPA [Safer Choice](https://www.epa.gov/saferchoice/frequently-asked-questions-safer-choice), and its separate fragrance-free label. Canada: [ECOLOGO](https://www.ul.com/services/ul-ecologo-certification-cleaning-products) and a full ingredient list | "Unscented" can mean a scent was added to hide another. "Natural", "green" and "non-toxic" have no fixed meaning |
+| Cleaners, laundry, dishes | [EWG Verified](https://www.ewg.org/cleaners/) in either country. USA: EPA [Safer Choice](https://www.epa.gov/saferchoice/frequently-asked-questions-safer-choice), and its separate fragrance-free label. Canada: [ECOLOGO](https://www.ul.com/services/ul-ecologo-certification-cleaning-products) and a full ingredient list | "Unscented" can mean a scent was added to hide another. "Natural", "green" and "non-toxic" have no fixed meaning |
 | Soap and body care | Short ingredient list, no fragrance | Nut, oat, milk, soy and sesame ingredients under Latin names. The checker knows many of them |
 | Paper goods | Recycled, unscented | |
 | Food storage | Glass, stainless steel | |

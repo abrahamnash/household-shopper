@@ -9,3 +9,5 @@ All four photos are public domain ([CC0](https://creativecommons.org/publicdomai
 - Kamusal Alan, https://pxhere.com/tr/photo/808550
 
 They were resized here, and the photo of greens was also cropped and sharpened.
+
+`share.jpg` is made from the photo of greens. `icon.png` was drawn for this project.

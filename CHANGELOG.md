@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0
+
+- Looks for independent marks and puts them first: EWG Verified, EPA Safer Choice, MADE SAFE, ECOLOGO, certified organic, Regenerative Organic, MSC, NSF for Sport, USP, IFOS and more. A guide explains each one, and links let people check a product themselves.
+- New household items: dishwasher detergent, body wash and shampoo.
+- The fresh list marks what's worth buying organic, from EWG's 2026 Dirty Dozen.
+- A button to copy the list, a feedback link, and a picture when the page is shared.
+- A notice people must read and tick before every use: it is experimental, they choose and pay, it can be wrong, and it is not medical advice.
+- A slot for a payment link, switched off until one is added. See `docs/LAUNCH.md`.
+
 ## 0.5.0
 
 - New welcome page with real garden photos, a calmer green look and plain labelled boxes instead of a sentence to fill in.

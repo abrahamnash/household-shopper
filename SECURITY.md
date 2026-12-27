@@ -9,7 +9,7 @@ These are checked by [tests](tests/test_security.py) every time the code changes
 - **The checker never goes online.** It reads two files you name and prints an answer. It can't write files, run other programs or read your passwords or settings.
 - **Nothing starts by itself.** There are no hooks, background servers or agents.
 - **Nothing extra is installed.** It uses only what comes with Python.
-- **No hidden content.** No program files you can't read, no invisible characters, and no links to unknown sites. The only files a person can't read are five pictures and two fonts. The fonts are the published open-licence ones, the photos are public domain, and a test checks their fingerprints.
+- **No hidden content.** No program files you can't read, no invisible characters, and no links to unknown sites. The only files a person can't read are seven pictures and two fonts. The fonts are the published open-licence ones, the photos are public domain, and a test checks their fingerprints.
 - **The web page can contact only its own site, the four shops listed in it, and the Shopify service that holds their photos.** The browser refuses everything else. It asks the shops for products by name, such as "red lentils", and never sends allergies, names or budgets. It uses the shops' own public search, with no password or key. Like any website you visit, a shop can see your internet address.
 - **Text from shops is shown as text.** It can't run as code in the page.
 

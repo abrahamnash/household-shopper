@@ -16,7 +16,6 @@ const SUPPS = {
 for (const s of Object.values(SUPPS)) s.supp = true;
 Object.assign(NEEDS, SUPPS);
 const NOT_FOR_US = /\b(dogs?|cats?|pets?|bab(y|ies)|infants?|kids?|child(ren)?('?s)?|teens?|junior)\b|gumm/i;
-const PROOF = [["Canadian licence number shown", /\bNPN\b/, 1], ["Independently tested", /\bNSF\b|USP verified|third.?party|\bIFOS\b|informed.?(choice|sport)|consumerlab/i, 1]];
 // The strength of one pill, when the name or description gives it.
 function strength(text, unit) {
   const t = text.replace(/(\d),(?=\d{3})/g, "$1").replace(/(\d) (?=\d{3}\b)/g, "$1"), hit = p => (m => m ? +m[1] : null)(p.exec(t));
@@ -34,12 +33,12 @@ function considerSupp(gate, h, key, shop, p, today) {
   const clean = t => t.replace(/dietary supplements?|natural health products?|\bNPN\b[\s#:]*\d*/gi, " "), ingredients = clean(labelFrom(p.description.replace(/(Ingredients:?) (?:Suggested Use|Directions)/g, "$1")));
   let r = gate.checkItem({ name: clean(full), ingredients, page_text: clean(pageText(p.description)) || title, kind: null, label_market: SHOPS[shop].country, label_source: `https://${shop}/products/${p.handle}`, label_checked: today }, h, today), note = [];
   if (r.verdict === "ASK" && r.reasons.filter(x => x.verdict === "ASK").every(x => x.person_can_settle && /ingredient/i.test(x.why))) { r = { ...r, verdict: "OK" }; note.push("The shop doesn't show an ingredient list."); }
-  const dose = n.unit ? strength(full, n.unit) ?? strength(p.description, n.unit) : null, below = STANDARDS.slice(0, 3).filter(([, x]) => x.test(ingredients)).map(([w]) => w), good = PROOF.filter(([, x]) => x.test(p.description + full)), count = pills(full);
+  const dose = n.unit ? strength(full, n.unit) ?? strength(p.description, n.unit) : null, below = STANDARDS.slice(0, 3).filter(([, x]) => x.test(ingredients)).map(([w]) => w), marks = marksOn(`${full} . ${p.description}`, "supp"), good = marks.map(m => [m.label, m.score]).sort((a, b) => b[1] - a[1]), count = pills(full);
   if (n.max && dose > n.max) below.push(`more in one pill than the daily limit of ${n.max.toLocaleString("en-CA")} ${n.unit === "iu" ? "IU" : n.unit}`);
   if (n.unit) note.push(dose ? `${dose.toLocaleString("en-CA")} ${n.unit === "iu" ? "IU" : n.unit} shown.` : "Check the strength on the bottle.");
   if (h.country === "CA" && !/\bNPN\b/.test(p.description)) note.push("Look for an NPN on the bottle.");
   return { key, shop, id: v.id.split("/").pop(), name: full, brand: p.vendor || "", price: +v.price.amount, img: photoUrl(p), size: null, count, url: `https://${shop}/products/${p.handle}`,
-    verdict: r.verdict, why: r.reasons.filter(x => x.verdict === r.verdict && x.verdict !== "OK").map(x => x.why), note: note.join(" "), below, good: good.map(g => g[0]), score: good.length };
+    verdict: r.verdict, why: r.reasons.filter(x => x.verdict === r.verdict && x.verdict !== "OK").map(x => x.why), note: note.join(" "), below, marks: marks.map(m => m.id), good: good.map(g => g[0]), score: good.reduce((t, g) => t + g[1], 0) };
 }
 function suppKeys(h, picked) { const swap = (h.switches || []).some(s => ["fish_free", "vegan", "vegetarian"].includes(s)); return [...new Set(picked.map(k => k === "omega" && swap ? "algae" : k))]; }
 // Price for about two months, so a big bottle isn't punished for being big.

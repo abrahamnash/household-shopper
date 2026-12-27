@@ -18,7 +18,11 @@ def build():
     read = lambda name: (ROOT / "web" / name).read_text(encoding="utf-8")
     data = "".join(f"const {n}={js(v)};\n" for n, v in
                    [("ALLERGENS", L.ALLERGENS), ("LIFE", L.LIFE), ("PLAIN", L.PLAIN), ("LABEL_WORDS", sorted(L.LABEL_WORDS))])
-    script = "\n" + data + read("gate.js") + read("shop.js") + read("supps.js") + read("app.js")
+    launch = json.loads(read("launch.json"))
+    if not re.match(r"https://" r"(github\.com/abrahamnash/|docs\.google\.com/forms/|forms\.gle/)", launch["feedback"]) or launch["pay"] and not re.match(r"https://" r"(buy|donate)\.stripe\.com/\w+$", launch["pay"]):
+        sys.exit("web/launch.json: use a GitHub or Google Forms link for feedback, and a Stripe payment link for pay.")
+    data += f"const LAUNCH={js(launch)};\n"
+    script = "\n" + data + read("gate.js") + read("marks.js") + read("shop.js") + read("supps.js") + read("app.js")
     page = read("page.html")
     shops = " ".join("https://" + h for h in re.findall(r'^  "([\w.-]+)": \{ name:', read("shop.js"), re.M))
     fonts = "".join(f'@font-face{{font-family:"{name}";src:url(data:font/woff2;base64,{base64.b64encode((ROOT / "web/fonts" / file).read_bytes()).decode()}) format("woff2");font-weight:{weight};font-display:swap}}\n'

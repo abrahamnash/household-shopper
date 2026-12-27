@@ -7,7 +7,7 @@ import shopper as L
 
 RUN = """
 const fs=require('fs'),d=JSON.parse(fs.readFileSync(0,'utf8')),dir=process.argv[1];
-const S=new Function(fs.readFileSync(dir+'/gate.js','utf8')+fs.readFileSync(dir+'/shop.js','utf8')+';return {makeGate,consider,plan,searches,carts,cartLink,searchQuery,SHOPS,labelFrom,sizeOf,pageText}')();
+const S=new Function(fs.readFileSync(dir+'/gate.js','utf8')+fs.readFileSync(dir+'/marks.js','utf8')+fs.readFileSync(dir+'/shop.js','utf8')+';return {makeGate,consider,plan,searches,carts,cartLink,searchQuery,SHOPS,labelFrom,sizeOf,pageText}')();
 const g=S.makeGate(d.a,d.l,d.p,d.w);
 console.log(JSON.stringify(d.cases.map(([h,o,noise])=>{const keys=S.searches(h,o),f={};
  for(const k of keys)f[k]=d.items.filter(x=>S.SHOPS[x.shop].country===h.country&&(x.key===k||noise)).map(x=>S.consider(g,h,k,x.shop,x.node,'2026-12-27')).filter(Boolean);
@@ -91,6 +91,34 @@ class Planner(unittest.TestCase):
         self.assertEqual(line["n"], 3)  # 3 dinners for 4 people is 2.4 kg
         self.assertIn("Pack size not shown", line["note"])
 
+    def test_marks_are_read_strictly(self):
+        """Phrases seen in real shops. A mark counts only when the shop says the product itself has it."""
+        cases = [("home", "It is EWG verified, Ecocert, and vegan.", ["ewg", "ecocert"]), ("home", "Its EWG VERIFIED™, vegan and cruelty-free formula", ["ewg"]),
+                 ("home", "Free of potential endocrine disruptors according to the EWG.", []), ("home", "This is not EWG Verified", []), ("home", "made with EWG Verified ingredients", []), ("home", "EWG rated A", []), ("home", "EWG verified. Ingredients: Water", ["ewg"]), ("home", "Vegan EWG Verified™ Ingredients: Water", ["ewg"]),
+                 ("home", "Safer Choice - Meets U.S. EPA Safer Product Standards", ["safer"]), ("home", "a safer choice for your family", []), ("home", "made safe for kids", []), ("home", "MADE SAFE® certified", ["madesafe"]),
+                 ("home", "ECOLOGO® certified: biodegradable", ["ecologo"]), ("home", "Made with Regenerative Organic Certified® Oils", []), ("home", "certified organic plant extracts", []),
+                 ("food", "USDA Organic Non GMO Project Verified", ["organic", "nongmo"]), ("food", "formulated with certified organic plant extracts", []), ("food", "raised in a natural and truly regenerative way", []), ("food", "Regenerative Organic Certified", ["roc"]),
+                 ("food", "Organic Kosher BPA free lining", ["bpa"]), ("food", "The lowest mercury limit of any salmon brand", ["mercury"]), ("food", "NSF Certified Gluten Free", []),
+                 ("supp", "NSF Certified Gluten Free", []), ("supp", "NSF Certified for Sport", ["tested"]), ("supp", "NSF® Certified Sport", ["tested"]), ("supp", "IFOS-certified. Third-party tested", ["tested"]), ("supp", "Third Party Tested", ["says-tested"]), ("supp", "Nice bottle", [])]
+        run = "const fs=require('fs');const f=new Function(fs.readFileSync(process.argv[1],'utf8')+';return marksOn')();console.log(JSON.stringify(JSON.parse(fs.readFileSync(0,'utf8')).map(([a,t])=>f(t,a).map(m=>m.id))))"
+        got = json.loads(subprocess.run(["node", "-e", run, str(ROOT / "web/marks.js")], input=json.dumps([c[:2] for c in cases]), capture_output=True, text=True).stdout)
+        for c, g in zip(cases, got):
+            self.assertEqual(g, c[2], c[1])
+
+    def test_verified_cleaners_win_but_never_beat_the_checker(self):
+        def item(i, title, price, text):
+            return {"shop": "goodnessme.ca", "key": "dish", "node": {"title": title, "vendor": "V", "handle": str(i), "description": text, "variants": {"nodes": [{"id": f"a/{i}", "title": "Default Title", "availableForSale": True, "price": {"amount": price}}]}}}
+        items = [item(1, "Plain Dish Soap Unscented, 700 mL", "7.00", "Ingredients: Water, Salt"), item(2, "Aspen Dish Soap Unscented, 700 mL", "9.00", "It is EWG verified. Ingredients: Water, Salt"),
+                 item(3, "Almond Dish Soap Unscented, 700 mL", "5.00", "EWG Verified. Ingredients: Water, Prunus Amygdalus Dulcis (Sweet Almond) Oil")]
+        def pick(care, switches):
+            h = {"country": "CA", "switches": switches, "people": [{"name": "You", "age": 30}]}
+            o = {"people": 2, "weeks": 1, "dinners": 1, "budget": 500, "care": care, "breakfast": False, "lunch": False, "home": ["dish"]}
+            data = {"a": L.ALLERGENS, "l": L.LIFE, "p": L.PLAIN, "w": sorted(L.LABEL_WORDS), "cases": [(h, o, False)], "items": items}
+            r = subprocess.run(["node", "-e", RUN, str(ROOT / "web")], input=json.dumps(data), capture_output=True, text=True)
+            return next(x["id"] for x in json.loads(r.stdout)[0]["lines"] if x["key"] == "dish")
+        self.assertEqual(pick(1, ["nut_free"]), "2")  # the almond one is verified and cheaper, but this house avoids nuts
+        self.assertEqual(pick(0, ["nut_free"]), "1")  # lowest cost means lowest cost
+
     def test_reads_pack_sizes(self):
         code = "const fs=require('fs');const S=new Function(fs.readFileSync(process.argv[1],'utf8')+';return sizeOf')();console.log(JSON.stringify(JSON.parse(process.argv[2]).map(x=>S(...x))))"
         asked = [["Hens, 6 Extra Large Eggs", "count"], ["Eggs, 12 one", "count"], ["Large Eggs, 12", "count"], ["Tissue, 12 Double Rolls", "count"], ["Oats, 32 oz (907 g)"], ["Beef - 1 lb."], ["Beans, 540ml"]]
@@ -110,7 +138,7 @@ class Planner(unittest.TestCase):
 
 RUN_PILLS = """
 const fs=require('fs'),d=JSON.parse(fs.readFileSync(0,'utf8')),dir=process.argv[1];
-const S=new Function(['gate','shop','supps'].map(f=>fs.readFileSync(dir+'/'+f+'.js','utf8')).join('')+';return {makeGate,considerSupp,planSupps,suppKeys,SUPPS,SHOPS,strength,pills}')();
+const S=new Function(['gate','marks','shop','supps'].map(f=>fs.readFileSync(dir+'/'+f+'.js','utf8')).join('')+';return {makeGate,considerSupp,planSupps,suppKeys,SUPPS,SHOPS,strength,pills}')();
 const g=S.makeGate(d.a,d.l,d.p,d.w),out=[];
 for(const [h,o] of d.cases){const f={};for(const k of S.suppKeys(h,Object.keys(S.SUPPS)))f[k]=d.items.filter(x=>S.SHOPS[x.shop].country===h.country).map(x=>S.considerSupp(g,h,k,x.shop,x.node,'2026-12-27')).filter(Boolean);
  const p=S.planSupps(f,h,o);out.push({keys:Object.keys(f),over:p.over,total:p.total,lines:p.lines.map(l=>({key:l.key,name:l.c.name,id:l.c.id}))})}

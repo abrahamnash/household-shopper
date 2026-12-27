@@ -10,6 +10,8 @@ Say who's at home, what must be kept out and what you can spend. It plans the me
 
 [![The welcome page, with fresh greens above a short form](docs/preview.png)](https://abrahamnash.github.io/household-shopper/)
 
+> **Experimental.** You're responsible for the final choice of every food, supplement and household item. This tool and the AI behind the plugin can make mistakes, and shop labels can be wrong. It isn't medical advice, so see a doctor, pharmacist, dietitian or other qualified practitioner before changing your diet or taking a supplement. You place and pay for every order yourself. As far as the law allows, its makers accept no responsibility for any loss, reaction or harm.
+
 ## Two ways to use it
 
 **In your browser, with no account.** [Open the page](https://abrahamnash.github.io/household-shopper/). Choose **Food** or **Supplements**, answer a few questions, press **Fill my carts**, then open each cart and pay at the shop. It works with Goodness Me! and La Moisson in Canada, and Vitacost and US Wellness Meats in the USA.
@@ -93,7 +95,7 @@ See [how it was tested](docs/TESTING.md) for the scores, the mistakes it made an
 | Folder | What it holds |
 | --- | --- |
 | `docs/` | The finished web page, and how everything was tested |
-| `web/` | The parts the page is built from: checker, planner, supplements, fonts |
+| `web/` | The parts the page is built from: checker, planner, marks it looks for, supplements, fonts |
 | `skills/` | What Claude follows when you use the plugin |
 | `scripts/` | The checker the plugin runs, and its lists of allergens and food rules |
 | `tests/`, `evals/` | Safety tests, tricky labels and real shop listings |

@@ -11,6 +11,8 @@ The script is at `${CLAUDE_PLUGIN_ROOT}/scripts/shopper.py`. If that isn't fille
 
 ## 1. Start
 
+Before the first shop with someone, say this in your own words and wait for their yes: this is experimental and you can make mistakes; they choose, check and are responsible for every item; it isn't medical advice, so a doctor, pharmacist, dietitian or other qualified practitioner should agree any change of diet or supplement; and they place and pay for every order themselves.
+
 1. Read `my-household.json`. If there is none, use the household-setup skill first.
 2. Run `profile` on it. Settle every question. For anyone under `clinician_first`, plan no meals: ask for the list that they or their clinician wrote, and set `"written_by": "household_or_clinician"` in the basket only when that is true.
 3. If the request turns something on or off, or gives a budget, use that for this run: "dairy-free this week" is `--switch dairy_free`, and "keep it to $140" is `--budget 140 --per week`. Ask whether to keep it in the file. Turning **off** a switch or an allergy needs a clear yes to that exact thing.

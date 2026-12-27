@@ -5,7 +5,7 @@ const NAMES = {
   choices: { vegetarian: "Meat and fish", vegan: "Anything from animals", no_pork: "Pork" },
   who: { pregnant: "Pregnant", trying_to_conceive: "Trying for a baby", breastfeeding: "Breastfeeding", baby: "Baby under 1", child: "Child 1 to 4", medicine: "Takes regular medicine" },
   also: { breakfast: "Breakfasts", lunch: "Lunches" },
-  home: { dish: "Dish soap", laundry: "Laundry detergent", hand: "Hand soap", cleaner: "Cleaner", tp: "Toilet paper", towels: "Paper towels", storage: "Glass containers" },
+  home: { dish: "Dish soap", laundry: "Laundry detergent", hand: "Hand soap", cleaner: "Cleaner", dishwasher: "Dishwasher detergent", body: "Body wash", shampoo: "Shampoo", tp: "Toilet paper", towels: "Paper towels", storage: "Glass containers" },
   care: { 0: "Lowest cost", 1: "Balanced", 2: "Best quality" } };
 NAMES.supps = Object.fromEntries(Object.entries(SUPPS).map(([k, s]) => [k, s.label]));
 const SPANS = { 1: ["A week", "the week"], 2: ["Two weeks", "two weeks"], 4: ["A month", "the month"] };
@@ -56,7 +56,8 @@ async function ask(shop, keys) {
 const NEEDS_OK = ["pregnant", "trying_to_conceive", "breastfeeding", "medicine"];
 const needsOk = () => { const who = on("who").filter(w => NEEDS_OK.includes(w)); return supps() && who.length > 0 && !(on("supps").every(k => k === "prenatal") && !who.includes("medicine")); };
 async function fill() {
-  const bad = others(), status = $("status");
+  const bad = others(), status = $("status"), terms = document.querySelector(".terms"); terms.classList.toggle("ask", !$("agree").checked);
+  if (!$("agree").checked) { status.textContent = "Please read the box above and tick it first."; $("agree").focus(); return; }
   if (supps()) {
     if (!on("supps").length) { status.textContent = "Choose at least one supplement first."; return; }
     if (on("who").some(w => w === "baby" || w === "child")) { status.textContent = "These are adult products. For a child, ask their doctor or pharmacist what's right."; return; }
@@ -69,7 +70,7 @@ async function fill() {
   for (const shop of shops) for (let i = 0; i < keys.length; i += 5) jobs.push([shop, keys.slice(i, i + 5)]);
   const tick = shop => { status.textContent = `Reading labels at ${SHOPS[shop].name}`; };
   const work = async () => { for (let j; (j = jobs[next++]);) { const [shop, ks] = j;
-    try { const d = await ask(shop, ks); for (const k of ks) for (const p of d[k]?.nodes || []) { let c = null; try { c = look(G, h, k, shop, p, today()); } catch (e) { /* a product that can't be checked is left out */ } if (c && !found[k].some(x => x.shop + x.id === c.shop + c.id)) { found[k].push(c); if (c.verdict === "OK" && c.img && $("basket").childElementCount < 18 && found[k].filter(x => x.verdict === "OK").length === 1) $("basket").append(photo(c)); } } }
+    try { const d = await ask(shop, ks); for (const k of ks) for (const p of [...(d[k]?.nodes || []), ...(d[k + "2"]?.nodes || [])]) { let c = null; try { c = look(G, h, k, shop, p, today()); } catch (e) { /* a product that can't be checked is left out */ } if (c && !found[k].some(x => x.shop + x.id === c.shop + c.id)) { found[k].push(c); if (c.verdict === "OK" && c.img && $("basket").childElementCount < 18 && found[k].filter(x => x.verdict === "OK").length === 1) $("basket").append(photo(c)); } } }
     catch (e) { failed.add(SHOPS[shop].name); } tick(shop); } };
   let next = 0; await Promise.all([work(), work(), work(), work()]);
   $("go").disabled = false; $("basket").hidden = true; $("go").textContent = "Fill my carts again";
@@ -87,7 +88,7 @@ function show() {
   $("trim").textContent = p.trimmed.length ? "To fit the budget: " + p.trimmed.join(", ").toLowerCase() + "." : ""; $("trim").hidden = !p.trimmed.length;
   $("carts").replaceChildren(...by.map(([shop, lines]) => cart(shop, lines, p)));
   if (!p.lines.length) $("carts").append(el("p", "Nothing passed every check. Turn off a choice and try again."));
-  $("fresh").replaceChildren(...p.local.map(f => el("li", f[0].toUpperCase() + f.slice(1))));
+  $("fresh").replaceChildren(...[...p.local].sort((a, b) => DIRTY_DOZEN.includes(b) - DIRTY_DOZEN.includes(a)).map(f => { const li = el("li", f[0].toUpperCase() + f.slice(1)); if (DIRTY_DOZEN.includes(f)) { li.className = "first"; li.append(el("b", "organic if you can")); } return li; }));
   $("freshwhen").textContent = o.weeks > 1 ? "Buy these each week, as they won't keep." : "";
   const later = p.lines.filter(l => l.later > 0), cost = later.reduce((t, l) => t + l.c.price * l.later, 0);
   $("topup").hidden = !later.length;
@@ -108,8 +109,9 @@ function cart(shop, lines, p) {
   words.append(el("h3", SHOPS[shop].name), el("p", `${count} items, ${cash(lines.reduce((t, l) => t + l.c.price * l.n, 0))} before tax and delivery.${asked.pillMode && shop === "goodnessme.ca" ? "" : " " + SHOPS[shop].about}`));
   top.append(words, out("Open this cart", cartLink(shop, lines), "big")); box.append(top, list);
   for (const l of lines) {
-    const li = el("li"), pic = el("div", null, "pic"), buy = el("div", null, "buy"), why = el("div", l.c.good.slice(0, 2).join(", ").replace(/^./, x => x.toUpperCase()), "why"), alt = p.options[l.key];
+    const li = el("li"), pic = el("div", null, "pic"), buy = el("div", null, "buy"), why = el("div", l.c.good.slice(0, 3).join(", ").replace(/^./, x => x.toUpperCase()), "why"), alt = p.options[l.key];
     if (l.c.img) pic.append(photo(l.c)); const note = [l.c.note, !asked.pillMode && asked.o.weeks > 1 && FREEZE.includes(l.key) ? "Freeze what you won't cook in a day or two." : ""].filter(Boolean).join(" "); if (note) why.append(el("i", note));
+    const seal = ["ewg", "safer", "madesafe"].find(m => l.c.marks?.includes(m)); if (seal) why.append(out(`Check it on ${seal === "ewg" ? "EWG" : seal === "safer" ? "the EPA list" : "MADE SAFE"}`, checkLink(seal, l.key, l.c.name), "seal"));
     const b = (t, say, f, cls) => { const x = el("button", t, cls); x.type = "button"; x.setAttribute("aria-label", say); x.onclick = () => { const at = `${l.key}|${t}`; f(); show(); document.querySelector(`[data-at="${at}"]`)?.focus({ preventScroll: true }); }; x.dataset.at = `${l.key}|${t}`; return x; };
     const setN = n => { (changes.n ??= {})[l.key] = n; };
     buy.append(el("b", cash(l.c.price * l.n)), b("−", l.n > 1 ? "One fewer " + l.c.name : "Take out " + l.c.name, () => setN(l.n - 1)), el("span", l.n), b("+", "One more " + l.c.name, () => setN(l.n + 1)));
@@ -119,6 +121,20 @@ function cart(shop, lines, p) {
   }
   return box;
 }
+
+/* A plain list to share or take to a shop. It holds food only, never allergies or health answers. */
+function listText() {
+  const o = { ...asked.o, budget: +$("slide").value, care: +on("care")[0] }, p = (asked.pillMode ? planSupps : plan)(found, asked.h, o, changes), rows = [];
+  for (const [shop, lines] of Object.entries(carts(p.lines))) { rows.push(SHOPS[shop].name, ...lines.map(l => `- ${l.n + (l.later || 0)} × ${l.c.name}`), `Open this cart: ${cartLink(shop, lines)}`, ""); const top = lines.filter(l => l.later > 0); if (top.length) rows.push(`Two weeks later: ${cartLink(shop, top, "later")}`, ""); }
+  if (p.local.length) rows.push("Pick up fresh", ...p.local.map(f => `- ${f}${DIRTY_DOZEN.includes(f) ? " (organic if you can)" : ""}`), "");
+  return rows.join("\n").trim();
+}
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText(listText()); $("copy").textContent = "Copied"; } catch (e) { $("copy").textContent = "Couldn't copy"; } setTimeout(() => { $("copy").textContent = "Copy this list"; }, 2500); };
+$("marks").append(...[["home", "Home"], ["food", "Food"], ["supp", "Supplements"]].map(([at, name]) => { const d = el("div"); d.append(el("h3", name)); for (const m of MARKS.filter(x => x.at.includes(at))) { const q = el("p"); q.append(m.url ? out(m.label[0].toUpperCase() + m.label.slice(1), m.url) : el("strong", m.label[0].toUpperCase() + m.label.slice(1)), ". " + m.means); d.append(q); } return d; }));
+
+/* Feedback, and a payment link once there is one. Both are set in web/launch.json. */
+$("feedback").href = LAUNCH.feedback;
+if (LAUNCH.pay) { $("pay").href = LAUNCH.pay; $("pay").textContent = LAUNCH.pay_button; $("paynote").textContent = LAUNCH.pay_note; $("pay").hidden = $("paynote").hidden = false; }
 
 /* What you'll cook */
 const COUNT = ["", "One dinner", "Two dinners", "Three dinners", "Four dinners", "Five dinners", "Six dinners", "Seven dinners", "Eight dinners", "Nine dinners", "Ten dinners"];
@@ -154,7 +170,7 @@ function changed() {
   preview();
 }
 document.querySelectorAll("[data-by]").forEach(b => { b.onclick = () => { const i = $(b.dataset.for); i.value = Math.min(+i.max, Math.max(+i.min, (+i.value || 0) + +b.dataset.by)); changed(); }; });
-$("house").addEventListener("input", changed); $("keep").addEventListener("change", save);
+$("house").addEventListener("input", changed); $("keep").addEventListener("change", save); $("agree").addEventListener("change", () => { document.querySelector(".terms").classList.remove("ask"); });
 $("house").addEventListener("submit", e => { e.preventDefault(); fill(); });
 $("slide").addEventListener("input", show); $("care").addEventListener("input", show);
 span = +$("span").value; changed();

@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = {".git", "__pycache__"}
 FILES = [p for p in ROOT.rglob("*") if p.is_file() and not SKIP & set(p.relative_to(ROOT).parts)
-         and p.suffix not in {".woff2", ".webp"} and p != ROOT / "docs/preview.png" and not p.name.startswith(("my-household", "my-basket"))]
+         and p.suffix not in {".woff2", ".webp", ".jpg", ".png"} and not p.name.startswith(("my-household", "my-basket"))]
 TEXT = {".md", ".json", ".py", ".yml", ".js", ".html", ""}
 STDLIB_OK = {"__future__", "argparse", "datetime", "json", "re", "sys", "unicodedata", "functools", "pathlib", "urllib"}
 BANNED_CALLS = {"eval", "exec", "compile", "__import__", "open", "input", "breakpoint", "getattr", "globals", "vars"}
@@ -14,7 +14,7 @@ BANNED_ATTRS = {"system", "popen", "write_text", "write_bytes", "unlink", "rmdir
                 "import_module", "environ", "getenv", "home", "expanduser"}
 HOSTS = {"github.com", "claude.ai", "polyformproject.org", "www.canada.ca", "inspection.canada.ca", "recalls-rappels.canada.ca",
          "food-guide.canada.ca", "www.celiac.ca", "foodallergycanada.ca", "www.toronto.ca", "www.healthlinkbc.ca",
-         "goodnessme.ca", "lamoisson.com", "www.vitacost.com", "grasslandbeef.com", "example.com", "shop.example.com", "SHOP", "www.fda.gov", "www.epa.gov", "www.endocrine.org", "www.ul.com", "cdn.shopify.com", "scripts.sil.org", "openfontlicense.org", "ods.od.nih.gov", "abrahamnash.github.io", "stocksnap.io", "pxhere.com", "www.rawpixel.com", "creativecommons.org"}
+         "goodnessme.ca", "lamoisson.com", "www.vitacost.com", "grasslandbeef.com", "example.com", "shop.example.com", "SHOP", "www.fda.gov", "www.epa.gov", "www.endocrine.org", "www.ul.com", "cdn.shopify.com", "scripts.sil.org", "openfontlicense.org", "ods.od.nih.gov", "abrahamnash.github.io", "stocksnap.io", "pxhere.com", "www.rawpixel.com", "creativecommons.org", "www.ewg.org", "index.madeworks.com", "www.ecocert.com", "fsc.org", "regenorganic.org", "certifiedhumane.org", "www.msc.org", "detoxproject.org", "www.nongmoproject.org", "www.usp.org", "docs.github.com"}
 
 
 def rel(p):
@@ -76,13 +76,15 @@ class Security(unittest.TestCase):
         self.assertEqual(got, {"hanken-grotesk.woff2": "d13336905b9d4300fcc457ec86a8d1ae52b64ee16fa9e208c6e81e061af51c85", "hedvig-letters-serif.woff2": "ebeed4837936338f221655260bedbe599a015f2d31adbd3d02128d7fd3db83c4"})
 
     def test_the_pictures_are_the_chosen_ones(self):
-        """Four public domain photos with fixed fingerprints, and one picture of the page for the README."""
+        """Fixed fingerprints for the photos, the tab icon and the picture shown when the page is shared."""
         got = {rel(p): p.read_bytes() for p in ROOT.rglob("*") if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico"} and ".git" not in p.parts}
         self.assertTrue(got.pop("docs/preview.png").startswith(b"\x89PNG\r\n"))
         self.assertEqual({k: hashlib.sha256(v).hexdigest() for k, v in got.items()}, {
             "docs/photos/blueberries.webp": "42180119d7ad3163a6ebc9f0857deb88c5666c76b64260d902b9f121227d2bca",
             "docs/photos/carrots.webp": "6bd27f06701b5d3db04179521cab41773a10565f4af215b6f5b022028b13b9cc",
             "docs/photos/greens.webp": "577f3b673854a91542c7de05e2e5db58f46df4b835aecea387d75ebae9a22ea7",
+            "docs/photos/icon.png": "523b4cfdb67acecf0eadcb2288f1e0d8ed3dfc83d994dd9de66f3b4c5db327f5",
+            "docs/photos/share.jpg": "7626d5cc475d008c65be72e768999fb95482cd3edf3893b02b7eaea0941e7132",
             "docs/photos/leeks.webp": "19d53bd7f05acb708d566d9ac71a3ea8e5ab344a363f57543d7efb661d8b55e8",
         })
 
@@ -122,6 +124,11 @@ class Security(unittest.TestCase):
         self.assertEqual(code.count("fetch("), 1)  # one place talks to shops, and it sends only searchQuery(keys)
         self.assertIn('body: JSON.stringify({ query: searchQuery(keys) })', code)
         self.assertIn("img-src 'self' https://cdn.shopify.com;", policy)
+        # Nobody can use it before ticking the notice, and the tick is never remembered or set for them.
+        self.assertLess(code.index('if (!$("agree").checked)'), code.index("const top = Math.max(pillMode"))
+        self.assertEqual(re.findall(r'\$\("agree"\)\.checked = ', code), [])
+        for words in ("This is experimental", "You're responsible for every food, supplement and household item", "built with AI, which makes mistakes", "It isn't medical advice", "You place and pay for every order"):
+            self.assertIn(words, page)
         self.assertNotRegex(code, r"innerHTML|XMLHttpRequest|sendBeacon|WebSocket|EventSource|outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function|document\.cookie")
         self.assertNotRegex(policy.split("script-src")[1].split(";")[0], r"unsafe|https?:")
         self.assertNotRegex(page, r"<(?:script|link|img|iframe)[^>]+(?:src|href)=[\"']?https?:")

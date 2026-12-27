@@ -30,15 +30,18 @@ const NEEDS = {
   seeds: { label: "Pumpkin seeds", q: "raw pumpkin seeds", must: /pumpkins? seeds?/i, not: /oil|salt(ed)?\b(?!.*unsalted)|chocolate|spic/i },
   flax: { label: "Ground flax", q: "ground flax seed", must: /ground.*flax|flax.*(meal|ground)/i, not: /oil|cereal|chia/i },
   oil: { label: "Extra virgin olive oil", q: "extra virgin olive oil", must: /extra virgin.*oil/i, not: /garlic|basil|chili|truffle|spray|blend|lemon|sardine|tuna|mackerel|anchov|oliv(es)\b|bean/i },
-  dish: { label: "Dish soap", q: "dish soap fragrance free", must: /dish/i, not: /dishwasher|cloth|brush|tablet|baby/i, home: true, mild: true, g: 180 },
-  laundry: { label: "Laundry detergent", q: "laundry detergent fragrance free", must: /laundry/i, not: /soften|stain|delicate|bag|ball|basket/i, home: true, mild: true, g: 250 },
-  hand: { label: "Hand soap", q: "hand soap fragrance free", must: /hand.*soap|soap.*hand/i, not: /sanitizer|bar\b/i, home: true, mild: true, g: 120 },
-  cleaner: { label: "All-purpose cleaner", q: "all purpose cleaner unscented", must: /all.?purpose/i, not: /flour|wipe|season/i, home: true, mild: true, g: 200 },
+  dish: { label: "Dish soap", q: "dish soap fragrance free", q2: "EWG verified dish soap unscented", must: /dish/i, not: /dishwasher|cloth|brush|tablet|baby/i, home: true, mild: true, g: 180 },
+  laundry: { label: "Laundry detergent", q: "laundry detergent fragrance free", q2: "EWG verified laundry detergent unscented", must: /laundry/i, not: /soften|stain|delicate|bag|ball|basket/i, home: true, mild: true, g: 250 },
+  hand: { label: "Hand soap", q: "hand soap fragrance free", q2: "EWG verified hand soap unscented", must: /hand.*soap|soap.*hand/i, not: /sanitizer|bar\b/i, home: true, mild: true, g: 120 },
+  cleaner: { label: "All-purpose cleaner", q: "all purpose cleaner unscented", q2: "EWG verified all purpose cleaner unscented", must: /all.?purpose/i, not: /flour|wipe|season/i, home: true, mild: true, g: 200 },
+  dishwasher: { label: "Dishwasher detergent", q: "dishwasher detergent fragrance free", q2: "EWG verified dishwasher pods unscented", must: /dishwasher|auto(matic)? dish/i, not: /rinse|machine clean|hand dish|descal/i, home: true, mild: true, tabs: true, g: 40 },
+  body: { label: "Body wash", q: "body wash fragrance free", q2: "EWG verified body wash unscented", must: /body wash|shower gel/i, not: /\bbab(y|ies)\b|kids?|\bmen'?s?\b|bubble/i, home: true, mild: true, g: 90 },
+  shampoo: { label: "Shampoo", q: "shampoo fragrance free", q2: "EWG verified shampoo unscented", must: /shampoo/i, not: /\bdry\b|\bbab(y|ies)\b|kids?|\bbar\b|dandruff|body|2.in.1|\bset\b/i, home: true, mild: true, g: 50 },
   tp: { label: "Toilet paper", q: "bamboo toilet paper", must: /toilet paper|bath(room)? tissue|\bTP\b/i, not: /holder|spray/i, home: true, unit: "count", g: 1 },
   towels: { label: "Paper towels", q: "bamboo paper towels", must: /paper towel/i, not: /holder|reusable/i, home: true, unit: "count", g: .5 },
   storage: { label: "Glass food containers", q: "glass food storage container", must: /glass.*(container|jar|storage)|(container|storage).*glass/i, not: /candle|baby/i, home: true, unit: "count", g: .1 } };
 // When a shop doesn't give a size, a usual pack is assumed and the person is told. Assuming one pack is enough would leave a big shop short.
-const USUAL = { eggs: 12, chicken: 800, beef: 450, salmon: 160, sardines: 120, tofu: 350, oil: 500, rice: 900, seeds: 250, berries: 400, yogurt: 750, spinach: 300, broccoli: 300, peas: 350, tp: 4, towels: 2, dish: 700, laundry: 1500, hand: 500, cleaner: 800 };
+const USUAL = { eggs: 12, chicken: 800, beef: 450, salmon: 160, sardines: 120, tofu: 350, oil: 500, rice: 900, seeds: 250, berries: 400, yogurt: 750, spinach: 300, broccoli: 300, peas: 350, tp: 4, towels: 2, dish: 700, laundry: 1500, hand: 500, cleaner: 800, dishwasher: 450, body: 470, shampoo: 470 };
 // Soaps and cleaners must say they have no fragrance.
 const MILD = /fragrance.?free|unscented|free (&|and) clear/i;
 const NEVER = /\bseeds? packet|west coast seeds|capsules?|softgels?|tablets?|vegcaps|\bcaps\b|supplement|protein powder|\bpowder\b|\bdogs?\b|\bcats?\b|\bpets?\b|\bchips?\b|\bsoup\b|\bjuice\b|\bflou?r\b|essential oil|tincture|extract|\bcand(y|ied)\b|\bbaby\b|dehydrated|freeze.?dried|puree|muffin|granola|crackers?\b/i;
@@ -68,6 +71,7 @@ const STANDARDS = [
   ["preservative", /\bbht\b|\bbha\b|tbhq|sodium nitri?te|sodium nitrate|potassium sorbate|calcium propionate/i],
   ["hydrogenated or refined seed oil", /hydrogenated|(soybean|canola|cottonseed|corn|sunflower|safflower|vegetable) oil/i] ];
 const GOOD = [["organic", /\borganic\b/i, 1], ["grass-fed", /grass.?(fed|finished)/i, 1], ["pasture-raised", /pastured?.?raised|pastured/i, 1], ["wild", /\bwild\b/i, 1], ["fragrance-free", /fragrance.?free|unscented|free (&|and) clear/i, 1], ["no salt added", /no.?salt/i, .4], ["bamboo or recycled", /bamboo|recycled/i, .5], ["glass", /\bglass\b/i, .4]];
+const HOME_GOOD = ["fragrance-free", "bamboo or recycled", "glass"], FOOD_GOOD = ["organic", "grass-fed", "pasture-raised", "wild", "no salt added"];
 
 const photoUrl = p => /^https:\/\/cdn\.shopify\.com\//.test(p.featuredImage?.url || "") ? p.featuredImage.url : "";
 function sizeOf(text, unit) {
@@ -106,7 +110,7 @@ function consider(gate, h, key, shop, p, today) {
   const v = p.variants.nodes.find(x => x.availableForSale !== false && +x.price.amount > 0);
   if (!v || p.requiresSellingPlan) return null;
   const full = v.title && !/^default/i.test(v.title) && !title.replace(/\s/g, "").toLowerCase().includes(v.title.replace(/\s/g, "").toLowerCase()) ? `${title}, ${v.title}` : title;
-  if (!n.must.test(title) || (n.not && n.not.test(full)) || NEVER.test(title)) return null;
+  if (!n.must.test(title) || (n.not && n.not.test(full)) || !n.tabs && NEVER.test(title)) return null;
   const ingredients = labelFrom(p.description), item = { name: full, ingredients, page_text: pageText(p.description) || title, kind: n.home ? "household" : ingredients ? null : "plain_food",
     label_market: SHOPS[shop].country, label_source: `https://${shop}/products/${p.handle}`, label_checked: today };
   if (n.notIn && n.notIn.test(ingredients) || n.mild && !(MILD.test(`${title} ${p.vendor}`) && !/parfum|\bfragrance\b(?!.?free)|essential oil/i.test(ingredients))) return null;
@@ -117,9 +121,12 @@ function consider(gate, h, key, shop, p, today) {
   const known = sizeOf(full, n.unit) || sizeOf(p.description.slice(0, 200), n.unit), size = known || (key === "storage" ? null : USUAL[key] || 400), dried = n.bean && !/\bml\b/i.test(full.replace(/\d+/g, "")) && !/water/i.test(ingredients) && !/\bcan(ned|s)?\b/i.test(full + p.description);
   if (dried) note = [note, "Dried, so soak them the night before."].filter(Boolean).join(" ");
   if (!known && size) note = [note, "Pack size not shown, so check the amount."].filter(Boolean).join(" ");
-  const below = STANDARDS.filter(([, re]) => re.test(ingredients) && !n.home).map(([w]) => w), good = GOOD.filter(([, re]) => re.test(full + " " + (n.home ? p.description : p.description.slice(0, 600)))).map(([w, , s]) => [w, s]);
+  const below = STANDARDS.filter(([, re]) => re.test(ingredients) && !n.home).map(([w]) => w), marks = marksOn(`${full} . ${p.description}`, n.home ? "home" : "food");
+  let good = GOOD.filter(([w, re]) => (n.home ? HOME_GOOD : FOOD_GOOD).includes(w) && re.test(full + " " + (n.home ? p.description : p.description.slice(0, 600)))).map(([w, , s]) => [w, s]);
+  if (marks.some(m => m.id === "organic" || m.id === "roc")) good = good.filter(([w]) => w !== "organic");
+  good = [...marks.map(m => [m.label, m.score]), ...good].sort((a, b) => b[1] - a[1]);
   return { key, shop, id: v.id.split("/").pop(), name: full, brand: p.vendor || "", price: +v.price.amount, img: photoUrl(p), size: size && dried ? size * 2.4 : size, known: !!known, url: item.label_source,
-    verdict: r.verdict, why: r.reasons.filter(x => x.verdict === r.verdict && x.verdict !== "OK").map(x => x.why), note, below, good: good.map(g => g[0]), score: good.reduce((t, g) => t + g[1], 0) };
+    verdict: r.verdict, why: r.reasons.filter(x => x.verdict === r.verdict && x.verdict !== "OK").map(x => x.why), note, below, marks: marks.map(m => m.id), good: good.map(g => g[0]), score: good.reduce((t, g) => t + g[1], 0) };
 }
 
 function amounts(meals, o, h) {
@@ -198,4 +205,4 @@ function planWith(found, h, o, changes, skip) {
 }
 function carts(lines) { const by = {}; for (const l of lines) (by[l.c.shop] ??= []).push(l); return by; }
 const cartLink = (shop, lines, count = "n") => `https://${shop}/cart/${lines.map(l => `${l.c.id}:${l[count]}`).join(",")}?storefront=true`;
-const searchQuery = keys => `{${keys.map(k => `${k}:search(query:${JSON.stringify(NEEDS[k].q)},first:8,types:PRODUCT,unavailableProducts:HIDE){nodes{... on Product{title vendor handle description requiresSellingPlan featuredImage{url(transform:{maxWidth:320,maxHeight:320})} variants(first:3){nodes{id title availableForSale price{amount}}}}}}`).join(" ")}}`;
+const searchQuery = keys => `{${keys.flatMap(k => [[k, NEEDS[k].q], ...(NEEDS[k].q2 ? [[k + "2", NEEDS[k].q2]] : [])]).map(([k, q]) => `${k}:search(query:${JSON.stringify(q)},first:8,types:PRODUCT,unavailableProducts:HIDE){nodes{... on Product{title vendor handle description requiresSellingPlan featuredImage{url(transform:{maxWidth:320,maxHeight:320})} variants(first:3){nodes{id title availableForSale price{amount}}}}}}`).join(" ")}}`;
