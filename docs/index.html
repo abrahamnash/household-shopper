@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SeBB/JJYK1hZC6wWiS7oA18kTFI6Dsg1teJYUTq5Jas='; style-src 'sha256-YL64fl0/CZ3an2wrmWoddVC3K647TV0Im/GF+5m3pH8='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7XHp5OrD/+H6O/0PcGgaETguY7bkOtIKVXsQkMGL1uM='; style-src 'sha256-YL64fl0/CZ3an2wrmWoddVC3K647TV0Im/GF+5m3pH8='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Household Shopper</title>
 <meta name="description" content="A week, two weeks or a month of functional medicine groceries, checked for your allergies and budget, already in real shop carts. Canada, the USA and the UK.">
@@ -689,7 +689,7 @@ function planWith(found, h, o, changes, skip) {
     const use = shops.filter((_, i) => mask >> i & 1); let cost = use.length * (o.mix ? 1 : 12); const lines = [];
     for (const [k, want] of Object.entries(need)) {
       const c = (ok[k] || []).filter(x => use.includes(x.shop)).sort((a, b) => worth(a, want, o.care) - worth(b, want, o.care))[0];
-      if (c) { const [n, later] = split(k, c, want, o.weeks); lines.push({ key: k, want, c, n, later }); cost += worth(c, want, o.care); } else if ((ok[k] || []).length) cost += 60;
+      if (c) { const [n, later] = split(k, c, want, o.weeks); lines.push({ key: k, want, c, n, later }); cost += worth(c, want, o.care); } else if ((ok[k] || []).length) cost += 60 + 2 * Math.min(...ok[k].map(x => worth(x, want, o.care))); // leaving something out must never look like a saving
     }
     if (lines.length && (!best || cost < best.cost)) best = { cost, lines, use };
   }
@@ -830,7 +830,7 @@ function planSupps(found, h, o, changes = {}) {
   const shops = Object.keys(SHOPS).filter(s => SHOPS[s].country === h.country && SHOPS[s].supps);
   for (let mask = 1; mask < 1 << shops.length; mask++) {
     const use = shops.filter((_, i) => mask >> i & 1); let cost = use.length * (o.mix ? 1 : 10); const pick = [];
-    for (const k of Object.keys(options)) { const c = options[k].find(x => use.includes(x.shop)); if (c) { pick.push({ key: k, c, n: 1 }); cost += suppWorth(c, o.care); } else if (options[k].length) cost += 80; }
+    for (const k of Object.keys(options)) { const c = options[k].find(x => use.includes(x.shop)); if (c) { pick.push({ key: k, c, n: 1 }); cost += suppWorth(c, o.care); } else if (options[k].length) cost += 80 + 2 * Math.min(...options[k].map(x => suppWorth(x, o.care))); }
     if (pick.length && (!best || cost < best.cost)) best = { cost, pick, use };
   }
   if (best) lines = best.pick;

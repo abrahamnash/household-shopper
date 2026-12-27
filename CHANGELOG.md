@@ -4,6 +4,7 @@
 
 - Fixed: links to Whole Food Earth's basket and products went to a page that doesn't exist.
 - No more carts a shop won't take. Eversfield Organic has a £35 minimum, and US Wellness Meats warns that small orders may thaw. The page now buys a little more to freeze if the budget allows, or moves those items to the list to buy nearby and says why.
+- Fixed: a large shop could quietly leave out dear items, such as a month of chicken, because going without looked cheaper.
 
 ## 0.7.2
 

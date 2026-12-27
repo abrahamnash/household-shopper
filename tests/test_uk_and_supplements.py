@@ -60,6 +60,13 @@ class UnitedKingdom(unittest.TestCase):
         self.assertEqual(month["near"], [])
         self.assertTrue(roomy["meat"] == 0 or roomy["meat"] >= 35)
 
+    def test_a_big_shop_never_drops_the_dear_things_without_saying(self):
+        got = js("""return [2,8].map(n=>{const h=H('GB'),s='www.eversfieldorganic.co.uk',o='www.planetorganic.com',f={};for(const k of S.searches(h,O(30/7)))f[k]=[];
+          f.beef=[look(h,'beef',s,'Organic Beef Mince, 400g',7.99)];f.chicken=[look(h,'chicken',s,'Organic Chicken Thighs, 600g',9.44)];f.rice=[look(h,'rice',o,'Brown Rice 500g',2.35)];f.blackbeans=[look(h,'blackbeans',o,'Black Beans 400g',1.5)];f.tomatoes=[look(h,'tomatoes',o,'Chopped Tomatoes 400g',1.5)];
+          return S.plan(f,h,{...O(30/7),people:n,budget:5000}).lines.map(l=>l.key).sort()})""")
+        for keys in got:
+            self.assertEqual(keys, ["beef", "blackbeans", "chicken", "tomatoes"])  # neither dinner uses rice
+
     def test_british_names_are_searched_in_britain_only(self):
         ca, gb = js("return ['CA','GB'].map(c=>S.searchQuery(['beef','dish','tp'],c))")
         for w in ("beef mince", "washing up", "toilet roll"):

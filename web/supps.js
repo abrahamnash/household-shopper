@@ -90,7 +90,7 @@ function planSupps(found, h, o, changes = {}) {
   const shops = Object.keys(SHOPS).filter(s => SHOPS[s].country === h.country && SHOPS[s].supps);
   for (let mask = 1; mask < 1 << shops.length; mask++) {
     const use = shops.filter((_, i) => mask >> i & 1); let cost = use.length * (o.mix ? 1 : 10); const pick = [];
-    for (const k of Object.keys(options)) { const c = options[k].find(x => use.includes(x.shop)); if (c) { pick.push({ key: k, c, n: 1 }); cost += suppWorth(c, o.care); } else if (options[k].length) cost += 80; }
+    for (const k of Object.keys(options)) { const c = options[k].find(x => use.includes(x.shop)); if (c) { pick.push({ key: k, c, n: 1 }); cost += suppWorth(c, o.care); } else if (options[k].length) cost += 80 + 2 * Math.min(...options[k].map(x => suppWorth(x, o.care))); }
     if (pick.length && (!best || cost < best.cost)) best = { cost, pick, use };
   }
   if (best) lines = best.pick;
