@@ -99,7 +99,7 @@ function planSupps(found, h, o, changes = {}) {
   const total = () => lines.reduce((t, l) => t + l.c.price * l.n, 0);
   while (o.budget > 0 && total() > o.budget) {
     let pick = null;
-    for (const l of lines) if (!changes.swap?.[l.key]) for (const c of options[l.key]) { const save = (l.c.price - c.price) * l.n; if (best.use.includes(c.shop) && save > .5 && (!pick || save > pick.save)) pick = { l, c, save }; }
+    for (const l of lines) if (!changes.swap?.[l.key]) for (const c of options[l.key]) { const save = (l.c.price - c.price) * l.n; if (best.use.includes(c.shop) && c.fit <= l.c.fit && save > .5 && (!pick || save > pick.save)) pick = { l, c, save }; }
     if (!pick) break; trimmed.push("Cheaper " + SUPPS[pick.l.key].label.toLowerCase()); pick.l.c = pick.c;
   }
   for (const k of Object.keys(options)) if (!options[k].length) { const w = found[k].find(c => c.why.length || c.below.length); missing.push({ key: k, label: SUPPS[k].label, why: w ? w.why[0] || `It has ${w.below.join(" and ")}.` : "None of these shops had one that fits.", url: w?.url }); }

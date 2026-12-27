@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1
+
+- A tight budget no longer swaps in a multivitamin made for someone else.
+
 ## 0.7.0
 
 - The UK, with pounds, British product names, the fourteen allergens UK labels must name, and NHS food advice for pregnancy and children. Whole Food Earth, Planet Organic and Eversfield Organic for food; Planet Organic, Igennus and Metabolics for supplements.

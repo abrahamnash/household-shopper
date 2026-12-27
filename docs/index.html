@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6P4hmO2W/3Yztcm8FmLR9laY5n4RbPURHoIU594E29Y='; style-src 'sha256-YL64fl0/CZ3an2wrmWoddVC3K647TV0Im/GF+5m3pH8='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7SPtmy4w+mmRaqAq7qsBXRR1OBeEF3CX/qA5cVVtVy8='; style-src 'sha256-YL64fl0/CZ3an2wrmWoddVC3K647TV0Im/GF+5m3pH8='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Household Shopper</title>
 <meta name="description" content="A week, two weeks or a month of functional medicine groceries, checked for your allergies and budget, already in real shop carts. Canada, the USA and the UK.">
@@ -812,7 +812,7 @@ function planSupps(found, h, o, changes = {}) {
   const total = () => lines.reduce((t, l) => t + l.c.price * l.n, 0);
   while (o.budget > 0 && total() > o.budget) {
     let pick = null;
-    for (const l of lines) if (!changes.swap?.[l.key]) for (const c of options[l.key]) { const save = (l.c.price - c.price) * l.n; if (best.use.includes(c.shop) && save > .5 && (!pick || save > pick.save)) pick = { l, c, save }; }
+    for (const l of lines) if (!changes.swap?.[l.key]) for (const c of options[l.key]) { const save = (l.c.price - c.price) * l.n; if (best.use.includes(c.shop) && c.fit <= l.c.fit && save > .5 && (!pick || save > pick.save)) pick = { l, c, save }; }
     if (!pick) break; trimmed.push("Cheaper " + SUPPS[pick.l.key].label.toLowerCase()); pick.l.c = pick.c;
   }
   for (const k of Object.keys(options)) if (!options[k].length) { const w = found[k].find(c => c.why.length || c.below.length); missing.push({ key: k, label: SUPPS[k].label, why: w ? w.why[0] || `It has ${w.below.join(" and ")}.` : "None of these shops had one that fits.", url: w?.url }); }
@@ -999,7 +999,7 @@ function setMode() {
 }
 function changed() {
   const s = +$("span").value; if (s !== span) { if (!supps()) $("budget").value = Math.round(num("budget", 30, 6000) * s / span / 10) * 10; span = s; } // a longer shop needs a bigger budget
-  if (inPounds(place()) !== inPounds(home)) { const by = inPounds(place()) ? .64 : 1 / .64, to = v => Math.max(30, Math.round(v * by / 10) * 10); $("budget").value = to(num("budget", 30, 6000)); for (const m of ["food", "supps"]) if (m !== mode()) budgets[m] = to(+budgets[m]); } // pounds go further than dollars
+  if (inPounds(place()) !== inPounds(home)) { const by = inPounds(place()) ? .64 : 1 / .64, to = v => Math.max(30, Math.round(v * by / 5) * 5); $("budget").value = to(num("budget", 30, 6000)); for (const m of ["food", "supps"]) if (m !== mode()) budgets[m] = to(+budgets[m]); } // pounds go further than dollars
   home = place(); $("sign").textContent = sign(); setMode();
   for (const k of Object.keys(NAMES.home)) $("home-" + k).nextElementSibling.textContent = place() === "GB" && UK[k]?.label || NAMES.home[k];
   const u = others().unsure; $("otherNote").textContent = u.length ? u.join(" ") : "Separate foods with commas.";

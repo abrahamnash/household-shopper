@@ -65,6 +65,10 @@ class Supplements(unittest.TestCase):
         got = js("""return [[],['man'],['woman'],['woman','older']].map(a=>{const h=H('US',{},a),f={multi:['Women Multivitamin 60 tablets','Men Multivitamin 60 tablets','Daily Multivitamin 60 tablets','Women 50+ Multivitamin 60 tablets'].map(t=>pill(h,'multi','www.vitacost.com',t)).filter(Boolean)};return S.planSupps(f,h,{budget:200,care:1}).lines[0].c.name})""")
         self.assertEqual([x.replace(" Multivitamin 60 tablets", "") for x in got], ["Daily", "Men", "Women", "Women 50+"])
 
+    def test_a_tight_budget_doesnt_swap_in_the_wrong_one(self):
+        got = js("""const h=H('US'),f={multi:[pill(h,'multi','www.vitacost.com','Daily Multivitamin 60 tablets',30),pill(h,'multi','www.vitacost.com','Men Multivitamin 60 tablets',12)]};return S.planSupps(f,h,{budget:20,care:1}).lines[0].c.name""")
+        self.assertEqual(got, "Daily Multivitamin 60 tablets")
+
     def test_the_wrong_thing_is_not_offered(self):
         got = js("""const h=H('GB'),i='igennus.com';return [['zinc','Multivitamin with Zinc 60 tablets'],['curcumin','Turmeric Organic, 67g'],['algae','Vegan Vitamin D3 1000iu, Algae Extract, 365 Tablets'],['bcomplex','High Six Vitamin B6 with B Complex 30 Caps'],['omega','Cod Liver Oil Omega 3 60 capsules'],['iron','Iron Drops for Children'],['d3','Vitamin D3 Kids 60 tablets']].map(([k,t])=>pill(h,k,i,t))""")
         self.assertEqual(got, [None] * 7)
