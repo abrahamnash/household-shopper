@@ -173,7 +173,7 @@ function planWith(found, h, o, changes, skip) {
   const shops = Object.keys(SHOPS).filter(s => SHOPS[s].country === h.country && (!o.shops || o.shops.includes(s)));
   let best = null;
   for (let mask = 1; mask < 1 << shops.length; mask++) { // fewer shops means fewer delivery fees
-    const use = shops.filter((_, i) => mask >> i & 1); let cost = use.length * 12; const lines = [];
+    const use = shops.filter((_, i) => mask >> i & 1); let cost = use.length * (o.mix ? 1 : 12); const lines = [];
     for (const [k, want] of Object.entries(need)) {
       const c = (ok[k] || []).filter(x => use.includes(x.shop)).sort((a, b) => worth(a, want, o.care) - worth(b, want, o.care))[0];
       if (c) { const [n, later] = split(k, c, want, o.weeks); lines.push({ key: k, want, c, n, later }); cost += worth(c, want, o.care); } else if ((ok[k] || []).length) cost += 60;

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2
+
+- Choose between the fewest deliveries and the best from every shop, with every cart shown together at the top and a button named after each shop.
+
 ## 0.6.1
 
 - "Wild" is shown only for fish and berries, and "glass" only for food containers.

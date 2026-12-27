@@ -48,7 +48,7 @@ function planSupps(found, h, o, changes = {}) {
   for (const [k, list] of Object.entries(found)) options[k] = list.filter(c => c.verdict === "OK" && !c.below.length).sort((a, b) => suppWorth(a, o.care) - suppWorth(b, o.care));
   const shops = Object.keys(SHOPS).filter(s => SHOPS[s].country === h.country && SHOPS[s].supps);
   for (let mask = 1; mask < 1 << shops.length; mask++) {
-    const use = shops.filter((_, i) => mask >> i & 1); let cost = use.length * 10; const pick = [];
+    const use = shops.filter((_, i) => mask >> i & 1); let cost = use.length * (o.mix ? 1 : 10); const pick = [];
     for (const k of Object.keys(options)) { const c = options[k].find(x => use.includes(x.shop)); if (c) { pick.push({ key: k, c, n: 1 }); cost += suppWorth(c, o.care); } else if (options[k].length) cost += 80; }
     if (pick.length && (!best || cost < best.cost)) best = { cost, pick, use };
   }

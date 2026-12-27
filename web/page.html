@@ -76,6 +76,8 @@ details[open] summary{margin-bottom:12px}
 .bill{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 56px;align-items:end;margin-bottom:12px}.bill p{margin:12px 0 0;max-width:46ch;color:var(--soft)}
 .bill .slide{display:flex;justify-content:space-between;font-weight:600}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--green);cursor:pointer}
+#mix{margin-top:10px}.yours{margin:34px 0 0;padding:26px 30px;background:var(--mist);border-radius:12px;scroll-margin-top:16px}.yours h3{font-size:clamp(26px,2.8vw,33px)}.yours p{margin:8px 0 0;color:var(--soft);max-width:72ch}#open{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+#open li{display:flex;flex-direction:column;gap:4px;background:#fff;border-radius:10px;padding:18px 20px 20px}#open b{font-size:19px;font-weight:600}#open span{color:var(--soft)}#open .big{margin-top:12px}#open .done{background:#fff;color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green)}
 .shop{margin-top:52px;border-top:1px solid var(--line);padding-top:30px}
 .shop header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;margin-bottom:26px}
 .shop h3,.topup h3{font-size:clamp(26px,2.8vw,33px)}.shop header p{margin:6px 0 0;color:var(--soft)}
@@ -144,7 +146,8 @@ footer{padding:48px 0 120px;color:var(--soft);font-size:15.5px}footer p{max-widt
 <div id="result" hidden>
 <section class="out"><div class="wrap">
   <div class="bill"><div><h2 id="sum"></h2><p id="sumnote"></p><button type="button" class="swap" id="copy">Copy this list</button></div>
-  <div><label class="slide" for="slide"><span id="slidelabel">Budget for the week</span><output id="slideout" for="slide"></output></label><input type="range" id="slide" min="40" max="600" step="5"><div class="chips" id="care" role="radiogroup" aria-label="Where the money goes"></div></div></div>
+  <div><label class="slide" for="slide"><span id="slidelabel">Budget for the week</span><output id="slideout" for="slide"></output></label><input type="range" id="slide" min="40" max="600" step="5"><div class="chips" id="care" role="radiogroup" aria-label="Where the money goes"></div><div class="chips" id="mix" role="radiogroup" aria-label="How many shops"></div></div></div>
+  <section class="yours" id="yours" aria-labelledby="yourshead"><h3 id="yourshead"></h3><p id="shopnote"></p><ul id="open"></ul></section>
   <p class="hint" id="trim"></p>
   <div id="carts"></div>
   <div class="topup" id="topup" hidden><h3>Two weeks later</h3><p id="topuptext"></p><p id="topuplinks"></p></div>

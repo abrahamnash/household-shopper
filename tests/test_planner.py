@@ -127,6 +127,17 @@ class Planner(unittest.TestCase):
         r = subprocess.run(["node", "-e", run, str(ROOT / "web")], input=json.dumps(data), capture_output=True, text=True)
         self.assertEqual(json.loads(r.stdout), [[], ["wild"], ["fragrance-free"]])
 
+    def test_best_from_every_shop_uses_more_shops_when_it_pays(self):
+        def item(i, shop, key, title, price):
+            return {"shop": shop, "key": key, "node": {"title": title, "vendor": "V", "handle": str(i), "description": "Ingredients: Water, Salt", "variants": {"nodes": [{"id": f"a/{i}", "title": "Default Title", "availableForSale": True, "price": {"amount": price}}]}}}
+        items = [item(1, "goodnessme.ca", "dish", "Dish Soap Unscented, 700 mL", "9.00"), item(2, "lamoisson.com", "dish", "Dish Soap Unscented, 700 mL", "6.00"), item(3, "goodnessme.ca", "hand", "Hand Soap Unscented, 500 mL", "6.00"), item(4, "lamoisson.com", "hand", "Hand Soap Unscented, 500 mL", "9.00")]
+        base = {"people": 1, "weeks": 1, "dinners": 1, "budget": 500, "care": 1, "breakfast": False, "lunch": False, "home": ["dish", "hand"]}
+        h = {"country": "CA", "people": [{"name": "You", "age": 30}]}
+        data = {"a": L.ALLERGENS, "l": L.LIFE, "p": L.PLAIN, "w": sorted(L.LABEL_WORDS), "cases": [(h, base, False), (h, {**base, "mix": True}, False)], "items": items}
+        one, both = json.loads(subprocess.run(["node", "-e", RUN, str(ROOT / "web")], input=json.dumps(data), capture_output=True, text=True).stdout)
+        self.assertEqual((len(one["links"]), len(both["links"])), (1, 2))
+        self.assertEqual({x["id"] for x in both["lines"]}, {"2", "3"})
+
     def test_reads_pack_sizes(self):
         code = "const fs=require('fs');const S=new Function(fs.readFileSync(process.argv[1],'utf8')+';return sizeOf')();console.log(JSON.stringify(JSON.parse(process.argv[2]).map(x=>S(...x))))"
         asked = [["Hens, 6 Extra Large Eggs", "count"], ["Eggs, 12 one", "count"], ["Large Eggs, 12", "count"], ["Tissue, 12 Double Rolls", "count"], ["Oats, 32 oz (907 g)"], ["Beef - 1 lb."], ["Beans, 540ml"]]
