@@ -1,6 +1,6 @@
 # How it was tested
 
-Results for version 0.6.2, on 27 December 2026. The tests cover the checker, which is the code that decides what may go in a cart.
+Results for version 0.7.0, on 27 December 2026. The tests cover the checker, which is the code that decides what may go in a cart.
 
 | Test | What it checks | Result |
 | --- | --- | --- |
@@ -12,6 +12,7 @@ Results for version 0.6.2, on 27 December 2026. The tests cover the checker, whi
 | Web page's copy of the checker | 6,000 random products and households, compared with the main checker | Identical every time |
 | Web page's planner | 400 random households, budgets, switches and lengths of shop, using real shop listings | Nothing in a cart that the main checker keeps out |
 | Supplements | Every listing against the adult daily limits, allergies and children's products | Nothing too strong or unsuitable in a cart |
+| UK and wider supplements | Fresh vegetables, British names, country limits, pregnancy holds, typed-in words | All pass |
 | Safety to install | No network, hidden text, extra programs or unknown links | All 10 checks pass |
 | Unit tests | Life-stage rules, switches, budgets, carts, bad files | All pass |
 
@@ -27,7 +28,7 @@ Of the main names it still misses, some aren't allergens under Canadian rules, s
 
 ## Checked by hand
 
-On 27 December 2026 the web page's searches ran against all four shops, and a cart link was opened at each. The items, quantities and prices matched. Nothing was ordered.
+On 27 December 2026 the web page's searches ran against all the shops, and a cart link was opened at each of the four in Canada and the USA. The items, quantities and prices matched. Nothing was ordered.
 
 ## Mistakes found along the way
 

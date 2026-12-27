@@ -12,7 +12,7 @@ STDLIB_OK = {"__future__", "argparse", "datetime", "json", "re", "sys", "unicode
 BANNED_CALLS = {"eval", "exec", "compile", "__import__", "open", "input", "breakpoint", "getattr", "globals", "vars"}
 BANNED_ATTRS = {"system", "popen", "write_text", "write_bytes", "unlink", "rmdir", "mkdir", "rename", "chmod", "urlopen",
                 "import_module", "environ", "getenv", "home", "expanduser"}
-HOSTS = {"github.com", "claude.ai", "polyformproject.org", "www.canada.ca", "inspection.canada.ca", "recalls-rappels.canada.ca",
+HOSTS = {"www.nhs.uk", "www.food.gov.uk", "www.nccih.nih.gov", "wholefoodearth.com", "www.planetorganic.com", "www.eversfieldorganic.co.uk", "www.metabolics.com", "igennus.com", "github.com", "claude.ai", "polyformproject.org", "www.canada.ca", "inspection.canada.ca", "recalls-rappels.canada.ca",
          "food-guide.canada.ca", "www.celiac.ca", "foodallergycanada.ca", "www.toronto.ca", "www.healthlinkbc.ca",
          "goodnessme.ca", "lamoisson.com", "www.vitacost.com", "grasslandbeef.com", "example.com", "shop.example.com", "SHOP", "www.fda.gov", "www.epa.gov", "www.endocrine.org", "www.ul.com", "cdn.shopify.com", "scripts.sil.org", "openfontlicense.org", "ods.od.nih.gov", "abrahamnash.github.io", "stocksnap.io", "pxhere.com", "www.rawpixel.com", "creativecommons.org", "www.ewg.org", "index.madeworks.com", "www.ecocert.com", "fsc.org", "regenorganic.org", "certifiedhumane.org", "www.msc.org", "detoxproject.org", "www.nongmoproject.org", "www.usp.org", "docs.github.com"}
 
@@ -84,7 +84,7 @@ class Security(unittest.TestCase):
             "docs/photos/carrots.webp": "6bd27f06701b5d3db04179521cab41773a10565f4af215b6f5b022028b13b9cc",
             "docs/photos/greens.webp": "577f3b673854a91542c7de05e2e5db58f46df4b835aecea387d75ebae9a22ea7",
             "docs/photos/icon.png": "523b4cfdb67acecf0eadcb2288f1e0d8ed3dfc83d994dd9de66f3b4c5db327f5",
-            "docs/photos/share.jpg": "7626d5cc475d008c65be72e768999fb95482cd3edf3893b02b7eaea0941e7132",
+            "docs/photos/share.jpg": "0430a12df0fdca60b7174a461c5afda395cb90077bfd836621d9c8165b445dd2",
             "docs/photos/leeks.webp": "19d53bd7f05acb708d566d9ac71a3ea8e5ab344a363f57543d7efb661d8b55e8",
         })
 
@@ -119,10 +119,11 @@ class Security(unittest.TestCase):
         policy = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', page)[1]
         self.assertIn("default-src 'none'", policy)
         shops = set(re.search(r"connect-src ([^;]+)", policy)[1].split())
-        self.assertEqual(shops, {"https://goodnessme.ca", "https://lamoisson.com", "https://www.vitacost.com", "https://grasslandbeef.com"})
+        self.assertEqual(shops, {"https://goodnessme.ca", "https://lamoisson.com", "https://www.vitacost.com", "https://grasslandbeef.com",
+                                 "https://wholefoodearth.com", "https://www.planetorganic.com", "https://www.eversfieldorganic.co.uk", "https://www.metabolics.com", "https://igennus.com"})
         code = page.split("<script>")[1]
-        self.assertEqual(code.count("fetch("), 1)  # one place talks to shops, and it sends only searchQuery(keys)
-        self.assertIn('body: JSON.stringify({ query: searchQuery(keys) })', code)
+        self.assertEqual(code.count("fetch("), 1)  # one place talks to shops, and it sends only search words
+        self.assertIn('body: JSON.stringify({ query: searchQuery(keys, country) })', code)
         self.assertIn("img-src 'self' https://cdn.shopify.com;", policy)
         # Nobody can use it before ticking the notice, and the tick is never remembered or set for them.
         self.assertLess(code.index('if (!$("agree").checked)'), code.index("const top = Math.max(pillMode"))

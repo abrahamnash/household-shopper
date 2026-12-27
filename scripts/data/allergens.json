@@ -15,11 +15,14 @@
   "https://foodallergycanada.ca/allergies/egg",
   "https://www.celiac.ca/wp-content/uploads/2024/01/CCA-Labelling-Document-AUG23.pdf",
   "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-allergies-intolerances/celiac-disease/gluten-free-labelling-claims-products-containing-specially-produced-gluten-free-oats.html",
-  "https://www.fda.gov/food/food-labeling-nutrition/food-allergies"
+  "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+  "https://www.food.gov.uk/business-guidance/allergen-guidance-for-food-businesses"
  ],
  "peanut": {
   "label": "peanut",
   "priority": true,
+  "named_on_us_labels": true,
+  "named_on_gb_labels": true,
   "aliases": [
    "peanuts",
    "groundnut",
@@ -87,12 +90,13 @@
    "peanut",
    "arachide",
    "cacahuet"
-  ],
-  "named_on_us_labels": true
+  ]
  },
  "tree_nut": {
   "label": "tree nut",
   "priority": true,
+  "named_on_us_labels": true,
+  "named_on_gb_labels": true,
   "aliases": [
    "tree nuts",
    "nuts",
@@ -248,12 +252,13 @@
    "pistach",
    "macadamia",
    "noisette"
-  ],
-  "named_on_us_labels": true
+  ]
  },
  "milk": {
   "label": "milk",
   "priority": true,
+  "named_on_us_labels": true,
+  "named_on_gb_labels": true,
   "aliases": [
    "dairy",
    "cow's milk",
@@ -652,12 +657,13 @@
    "fromage",
    "buttermilk",
    "lactoserum"
-  ],
-  "named_on_us_labels": true
+  ]
  },
  "egg": {
   "label": "egg",
   "priority": true,
+  "named_on_us_labels": true,
+  "named_on_gb_labels": true,
   "aliases": [
    "eggs",
    "oeuf",
@@ -755,12 +761,13 @@
    "albumen",
    "mayonnaise",
    "meringue"
-  ],
-  "named_on_us_labels": true
+  ]
  },
  "soy": {
   "label": "soy",
   "priority": true,
+  "named_on_us_labels": true,
+  "named_on_gb_labels": true,
   "aliases": [
    "soya",
    "soja",
@@ -854,12 +861,13 @@
    "soyabean",
    "soymilk",
    "edamame"
-  ],
-  "named_on_us_labels": true
+  ]
  },
  "wheat": {
   "label": "wheat or triticale",
   "priority": true,
+  "named_on_us_labels": true,
+  "named_on_gb_labels": true,
   "aliases": [
    "ble",
    "triticale",
@@ -975,7 +983,8 @@
    "seviyan",
    "sevai",
    "triticum vulgare",
-   "triticum aestivum"
+   "triticum aestivum",
+   "wholemeal"
   ],
   "safe": [
    "buckwheat",
@@ -1099,12 +1108,12 @@
    "couscous",
    "triticale",
    "epeautre"
-  ],
-  "named_on_us_labels": true
+  ]
  },
  "gluten": {
   "label": "gluten",
   "priority": true,
+  "named_on_gb_labels": true,
   "aliases": [
    "coeliac",
    "celiac",
@@ -1165,7 +1174,8 @@
    "cebada",
    "avena sativa",
    "hordeum vulgare",
-   "secale cereale"
+   "secale cereale",
+   "wholemeal"
   ],
   "safe": [
    "gluten free oat",
@@ -1282,6 +1292,8 @@
  "sesame": {
   "label": "sesame",
   "priority": true,
+  "named_on_us_labels": true,
+  "named_on_gb_labels": true,
   "aliases": [
    "sesame seed",
    "sesame seeds",
@@ -1348,12 +1360,12 @@
   "stems": [
    "sesame",
    "tahini"
-  ],
-  "named_on_us_labels": true
+  ]
  },
  "mustard": {
   "label": "mustard",
   "priority": true,
+  "named_on_gb_labels": true,
   "aliases": [
    "moutarde",
    "mustard seed"
@@ -1406,6 +1418,8 @@
  "fish": {
   "label": "fish",
   "priority": true,
+  "named_on_us_labels": true,
+  "named_on_gb_labels": true,
   "aliases": [
    "finfish",
    "poisson",
@@ -1680,7 +1694,9 @@
    "breme",
    "pageot",
    "vive poisson",
-   "eglefin"
+   "eglefin",
+   "worcester sauce",
+   "worcestershire"
   ],
   "safe": [
    "fish free",
@@ -1732,12 +1748,13 @@
    "tilapia",
    "bream",
    "codfish"
-  ],
-  "named_on_us_labels": true
+  ]
  },
  "crustacean": {
   "label": "crustacean (shrimp, crab, lobster)",
   "priority": true,
+  "named_on_us_labels": true,
+  "named_on_gb_labels": true,
   "aliases": [
    "crustaceans",
    "crustace",
@@ -1829,12 +1846,12 @@
    "homard",
    "langoust",
    "crayfish"
-  ],
-  "named_on_us_labels": true
+  ]
  },
  "mollusc": {
   "label": "mollusc (oyster, mussel, squid)",
   "priority": true,
+  "named_on_gb_labels": true,
   "aliases": [
    "molluscs",
    "mollusk",
@@ -1963,6 +1980,7 @@
  "sulphite": {
   "label": "sulphites",
   "priority": true,
+  "named_on_gb_labels": true,
   "aliases": [
    "sulphites",
    "sulfite",
@@ -2040,6 +2058,7 @@
  "lupin": {
   "label": "lupin",
   "priority": false,
+  "named_on_gb_labels": true,
   "aliases": [
    "lupine",
    "lupini"
@@ -2121,6 +2140,7 @@
  "celery": {
   "label": "celery",
   "priority": false,
+  "named_on_gb_labels": true,
   "aliases": [
    "celeri",
    "celeriac"

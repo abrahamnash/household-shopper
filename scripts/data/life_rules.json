@@ -9,7 +9,11 @@
   "HLBC_CHOKING": "https://www.healthlinkbc.ca/node/11709",
   "HC_GRAPEFRUIT": "https://www.canada.ca/en/health-canada/services/healthy-living/your-health/food-nutrition/effects-grapefruit-juice-certain-drugs.html",
   "HLBC_GRAPEFRUIT": "https://www.healthlinkbc.ca/node/6541",
-  "FDA_FISH": "https://www.fda.gov/food/consumers/advice-about-eating-fish"
+  "FDA_FISH": "https://www.fda.gov/food/consumers/advice-about-eating-fish",
+  "NHS_PREG": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/",
+  "NHS_FISH": "https://www.nhs.uk/live-well/eat-well/food-types/fish-and-shellfish-nutrition/",
+  "NHS_BABY": "https://www.nhs.uk/conditions/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/",
+  "NHS_GRAPEFRUIT": "https://www.nhs.uk/common-health-questions/medicines/does-grapefruit-affect-my-medicine/"
  },
  "groups": {
   "unpasteurized": {
@@ -315,6 +319,28 @@
     "light tuna",
     "skipjack"
    ]
+  },
+  "mercury_uk_avoid": {
+   "terms": [
+    "shark",
+    "swordfish",
+    "marlin"
+   ],
+   "safe": []
+  },
+  "tuna": {
+   "terms": [
+    "tuna",
+    "thon",
+    "skipjack",
+    "albacore",
+    "yellowfin",
+    "bluefin",
+    "bigeye"
+   ],
+   "safe": [
+    "tuna free"
+   ]
   }
  },
  "rules": [
@@ -323,70 +349,80 @@
    "group": "unpasteurized",
    "verdict": "block",
    "why": "Unpasteurized dairy and juice can carry listeria.",
-   "source": "HC_PREG"
+   "source": "HC_PREG",
+   "source_gb": "NHS_PREG"
   },
   {
    "stage": "pregnant",
    "group": "soft_cheese",
    "verdict": "block",
-   "why": "Health Canada says to avoid soft, semi-soft and blue cheese in pregnancy, even pasteurized.",
-   "source": "HC_PREG"
+   "why": "Soft, semi-soft and blue cheese can carry listeria in pregnancy, even when pasteurized.",
+   "source": "HC_PREG",
+   "source_gb": "NHS_PREG"
   },
   {
    "stage": "pregnant",
    "group": "smoked_seafood",
    "verdict": "block",
    "why": "Refrigerated smoked seafood can carry listeria. Canned is fine.",
-   "source": "HC_PREG"
+   "source": "HC_PREG",
+   "source_gb": "NHS_PREG"
   },
   {
    "stage": "pregnant",
    "group": "raw_seafood",
    "verdict": "block",
    "why": "Raw seafood isn't advised in pregnancy.",
-   "source": "HC_PREG"
+   "source": "HC_PREG",
+   "source_gb": "NHS_PREG"
   },
   {
    "stage": "pregnant",
    "group": "pate",
    "verdict": "block",
    "why": "Refrigerated pate and meat spreads aren't advised in pregnancy.",
-   "source": "HC_PREG"
+   "source": "HC_PREG",
+   "source_gb": "NHS_PREG"
   },
   {
    "stage": "pregnant",
    "group": "liver",
    "verdict": "block",
-   "why": "Toronto Public Health says to avoid liver and fish liver oil in pregnancy.",
-   "source": "TPH_PREG"
+   "why": "Liver and fish liver oil have too much vitamin A for pregnancy.",
+   "source": "TPH_PREG",
+   "source_gb": "NHS_PREG"
   },
   {
    "stage": "pregnant",
    "group": "alcohol",
    "verdict": "block",
    "why": "There is no known safe amount of alcohol in pregnancy.",
-   "source": "PHAC_ALCOHOL"
+   "source": "PHAC_ALCOHOL",
+   "source_gb": "NHS_PREG"
   },
   {
    "stage": "pregnant",
    "group": "deli_meat",
    "verdict": "ask",
    "why": "Only if it will be heated until steaming hot.",
-   "source": "HC_PREG"
+   "source": "HC_PREG",
+   "source_gb": "NHS_PREG"
   },
   {
    "stage": "pregnant",
    "group": "raw_sprouts",
    "verdict": "ask",
    "why": "Only if it will be cooked thoroughly.",
-   "source": "HC_PREG"
+   "source": "HC_PREG",
+   "source_gb": "NHS_PREG"
   },
   {
    "stage": "pregnant",
    "group": "raw_egg",
    "verdict": "ask",
    "why": "Only if made with pasteurized egg or cooked through.",
-   "source": "HC_PREG"
+   "source": "HC_PREG",
+   "source_gb": "NHS_PREG"
   },
   {
    "stage": "pregnant",
@@ -409,14 +445,16 @@
    "group": "alcohol",
    "verdict": "ask",
    "why": "It is safest to stop alcohol before pregnancy.",
-   "source": "PHAC_ALCOHOL"
+   "source": "PHAC_ALCOHOL",
+   "source_gb": "NHS_PREG"
   },
   {
    "stage": "trying_to_conceive",
    "group": "liver",
    "verdict": "ask",
    "why": "Liver isn't advised in early pregnancy, which can start before a test shows it.",
-   "source": "TPH_PREG"
+   "source": "TPH_PREG",
+   "source_gb": "NHS_PREG"
   },
   {
    "stage": "trying_to_conceive",
@@ -455,14 +493,16 @@
    "group": "honey",
    "verdict": "block",
    "why": "Honey can cause infant botulism under age 1.",
-   "source": "HC_HONEY"
+   "source": "HC_HONEY",
+   "source_gb": "NHS_BABY"
   },
   {
    "max_age": 4,
    "group": "choking",
    "verdict": "ask",
    "why": "Choking risk for young children. Buy only if it won't be served to them whole.",
-   "source": "HLBC_CHOKING"
+   "source": "HLBC_CHOKING",
+   "source_gb": "NHS_BABY"
   },
   {
    "max_age": 5,
@@ -486,7 +526,8 @@
    "group": "grapefruit",
    "verdict": "ask",
    "why": "Grapefruit and some sour citrus can change how medicines work. Ask your pharmacist first.",
-   "source": "HC_GRAPEFRUIT"
+   "source": "HC_GRAPEFRUIT",
+   "source_gb": "NHS_GRAPEFRUIT"
   },
   {
    "stage": "pregnant",
@@ -586,6 +627,64 @@
    "why": "The US food agency lists this among the highest-mercury fish and says to avoid it. Canada has no separate advice in this checker.",
    "source": "FDA_FISH",
    "country": "CA"
+  },
+  {
+   "stage": "pregnant",
+   "group": "mercury_uk_avoid",
+   "verdict": "block",
+   "why": "The NHS says to avoid shark, swordfish and marlin in pregnancy and when trying for a baby, because of mercury.",
+   "source": "NHS_PREG",
+   "country": "GB"
+  },
+  {
+   "stage": "pregnant",
+   "group": "tuna",
+   "verdict": "ask",
+   "why": "Tuna: no more than 4 cans or 2 steaks a week.",
+   "source": "NHS_PREG",
+   "country": "GB"
+  },
+  {
+   "stage": "trying_to_conceive",
+   "group": "mercury_uk_avoid",
+   "verdict": "block",
+   "why": "The NHS says to avoid shark, swordfish and marlin in pregnancy and when trying for a baby, because of mercury.",
+   "source": "NHS_PREG",
+   "country": "GB"
+  },
+  {
+   "stage": "trying_to_conceive",
+   "group": "tuna",
+   "verdict": "ask",
+   "why": "Tuna: no more than 4 cans or 2 steaks a week.",
+   "source": "NHS_PREG",
+   "country": "GB"
+  },
+  {
+   "stage": "breastfeeding",
+   "group": "mercury_uk_avoid",
+   "verdict": "ask",
+   "why": "Shark, swordfish and marlin: no more than one portion a week for any adult.",
+   "source": "NHS_FISH",
+   "country": "GB"
+  },
+  {
+   "min_age": 0,
+   "max_age": 17,
+   "group": "mercury_uk_avoid",
+   "verdict": "block",
+   "why": "The NHS says anyone aged 16 or under should not eat shark, swordfish or marlin, because of mercury.",
+   "source": "NHS_FISH",
+   "country": "GB"
+  },
+  {
+   "min_age": 4,
+   "max_age": 5,
+   "group": "choking",
+   "verdict": "ask",
+   "why": "Choking risk under age 5. Buy only if it won't be served to them whole.",
+   "source": "NHS_BABY",
+   "country": "GB"
   }
  ],
  "clinician_first": {

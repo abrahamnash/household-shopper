@@ -232,7 +232,7 @@ SWITCHES = {"coeliac": ["coeliac disease"], "wheat_free": ["wheat"], "dairy_free
 CHOICES = {"vegetarian": ["red meat", "fish", "shellfish", "chicken", "turkey", "duck"],
            "vegan": ["red meat", "fish", "shellfish", "chicken", "turkey", "duck", "milk", "egg", "honey"],
            "no_pork": ["pork", "ham", "bacon", "lard"], "fragrance_free": ["fragrance"]}
-COUNTRIES = {"CA": "CAD", "US": "USD"}
+COUNTRIES = {"CA": "CAD", "US": "USD", "GB": "GBP"}
 MODES = {"basics", "pregnancy", "little_ones", "plant_based", "low_cost", "mediterranean",
          "functional", "less_plastic"}
 STAGES = {"pregnant", "trying_to_conceive", "breastfeeding"}
@@ -252,8 +252,9 @@ def everyone_in(household: dict) -> list[dict]:
 
 def country_of(household: dict) -> str:
     c = str(household.get("country", "CA")).upper()
+    c = "GB" if c == "UK" else c
     if c not in COUNTRIES:
-        raise InputError("'country' must be CA or US.")
+        raise InputError("'country' must be CA, US or GB (the UK).")
     return c
 
 
@@ -476,7 +477,7 @@ def check_allergy(res, who, entry, contains, maybe, plain, market, claimed=False
             res.add(ASK, who, f"'{slip}' looks like a misspelling of something with {name}. Read the label again.")
             continue
         # Law makes labels name these outright, so a vague word can't be hiding them.
-        declared = ALLERGENS[k]["priority"] if market == "CA" else ALLERGENS[k].get("named_on_us_labels") if market == "US" else False
+        declared = ALLERGENS[k]["priority"] if market == "CA" else ALLERGENS[k].get(f"named_on_{market.lower()}_labels", False) if market in ("US", "GB") else False
         hit = None if plain or declared else find(contains, vague, safe)
         if hit:
             res.add(ASK, who, f"'{hit}' can hide {name}. Check with the maker.", can_ok=True)
@@ -569,7 +570,7 @@ def check_item(item: dict, household: dict, today: dt.date) -> Result:
             if not home and rule.get("country", country) == country and rule_applies(rule, person):
                 group = LIFE["groups"][rule["group"]]
                 if find(contains, pattern(group["terms"]), pattern(group["safe"])):
-                    res.add(rule["verdict"].upper(), who, rule["why"], LIFE["sources"][rule["source"]], can_ok=True)
+                    res.add(rule["verdict"].upper(), who, rule["why"], LIFE["sources"][rule.get("source_" + country.lower(), rule["source"])], can_ok=True)
     for a in household.get("never_buy", []):
         check_avoid(res, everyone, a, contains)
     if item.get("kind") == "supplement" or pattern(["dietary supplement", "natural health product", "npn"]).search(contains):

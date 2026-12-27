@@ -16,7 +16,7 @@ Count a mark only when the shop says the product itself has it. "According to EW
 
 | Item | Prefer | Watch for |
 | --- | --- | --- |
-| Cleaners, laundry, dishes | [EWG Verified](https://www.ewg.org/cleaners/) in either country. USA: EPA [Safer Choice](https://www.epa.gov/saferchoice/frequently-asked-questions-safer-choice), and its separate fragrance-free label. Canada: [ECOLOGO](https://www.ul.com/services/ul-ecologo-certification-cleaning-products) and a full ingredient list | "Unscented" can mean a scent was added to hide another. "Natural", "green" and "non-toxic" have no fixed meaning |
+| Cleaners, laundry, dishes | [EWG Verified](https://www.ewg.org/cleaners/) in any country. USA: EPA [Safer Choice](https://www.epa.gov/saferchoice/frequently-asked-questions-safer-choice), and its separate fragrance-free label. Canada: [ECOLOGO](https://www.ul.com/services/ul-ecologo-certification-cleaning-products) and a full ingredient list | "Unscented" can mean a scent was added to hide another. "Natural", "green" and "non-toxic" have no fixed meaning |
 | Soap and body care | Short ingredient list, no fragrance | Nut, oat, milk, soy and sesame ingredients under Latin names. The checker knows many of them |
 | Paper goods | Recycled, unscented | |
 | Food storage | Glass, stainless steel | |

@@ -187,8 +187,21 @@ class Switches(unittest.TestCase):
         fish = item(name="King mackerel", ingredients="King mackerel, salt, water")
         self.assertEqual(verdict(fish, {**home(life_stage=["pregnant"]), "country": "US"}), "BLOCK")
         self.assertEqual(verdict(fish, home(life_stage=["pregnant"])), "ASK")
+        sword = item(name="Swordfish", ingredients="Swordfish, salt")
+        for c in ("GB", "UK"):
+            self.assertEqual(verdict(sword, {**home(life_stage=["pregnant"]), "country": c}), "BLOCK")
+            self.assertEqual(verdict(sword, {**home(age=12), "country": c}), "BLOCK")
+            self.assertEqual(verdict(sword, {**home(), "country": c}), "OK")
         with self.assertRaises(L.InputError):
-            L.check_profile({**home(), "country": "UK"})
+            L.check_profile({**home(), "country": "FR"})
+
+    def test_uk_labels_name_all_fourteen_allergens(self):
+        i = item(ingredients="Water, spices, salt", label_market="GB")
+        for a in ("mustard", "celery", "lupin", "mollusc", "sesame"):
+            self.assertEqual(verdict(i, home(allergies=[a])), "OK", a)
+        self.assertEqual(verdict({**i, "label_market": "US"}, home(allergies=["mustard"])), "ASK")
+        for a, food in (("wheat", "wholemeal flour"), ("fish", "Worcester sauce"), ("crustacean", "prawns"), ("peanut", "monkey nuts"), ("mollusc", "whelks")):
+            self.assertEqual(verdict(item(ingredients=f"Water, {food}", label_market="GB"), home(allergies=[a])), "BLOCK", food)
 
 
 class HouseholdItems(unittest.TestCase):

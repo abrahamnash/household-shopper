@@ -13,7 +13,7 @@ Start small. Ask these three first, in one message, and shop as soon as they're 
 
 1. Who are you feeding, and roughly how old is each person? First names or initials are enough. Is anyone pregnant, trying to conceive or breastfeeding?
 2. Should anything be **kept out**? Offer the common ones: coeliac or gluten-free, dairy-free, nut-free, egg-free, shellfish-free, soy-free, sesame-free. "None" is an answer. Silence isn't.
-3. Where do you live, in Canada or the USA, and what's the budget for a week or a month?
+3. Where do you live, in Canada, the USA or the UK, and what's the budget for a week or a month?
 
 Then ask these, or leave them for the second shop if the person is in a hurry:
 
@@ -32,7 +32,7 @@ If you shop before question 4 is answered, say so in the results.
 
 Use a switch when the whole house goes without, or the person doesn't want to say who it's for. Use a person's own `allergies` when others at home still eat it. If it could be either, ask.
 
-`country` is `CA` or `US`. It changes the currency, how far a label is trusted, and the fish advice. `budget_week` or `budget_month` holds the budget. Use one, not both.
+`country` is `CA`, `US` or `GB` (the UK). It changes the currency, how far a label is trusted, and the fish advice. `budget_week` or `budget_month` holds the budget. Use one, not both.
 
 `modes` starts as `["functional"]`. It only changes meal ideas. See [modes.md](../healthy-shop/references/modes.md).
 

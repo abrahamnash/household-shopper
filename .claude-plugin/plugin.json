@@ -1,7 +1,7 @@
 {
   "name": "household-shopper",
-  "version": "0.6.2",
-  "description": "Plans healthy food and household shops around allergies, budget and area in Canada and the USA, checks every product with a code-based safety gate, and fills carts for you to pay.",
+  "version": "0.7.0",
+  "description": "Plans healthy food and household shops around allergies, budget and area in Canada, the USA and the UK, checks every product with a code-based safety gate, and fills carts for you to pay.",
   "author": {
     "name": "Abraham Nash",
     "url": "https://github.com/abrahamnash"

@@ -4,6 +4,7 @@ const NAMES = {
   switches2: { fish_free: "Fish", sesame_free: "Sesame", mustard_free: "Mustard", wheat_free: "Wheat only", sulphite_free: "Sulphites", corn_free: "Corn" },
   choices: { vegetarian: "Meat and fish", vegan: "Anything from animals", no_pork: "Pork" },
   who: { pregnant: "Pregnant", trying_to_conceive: "Trying for a baby", breastfeeding: "Breastfeeding", baby: "Baby under 1", child: "Child 1 to 4", medicine: "Takes regular medicine" },
+  about: { woman: "Woman", man: "Man", older: "Over 50", pregnant: "Pregnant", trying_to_conceive: "Trying for a baby", breastfeeding: "Breastfeeding", medicine: "Takes regular medicine" },
   also: { breakfast: "Breakfasts", lunch: "Lunches" },
   home: { dish: "Dish soap", laundry: "Laundry detergent", hand: "Hand soap", cleaner: "Cleaner", dishwasher: "Dishwasher detergent", body: "Body wash", shampoo: "Shampoo", tp: "Toilet paper", towels: "Paper towels", storage: "Glass containers" },
   mix: { 0: "Fewest deliveries", 1: "Best from every shop" },
@@ -19,13 +20,14 @@ function chips(id, type) {
     i.type = type; i.name = id === "switches2" ? "switches" : id; i.value = v; i.id = id + "-" + v; s.textContent = text; l.append(i, s); $(id).append(l);
   }
 }
-["switches", "switches2", "choices", "who", "also", "home", "supps"].forEach(id => chips(id, "checkbox")); chips("care", "radio"); chips("mix", "radio"); $("mix-0").checked = true;
+["switches", "switches2", "choices", "who", "about", "also", "home", "supps"].forEach(id => chips(id, "checkbox")); chips("care", "radio"); chips("mix", "radio"); $("mix-0").checked = true;
 ["also-breakfast", "also-lunch", "care-1"].forEach(id => { $(id).checked = true; });
 const on = id => [...document.querySelectorAll(`input[name=${id}]:checked`)].map(i => i.value);
 const mode = () => on("mode")[0], supps = () => mode() === "supps";
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
-const cash = n => "$" + n.toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const place = () => $("country").value, sign = () => (place() === "GB" ? "£" : "$");
+const cash = n => sign() + n.toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const num = (id, lo, hi) => Math.min(hi, Math.max(lo, parseFloat($(id).value) || lo));
 
 function others() {
@@ -38,7 +40,7 @@ function others() {
   return { entries, unsure, stop };
 }
 function household() {
-  const who = on("who"), h = { country: $("country").value, switches: [...on("switches"), ...on("choices")], people: [{ name: "Your house", age: 30, allergies: others().entries,
+  const who = on(supps() ? "about" : "who"), h = { country: place(), about: supps() ? who : [], switches: [...on("switches"), ...on("choices")], people: [{ name: "Your house", age: 30, allergies: others().entries,
     life_stage: who.filter(w => ["pregnant", "trying_to_conceive", "breastfeeding"].includes(w)), takes_medicine: who.includes("medicine") }] };
   if (who.includes("baby")) h.people.push({ name: "Baby", age: .5 });
   if (who.includes("child")) h.people.push({ name: "Child", age: 1 }, { name: "Child", age: 4 });
@@ -48,31 +50,30 @@ const weeks = () => (w => w === 4 ? 30 / 7 : w)(+$("span").value); // a month is
 const options = () => ({ people: num("people", 1, 10), span: +$("span").value, weeks: weeks(), dinners: Math.round(num("dinners", 1, 7) * weeks()), budget: num("budget", 30, 6000), care: +on("care")[0], breakfast: on("also").includes("breakfast"), lunch: on("also").includes("lunch"), home: on("home") });
 
 /* Filling the carts */
-async function ask(shop, keys) {
+async function ask(shop, keys, country) {
   const stop = new AbortController(), t = setTimeout(() => stop.abort(), 15000);
-  try { // Only food words go to the shop. Allergies, names and budget stay here.
-    const r = await fetch(`https://${shop}/api/2026-04/graphql.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: searchQuery(keys) }), signal: stop.signal, credentials: "omit", referrerPolicy: "no-referrer" });
+  try { // Only search words go to the shop. Allergies, names, health answers and budget stay here.
+    const r = await fetch(`https://${shop}/api/2026-04/graphql.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: searchQuery(keys, country) }), signal: stop.signal, credentials: "omit", referrerPolicy: "no-referrer" });
     return (await r.json()).data || {};
   } finally { clearTimeout(t); }
 }
-const NEEDS_OK = ["pregnant", "trying_to_conceive", "breastfeeding", "medicine"];
-const needsOk = () => { const who = on("who").filter(w => NEEDS_OK.includes(w)); return supps() && who.length > 0 && !(on("supps").every(k => k === "prenatal") && !who.includes("medicine")); };
+// Says what's in the way, in plain sight, and takes the person to it.
+function stopAt(text, box, field) {
+  $("status").textContent = text; $("status").classList.add("alert"); box.classList.add("askhere"); box.scrollIntoView({ block: "center" }); field.focus({ preventScroll: true });
+}
 async function fill() {
-  const bad = others(), status = $("status"), terms = document.querySelector(".terms"); terms.classList.toggle("ask", !$("agree").checked);
-  if (!$("agree").checked) { status.textContent = "Please read the box above and tick it first."; $("agree").focus(); return; }
-  if (supps()) {
-    if (!on("supps").length) { status.textContent = "Choose at least one supplement first."; return; }
-    if (on("who").some(w => w === "baby" || w === "child")) { status.textContent = "These are adult products. For a child, ask their doctor or pharmacist what's right."; return; }
-    if (needsOk() && !$("okayed").checked) { status.textContent = "Check these with your doctor, midwife or pharmacist first, then tick the box."; $("okayed").focus(); return; }
-  }
-  if (bad.stop) { status.textContent = "Fix the allergy spelling first. " + bad.unsure.join(" "); $("extra").open = true; $("other").focus(); return; }
-  save(); const h = household(), o = options(), pillMode = supps(), look = pillMode ? considerSupp : consider, keys = pillMode ? suppKeys(h, on("supps")) : searches(h, o), shops = Object.keys(SHOPS).filter(s => SHOPS[s].country === h.country && (!pillMode || SHOPS[s].supps)), jobs = [], failed = new Set();
-  found = Object.fromEntries(keys.map(k => [k, []])); changes = {}; asked = { h, o, pillMode };
+  const bad = others(), status = $("status"), typed = addTyped(supps() ? $("typed").value : "", supps() && expecting(household()));
+  document.querySelectorAll(".askhere").forEach(e => e.classList.remove("askhere")); status.classList.remove("alert");
+  if (supps() && !on("supps").length && !typed.keys.length) return stopAt(typed.refused.length ? typed.refused.map(([w, why]) => `“${w}”: ${why}`).join(" ") : "Choose a supplement above, or type one in.", $("suppbox"), typed.refused.length ? $("typed") : $("supps-d3"));
+  if (!$("agree").checked) return stopAt("One thing first: please read the box above and tick it.", document.querySelector(".terms"), $("agree"));
+  if (bad.stop) { $("extra").open = true; return stopAt("Fix the allergy spelling first. " + bad.unsure.join(" "), $("other"), $("other")); }
+  save(); const h = household(), o = options(), pillMode = supps(), look = pillMode ? considerSupp : consider, keys = pillMode ? suppKeys(h, [...on("supps"), ...typed.keys]) : searches(h, o), shops = Object.keys(SHOPS).filter(s => SHOPS[s].country === h.country && (pillMode ? SHOPS[s].supps : !SHOPS[s].only)), jobs = [], failed = new Set();
+  found = Object.fromEntries(keys.map(k => [k, []])); changes = {}; asked = { h, o, pillMode, refused: typed.refused };
   $("go").disabled = true; $("result").hidden = $("bar").hidden = true; $("basket").replaceChildren(); $("basket").hidden = false;
   for (const shop of shops) for (let i = 0; i < keys.length; i += 5) jobs.push([shop, keys.slice(i, i + 5)]);
   const tick = shop => { status.textContent = `Reading labels at ${SHOPS[shop].name}`; };
   const work = async () => { for (let j; (j = jobs[next++]);) { const [shop, ks] = j;
-    try { const d = await ask(shop, ks); for (const k of ks) for (const p of [...(d[k]?.nodes || []), ...(d[k + "2"]?.nodes || [])]) { let c = null; try { c = look(G, h, k, shop, p, today()); } catch (e) { /* a product that can't be checked is left out */ } if (c && !found[k].some(x => x.shop + x.id === c.shop + c.id)) { found[k].push(c); if (c.verdict === "OK" && c.img && $("basket").childElementCount < 18 && found[k].filter(x => x.verdict === "OK").length === 1) $("basket").append(photo(c)); } } }
+    try { const d = await ask(shop, ks, h.country); for (const k of ks) for (const p of [...(d[k]?.nodes || []), ...(d[k + "2"]?.nodes || [])]) { let c = null; try { c = look(G, h, k, shop, p, today()); } catch (e) { /* a product that can't be checked is left out */ } if (c && !found[k].some(x => x.shop + x.id === c.shop + c.id)) { found[k].push(c); if (c.verdict === "OK" && c.img && $("basket").childElementCount < 18 && found[k].filter(x => x.verdict === "OK").length === 1) $("basket").append(photo(c)); } } }
     catch (e) { failed.add(SHOPS[shop].name); } tick(shop); } };
   let next = 0; await Promise.all([work(), work(), work(), work()]);
   $("go").disabled = false; $("basket").hidden = true; $("go").textContent = "Fill my carts again";
@@ -83,10 +84,11 @@ async function fill() {
 function photo(c) { const i = document.createElement("img"); i.alt = ""; i.loading = "lazy"; i.referrerPolicy = "no-referrer"; i.src = c.img; i.onerror = () => { i.remove(); }; return i; }
 function show() {
   const { h, pillMode } = asked, o = { ...asked.o, budget: +$("slide").value, care: +on("care")[0], mix: on("mix")[0] === "1" }, p = (pillMode ? planSupps : plan)(found, h, o, changes), by = Object.entries(carts(p.lines));
+  const costs = h.country === "GB" ? "delivery" : "tax and delivery";
   $("result").hidden = false; $("slideout").textContent = cash(o.budget).replace(".00", "");
   if (pillMode) preview(); else serve(p.meals.length ? p.meals : mealsFor(h).slice(0, o.dinners), o.span);
   $("sum").textContent = pillMode ? `${cash(p.total)} in all` : `${cash(p.total)} for ${SPANS[o.span][1]}`;
-  $("sumnote").textContent = (p.over ? `That's ${cash(p.total - p.limit)} more than planned, and nothing cheaper passes. Take something out or raise the budget.` : `${cash(o.budget - p.total)} is left ${pillMode ? "for tax and delivery" : "for fresh vegetables, tax and delivery"}.`) + ` It read ${p.checked} products and kept out ${p.kept}.`;
+  $("sumnote").textContent = (p.over ? `That's ${cash(p.total - p.limit)} more than planned, and nothing cheaper passes. Take something out or raise the budget.` : `${cash(o.budget - p.total)} is left for ${pillMode || p.freshInCart ? "" : "fresh vegetables, "}${costs}.`) + ` It read ${p.checked} products and kept out ${p.kept}.`;
   $("trim").textContent = p.trimmed.length ? "To fit the budget: " + p.trimmed.join(", ").toLowerCase() + "." : ""; $("trim").hidden = !p.trimmed.length;
   const names = by.map(([s]) => SHOPS[s].name), other = [...new Set(Object.values(p.options).flat().map(c => c.shop))].filter(s => !by.some(([b]) => b === s)).map(s => SHOPS[s].name);
   $("yours").hidden = !by.length; $("yourshead").textContent = by.length > 1 ? `You have ${by.length} carts` : "You have 1 cart";
@@ -94,28 +96,30 @@ function show() {
     : other.length ? `Everything fits at ${names[0]}, so you pay for one delivery. To use ${other.join(" and ")} too, choose “Best from every shop” above, or Swap an item.` : `Everything comes from ${names[0]}, so there's one checkout and one delivery.`;
   $("open").replaceChildren(...by.map(([shop, lines]) => { const li = el("li"), a = out(`Open ${SHOPS[shop].name} cart`, cartLink(shop, lines), "big"), n = lines.reduce((t, l) => t + l.n, 0);
     const seen = () => { a.classList.add("done"); a.textContent = `Opened. Open ${SHOPS[shop].name} again`; }; if (opened.has(a.href)) seen(); a.addEventListener("click", () => { opened.add(a.href); seen(); });
-    li.append(el("b", SHOPS[shop].name), el("span", `${n} ${n === 1 ? "item" : "items"}, ${cash(lines.reduce((t, l) => t + l.c.price * l.n, 0))} before tax and delivery`), a); return li; }));
+    li.append(el("b", SHOPS[shop].name), el("span", `${n} ${n === 1 ? "item" : "items"}, ${cash(lines.reduce((t, l) => t + l.c.price * l.n, 0))} before ${costs}`), a); return li; }));
   $("carts").replaceChildren(...by.map(([shop, lines]) => cart(shop, lines, p)));
   if (!p.lines.length) $("carts").append(el("p", "Nothing passed every check. Turn off a choice and try again."));
   $("fresh").replaceChildren(...[...p.local].sort((a, b) => DIRTY_DOZEN.includes(b) - DIRTY_DOZEN.includes(a)).map(f => { const li = el("li", f[0].toUpperCase() + f.slice(1)); if (DIRTY_DOZEN.includes(f)) { li.className = "first"; li.append(el("b", "organic if you can")); } return li; }));
-  $("freshwhen").textContent = o.weeks > 1 ? "Buy these each week, as they won't keep." : "";
+  $("freshwhen").textContent = o.weeks <= 1 ? (p.freshInCart ? "The rest of your fresh vegetables are already in your cart." : "") : p.freshInCart ? "Your cart holds the first week of these where the shop had them. Buy them again each week, as they won't keep." : "Buy these each week, as they won't keep.";
   const later = p.lines.filter(l => l.later > 0), cost = later.reduce((t, l) => t + l.c.price * l.later, 0);
   $("topup").hidden = !later.length;
   if (later.length) {
-    $("topuptext").textContent = `Some chilled food won't keep for a month, so the carts above hold the first two weeks. The rest is about ${cash(cost)}, already counted in your total: ${later.map(l => `${l.later} × ${NEEDS[l.key].label.toLowerCase()}`).join(", ")}. Open this then, or save the link now.`;
+    $("topuptext").textContent = `Some chilled food won't keep for a month, so the carts above hold the first two weeks. The rest is about ${cash(cost)}, already counted in your total: ${later.map(l => `${l.later} × ${needFor(l.key, h.country).label.toLowerCase()}`).join(", ")}. Open this then, or save the link now.`;
     $("topuplinks").replaceChildren(...Object.entries(carts(later)).map(([shop, ls]) => out(`Open the top-up at ${SHOPS[shop].name}`, cartLink(shop, ls, "later"), "big")));
   }
-  $("freshbox").hidden = pillMode; $("carebox").hidden = !pillMode;
-  if (pillMode) $("care-list").replaceChildren(...Object.keys(found).map(k => { const s = SUPPS[k], li = el("li"); li.append(el("strong", s.label + ". "), s.care + " "); if (s.more) li.append(out("Official fact sheet", s.more)); return li; }), el("li", "Tell your doctor and pharmacist everything you take, and stop and ask before any surgery."));
-  $("missbox").hidden = !p.missing.length;
-  $("miss").replaceChildren(...p.missing.map(m => { const li = el("li"); li.append(el("strong", m.label + ". "), m.why + " "); if (m.url) li.append(out("See the closest one", m.url)); return li; }));
+  $("freshbox").hidden = pillMode || !p.local.length;
+  const life = h.people[0].life_stage, carer = life.length ? "midwife or doctor" : "pharmacist or doctor"; $("askfirst").hidden = !pillMode || !p.lines.length || !(life.length || h.people[0].takes_medicine);
+  $("askfirsttext").textContent = `You said ${[life.includes("pregnant") && "you're pregnant", life.includes("trying_to_conceive") && "you're trying for a baby", life.includes("breastfeeding") && "you're breastfeeding", h.people[0].takes_medicine && "you take regular medicine"].filter(Boolean).join(" and ")}. This page can't tell whether each one is safe with that. Press “Copy this list” and show it to your ${carer} first.`; $("carebox").hidden = !pillMode;
+  if (pillMode) $("care-list").replaceChildren(...Object.keys(found).map(k => { const s = SUPPS[k], li = el("li"); li.append(el("strong", s.label + ". "), s.care + " "); const more = s.nhs && h.country === "GB" ? NHS : s.more; if (more) li.append(out("Official fact sheet", more)); return li; }), el("li", "Tell your doctor and pharmacist everything you take, and stop and ask before any surgery."));
+  const gone = [...p.missing, ...(asked.refused || []).map(([label, why]) => ({ label, why }))]; $("missbox").hidden = !gone.length;
+  $("miss").replaceChildren(...gone.map(m => { const li = el("li"); li.append(el("strong", m.label + ". "), m.why + " "); if (m.url) li.append(out("See the closest one", m.url)); return li; }));
   $("bar").hidden = !p.lines.length; $("barsum").textContent = cash(p.lines.reduce((t, l) => t + l.c.price * l.n, 0)); $("barleft").textContent = p.over ? "over budget" : "in your carts";
   $("barlinks").replaceChildren(by.length === 1 ? out("Open my cart", cartLink(...by[0])) : (() => { const a = el("a", `Open your ${by.length} carts`); a.href = "#yours"; return a; })());
 }
 function out(text, href, cls) { const a = el("a", text, cls); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; }
 function cart(shop, lines, p) {
   const box = el("section", null, "shop"), top = el("header"), words = el("div"), list = el("ul", null, "goods"), count = lines.reduce((t, l) => t + l.n, 0);
-  words.append(el("h3", SHOPS[shop].name), el("p", `${count} ${count === 1 ? "item" : "items"}, ${cash(lines.reduce((t, l) => t + l.c.price * l.n, 0))} before tax and delivery.${asked.pillMode && shop === "goodnessme.ca" ? "" : " " + SHOPS[shop].about}`));
+  words.append(el("h3", SHOPS[shop].name), el("p", `${count} ${count === 1 ? "item" : "items"}, ${cash(lines.reduce((t, l) => t + l.c.price * l.n, 0))} before ${asked.h.country === "GB" ? "delivery" : "tax and delivery"}.${asked.pillMode && shop === "goodnessme.ca" ? "" : " " + SHOPS[shop].about}`));
   top.append(words, out(`Open ${SHOPS[shop].name} cart`, cartLink(shop, lines), "big")); box.append(top, list);
   for (const l of lines) {
     const li = el("li"), pic = el("div", null, "pic"), buy = el("div", null, "buy"), why = el("div", l.c.good.slice(0, 3).join(", ").replace(/^./, x => x.toUpperCase()), "why"), alt = p.options[l.key];
@@ -151,7 +155,7 @@ function serve(meals, n) {
   meals = meals.filter((m, i) => meals.indexOf(m) === i); $("title").textContent = `${SPANS[n][0]} of good food, already in your cart.`;
   const also = on("also").map(k => NAMES.also[k].toLowerCase()).join(" and ");
   $("cooknote").textContent = `${COUNT[meals.length]}${n > 1 ? " that take turns" : ""}${also ? `, plus ${also} for every day` : ""}.`;
-  $("menu").replaceChildren(...meals.map(m => el("li", m.name)));
+  $("menu").replaceChildren(...meals.map(m => el("li", place() === "GB" ? m.name.replace("chili", "chilli") : m.name)));
 }
 function preview() {
   if (supps()) { $("title").textContent = "Your supplements, checked and in your cart."; return; }
@@ -159,27 +163,30 @@ function preview() {
 }
 
 /* Remembering, only if asked */
-const FIELDS = ["people", "span", "dinners", "budget", "other", "country"], GROUPS = ["switches", "choices", "who", "also", "home"];
+const FIELDS = ["people", "span", "dinners", "budget", "other", "country", "typed"], GROUPS = ["switches", "choices", "who", "about", "also", "home", "supps"];
 function save() { try { if (!$("keep").checked) return localStorage.removeItem("shopper"); localStorage.setItem("shopper", JSON.stringify({ f: Object.fromEntries(FIELDS.map(f => [f, $(f).value])), g: Object.fromEntries(GROUPS.map(g => [g, on(g)])) })); } catch (e) { /* storage is off, so nothing is kept */ } }
 try { const s = JSON.parse(localStorage.getItem("shopper")); if (s) { $("keep").checked = true; for (const f of FIELDS) if (typeof s.f?.[f] === "string") $(f).value = s.f[f]; for (const g of GROUPS) document.querySelectorAll(`input[name=${g}]`).forEach(i => { i.checked = (s.g?.[g] || []).includes(i.value); }); } } catch (e) { /* start fresh */ }
 
-const LEADS = { food: $("lead").textContent, supps: "Pick what you take. It finds the products, checks the strength, the label and your allergies, then fills your carts." }, budgets = { food: 250, supps: 100 };
-let was = "food", span = 1;
+const LEADS = { food: $("lead").textContent, supps: "Pick what you're after. It finds the products, checks the strength, the label and your allergies, then fills your carts." }, budgets = { food: 250, supps: 100 };
+let was = "food", span = 1, home = "CA";
+const inPounds = c => c === "GB";
 function setMode() {
   const m = mode(); if (m !== was) { budgets[was] = $("budget").value; $("budget").value = budgets[m]; was = m; }
   document.querySelectorAll("[data-mode]").forEach(e => { e.hidden = e.dataset.mode !== m; });
-  $("who-" + m).append($("whobox")); $("wholabel").textContent = m === "supps" ? "Does any of this apply?" : "Who's at home"; $("lead").textContent = LEADS[m];
+  $("lead").textContent = LEADS[m];
   $("extralabel").textContent = m === "supps" ? "Other allergies and choices" : "Household items, other allergies, pregnancy and children"; $("slidelabel").textContent = m === "supps" ? "Budget" : `Budget for ${SPANS[$("span").value][1]}`; $("fields").classList.toggle("few", m === "supps");
 }
 function changed() {
   const s = +$("span").value; if (s !== span) { if (!supps()) $("budget").value = Math.round(num("budget", 30, 6000) * s / span / 10) * 10; span = s; } // a longer shop needs a bigger budget
-  setMode(); $("okrow").hidden = !needsOk();
+  if (inPounds(place()) !== inPounds(home)) { const by = inPounds(place()) ? .64 : 1 / .64, to = v => Math.max(30, Math.round(v * by / 10) * 10); $("budget").value = to(num("budget", 30, 6000)); for (const m of ["food", "supps"]) if (m !== mode()) budgets[m] = to(+budgets[m]); } // pounds go further than dollars
+  home = place(); $("sign").textContent = sign(); setMode();
+  for (const k of Object.keys(NAMES.home)) $("home-" + k).nextElementSibling.textContent = place() === "GB" && UK[k]?.label || NAMES.home[k];
   const u = others().unsure; $("otherNote").textContent = u.length ? u.join(" ") : "Separate foods with commas.";
   if (!$("result").hidden) { $("status").textContent = "You changed something. Fill the carts again to update them."; $("result").hidden = $("bar").hidden = true; }
   preview();
 }
 document.querySelectorAll("[data-by]").forEach(b => { b.onclick = () => { const i = $(b.dataset.for); i.value = Math.min(+i.max, Math.max(+i.min, (+i.value || 0) + +b.dataset.by)); changed(); }; });
-$("house").addEventListener("input", changed); $("keep").addEventListener("change", save); $("agree").addEventListener("change", () => { document.querySelector(".terms").classList.remove("ask"); });
+$("house").addEventListener("input", changed); $("keep").addEventListener("change", save); $("house").addEventListener("input", () => { document.querySelectorAll(".askhere").forEach(e => e.classList.remove("askhere")); $("status").classList.remove("alert"); }, true);
 $("house").addEventListener("submit", e => { e.preventDefault(); fill(); });
 $("slide").addEventListener("input", show); $("care").addEventListener("input", show); $("mix").addEventListener("input", show);
-span = +$("span").value; changed();
+span = +$("span").value; home = place(); changed();

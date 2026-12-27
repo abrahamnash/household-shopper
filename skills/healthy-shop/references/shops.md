@@ -26,6 +26,16 @@ Always start with the shops the household already uses.
 | Household basics | Grove Collaborative (48 connected states, not Canada), Thrive Market, or Free & Clear ranges at a supermarket |
 | Refills | A local refill shop |
 
+## UK
+
+| For | Start with |
+| --- | --- |
+| Produce | An organic veg box or a farmers' market. Whole Food Earth sells loose vegetables with its dry goods |
+| Meat and fish | A farm that sells direct, or Eversfield Organic |
+| Beans, grains, natural foods | Whole Food Earth, Planet Organic, Hodmedod's for British-grown beans |
+| Household basics | Planet Organic, or fragrance-free ranges at a supermarket |
+| Refills | A local refill shop |
+
 ## Before you suggest one
 
 - Say if it needs a membership, a subscription or a minimum order, and put that cost in the budget.

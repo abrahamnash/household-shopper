@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.0
+
+- The UK, with pounds, British product names, the fourteen allergens UK labels must name, and NHS food advice for pregnancy and children. Whole Food Earth, Planet Organic and Eversfield Organic for food; Planet Organic, Igennus and Metabolics for supplements.
+- In the UK, a week of fresh vegetables goes in the cart, because one of the shops sells them loose.
+- Supplements no longer stop you. Everything about you is optional, a child ticked on the Food side has no effect, and pregnancy or medicine brings a clear warning in place of a box you had to tick.
+- Twenty supplements to pick from, up from eleven, and a box to type in others. Some risky ones are refused by name.
+- Pregnancy, trying for a baby and breastfeeding hold back general multivitamins, CoQ10 and turmeric.
+- Daily limits follow each country's advice, and a multivitamin is matched to the person.
+- When something is missing, the page says what, in plain sight, and takes you to it.
+
 ## 0.6.2
 
 - Choose between the fewest deliveries and the best from every shop, with every cart shown together at the top and a button named after each shop.

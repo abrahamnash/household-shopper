@@ -2,9 +2,9 @@
 
 **A week, two weeks or a month of functional medicine groceries, checked for your allergies and budget, already in the cart.**
 
-Say who's at home, what must be kept out and what you can spend. It plans the meals, finds real products, reads every label and fills the carts. You choose delivery and pay. For Canada and the USA.
+Say who's at home, what must be kept out and what you can spend. It plans the meals, finds real products, reads every label and fills the carts. You choose delivery and pay. For Canada, the USA and the UK.
 
-> Early version, 0.4. It reads labels, and labels can be wrong or out of date. Always read the pack before anyone with an allergy eats it. It isn't medical advice, and no allergist or dietitian has reviewed it yet.
+> Early version, 0.7. It reads labels, and labels can be wrong or out of date. Always read the pack before anyone with an allergy eats it. It isn't medical advice, and no allergist or dietitian has reviewed it yet.
 
 **[Open Household Shopper](https://abrahamnash.github.io/household-shopper/)**
 
@@ -14,7 +14,7 @@ Say who's at home, what must be kept out and what you can spend. It plans the me
 
 ## Two ways to use it
 
-**In your browser, with no account.** [Open the page](https://abrahamnash.github.io/household-shopper/). Choose **Food** or **Supplements**, answer a few questions, press **Fill my carts**, then open each cart and pay at the shop. It works with Goodness Me! and La Moisson in Canada, and Vitacost and US Wellness Meats in the USA.
+**In your browser, with no account.** [Open the page](https://abrahamnash.github.io/household-shopper/). Choose **Food** or **Supplements**, answer a few questions, press **Fill my carts**, then open each cart and pay at the shop. It works with Goodness Me! and La Moisson in Canada, Vitacost and US Wellness Meats in the USA, and Whole Food Earth, Planet Organic and Eversfield Organic in the UK, with Igennus and Metabolics for supplements. In the UK the first week of fresh vegetables goes in the cart too.
 
 **With Claude.** The plugin can use any shop, plan around what's in your cupboard, and look for local farms. In Claude Code:
 
@@ -51,7 +51,7 @@ This is a way of choosing food, not a treatment. The case for vegetables, beans,
 
 ## Supplements
 
-The web page can also find supplements you already take, or that your clinician suggested. It never recommends one. It leaves out children's products, gummies, anything stronger in one pill than the adult daily limit, and anything that clashes with your allergies. If you're pregnant, breastfeeding, trying to conceive or on medicine, it asks whether a professional has okayed them first. Iron, iodine and herbs aren't offered.
+The web page can also find supplements you already take, or that your clinician suggested. It never recommends one. It leaves out children's products, gummies, anything stronger in one pill than the adult daily limit, and anything that clashes with your allergies. If you say you're pregnant, breastfeeding, trying to conceive or on medicine, it shows a clear warning to check the list with a professional, and holds back a few products such as general multivitamins. You can type in others, but it has no strength limits for those, and it refuses risky ones such as kava, melatonin and hormones.
 
 ## How it works
 
@@ -71,7 +71,7 @@ Cart links are built only from products marked OK.
 
 ## What it covers
 
-- Labels in English and French, from Canada and the USA. US labels don't have to name mustard, molluscs, barley or rye, so it is stricter with them.
+- Labels in English and French, from Canada, the USA and the UK. US labels don't have to name mustard, molluscs, barley or rye, so it is stricter with them.
 - Food-safety rules for pregnancy, trying to conceive, breastfeeding, babies and young children, each with a link to its public source.
 - Household items: cleaning, laundry, soap, paper, pans and filters. It knows common allergens by the Latin names used on soaps.
 - A weekly or monthly budget, with what you pay now and what it costs a month once a big bag is spread over the time it lasts.

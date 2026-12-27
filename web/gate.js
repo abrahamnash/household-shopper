@@ -174,7 +174,7 @@ function makeGate(ALLERGENS, LIFE, PLAIN, LABEL_WORDS) {
       if (hit) { res.add(strict ? BLOCK : ASK, who, `May contain ${hit} (${name} allergy).`); continue; }
       const slip = nearMiss(contains + " | " + maybe, k, safe);
       if (slip) { res.add(ASK, who, `'${slip}' looks like a misspelling of something with ${name}. Read the label again.`); continue; }
-      const declared = market === "CA" ? D.priority : market === "US" ? D.named_on_us_labels : false;
+      const declared = market === "CA" ? D.priority : ["US", "GB"].includes(market) ? D[`named_on_${market.toLowerCase()}_labels`] : false;
       hit = plain || declared ? null : find(contains, vague, safe);
       if (hit) res.add(ASK, who, `'${hit}' can hide ${name}. Check with the maker.`, null, true);
     }
@@ -213,8 +213,8 @@ function makeGate(ALLERGENS, LIFE, PLAIN, LABEL_WORDS) {
     return p.age != null && p.age >= (r.min_age || 0) && p.age < r.max_age;
   }
   function checkItem(item, household, today) {
-    const country = String(household.country || "CA").toUpperCase(), home = item.kind === "household";
-    if (!["CA", "US"].includes(country)) throw new Error("Unknown country.");
+    const country = String(household.country || "CA").toUpperCase().replace(/^UK$/, "GB"), home = item.kind === "household";
+    if (!["CA", "US", "GB"].includes(country)) throw new Error("Unknown country.");
     const res = new Result(), people = everyoneIn(household), allergic = people.filter(p => (p.allergies || []).length);
     if (!String(item.name || "").trim()) throw new Error("A basket item has no name.");
     const claimedPlain = item.kind === "plain_food", plain = !item.ingredients && ((claimedPlain && isPlainFood(item.name)) || (home && pattern(PLAIN.hard_goods).test(norm(item.name))));
@@ -239,7 +239,7 @@ function makeGate(ALLERGENS, LIFE, PLAIN, LABEL_WORDS) {
     for (const p of people) {
       for (const a of p.allergies || []) { checkAllergy(res, p.name, a, contains, maybe, plain, market, claimed, home); checkPage(res, p.name, a, page, claimed); }
       for (const a of p.avoid || []) checkAvoid(res, p.name, a, contains);
-      for (const r of LIFE.rules) if (!home && (r.country || country) === country && ruleApplies(r, p)) { const g = LIFE.groups[r.group]; if (find(contains, pattern(g.terms), pattern(g.safe))) res.add(r.verdict.toUpperCase(), p.name, r.why, LIFE.sources[r.source], true); }
+      for (const r of LIFE.rules) if (!home && (r.country || country) === country && ruleApplies(r, p)) { const g = LIFE.groups[r.group]; if (find(contains, pattern(g.terms), pattern(g.safe))) res.add(r.verdict.toUpperCase(), p.name, r.why, LIFE.sources[r[`source_${country.toLowerCase()}`] || r.source], true); }
     }
     for (const a of household.never_buy || []) checkAvoid(res, all, a, contains);
     if (item.kind === "supplement" || pattern(["dietary supplement", "natural health product", "npn"]).test(contains)) res.add(BLOCK, all, "Supplements are outside this plugin. Ask a pharmacist.");

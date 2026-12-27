@@ -37,8 +37,8 @@ def cases(n=6000, seed=5):
         if rng.random() < .15:
             t = rng.choice(traps); i["name"], i["ingredients"] = t["name"], t["ingredients"]
         if rng.random() < .1: i["kind"] = "household"; i["name"] = bits and rng.choice(["Glass jar", "Hand soap", "Toilet paper", "Laundry powder"])
-        if rng.random() < .3: i["label_market"] = "US"
-        h = {"people": [p], "never_buy": ["palm oil"], "country": rng.choice(["CA", "US"])}
+        if rng.random() < .3: i["label_market"] = rng.choice(["US", "GB"])
+        h = {"people": [p], "never_buy": ["palm oil"], "country": rng.choice(["CA", "US", "GB", "UK"])}
         if rng.random() < .4: h["switches"] = rng.sample([*L.SWITCHES, *L.CHOICES], rng.randint(1, 3))
         out.append((i, h))
     return out
