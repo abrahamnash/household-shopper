@@ -1,0 +1,115 @@
+{
+  "shops": {
+    "Example Organics": {
+      "delivery": 6.0,
+      "tax": 0.78,
+      "orders_a_month": 4
+    },
+    "Example Grocer": {
+      "delivery": 0,
+      "tax": 0,
+      "orders_a_month": 1
+    }
+  },
+  "items": [
+    {
+      "id": 1,
+      "name": "Organic carrots, 2 lb",
+      "kind": "plain_food",
+      "shop": "Example Organics",
+      "price": 4.49,
+      "quantity": 1,
+      "lasts_months": 0.25
+    },
+    {
+      "id": 2,
+      "name": "Oat drink, unsweetened",
+      "shop": "Example Grocer",
+      "price": 3.99,
+      "quantity": 4,
+      "lasts_months": 1,
+      "ingredients": "Water, oats, sunflower oil, sea salt",
+      "label_market": "CA",
+      "label_source": "https://example.com/oat-drink",
+      "label_checked": "2026-12-20",
+      "page_text": "Full description copied from the product page. Vegan."
+    },
+    {
+      "id": 3,
+      "name": "Red lentils, 1 kg",
+      "shop": "Example Grocer",
+      "price": 6.49,
+      "quantity": 2,
+      "lasts_months": 2,
+      "ingredients": "Organic red lentils",
+      "label_market": "CA",
+      "label_source": "https://example.com/lentils",
+      "label_checked": "2026-12-20",
+      "url": "https://shop.example.com/products/red-lentils",
+      "shopify_variant": "40000000000001",
+      "page_text": "Full description copied from the product page. "
+    },
+    {
+      "id": 4,
+      "name": "Granola, maple",
+      "shop": "Example Grocer",
+      "price": 8.99,
+      "quantity": 1,
+      "ingredients": "Oats, maple syrup, sunflower oil, salt. May contain almonds.",
+      "label_market": "CA",
+      "label_source": "https://example.com/granola",
+      "label_checked": "2026-12-20",
+      "page_text": "Full description copied from the product page. May contain almonds."
+    },
+    {
+      "id": 5,
+      "name": "Brie, double cream",
+      "shop": "Example Grocer",
+      "price": 9.49,
+      "quantity": 1,
+      "ingredients": "Pasteurized milk, cream, salt, bacterial culture",
+      "label_market": "CA",
+      "label_source": "https://example.com/brie",
+      "label_checked": "2026-12-20",
+      "page_text": "Full description copied from the product page. "
+    },
+    {
+      "id": 6,
+      "name": "Ruby grapefruit",
+      "kind": "plain_food",
+      "shop": "Example Organics",
+      "price": 2.0,
+      "quantity": 3,
+      "lasts_months": 0.25
+    },
+    {
+      "id": 7,
+      "name": "House pasta sauce",
+      "shop": "Example Organics",
+      "price": 7.99,
+      "quantity": 1
+    },
+    {
+      "id": 8,
+      "name": "Hand soap refill, fragrance-free",
+      "kind": "household",
+      "shop": "Example Grocer",
+      "price": 9.99,
+      "quantity": 1,
+      "lasts_months": 3,
+      "ingredients": "Water, decyl glucoside, glycerin, citric acid, sea salt",
+      "label_source": "https://example.com/hand-soap",
+      "label_checked": "2026-12-20",
+      "page_text": "Full description copied from the product page. No fragrance."
+    },
+    {
+      "id": 9,
+      "name": "Glass food containers, set of 4",
+      "kind": "household",
+      "shop": "Example Grocer",
+      "price": 32.0,
+      "quantity": 1,
+      "lasts_months": 36
+    }
+  ]
+}

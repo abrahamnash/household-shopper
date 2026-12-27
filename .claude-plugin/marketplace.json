@@ -1,0 +1,16 @@
+{
+  "name": "household-shopper",
+  "owner": {
+    "name": "Abraham Nash",
+    "url": "https://github.com/abrahamnash"
+  },
+  "description": "Healthy household shopping with an allergy gate.",
+  "plugins": [
+    {
+      "name": "household-shopper",
+      "source": "./",
+      "description": "Plan, check and fill a healthy food and household shop.",
+      "version": "0.5.0"
+    }
+  ]
+}

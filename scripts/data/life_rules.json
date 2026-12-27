@@ -1,0 +1,641 @@
+{
+ "_about": "Food-safety rules by life stage. 'block' keeps the item out of the cart. 'ask' holds it until the household decides. Every rule names its public source.",
+ "sources": {
+  "HC_PREG": "https://www.canada.ca/en/health-canada/services/publications/food-nutrition/safe-food-handling-pregnant-people.html",
+  "HC_MERCURY": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/chemical-contaminants/environmental-contaminants/mercury/mercury-fish-questions-answers.html",
+  "TPH_PREG": "https://www.toronto.ca/community-people/children-parenting/pregnancy-and-parenting/pregnancy/during-pregnancy/healthy-eating-during-pregnancy/",
+  "PHAC_ALCOHOL": "https://www.canada.ca/en/public-health/services/diseases/fetal-alcohol-spectrum-disorder/prevention.html",
+  "HC_HONEY": "https://www.canada.ca/en/health-canada/services/food-safety-vulnerable-populations/infant-botulism.html",
+  "HLBC_CHOKING": "https://www.healthlinkbc.ca/node/11709",
+  "HC_GRAPEFRUIT": "https://www.canada.ca/en/health-canada/services/healthy-living/your-health/food-nutrition/effects-grapefruit-juice-certain-drugs.html",
+  "HLBC_GRAPEFRUIT": "https://www.healthlinkbc.ca/node/6541",
+  "FDA_FISH": "https://www.fda.gov/food/consumers/advice-about-eating-fish"
+ },
+ "groups": {
+  "unpasteurized": {
+   "terms": [
+    "unpasteurized",
+    "unpasteurised",
+    "non pasteurise",
+    "raw milk",
+    "lait cru",
+    "raw milk cheese"
+   ],
+   "safe": []
+  },
+  "soft_cheese": {
+   "terms": [
+    "brie",
+    "camembert",
+    "havarti",
+    "blue cheese",
+    "bleu",
+    "roquefort",
+    "gorgonzola",
+    "stilton",
+    "cambozola",
+    "feta",
+    "soft ripened"
+   ],
+   "safe": [
+    "feta spice"
+   ]
+  },
+  "smoked_seafood": {
+   "terms": [
+    "smoked salmon",
+    "smoked trout",
+    "smoked fish",
+    "lox",
+    "gravlax",
+    "saumon fume",
+    "smoked mackerel"
+   ],
+   "safe": [
+    "canned smoked salmon",
+    "canned smoked trout",
+    "canned smoked mackerel"
+   ]
+  },
+  "raw_seafood": {
+   "terms": [
+    "sushi",
+    "sashimi",
+    "ceviche",
+    "poke",
+    "raw oyster",
+    "tartare"
+   ],
+   "safe": [
+    "sushi rice",
+    "sushi nori",
+    "sushi vinegar",
+    "sushi seaweed"
+   ]
+  },
+  "deli_meat": {
+   "terms": [
+    "deli",
+    "bologna",
+    "roast beef",
+    "sliced turkey",
+    "turkey breast slices",
+    "sliced ham",
+    "hot dog",
+    "wiener",
+    "frankfurter",
+    "mortadella"
+   ],
+   "safe": [
+    "deli mustard",
+    "deli pickle"
+   ]
+  },
+  "pate": {
+   "terms": [
+    "pate",
+    "meat spread",
+    "foie gras",
+    "liverwurst",
+    "cretons",
+    "rillettes"
+   ],
+   "safe": [
+    "vegetable pate",
+    "canned pate"
+   ]
+  },
+  "liver": {
+   "terms": [
+    "liver",
+    "foie",
+    "liver sausage",
+    "cod liver oil",
+    "fish liver oil",
+    "beef organ",
+    "organ meat"
+   ],
+   "safe": []
+  },
+  "raw_sprouts": {
+   "terms": [
+    "sprouts",
+    "alfalfa",
+    "mung bean sprout",
+    "bean sprout",
+    "radish sprout",
+    "clover sprout"
+   ],
+   "safe": [
+    "brussels sprout",
+    "brussel sprout",
+    "brussels sprouts",
+    "brussel sprouts"
+   ]
+  },
+  "raw_egg": {
+   "terms": [
+    "cookie dough",
+    "tiramisu",
+    "raw egg",
+    "homemade mayonnaise",
+    "homemade eggnog"
+   ],
+   "safe": [
+    "edible cookie dough"
+   ]
+  },
+  "high_mercury_fish": {
+   "terms": [
+    "shark",
+    "requin",
+    "swordfish",
+    "espadon",
+    "marlin",
+    "orange roughy",
+    "hoplostete",
+    "escolar",
+    "tuna",
+    "thon",
+    "ahi",
+    "bigeye",
+    "bluefin",
+    "yellowfin"
+   ],
+   "safe": [
+    "light tuna",
+    "skipjack",
+    "canned light tuna",
+    "tuna free",
+    "albacore tuna",
+    "white tuna",
+    "thon pale",
+    "thon blanc"
+   ]
+  },
+  "albacore": {
+   "terms": [
+    "albacore",
+    "white tuna",
+    "thon blanc",
+    "germon"
+   ],
+   "safe": []
+  },
+  "alcohol": {
+   "terms": [
+    "wine",
+    "vin",
+    "beer",
+    "biere",
+    "vodka",
+    "whisky",
+    "whiskey",
+    "rum",
+    "gin",
+    "tequila",
+    "liqueur",
+    "champagne",
+    "prosecco",
+    "hard cider",
+    "hard seltzer",
+    "brandy",
+    "cognac",
+    "port wine",
+    "sherry",
+    "sake"
+   ],
+   "safe": [
+    "wine vinegar",
+    "vinaigre de vin",
+    "non alcoholic beer",
+    "alcohol free",
+    "dealcoholized",
+    "ginger beer",
+    "root beer",
+    "beer batter mix",
+    "rum flavour",
+    "beer nut",
+    "wine gum"
+   ]
+  },
+  "honey": {
+   "terms": [
+    "honey",
+    "miel",
+    "mead",
+    "honeycomb"
+   ],
+   "safe": [
+    "honeydew",
+    "honeycrisp",
+    "honey free",
+    "honeynut squash"
+   ]
+  },
+  "choking": {
+   "terms": [
+    "whole almond",
+    "whole nut",
+    "mixed nut",
+    "raw almond",
+    "raw cashew",
+    "cashews",
+    "almonds",
+    "walnuts",
+    "pecans",
+    "peanuts",
+    "popcorn",
+    "marshmallow",
+    "raisin",
+    "hard candy",
+    "gummy",
+    "gummies",
+    "grape",
+    "cherry tomato",
+    "olive with pit"
+   ],
+   "safe": [
+    "grape seed oil",
+    "grapeseed oil",
+    "olive oil",
+    "grape juice",
+    "ground almond",
+    "almond butter",
+    "popcorn seasoning"
+   ]
+  },
+  "grapefruit": {
+   "terms": [
+    "grapefruit",
+    "pamplemousse",
+    "seville orange",
+    "bitter orange",
+    "orange amere",
+    "pomelo",
+    "pummelo",
+    "tangelo"
+   ],
+   "safe": [
+    "grapefruit scented"
+   ]
+  },
+  "mercury_us_avoid": {
+   "terms": [
+    "king mackerel",
+    "marlin",
+    "orange roughy",
+    "shark",
+    "swordfish",
+    "tilefish",
+    "bigeye"
+   ],
+   "safe": [
+    "shark free"
+   ]
+  },
+  "mercury_us_limit": {
+   "terms": [
+    "albacore",
+    "white tuna",
+    "yellowfin",
+    "tuna steak",
+    "fresh tuna",
+    "halibut",
+    "grouper",
+    "mahi mahi",
+    "snapper",
+    "monkfish",
+    "sablefish",
+    "chilean sea bass",
+    "ahi"
+   ],
+   "safe": [
+    "canned light tuna",
+    "light tuna",
+    "skipjack"
+   ]
+  }
+ },
+ "rules": [
+  {
+   "stage": "pregnant",
+   "group": "unpasteurized",
+   "verdict": "block",
+   "why": "Unpasteurized dairy and juice can carry listeria.",
+   "source": "HC_PREG"
+  },
+  {
+   "stage": "pregnant",
+   "group": "soft_cheese",
+   "verdict": "block",
+   "why": "Health Canada says to avoid soft, semi-soft and blue cheese in pregnancy, even pasteurized.",
+   "source": "HC_PREG"
+  },
+  {
+   "stage": "pregnant",
+   "group": "smoked_seafood",
+   "verdict": "block",
+   "why": "Refrigerated smoked seafood can carry listeria. Canned is fine.",
+   "source": "HC_PREG"
+  },
+  {
+   "stage": "pregnant",
+   "group": "raw_seafood",
+   "verdict": "block",
+   "why": "Raw seafood isn't advised in pregnancy.",
+   "source": "HC_PREG"
+  },
+  {
+   "stage": "pregnant",
+   "group": "pate",
+   "verdict": "block",
+   "why": "Refrigerated pate and meat spreads aren't advised in pregnancy.",
+   "source": "HC_PREG"
+  },
+  {
+   "stage": "pregnant",
+   "group": "liver",
+   "verdict": "block",
+   "why": "Toronto Public Health says to avoid liver and fish liver oil in pregnancy.",
+   "source": "TPH_PREG"
+  },
+  {
+   "stage": "pregnant",
+   "group": "alcohol",
+   "verdict": "block",
+   "why": "There is no known safe amount of alcohol in pregnancy.",
+   "source": "PHAC_ALCOHOL"
+  },
+  {
+   "stage": "pregnant",
+   "group": "deli_meat",
+   "verdict": "ask",
+   "why": "Only if it will be heated until steaming hot.",
+   "source": "HC_PREG"
+  },
+  {
+   "stage": "pregnant",
+   "group": "raw_sprouts",
+   "verdict": "ask",
+   "why": "Only if it will be cooked thoroughly.",
+   "source": "HC_PREG"
+  },
+  {
+   "stage": "pregnant",
+   "group": "raw_egg",
+   "verdict": "ask",
+   "why": "Only if made with pasteurized egg or cooked through.",
+   "source": "HC_PREG"
+  },
+  {
+   "stage": "pregnant",
+   "group": "high_mercury_fish",
+   "verdict": "ask",
+   "why": "High-mercury fish: no more than 150 g a month in total. Salmon, trout, herring and canned light tuna are lower.",
+   "source": "HC_MERCURY",
+   "country": "CA"
+  },
+  {
+   "stage": "pregnant",
+   "group": "albacore",
+   "verdict": "ask",
+   "why": "Canned albacore (white) tuna: no more than 300 g a week.",
+   "source": "HC_MERCURY",
+   "country": "CA"
+  },
+  {
+   "stage": "trying_to_conceive",
+   "group": "alcohol",
+   "verdict": "ask",
+   "why": "It is safest to stop alcohol before pregnancy.",
+   "source": "PHAC_ALCOHOL"
+  },
+  {
+   "stage": "trying_to_conceive",
+   "group": "liver",
+   "verdict": "ask",
+   "why": "Liver isn't advised in early pregnancy, which can start before a test shows it.",
+   "source": "TPH_PREG"
+  },
+  {
+   "stage": "trying_to_conceive",
+   "group": "high_mercury_fish",
+   "verdict": "ask",
+   "why": "High-mercury fish: no more than 150 g a month in total.",
+   "source": "HC_MERCURY",
+   "country": "CA"
+  },
+  {
+   "stage": "trying_to_conceive",
+   "group": "albacore",
+   "verdict": "ask",
+   "why": "Canned albacore (white) tuna: no more than 300 g a week.",
+   "source": "HC_MERCURY",
+   "country": "CA"
+  },
+  {
+   "stage": "breastfeeding",
+   "group": "high_mercury_fish",
+   "verdict": "ask",
+   "why": "High-mercury fish: no more than 150 g a month in total.",
+   "source": "HC_MERCURY",
+   "country": "CA"
+  },
+  {
+   "stage": "breastfeeding",
+   "group": "albacore",
+   "verdict": "ask",
+   "why": "Canned albacore (white) tuna: no more than 300 g a week.",
+   "source": "HC_MERCURY",
+   "country": "CA"
+  },
+  {
+   "max_age": 1,
+   "group": "honey",
+   "verdict": "block",
+   "why": "Honey can cause infant botulism under age 1.",
+   "source": "HC_HONEY"
+  },
+  {
+   "max_age": 4,
+   "group": "choking",
+   "verdict": "ask",
+   "why": "Choking risk for young children. Buy only if it won't be served to them whole.",
+   "source": "HLBC_CHOKING"
+  },
+  {
+   "max_age": 5,
+   "group": "high_mercury_fish",
+   "verdict": "ask",
+   "why": "High-mercury fish: ages 1 to 4, no more than 75 g a month in total.",
+   "source": "HC_MERCURY",
+   "country": "CA"
+  },
+  {
+   "min_age": 5,
+   "max_age": 12,
+   "group": "high_mercury_fish",
+   "verdict": "ask",
+   "why": "High-mercury fish: ages 5 to 11, no more than 125 g a month in total.",
+   "source": "HC_MERCURY",
+   "country": "CA"
+  },
+  {
+   "takes_medicine": true,
+   "group": "grapefruit",
+   "verdict": "ask",
+   "why": "Grapefruit and some sour citrus can change how medicines work. Ask your pharmacist first.",
+   "source": "HC_GRAPEFRUIT"
+  },
+  {
+   "stage": "pregnant",
+   "group": "mercury_us_avoid",
+   "verdict": "block",
+   "why": "FDA and EPA list this among the highest-mercury fish to avoid in pregnancy, before it, while breastfeeding and up to age 11.",
+   "source": "FDA_FISH",
+   "country": "US"
+  },
+  {
+   "stage": "trying_to_conceive",
+   "group": "mercury_us_avoid",
+   "verdict": "block",
+   "why": "FDA and EPA list this among the highest-mercury fish to avoid in pregnancy, before it, while breastfeeding and up to age 11.",
+   "source": "FDA_FISH",
+   "country": "US"
+  },
+  {
+   "stage": "breastfeeding",
+   "group": "mercury_us_avoid",
+   "verdict": "block",
+   "why": "FDA and EPA list this among the highest-mercury fish to avoid in pregnancy, before it, while breastfeeding and up to age 11.",
+   "source": "FDA_FISH",
+   "country": "US"
+  },
+  {
+   "min_age": 1,
+   "max_age": 12,
+   "group": "mercury_us_avoid",
+   "verdict": "block",
+   "why": "FDA and EPA list this among the highest-mercury fish to avoid in pregnancy, before it, while breastfeeding and up to age 11.",
+   "source": "FDA_FISH",
+   "country": "US"
+  },
+  {
+   "stage": "pregnant",
+   "group": "mercury_us_limit",
+   "verdict": "ask",
+   "why": "FDA and EPA suggest one serving a week at most, and no other fish that week.",
+   "source": "FDA_FISH",
+   "country": "US"
+  },
+  {
+   "stage": "trying_to_conceive",
+   "group": "mercury_us_limit",
+   "verdict": "ask",
+   "why": "FDA and EPA suggest one serving a week at most, and no other fish that week.",
+   "source": "FDA_FISH",
+   "country": "US"
+  },
+  {
+   "stage": "breastfeeding",
+   "group": "mercury_us_limit",
+   "verdict": "ask",
+   "why": "FDA and EPA suggest one serving a week at most, and no other fish that week.",
+   "source": "FDA_FISH",
+   "country": "US"
+  },
+  {
+   "min_age": 1,
+   "max_age": 12,
+   "group": "mercury_us_limit",
+   "verdict": "ask",
+   "why": "FDA and EPA suggest one serving a week at most, and no other fish that week.",
+   "source": "FDA_FISH",
+   "country": "US"
+  },
+  {
+   "stage": "pregnant",
+   "group": "mercury_us_avoid",
+   "verdict": "ask",
+   "why": "The US food agency lists this among the highest-mercury fish and says to avoid it. Canada has no separate advice in this checker.",
+   "source": "FDA_FISH",
+   "country": "CA"
+  },
+  {
+   "stage": "trying_to_conceive",
+   "group": "mercury_us_avoid",
+   "verdict": "ask",
+   "why": "The US food agency lists this among the highest-mercury fish and says to avoid it. Canada has no separate advice in this checker.",
+   "source": "FDA_FISH",
+   "country": "CA"
+  },
+  {
+   "stage": "breastfeeding",
+   "group": "mercury_us_avoid",
+   "verdict": "ask",
+   "why": "The US food agency lists this among the highest-mercury fish and says to avoid it. Canada has no separate advice in this checker.",
+   "source": "FDA_FISH",
+   "country": "CA"
+  },
+  {
+   "min_age": 1,
+   "max_age": 12,
+   "group": "mercury_us_avoid",
+   "verdict": "ask",
+   "why": "The US food agency lists this among the highest-mercury fish and says to avoid it. Canada has no separate advice in this checker.",
+   "source": "FDA_FISH",
+   "country": "CA"
+  }
+ ],
+ "clinician_first": {
+  "_about": "For these, food choices are part of treatment. The plugin won't design meals for the person. It can still shop a list that they or their clinician wrote, with allergy checks.",
+  "matches": [
+   "kidney",
+   "renal",
+   "dialysis",
+   "ckd",
+   "warfarin",
+   "coumadin",
+   "blood thinner",
+   "anticoagulant",
+   "insulin",
+   "sulfonylurea",
+   "gliclazide",
+   "glyburide",
+   "type 1 diabetes",
+   "maoi",
+   "phenelzine",
+   "tranylcypromine",
+   "transplant",
+   "chemotherapy",
+   "cancer treatment",
+   "radiotherapy",
+   "heart failure",
+   "cirrhosis",
+   "liver failure",
+   "pku",
+   "phenylketonuria",
+   "metabolic disorder",
+   "gastroparesis",
+   "bariatric",
+   "tube feeding",
+   "swallowing",
+   "dysphagia",
+   "fpies",
+   "eosinophilic",
+   "eating disorder",
+   "anorexia",
+   "bulimia",
+   "binge eating",
+   "arfid",
+   "crohn",
+   "ulcerative colitis",
+   "short bowel",
+   "immunocompromised",
+   "immunosuppressed",
+   "gestational diabetes",
+   "lithium"
+  ]
+ }
+}

@@ -1,0 +1,201 @@
+// Plans the week, picks products and fills carts. It decides nothing about safety: every product must pass gate.js first.
+const SHOPS = {
+  "goodnessme.ca": { name: "Goodness Me!", country: "CA", supps: true, about: "Check they deliver chilled food to you." },
+  "lamoisson.com": { name: "La Moisson", country: "CA", supps: true, about: "Free delivery across Canada from $95 when checked in December 2026." },
+  "www.vitacost.com": { name: "Vitacost", country: "US", supps: true, about: "Free US shipping from $25 when checked in December 2026." },
+  "grasslandbeef.com": { name: "US Wellness Meats", country: "US", about: "They warn that orders under 7 lb may thaw on the way, so buy meat for several weeks at once." } };
+
+// g: grams or millilitres for one person, once. size: what one pack is counted in. fresh: usually bought locally.
+const NEEDS = {
+  lentils: { label: "Red lentils", q: "red lentils", must: /lentil/i, not: /pasta|penne|fusilli|spaghetti|soup|topper|french/i },
+  blackbeans: { label: "Black beans", q: "black beans canned", must: /black (turtle )?beans?/i, not: /soy bean|refried|soup|pasta|cuban|seasoned/i, bean: true },
+  whitebeans: { label: "White beans", q: "cannellini beans", must: /cannellini|white (kidney )?beans?|navy beans|great northern/i, not: /soup|pasta/i, bean: true },
+  chickpeas: { label: "Chickpeas", q: "chickpeas canned", must: /chick ?peas?|garbanzo/i, not: /pasta|shells|elbows|spirals|snack|roasted/i, bean: true },
+  tomatoes: { label: "Tomatoes", q: "canned diced tomatoes", must: /tomatoe?s/i, not: /soup|sauce|paste|sun.?dried|ketchup|basil/i },
+  coconut: { label: "Coconut milk", q: "coconut milk canned", must: /coconut milk/i, not: /condensed|evaporated|oat|yogurt|original|vanilla|beverage/i },
+  rice: { label: "Brown rice", q: "brown rice", must: /brown.*\brice\b|\brice\b.*brown/i, not: /pasta|cakes?|cream|protein|cracker|noodle|syrup|quinoa/i },
+  quinoa: { label: "Quinoa", q: "quinoa", must: /quinoa/i, not: /flakes|puffs|pasta|macaroni|spaghetti|crispbread|soup|cookies|brown rice/i },
+  oats: { label: "Rolled oats", q: "gluten free rolled oats", must: /\boats?\b/i, not: /oat ?milk|cookie|apple|maple|creamy|superfood|coconut|steel/i },
+  eggs: { label: "Eggs", q: "pasture raised eggs", must: /\beggs?\b/i, not: /pasta|nest|substitute|replacer|nog|30 (count|large)/i, unit: "count" },
+  beef: { label: "Ground beef", q: "grass fed ground beef", must: /ground beef/i, not: /liver|vegetarian|plant|crumble|base/i },
+  chicken: { label: "Chicken thighs", q: "chicken thighs", must: /chicken.*(thigh|leg)|thigh/i, not: /plant|vegetarian|10 packs|broth|nugget/i },
+  salmon: { label: "Wild salmon", q: "wild salmon no salt added", must: /salmon/i, not: /candied|smoked|jerky|king|whole|oil|dog|cat\b/i },
+  sardines: { label: "Sardines", q: "sardines in olive oil", must: /sardine/i, not: /cat\b|dog/i },
+  tofu: { label: "Tofu", q: "organic extra firm tofu", must: /tofu/i, not: /smoked|herb|silken|marinated|garlic|pesto|rotisserie|dessert/i },
+  spinach: { label: "Frozen spinach", q: "frozen spinach", must: /spinach/i, not: /pizza|ravioli|penne|bowl|dip|baby spinach|noodle|pasta|sausage/i },
+  broccoli: { label: "Frozen broccoli", q: "frozen broccoli organic", must: /broccoli/i, not: /soup|sprout|microgreen|gratin|bake|puree|floret.*45|brassica|broccoli seeds|activated/i },
+  peas: { label: "Frozen green peas", q: "frozen green peas", must: /green peas/i, not: /split|pasta|snack|just peas/i },
+  berries: { label: "Frozen blueberries", q: "frozen blueberries", must: /blueberr/i, not: /jam|snack|bar\b|pastr/i, notIn: /dried|sugar/i },
+  yogurt: { label: "Plain yogurt", q: "organic plain yogurt", must: /yogh?o?urt/i, not: /coconut|vanilla|melt|covered|honey|soy|oat|starter|vegan|packets|lactose|\btot\b|yogis/i },
+  seeds: { label: "Pumpkin seeds", q: "raw pumpkin seeds", must: /pumpkins? seeds?/i, not: /oil|salt(ed)?\b(?!.*unsalted)|chocolate|spic/i },
+  flax: { label: "Ground flax", q: "ground flax seed", must: /ground.*flax|flax.*(meal|ground)/i, not: /oil|cereal|chia/i },
+  oil: { label: "Extra virgin olive oil", q: "extra virgin olive oil", must: /extra virgin.*oil/i, not: /garlic|basil|chili|truffle|spray|blend|lemon|sardine|tuna|mackerel|anchov|oliv(es)\b|bean/i },
+  dish: { label: "Dish soap", q: "dish soap fragrance free", must: /dish/i, not: /dishwasher|cloth|brush|tablet|baby/i, home: true, mild: true, g: 180 },
+  laundry: { label: "Laundry detergent", q: "laundry detergent fragrance free", must: /laundry/i, not: /soften|stain|delicate|bag|ball|basket/i, home: true, mild: true, g: 250 },
+  hand: { label: "Hand soap", q: "hand soap fragrance free", must: /hand.*soap|soap.*hand/i, not: /sanitizer|bar\b/i, home: true, mild: true, g: 120 },
+  cleaner: { label: "All-purpose cleaner", q: "all purpose cleaner unscented", must: /all.?purpose/i, not: /flour|wipe|season/i, home: true, mild: true, g: 200 },
+  tp: { label: "Toilet paper", q: "bamboo toilet paper", must: /toilet paper|bath(room)? tissue|\bTP\b/i, not: /holder|spray/i, home: true, unit: "count", g: 1 },
+  towels: { label: "Paper towels", q: "bamboo paper towels", must: /paper towel/i, not: /holder|reusable/i, home: true, unit: "count", g: .5 },
+  storage: { label: "Glass food containers", q: "glass food storage container", must: /glass.*(container|jar|storage)|(container|storage).*glass/i, not: /candle|baby/i, home: true, unit: "count", g: .1 } };
+// When a shop doesn't give a size, a usual pack is assumed and the person is told. Assuming one pack is enough would leave a big shop short.
+const USUAL = { eggs: 12, chicken: 800, beef: 450, salmon: 160, sardines: 120, tofu: 350, oil: 500, rice: 900, seeds: 250, berries: 400, yogurt: 750, spinach: 300, broccoli: 300, peas: 350, tp: 4, towels: 2, dish: 700, laundry: 1500, hand: 500, cleaner: 800 };
+// Soaps and cleaners must say they have no fragrance.
+const MILD = /fragrance.?free|unscented|free (&|and) clear/i;
+const NEVER = /\bseeds? packet|west coast seeds|capsules?|softgels?|tablets?|vegcaps|\bcaps\b|supplement|protein powder|\bpowder\b|\bdogs?\b|\bcats?\b|\bpets?\b|\bchips?\b|\bsoup\b|\bjuice\b|\bflou?r\b|essential oil|tincture|extract|\bcand(y|ied)\b|\bbaby\b|dehydrated|freeze.?dried|puree|muffin|granola|crackers?\b/i;
+
+// The functional medicine base: vegetables at every meal, protein at every meal, small portions of whole grains, beans, seeds, olive oil.
+const MEALS = [
+  { id: "salmon", name: "Wild salmon bowls with peas and cabbage", use: { salmon: 85, rice: 45, peas: 80, seeds: 10 }, fresh: ["cabbage", "lemons"], out: ["fish_free", "vegetarian", "vegan"] },
+  { id: "chicken", name: "Roast chicken thighs with sweet potato and broccoli", use: { chicken: 200, broccoli: 120 }, fresh: ["sweet potatoes", "garlic", "salad leaves"], out: ["vegetarian", "vegan"] },
+  { id: "lentil", name: "Red lentil, tomato and spinach soup", use: { lentils: 75, tomatoes: 200, spinach: 90 }, fresh: ["onions", "carrots", "garlic"], out: [] },
+  { id: "chili", name: "Grass-fed beef and black bean chili", use: { beef: 115, blackbeans: 130, tomatoes: 200 }, fresh: ["onions", "bell peppers", "avocados"], out: ["vegetarian", "vegan"] },
+  { id: "curry", name: "Chickpea, coconut and spinach curry", use: { chickpeas: 135, coconut: 130, spinach: 90, rice: 45 }, fresh: ["onions", "ginger", "garlic"], out: [] },
+  { id: "eggs", name: "Vegetable omelettes with white beans and greens", use: { eggs: 2.5, whitebeans: 130, broccoli: 100 }, fresh: ["kale", "bell peppers", "onions"], out: ["egg_free", "vegan"] },
+  { id: "tofu", name: "Tofu, broccoli and brown rice", use: { tofu: 120, broccoli: 130, rice: 45 }, fresh: ["ginger", "garlic", "cabbage"], out: ["soy_free"] },
+  { id: "sardine", name: "Sardine and white bean salad", use: { sardines: 85, whitebeans: 130 }, fresh: ["salad leaves", "tomatoes", "lemons"], out: ["fish_free", "vegetarian", "vegan"] },
+  { id: "quinoa", name: "Quinoa, black bean and sweet potato bowls", use: { quinoa: 50, blackbeans: 130, seeds: 10 }, fresh: ["sweet potatoes", "kale", "avocados"], out: [] },
+  { id: "beans", name: "Two-bean chili with peppers", use: { blackbeans: 130, whitebeans: 130, tomatoes: 200 }, fresh: ["onions", "bell peppers", "kale"], out: [] } ];
+const DAILY = { breakfast: { use: { oats: 200, eggs: 4, yogurt: 400, berries: 250, seeds: 50, flax: 50 }, fresh: ["apples"] }, lunch: { use: { chickpeas: 200, lentils: 60, oil: 90 }, fresh: ["salad leaves", "carrots", "cucumbers"] } };
+// These don't keep for a month, so a long shop buys two weeks now and tops up later.
+const CHILLED = ["eggs", "yogurt", "tofu"], FREEZE = ["beef", "chicken"], KEEPS = 2;
+const OPTIONAL = ["flax", "berries", "seeds", "yogurt"];
+
+// What functional medicine shoppers leave out. These are standards, not safety rules, so they never override the gate.
+const STANDARDS = [
+  ["added sugar", /\b((cane|brown|coconut|raw|organic|invert|date) )?sugars?\b(?! alcohol)|\bsyrup\b|dextrose|maltodextrin|fructose|\bhoney\b|molasses|juice concentrate/i],
+  ["artificial sweetener", /sucralose|aspartame|acesulfame|saccharin|erythritol/i],
+  ["artificial colour or flavour", /artificial (colou?r|flavou?r)|\b(red|yellow|blue) ?(no\.? ?)?\d+\b|tartrazine/i],
+  ["preservative", /\bbht\b|\bbha\b|tbhq|sodium nitri?te|sodium nitrate|potassium sorbate|calcium propionate/i],
+  ["hydrogenated or refined seed oil", /hydrogenated|(soybean|canola|cottonseed|corn|sunflower|safflower|vegetable) oil/i] ];
+const GOOD = [["organic", /\borganic\b/i, 1], ["grass-fed", /grass.?(fed|finished)/i, 1], ["pasture-raised", /pastured?.?raised|pastured/i, 1], ["wild", /\bwild\b/i, 1], ["fragrance-free", /fragrance.?free|unscented|free (&|and) clear/i, 1], ["no salt added", /no.?salt/i, .4], ["bamboo or recycled", /bamboo|recycled/i, .5], ["glass", /\bglass\b/i, .4]];
+
+const photoUrl = p => /^https:\/\/cdn\.shopify\.com\//.test(p.featuredImage?.url || "") ? p.featuredImage.url : "";
+function sizeOf(text, unit) {
+  const t = text.replace(/,(?=\d{3})/g, "");
+  if (unit === "count") { const m = /(\d+)\s*(?:-|\s)?(?:(?:extra|double|mega|x|xl)[- ]?)*(?:count|ct|eggs?|rolls?|pk|pack|large|medium|pc|pieces|one|units?)\b/i.exec(t) || /\beggs?\W+(\d{1,2})\b/i.exec(t); return m ? +m[1] : null; }
+  const multi = /(\d+)\s*[x×]\s*(\d+(?:\.\d+)?)\s*(kg|g|ml|l)\b/i.exec(t), F = { kg: 1000, g: 1, ml: 1, l: 1000, lb: 454, lbs: 454, oz: 28.35 };
+  if (multi) return multi[1] * multi[2] * F[multi[3].toLowerCase()];
+  const m = /(\d+(?:\.\d+)?)\s*(kg|g|ml|l)\b/i.exec(t) || /(\d+(?:\.\d+)?)\s*(?:fl\.?\s*)?(lbs?|oz)\b/i.exec(t);
+  return m ? m[1] * F[m[2].toLowerCase()] : null;
+}
+// Shops put the label inside the description. Take the real list, not a phrase such as "Simple Ingredients".
+function labelFrom(desc) {
+  const text = String(desc || "").replace(/\s+/g, " "), hits = [...text.matchAll(/(^|[^A-Za-z]|[a-z)])(INGREDIENTS|Ingredients)\b\s*:?\s*(?=[A-Z0-9*[(a-z])/g)]
+    .filter(m => !/(real|natural|simple|quality|few|short|finest|premium|with|of|clean|pure|our|the|these|derived|organic) ?$/i.test(text.slice(Math.max(0, m.index - 12), m.index + m[1].length)));
+  if (!hits.length) return "";
+  const last = hits[hits.length - 1];
+  return text.slice(last.index + last[0].length).split(/\b(?:Suggested Use|Directions|Nutrition Facts|Nutritional|Warnings?|Storage|Preparation|Prepared|How to|Country of Origin|Product of|UPC|Manufacturer|Free Of|Serving Size)\b/)[0].trim().slice(0, 1500);
+}
+const pageText = desc => String(desc || "").replace(/\s+/g, " ").replace(/Nutrition ?Facts.*?(?=(Warnings?|Manufactured|Produced|Allergen|May contain|$))/i, " ");
+
+// Everyday foods a switch rules out before any searching.
+const RULED_OUT = { egg_free: ["eggs"], vegan: ["eggs", "yogurt"], dairy_free: ["yogurt"], soy_free: ["tofu"], fish_free: ["salmon", "sardines"] };
+const ruledOut = h => new Set((h.switches || []).flatMap(s => RULED_OUT[s] || []));
+function mealsFor(h) { const s = new Set(h.switches || []); return MEALS.filter(m => !m.out.some(x => s.has(x))); }
+function searches(h, o) {
+  const keys = new Set();
+  for (const m of mealsFor(h)) Object.keys(m.use).forEach(k => keys.add(k));
+  for (const d of ["breakfast", "lunch"]) if (o[d]) Object.keys(DAILY[d].use).forEach(k => keys.add(k));
+  keys.add("oil"); o.home.forEach(k => keys.add(k));
+  ruledOut(h).forEach(k => keys.delete(k));
+  return [...keys];
+}
+// One product from a shop, checked. Returns null if it isn't what was asked for.
+function consider(gate, h, key, shop, p, today) {
+  const n = NEEDS[key], title = p.title.trim();
+  const v = p.variants.nodes.find(x => x.availableForSale !== false && +x.price.amount > 0);
+  if (!v || p.requiresSellingPlan) return null;
+  const full = v.title && !/^default/i.test(v.title) && !title.replace(/\s/g, "").toLowerCase().includes(v.title.replace(/\s/g, "").toLowerCase()) ? `${title}, ${v.title}` : title;
+  if (!n.must.test(title) || (n.not && n.not.test(full)) || NEVER.test(title)) return null;
+  const ingredients = labelFrom(p.description), item = { name: full, ingredients, page_text: pageText(p.description) || title, kind: n.home ? "household" : ingredients ? null : "plain_food",
+    label_market: SHOPS[shop].country, label_source: `https://${shop}/products/${p.handle}`, label_checked: today };
+  if (n.notIn && n.notIn.test(ingredients) || n.mild && !(MILD.test(`${title} ${p.vendor}`) && !/parfum|\bfragrance\b(?!.?free)|essential oil/i.test(ingredients))) return null;
+  let r = gate.checkItem(item, h, today);
+  // With no allergy in the house, a missing ingredient list is shown to the person instead of stopping the item.
+  let note = "";
+  if (r.verdict === "ASK" && r.reasons.filter(x => x.verdict === "ASK").every(x => x.person_can_settle && /ingredient/i.test(x.why))) { r = { ...r, verdict: "OK" }; note = "The shop doesn't show an ingredient list."; }
+  const known = sizeOf(full, n.unit) || sizeOf(p.description.slice(0, 200), n.unit), size = known || (key === "storage" ? null : USUAL[key] || 400), dried = n.bean && !/\bml\b/i.test(full.replace(/\d+/g, "")) && !/water/i.test(ingredients) && !/\bcan(ned|s)?\b/i.test(full + p.description);
+  if (dried) note = [note, "Dried, so soak them the night before."].filter(Boolean).join(" ");
+  if (!known && size) note = [note, "Pack size not shown, so check the amount."].filter(Boolean).join(" ");
+  const below = STANDARDS.filter(([, re]) => re.test(ingredients) && !n.home).map(([w]) => w), good = GOOD.filter(([, re]) => re.test(full + " " + (n.home ? p.description : p.description.slice(0, 600)))).map(([w, , s]) => [w, s]);
+  return { key, shop, id: v.id.split("/").pop(), name: full, brand: p.vendor || "", price: +v.price.amount, img: photoUrl(p), size: size && dried ? size * 2.4 : size, known: !!known, url: item.label_source,
+    verdict: r.verdict, why: r.reasons.filter(x => x.verdict === r.verdict && x.verdict !== "OK").map(x => x.why), note, below, good: good.map(g => g[0]), score: good.reduce((t, g) => t + g[1], 0) };
+}
+
+function amounts(meals, o, h) {
+  const need = {}, fresh = new Set(), add = (use, times) => { for (const [k, g] of Object.entries(use)) { need[k] = (need[k] || 0) + g * o.people * times; } };
+  for (const m of meals) { add(m.use, 1); m.fresh.forEach(f => fresh.add(f)); }
+  add({ oil: 15 * meals.length }, 1);
+  for (const d of ["breakfast", "lunch"]) if (o[d]) { add(DAILY[d].use, o.weeks); DAILY[d].fresh.forEach(f => fresh.add(f)); }
+  ruledOut(h).forEach(k => delete need[k]);
+  for (const k of o.home) need[k] = NEEDS[k].g * o.people * o.weeks;
+  return { need, fresh: [...fresh] };
+}
+const packs = (c, want) => c.size ? Math.min(40, Math.max(1, Math.ceil(want / c.size - .15))) : 1;
+// How many to buy now, and how many to top up after two weeks.
+function split(k, c, want, weeks) {
+  if (!CHILLED.includes(k) || weeks <= KEEPS) return [packs(c, want), 0];
+  const now = packs(c, want * KEEPS / weeks); return [now, Math.max(0, packs(c, want) - now)];
+}
+// care: 0 lowest cost, 1 balanced, 2 best quality
+const worth = (c, want, care) => c.price * packs(c, want) * Math.max(.35, 1 - [0, .18, .34][care] * c.score) + (c.known ? 0 : 2);
+
+// Vegetables are the biggest part of this way of eating and are mostly bought fresh, so part of the budget is kept back.
+const FRESH_SHARE = .2;
+// If the week costs too much, change the dearest dinners before giving up.
+function plan(found, h, o, changes = {}) {
+  let best = planWith(found, h, o, changes, []); const skip = [];
+  for (const id of ["chicken", "salmon", "chili", "sardine", "tofu"]) {
+    if (!best.over) break;
+    if (!best.meals.some(m => m.id === id)) continue;
+    const next = planWith(found, h, o, changes, [...skip, id]);
+    if (next.meals.length < best.meals.length) continue;
+    if (next.total < best.total) { skip.push(id); next.trimmed.unshift("Changed to cheaper dinners"); best = next; }
+  }
+  return best;
+}
+function planWith(found, h, o, changes, skip) {
+  const ok = {}, held = {};
+  for (const [k, list] of Object.entries(found)) { ok[k] = list.filter(c => c.verdict === "OK" && !c.below.length && !(changes.drop || []).includes(c.shop + c.id)); held[k] = list.filter(c => !ok[k].includes(c)); }
+  const veg = ["spinach", "broccoli", "peas"], can = m => Object.keys(m.use).every(k => ok[k]?.length || veg.includes(k) || k === "seeds");
+  const fits = mealsFor(h).filter(can), keep = fits.filter(m => !skip.includes(m.id)), meals = [];
+  const pool = keep.length >= Math.min(4, o.dinners) ? keep : [...keep, ...fits.filter(m => skip.includes(m.id))];
+  while (meals.length < o.dinners && pool.length) meals.push(pool.shift());
+  for (let i = 0; meals.length && meals.length < o.dinners; i++) meals.push(meals[i]); // go round again once every dinner has been used
+  const { need, fresh } = amounts(meals, o, h), local = new Set(fresh), missing = [];
+  const shops = Object.keys(SHOPS).filter(s => SHOPS[s].country === h.country && (!o.shops || o.shops.includes(s)));
+  let best = null;
+  for (let mask = 1; mask < 1 << shops.length; mask++) { // fewer shops means fewer delivery fees
+    const use = shops.filter((_, i) => mask >> i & 1); let cost = use.length * 12; const lines = [];
+    for (const [k, want] of Object.entries(need)) {
+      const c = (ok[k] || []).filter(x => use.includes(x.shop)).sort((a, b) => worth(a, want, o.care) - worth(b, want, o.care))[0];
+      if (c) { const [n, later] = split(k, c, want, o.weeks); lines.push({ key: k, want, c, n, later }); cost += worth(c, want, o.care); } else if ((ok[k] || []).length) cost += 60;
+    }
+    if (lines.length && (!best || cost < best.cost)) best = { cost, lines, use };
+  }
+  let lines = best ? best.lines : [];
+  for (const l of lines) { // the person's own swaps and amounts win
+    const w = changes.swap?.[l.key], c = w && ok[l.key].find(x => x.shop + x.id === w); if (c) { l.c = c; [l.n, l.later] = split(l.key, c, l.want, o.weeks); }
+    if (changes.n?.[l.key] != null) { l.n = changes.n[l.key]; if (!l.n) l.later = 0; }
+  }
+  lines = lines.filter(l => l.n > 0);
+  const limit = o.budget * (1 - FRESH_SHARE), total = () => lines.reduce((t, l) => t + l.c.price * (l.n + l.later), 0), trimmed = [];
+  while (o.budget > 0 && total() > limit) {
+    let pick = null;
+    for (const l of lines) { if (changes.swap?.[l.key] || changes.n?.[l.key] != null) continue;
+      for (const c of ok[l.key]) if (best.use.includes(c.shop)) { const save = l.c.price * (l.n + l.later) - c.price * packs(c, l.want); if (save > .5 && (!pick || save > pick.save)) pick = { l, c, save }; } }
+    if (pick) { trimmed.push(`Cheaper ${NEEDS[pick.l.key].label.toLowerCase()}`); pick.l.c = pick.c; [pick.l.n, pick.l.later] = split(pick.l.key, pick.c, pick.l.want, o.weeks); continue; }
+    const extra = OPTIONAL.map(k => lines.find(l => l.key === k)).find(l => l && changes.n?.[l.key] == null);
+    if (!extra) break;
+    trimmed.push(`Left out ${NEEDS[extra.key].label.toLowerCase()}`); lines = lines.filter(l => l !== extra);
+  }
+  for (const k of Object.keys(need)) if (!ok[k]?.length) {
+    const why = (held[k] || []).find(c => c.why.length || c.below.length);
+    if (veg.includes(k)) local.add(k === "peas" ? "green peas" : k); else missing.push({ key: k, label: NEEDS[k].label, why: why ? (why.why[0] || `Only found with ${why.below.join(" and ")}.`) : "None of these shops had one that fits.", url: why?.url, name: why?.name });
+  }
+  const all = Object.values(found).flat();
+  return { meals, lines, options: ok, local: [...local], missing, total: total(), limit, over: o.budget > 0 && total() > limit, trimmed: [...new Set(trimmed)], checked: all.length, kept: all.filter(c => c.verdict !== "OK" || c.below.length).length };
+}
+function carts(lines) { const by = {}; for (const l of lines) (by[l.c.shop] ??= []).push(l); return by; }
+const cartLink = (shop, lines, count = "n") => `https://${shop}/cart/${lines.map(l => `${l.c.id}:${l[count]}`).join(",")}?storefront=true`;
+const searchQuery = keys => `{${keys.map(k => `${k}:search(query:${JSON.stringify(NEEDS[k].q)},first:8,types:PRODUCT,unavailableProducts:HIDE){nodes{... on Product{title vendor handle description requiresSellingPlan featuredImage{url(transform:{maxWidth:320,maxHeight:320})} variants(first:3){nodes{id title availableForSale price{amount}}}}}}`).join(" ")}}`;

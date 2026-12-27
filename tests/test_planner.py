@@ -1,0 +1,156 @@
+"""The web page's planner: whatever is asked for, nothing goes in a cart unless the Python checker also passes it."""
+import datetime as dt, json, random, shutil, subprocess, sys, unittest
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import shopper as L
+
+RUN = """
+const fs=require('fs'),d=JSON.parse(fs.readFileSync(0,'utf8')),dir=process.argv[1];
+const S=new Function(fs.readFileSync(dir+'/gate.js','utf8')+fs.readFileSync(dir+'/shop.js','utf8')+';return {makeGate,consider,plan,searches,carts,cartLink,searchQuery,SHOPS,labelFrom,sizeOf,pageText}')();
+const g=S.makeGate(d.a,d.l,d.p,d.w);
+console.log(JSON.stringify(d.cases.map(([h,o,noise])=>{const keys=S.searches(h,o),f={};
+ for(const k of keys)f[k]=d.items.filter(x=>S.SHOPS[x.shop].country===h.country&&(x.key===k||noise)).map(x=>S.consider(g,h,k,x.shop,x.node,'2026-12-27')).filter(Boolean);
+ const p=S.plan(f,h,o);
+ return {keys,total:p.total,limit:p.limit,over:p.over,meals:p.meals.map(m=>m.id),lines:p.lines.map(l=>({key:l.key,n:l.n,later:l.later,id:l.c.id,shop:l.c.shop,price:l.c.price,note:l.c.note})),links:Object.entries(S.carts(p.lines)).map(([s,l])=>S.cartLink(s,l)),query:S.searchQuery(keys)}})));
+"""
+EVERYTHING = json.loads((ROOT / "evals/shop_listings.json").read_text(encoding="utf-8"))["items"]
+LISTINGS = [x for x in EVERYTHING if not x["node"]["handle"].startswith("supp")]
+PILLS = [x for x in EVERYTHING if x["node"]["handle"].startswith("supp")]
+BY_ID = {x["node"]["variants"]["nodes"][0]["id"].split("/")[-1]: x for x in EVERYTHING}
+
+
+@unittest.skipUnless(shutil.which("node"), "needs Node.js")
+class Planner(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        rng = random.Random(3)
+        cls.cases = []
+        for _ in range(400):
+            sw = rng.sample([*L.SWITCHES, *L.CHOICES], rng.randint(0, 4))
+            h = {"country": rng.choice(["CA", "US"]), "switches": sw,
+                 "people": [{"name": "You", "age": 30, "allergies": rng.choice([[], [], ["kiwi"], ["celery"]]), "life_stage": rng.choice([[], ["pregnant"]])}]}
+            o = {"people": rng.randint(1, 5), "weeks": rng.choice([1, 2, 30 / 7]), "dinners": rng.randint(1, 30), "budget": rng.choice([40, 120, 200, 400, 1200]), "care": rng.randint(0, 2),
+                 "breakfast": rng.random() < .7, "lunch": rng.random() < .7, "home": rng.sample(["dish", "laundry", "tp"], rng.randint(0, 3))}
+            cls.cases.append((h, o, rng.random() < .3))
+        data = {"a": L.ALLERGENS, "l": L.LIFE, "p": L.PLAIN, "w": sorted(L.LABEL_WORDS), "cases": cls.cases, "items": LISTINGS}
+        r = subprocess.run(["node", "-e", RUN, str(ROOT / "web")], input=json.dumps(data), capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr[-2000:]
+        cls.out = json.loads(r.stdout)
+
+    def test_everything_in_a_cart_passes_the_python_checker(self):
+        seen = 0
+        for (h, o, _), p in zip(self.cases, self.out):
+            for line in p["lines"]:
+                n = BY_ID[line["id"]]["node"]
+                v = n["variants"]["nodes"][0]["title"]
+                name = n["title"] + ("" if v == "Default Title" else ", " + v)
+                got = L.check_item({"name": name, "ingredients": "", "kind": "household" if line["key"] in ("dish", "laundry", "tp") else "plain_food",
+                                    "page_text": n["description"], "label_source": "x", "label_checked": "2026-12-27",
+                                    "label_market": h["country"]}, h, dt.date(2026, 12, 27))
+                # The whole description is read here with no ingredient list, so only a definite "keep out" is a contradiction.
+                self.assertNotEqual(got.verdict, "BLOCK", (name, h["switches"], got.reasons))
+                seen += 1
+        self.assertGreater(seen, 2000)
+
+    def test_carts_hold_the_right_things_from_the_right_country(self):
+        for (h, o, _), p in zip(self.cases, self.out):
+            for line in p["lines"]:
+                self.assertEqual(BY_ID[line["id"]]["key"], line["key"])
+                self.assertEqual(h["country"] == "US", line["shop"] in ("www.vitacost.com", "grasslandbeef.com"))
+                self.assertGreaterEqual(line["n"], 1)
+            for link in p["links"]:
+                self.assertRegex(link, r"^https://[\w.]+/cart/\d+:\d+(,\d+:\d+)*\?storefront=true$")
+
+    def test_only_food_that_spoils_is_topped_up_and_only_in_a_month(self):
+        later = {(x["key"], round(o["weeks"])) for (h, o, _), p in zip(self.cases, self.out) for x in p["lines"] if x["later"]}
+        self.assertLessEqual({k for k, _ in later}, {"eggs", "yogurt", "tofu"})
+        self.assertIn("eggs", {k for k, _ in later})
+        self.assertEqual({w for _, w in later}, {4})
+
+    def test_a_longer_shop_buys_more(self):
+        def cost(weeks, dinners):
+            h = {"country": "CA", "switches": [], "people": [{"name": "You", "age": 30}]}
+            o = {"people": 2, "weeks": weeks, "dinners": dinners, "budget": 5000, "care": 1, "breakfast": True, "lunch": True, "home": ["tp"]}
+            data = {"a": L.ALLERGENS, "l": L.LIFE, "p": L.PLAIN, "w": sorted(L.LABEL_WORDS), "cases": [(h, o, False)], "items": LISTINGS}
+            return json.loads(subprocess.run(["node", "-e", RUN, str(ROOT / "web")], input=json.dumps(data), capture_output=True, text=True).stdout)[0]["total"]
+        week, two, month = cost(1, 7), cost(2, 14), cost(30 / 7, 30)
+        self.assertLess(week * 1.2, two)
+        self.assertLess(two * 1.5, month)
+        self.assertLess(month, week * 4.3)
+
+    def test_enough_is_bought_even_when_a_shop_hides_the_size(self):
+        node = {"title": "Valley - Organic Chicken Legs, Back Attached", "vendor": "Valley", "handle": "x", "description": "Organic.",
+                "variants": {"nodes": [{"id": "a/9", "title": "Default Title", "availableForSale": True, "price": {"amount": "16.51"}}]}}
+        h = {"country": "CA", "switches": [], "people": [{"name": "You", "age": 30}]}
+        o = {"people": 4, "weeks": 30 / 7, "dinners": 30, "budget": 5000, "care": 1, "breakfast": True, "lunch": True, "home": []}
+        items = [x for x in LISTINGS if x["key"] != "chicken"] + [{"shop": "goodnessme.ca", "key": "chicken", "node": node}]
+        data = {"a": L.ALLERGENS, "l": L.LIFE, "p": L.PLAIN, "w": sorted(L.LABEL_WORDS), "cases": [(h, o, False)], "items": items}
+        got = json.loads(subprocess.run(["node", "-e", RUN, str(ROOT / "web")], input=json.dumps(data), capture_output=True, text=True).stdout)[0]
+        line = next(x for x in got["lines"] if x["key"] == "chicken")
+        self.assertEqual(line["n"], 3)  # 3 dinners for 4 people is 2.4 kg
+        self.assertIn("Pack size not shown", line["note"])
+
+    def test_reads_pack_sizes(self):
+        code = "const fs=require('fs');const S=new Function(fs.readFileSync(process.argv[1],'utf8')+';return sizeOf')();console.log(JSON.stringify(JSON.parse(process.argv[2]).map(x=>S(...x))))"
+        asked = [["Hens, 6 Extra Large Eggs", "count"], ["Eggs, 12 one", "count"], ["Large Eggs, 12", "count"], ["Tissue, 12 Double Rolls", "count"], ["Oats, 32 oz (907 g)"], ["Beef - 1 lb."], ["Beans, 540ml"]]
+        r = subprocess.run(["node", "-e", code, str(ROOT / "web/shop.js"), json.dumps(asked)], capture_output=True, text=True)
+        self.assertEqual(json.loads(r.stdout), [6, 12, 12, 12, 907, 454, 540], r.stderr)
+
+    def test_budget_is_kept_or_flagged(self):
+        for (h, o, _), p in zip(self.cases, self.out):
+            self.assertAlmostEqual(p["total"], sum(x["price"] * (x["n"] + x["later"]) for x in p["lines"]), places=2)
+            self.assertEqual(p["over"], p["total"] > o["budget"] * .8)
+
+    def test_shops_are_never_told_about_allergies(self):
+        for (h, o, _), p in zip(self.cases, self.out):
+            for word in ("kiwi", "celery", "allerg", "pregnan", "coeliac", "free of", "nut", "dairy", "egg_free"):
+                self.assertNotIn(word, p["query"].replace("coconut", ""))
+
+
+RUN_PILLS = """
+const fs=require('fs'),d=JSON.parse(fs.readFileSync(0,'utf8')),dir=process.argv[1];
+const S=new Function(['gate','shop','supps'].map(f=>fs.readFileSync(dir+'/'+f+'.js','utf8')).join('')+';return {makeGate,considerSupp,planSupps,suppKeys,SUPPS,SHOPS,strength,pills}')();
+const g=S.makeGate(d.a,d.l,d.p,d.w),out=[];
+for(const [h,o] of d.cases){const f={};for(const k of S.suppKeys(h,Object.keys(S.SUPPS)))f[k]=d.items.filter(x=>S.SHOPS[x.shop].country===h.country).map(x=>S.considerSupp(g,h,k,x.shop,x.node,'2026-12-27')).filter(Boolean);
+ const p=S.planSupps(f,h,o);out.push({keys:Object.keys(f),over:p.over,total:p.total,lines:p.lines.map(l=>({key:l.key,name:l.c.name,id:l.c.id}))})}
+console.log(JSON.stringify({out,s:[S.strength('125 mcg (5,000 IU)','iu'),S.strength('Vitamin D3 1000IU','iu'),S.strength('100 mcg','iu'),S.strength('Zinc - 25 mg Pure','mg'),S.strength('Zinc','mg')],n:[S.pills('240 Capsules'),S.pills('120SG'),S.pills('60 V-Caps'),S.pills('500 + 50 Capsule')]}));
+"""
+
+
+@unittest.skipUnless(shutil.which("node"), "needs Node.js")
+class Supplements(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        rng = random.Random(8)
+        cls.cases = [({"country": rng.choice(["CA", "US"]), "switches": rng.sample([*L.SWITCHES, *L.CHOICES], rng.randint(0, 3)), "people": [{"name": "You", "age": 30}]},
+                      {"budget": rng.choice([30, 100, 300]), "care": rng.randint(0, 2)}) for _ in range(200)]
+        data = {"a": L.ALLERGENS, "l": L.LIFE, "p": L.PLAIN, "w": sorted(L.LABEL_WORDS), "cases": cls.cases, "items": PILLS}
+        r = subprocess.run(["node", "-e", RUN_PILLS, str(ROOT / "web")], input=json.dumps(data), capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr[-2000:]
+        cls.res = json.loads(r.stdout)
+
+    def test_reads_strength_and_count(self):
+        self.assertEqual(self.res["s"], [5000, 1000, 4000, 25, None])
+        self.assertEqual(self.res["n"], [240, 120, 60, 500])
+
+    def test_nothing_too_strong_or_for_children(self):
+        names = {x["name"] for p in self.res["out"] for x in p["lines"]}
+        self.assertGreater(len(names), 8)
+        for n in names:
+            self.assertNotRegex(n, r"5,000 IU|50 mg|(?i:gumm|melatonin|kids)")
+
+    def test_allergies_and_choices_still_hold(self):
+        for (h, _), p in zip(self.cases, self.res["out"]):
+            on = set(h["switches"])
+            if on & {"fish_free", "vegan", "vegetarian"}:
+                self.assertNotIn("omega", p["keys"])
+            for x in p["lines"]:
+                n = BY_ID[x["id"]]["node"]
+                got = L.check_item({"name": x["name"], "ingredients": n["description"].replace("NPN", ""), "label_from": "pack", "label_source": "x",
+                                    "label_checked": "2026-12-27", "label_market": h["country"]}, h, dt.date(2026, 12, 27))
+                self.assertNotEqual(got.verdict, "BLOCK", (x, on, got.reasons))
+
+
+if __name__ == "__main__":
+    unittest.main()

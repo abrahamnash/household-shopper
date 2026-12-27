@@ -1,0 +1,22 @@
+{
+  "name": "household-shopper",
+  "version": "0.5.0",
+  "description": "Plans healthy food and household shops around allergies, budget and area in Canada and the USA, checks every product with a code-based safety gate, and fills carts for you to pay.",
+  "author": {
+    "name": "Abraham Nash",
+    "url": "https://github.com/abrahamnash"
+  },
+  "homepage": "https://abrahamnash.github.io/household-shopper/",
+  "repository": "https://github.com/abrahamnash/household-shopper",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "keywords": [
+    "groceries",
+    "household",
+    "allergies",
+    "gluten-free",
+    "meal-planning",
+    "budget",
+    "canada",
+    "usa"
+  ]
+}

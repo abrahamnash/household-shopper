@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+{{CSP}}
+<title>Household Shopper</title>
+<meta name="description" content="A week, two weeks or a month of functional medicine groceries, checked for your allergies and budget, already in real shop carts. Canada and USA.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+{{FONTS}}
+:root{color-scheme:light;--ink:#14342a;--soft:#4f6259;--page:#fff;--mist:#f0f5ee;--line:#cbd6cc;--green:#1f5c43;--leaf:#2c7a3f;--focus:#1c6fe0}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.55 "Hanken",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"Hedvig",Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+:focus-visible,.chips input:focus-visible+span,.mode input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+/* The welcome */
+.hero{position:relative;background:var(--mist);overflow:hidden}
+.hero .wrap{position:relative;z-index:1;min-height:540px;padding-top:26px;padding-bottom:132px}
+.hero img{position:absolute;top:0;right:0;width:50vw;height:100%;object-fit:cover;object-position:35% 60%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:52px;margin-bottom:clamp(40px,6vw,76px)}
+.name{font:400 23px/1.1 "Hedvig",Georgia,serif}
+h1{font-size:clamp(40px,4.7vw,62px);letter-spacing:-.02em;line-height:1.07}
+.words{width:calc(50% - 56px)}
+.lead{font-size:clamp(18px,1.5vw,20px);color:var(--soft);margin:20px 0 0;max-width:40ch}
+.mode{position:relative;display:inline-flex;background:#fff;border-radius:28px;padding:4px;box-shadow:0 2px 14px #14342a26}.mode label{position:relative}.mode input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.mode span{display:flex;align-items:center;min-height:44px;padding:0 22px;border-radius:24px;font-weight:600}.mode input:checked+span{background:var(--ink);color:#fff}
+/* The order */
+.order{position:relative;margin-top:-92px;background:#fff;border-radius:14px;padding:34px 38px 34px;box-shadow:0 1px 2px #14342a1f,0 22px 60px -24px #14342a59}
+.fields{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:18px 20px;margin-bottom:28px}.fields.few{grid-template-columns:1fr 1fr;max-width:560px}
+.lab,legend{display:block;font-weight:600;margin:0 0 8px;padding:0}
+.box,.fields select,input[type=text]{width:100%;height:54px;font:inherit;font-size:18px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:9px}
+.fields select{padding:0 40px 0 15px;cursor:pointer;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--green) 50%),linear-gradient(-45deg,transparent 50%,var(--green) 50%);background-size:6px 6px;background-position:right 22px center,right 16px center;background-repeat:no-repeat}.fields select:hover,.box:hover,input[type=text]:hover{border-color:var(--green)}
+.box{display:flex;align-items:center;justify-content:center}.box.small{display:inline-flex;width:auto;height:48px}
+.box button{width:46px;height:100%;border:0;background:none;color:var(--green);font:500 24px/1 "Hanken",sans-serif;cursor:pointer;border-radius:8px;padding:0}.box button:hover{background:var(--mist)}.box button:first-child{margin-right:auto}.box button:last-child{margin-left:auto}
+.box input{width:2em;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;text-align:center;padding:0;appearance:textfield;-moz-appearance:textfield}.box input::-webkit-inner-spin-button{appearance:none;margin:0}.box.money input{width:3em;text-align:left;padding-left:2px}
+input[type=text]{padding:8px 15px}
+fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips label{position:relative;display:block}
+.chips input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:22px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.chips input:hover+span{box-shadow:inset 0 0 0 1.5px var(--green);background:var(--mist)}
+.chips input:checked+span{background:var(--green);color:#fff;box-shadow:none;font-weight:600}
+summary{font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px;cursor:pointer;color:var(--green);width:max-content;max-width:100%;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);flex:none}details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+details[open] summary{margin-bottom:12px}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:4px 48px}
+.hint{color:var(--soft);font-size:16px;margin:8px 0 0;max-width:68ch}
+.tick{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:6px}.tick input{width:22px;height:22px;flex:none;accent-color:var(--green)}
+.weekly{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:16px 0 0}
+.go{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.big{display:inline-flex;align-items:center;justify-content:center;text-align:center;font:600 18px/1.2 "Hanken",sans-serif;min-height:56px;padding:8px 32px;border:0;border-radius:28px;background:var(--green);color:#fff;cursor:pointer;text-decoration:none}
+.big:hover{background:var(--ink)}.big:disabled{opacity:.65;cursor:progress}.go p{margin:0;flex:1 1 260px;color:var(--soft)}
+.basket{display:flex;gap:8px;margin-top:20px;height:66px;overflow:hidden}
+@keyframes arrive{from{opacity:0}}
+.basket img{width:66px;height:66px;object-fit:contain;background:#fff;padding:4px;flex:none;animation:arrive .35s ease-out both}
+/* What you'll cook, and how it chooses */
+.cook{padding:84px 0 88px}.cook .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:28px 64px}.cook p{color:var(--soft);margin:14px 0 0;max-width:34ch}
+#menu{list-style:none;margin:0;padding:0;columns:2;column-gap:44px}#menu li{break-inside:avoid;border-top:1px solid var(--line);padding:15px 0 16px;font-size:18px;line-height:1.35;text-wrap:balance}
+.how{background:var(--mist);padding:84px 0 92px}.how ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px}
+.how img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:4px}.how h3{font-size:24px;margin:20px 0 8px}.how p{margin:0;color:var(--soft)}
+/* The carts */
+.out{padding:76px 0 8px}
+.bill{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 56px;align-items:end;margin-bottom:12px}.bill p{margin:12px 0 0;max-width:46ch;color:var(--soft)}
+.bill .slide{display:flex;justify-content:space-between;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--green);cursor:pointer}
+.shop{margin-top:52px;border-top:1px solid var(--line);padding-top:30px}
+.shop header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;margin-bottom:26px}
+.shop h3,.topup h3{font-size:clamp(26px,2.8vw,33px)}.shop header p{margin:6px 0 0;color:var(--soft)}
+.goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:34px 24px;list-style:none;margin:0;padding:0}
+.goods li{display:flex;flex-direction:column}
+.pic{position:relative;aspect-ratio:1;background:#fff;border-radius:9px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.pic img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain}
+.goods a.nm{color:inherit;font-weight:600;line-height:1.35;margin:12px 0 3px;text-decoration:none;overflow-wrap:anywhere}.goods a.nm:hover{text-decoration:underline}
+.why{color:var(--leaf);font-size:15.5px;line-height:1.4}.why i{display:block;font-style:normal;color:var(--soft)}
+.buy{display:flex;align-items:center;gap:2px;margin-top:auto;padding-top:6px}.buy b{margin-right:auto;font-size:18px;font-weight:600}
+.buy button,.swap{min-width:44px;height:44px;border:0;background:none;color:var(--green);font:500 22px/1 "Hanken",sans-serif;border-radius:8px;cursor:pointer;padding:0}.buy button:hover{background:var(--mist)}.buy span{min-width:20px;text-align:center;font-weight:600}
+.swap{font-size:15.5px;font-weight:600;text-align:left;width:max-content;text-decoration:underline;text-underline-offset:3px}
+.topup{margin-top:52px;padding-top:30px;border-top:1px solid var(--line)}.topup p{margin:10px 0 0;max-width:64ch}#topuplinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.market{padding:64px 0 0}.market .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px 64px}
+.market h2{font-size:clamp(26px,2.8vw,33px);margin-bottom:10px}
+.market ul{margin:18px 0 0;padding:0;list-style:none}#fresh{display:flex;flex-wrap:wrap;gap:9px}#fresh li{background:var(--mist);border-radius:20px;padding:7px 16px}#miss li,#care-list li{margin-bottom:14px}#miss a,#care-list a{color:var(--green)}
+footer{padding:48px 0 120px;color:var(--soft);font-size:15.5px}footer p{max-width:78ch;margin:0 0 14px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;z-index:5}.bar .wrap{display:flex;align-items:center;gap:10px 16px;min-height:68px;padding-top:8px;padding-bottom:8px}.bar b{font:400 25px/1 "Hedvig",Georgia,serif}.bar .sp{flex:1}
+.bar a{display:flex;align-items:center;min-height:48px;padding:4px 24px;border-radius:24px;background:#fff;color:var(--ink);font-weight:600;text-decoration:none;text-align:center;line-height:1.2}
+@media(max-width:900px){.fields{grid-template-columns:1fr 1fr}.more,.bill,.market .wrap,.cook .wrap{grid-template-columns:minmax(0,1fr)}.cook p{max-width:60ch}
+.wrap{padding:0 20px}.hero .wrap{min-height:0;padding:18px 20px 0}.words{width:auto}.top{margin-bottom:32px}.hero img{position:static;display:block;width:100%;height:clamp(220px,52vw,380px);margin-top:28px}.order{padding:24px 20px 26px}
+.how ul{grid-template-columns:minmax(0,1fr);gap:40px;max-width:520px}.cook,.how{padding:60px 0 64px}.out{padding-top:60px}}
+@media(max-width:460px){.fields.few{grid-template-columns:1fr 1fr}.box button{width:40px}.fields select{padding-left:12px}.mode span{padding:0 14px}.name{font-size:20px;max-width:6em}#menu{columns:1}.big{width:100%}.goods{grid-template-columns:1fr 1fr;gap:28px 14px}.buy{flex-wrap:wrap}.buy b{flex:1 0 100%}.bar .left{display:none}.bar a{padding:4px 16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<form id="house" autocomplete="off">
+<div class="hero"><div class="wrap">
+  <div class="top"><span class="name">Household Shopper</span><div class="mode" role="radiogroup" aria-label="What to shop for"><label><input type="radio" name="mode" id="mode-food" value="food" checked><span>Food</span></label><label><input type="radio" name="mode" id="mode-supps" value="supps"><span>Supplements</span></label></div></div>
+  <div class="words"><h1 id="title">A week of good food, already in your cart.</h1>
+  <p class="lead" id="lead">Healthy groceries, chosen the functional medicine way. Tell it what your home needs, and it fills real shop carts for you.</p></div>
+</div><img src="photos/greens.webp" width="1536" height="873" alt="Fresh cabbage, courgettes and leafy greens"></div>
+<div class="wrap"><div class="order">
+  <div class="fields" id="fields">
+    <div data-mode="food"><label class="lab" for="people">People</label><div class="box"><button type="button" data-for="people" data-by="-1" aria-label="One person fewer">−</button><input type="number" id="people" min="1" max="10" value="2" inputmode="numeric"><button type="button" data-for="people" data-by="1" aria-label="One person more">+</button></div></div>
+    <div data-mode="food"><label class="lab" for="span">Shop for</label><select id="span"><option value="1">A week</option><option value="2">Two weeks</option><option value="4">A month</option></select></div>
+    <div><label class="lab" for="country">Country</label><select id="country"><option value="CA">Canada</option><option value="US">USA</option></select></div>
+    <div><label class="lab" for="budget">Budget</label><div class="box money"><button type="button" data-for="budget" data-by="-10" aria-label="Spend 10 dollars less">−</button><span aria-hidden="true">$</span><input type="number" id="budget" min="30" max="6000" step="1" value="250" inputmode="numeric"><button type="button" data-for="budget" data-by="10" aria-label="Spend 10 dollars more">+</button></div></div>
+  </div>
+  <fieldset data-mode="supps"><legend>What do you take?</legend><div class="chips" id="supps"></div><p class="hint">Pick only what you already take, or what your clinician suggested. Iron, iodine and herbs aren't here, because they need a blood test or a professional first.</p></fieldset>
+  <div data-mode="supps" id="who-supps"></div>
+  <label class="tick" id="okrow" hidden><input type="checkbox" id="okayed"> <span>A doctor, midwife or pharmacist has okayed these for me</span></label>
+  <fieldset><legend>Keep out completely (allergies and coeliac)</legend><div class="chips" id="switches"></div></fieldset>
+  <details id="extra"><summary id="extralabel">Household items, other allergies, pregnancy and children</summary><fieldset data-mode="food"><legend>Also bring</legend><div class="chips" id="home"></div></fieldset><div class="more">
+    <div><fieldset><legend>More to keep out</legend><div class="chips" id="switches2"></div></fieldset>
+      <label class="lab" for="other">Any other allergy</label><input type="text" id="other" placeholder="kiwi, celery"><p class="hint" id="otherNote"></p></div>
+    <div><div id="who-food"><fieldset id="whobox"><legend id="wholabel">Who's at home</legend><div class="chips" id="who"></div></fieldset></div>
+      <fieldset><legend>Would rather not eat</legend><div class="chips" id="choices"></div></fieldset>
+      <fieldset data-mode="food"><legend>Meals to cover</legend><div class="chips" id="also"></div><p class="weekly"><label for="dinners">Dinners at home each week</label> <span class="box small"><button type="button" data-for="dinners" data-by="-1" aria-label="One dinner fewer">−</button><input type="number" id="dinners" min="1" max="7" value="7" inputmode="numeric"><button type="button" data-for="dinners" data-by="1" aria-label="One dinner more">+</button></span></p></fieldset></div>
+  </div><label class="tick"><input type="checkbox" id="keep"> <span>Remember my choices on this device</span></label></details>
+  <div class="go"><button type="submit" class="big" id="go">Fill my carts</button><p id="status" role="status" aria-live="polite">You pay at the shop. Nothing is ordered here.</p></div>
+  <div class="basket" id="basket" hidden aria-hidden="true"></div>
+</div></div>
+</form>
+<div id="result" hidden>
+<section class="out"><div class="wrap">
+  <div class="bill"><div><h2 id="sum"></h2><p id="sumnote"></p></div>
+  <div><label class="slide" for="slide"><span id="slidelabel">Budget for the week</span><output id="slideout" for="slide"></output></label><input type="range" id="slide" min="40" max="600" step="5"><div class="chips" id="care" role="radiogroup" aria-label="Where the money goes"></div></div></div>
+  <p class="hint" id="trim"></p>
+  <div id="carts"></div>
+  <div class="topup" id="topup" hidden><h3>Two weeks later</h3><p id="topuptext"></p><p id="topuplinks"></p></div>
+</div></section>
+<section class="market"><div class="wrap"><div id="carebox" hidden><h2>Before you take them</h2><ul id="care-list"></ul></div><div id="freshbox"><h2>Pick up fresh</h2><p class="hint"><span id="freshwhen"></span> Get these from a market, or your usual delivery. Organic matters most for berries, leafy greens, peppers and apples.</p><ul id="fresh"></ul></div><div id="missbox"><h2>Left out</h2><ul id="miss"></ul></div></div></section>
+</div>
+<section class="cook" data-mode="food"><div class="wrap"><div><h2>What you’ll cook</h2><p id="cooknote"></p></div><ul id="menu"></ul></div></section>
+<section class="how" data-mode="food"><div class="wrap"><h2>How it chooses</h2><ul>
+<li><img src="photos/leeks.webp" width="900" height="600" loading="lazy" alt="Leeks and leafy greens in a market crate"><h3>Real food first</h3><p>Vegetables, beans, fish, eggs and whole grains. It favours organic, wild and pasture-raised when your budget allows.</p></li>
+<li><img src="photos/blueberries.webp" width="900" height="610" loading="lazy" alt="Punnets of fresh blueberries"><h3>Labels read for you</h3><p>It checks each product against your allergies, and looks for food without added sugar, sweeteners or refined seed oils.</p></li>
+<li><img src="photos/carrots.webp" width="900" height="610" loading="lazy" alt="Carrots with their tops in a wooden crate"><h3>You stay in charge</h3><p>Swap anything, change the amounts, then pay at the shop as usual. Nothing is ordered here.</p></li>
+</ul></div></section>
+</main>
+<footer><div class="wrap">
+<p>Labels can be wrong, and “may contain” wording is optional, so read the pack before anyone with an allergy eats it. This isn't medical advice. If someone has swelling, trouble breathing or faintness after eating, use their epinephrine auto-injector if they have one and call 911.</p>
+<p>Functional medicine is a way of choosing food, not a treatment. If food is part of someone's care, such as kidney disease, insulin, blood thinners or an eating disorder, shop from the list their clinician gave you instead.</p>
+<p>{{PRIVACY}}</p></div></footer>
+<div class="bar" id="bar" hidden><div class="wrap"><b id="barsum"></b><span class="left" id="barleft"></span><span class="sp"></span><span id="barlinks"></span></div></div>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

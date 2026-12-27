@@ -1,0 +1,110 @@
+{
+ "_about": "Real products read on 27 December 2026. The market is left blank, so vague words are held. Recipes change: this is a test, not advice.",
+ "products": [
+  {
+   "name": "Mary's Original Crackers",
+   "url": "https://goodnessme.ca/products/original-crackers-1",
+   "ingredients": null,
+   "page_text": "Whole-grain brown rice, quinoa, flax seeds and sesame seeds. Gluten free.",
+   "want": {
+    "milk": "ASK",
+    "sesame": "ASK"
+   }
+  },
+  {
+   "name": "Nairn's Organic Oat Crackers",
+   "url": "https://goodnessme.ca/products/nairns-organic-oat-crackers-250g",
+   "ingredients": "Organic whole grain oats (89%), organic sunflower oil, organic palm fruit oil, sea salt, raising agent (sodium bicarbonate).",
+   "page_text": "Organic oats. Vegan.",
+   "want": {
+    "coeliac disease": "BLOCK",
+    "milk": "OK",
+    "wheat": "OK"
+   }
+  },
+  {
+   "name": "Crunchmaster Rosemary Multi-Seed Cracker",
+   "url": "https://goodnessme.ca/products/crunchmaster-rosemary-olive-oil-multi-seed-cracker-128g",
+   "ingredients": "Brown Rice Flour, Sesame Seeds, Potato Starch, Quinoa Seeds, Safflower Oil, Rosemary & Olive Oil Seasoning (Maltodextrin, Sea Salt, Sugar, Spices, Yeast Extract, Onion Powder, Olive Oil, Natural Flavor), Flax Seeds, Amaranth Seeds, Tamari Soy Sauce Powder (Tamari Soy Sauce (soybeans, salt), Maltodextrin [corn], Salt). Contains Soy.",
+   "page_text": "Certified Gluten Free.",
+   "want": {
+    "sesame": "BLOCK",
+    "soy": "BLOCK",
+    "corn": "BLOCK",
+    "mustard": "ASK",
+    "peanut": "OK"
+   }
+  },
+  {
+   "name": "nud fud Cheezy Crackers",
+   "url": "https://goodnessme.ca/products/nud-fud-cheezy-crackers-66g",
+   "ingredients": "Organic sweet potato, organic coconut, organic sunflower seeds, organic buckwheat, organic chia seed, nutritional yeast, organic apple cider vinegar, Himalayan salt",
+   "page_text": "Without the dairy. Gluten-free, tree nut free.",
+   "want": {
+    "milk": "OK",
+    "tree nuts": "OK",
+    "wheat": "OK"
+   }
+  },
+  {
+   "name": "Annie's Cheddar Bunnies",
+   "url": "https://goodnessme.ca/products/cheddar-bunnies-1",
+   "ingredients": "Organic wheat flour, organic expeller-pressed sunflower oil, salt, organic cheddar cheese (organic pasteurized milk, bacterial cultures, salt, non-animal microbial enzymes), organic yeast, organic skim milk, organic paprika, monocalcium phosphate, baking soda, organic onion powder, organic cane sugar, organic annatto (for colour), organic celery seed powder, enzymes. Contains: Wheat, milk May contain: Soy",
+   "page_text": "Baked with organic wheat flour and real aged cheddar.",
+   "want": {
+    "milk": "BLOCK",
+    "wheat": "BLOCK",
+    "soy": "BLOCK",
+    "celery": "BLOCK",
+    "egg": "OK"
+   }
+  },
+  {
+   "name": "Camino Extra Dark Chocolate Bar",
+   "url": "https://goodnessme.ca/products/camino-extra-dark-chocolate-bar-100g",
+   "ingredients": "Cacao mass*, cane sugar*, cacao butter*, ground vanilla beans*. * Fairtrade certified. Multiple origin cacao beans.",
+   "page_text": "Gluten-free. Soy lecithin-free. Vegan-friendly. May contain: Tree nuts, Peanuts, Milk.",
+   "want": {
+    "peanut": "BLOCK",
+    "tree nuts": "BLOCK",
+    "milk": "BLOCK",
+    "egg": "OK"
+   }
+  },
+  {
+   "name": "Endangered Species Dark Chocolate with Cranberries & Almonds",
+   "url": "https://goodnessme.ca/products/dark-chocolate-with-cranberries-almonds",
+   "ingredients": "BITTERSWEET CHOCOLATE (CHOCOLATE LIQUOR, CANE SUGAR, COCOA BUTTER, SOY LECITHIN, VANILLA), ROASTED ALMONDS, INFUSED CRANBERRIES (CRANBERRIES, SUGAR, SUNFLOWER OIL, CELLULOSE).",
+   "page_text": "Bits of cranberries and almonds.",
+   "want": {
+    "tree nuts": "BLOCK",
+    "soy": "BLOCK",
+    "milk": "ASK",
+    "egg": "OK"
+   }
+  },
+  {
+   "name": "Alter Eco Dark Chocolate Crisp Mint",
+   "url": "https://goodnessme.ca/products/alter-eco-organic-dark-chocolate-crisp-mint-75g",
+   "ingredients": "*Organic cacao beans, *organic cocoa butter, *organic raw cane sugar, peppermint crunch (*organic raw cane sugar, organic peppermint oil, *organic cocoa powder), *organic vanilla beans. May contain milk, hazelnuts, almonds, coconut, and soy.",
+   "page_text": "Dark chocolate and mint.",
+   "want": {
+    "milk": "BLOCK",
+    "hazelnut": "BLOCK",
+    "soy": "BLOCK",
+    "sesame": "OK"
+   }
+  },
+  {
+   "name": "ZoRaw Dark Chocolate Bar with Protein",
+   "url": "https://goodnessme.ca/products/zoraw-chocolates-dark-chocolate-bar-with-protein-52g",
+   "ingredients": "Cocoa Blend (Cocoa Butter, Cocoa Mass), Whey Protein Isolate, Erythritol, Inulin, Sunflower Lecithin, Stevia Leaf Extract, Natural Flavours. Allergens May contain traces of peanuts, tree nuts & milk.",
+   "page_text": "Fortified with grass fed whey.",
+   "want": {
+    "milk": "BLOCK",
+    "peanuts": "BLOCK",
+    "nuts": "BLOCK"
+   }
+  }
+ ]
+}

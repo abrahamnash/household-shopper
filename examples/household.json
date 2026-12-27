@@ -1,0 +1,55 @@
+{
+  "country": "CA",
+  "area": "Ottawa, Ontario",
+  "budget_week": 210,
+  "switches": [
+    "nut_free"
+  ],
+  "people": [
+    {
+      "name": "Maya",
+      "age": 34,
+      "allergies": [
+        "tree nuts"
+      ],
+      "avoid": [
+        "pork"
+      ],
+      "life_stage": [
+        "pregnant"
+      ],
+      "takes_medicine": true
+    },
+    {
+      "name": "Theo",
+      "age": 36,
+      "allergies": [],
+      "avoid": []
+    },
+    {
+      "name": "Ines",
+      "age": 3,
+      "allergies": [
+        "milk",
+        {
+          "name": "kiwi",
+          "also": [
+            "actinidia"
+          ]
+        }
+      ]
+    }
+  ],
+  "never_buy": [
+    "palm oil"
+  ],
+  "standards": [
+    "wild fish",
+    "organic produce",
+    "less plastic"
+  ],
+  "modes": [
+    "functional",
+    "pregnancy"
+  ]
+}
