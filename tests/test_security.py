@@ -15,6 +15,7 @@ BANNED_ATTRS = {"system", "popen", "write_text", "write_bytes", "unlink", "rmdir
 HOSTS = {"checkout.wholefoodearth.com", "environment.ec.europa.eu", "nordic-swan-ecolabel.org", "www.cosmos-standard.org", "www.allergyuk.org", "www.kiwa.com", "ocean.org", "www.coeliac.org.uk", "www.gov.uk", "www.nhs.uk", "www.food.gov.uk", "www.nccih.nih.gov", "wholefoodearth.com", "www.planetorganic.com", "www.eversfieldorganic.co.uk", "www.metabolics.com", "igennus.com", "github.com", "claude.ai", "polyformproject.org", "www.canada.ca", "inspection.canada.ca", "recalls-rappels.canada.ca",
          "food-guide.canada.ca", "www.celiac.ca", "foodallergycanada.ca", "www.toronto.ca", "www.healthlinkbc.ca",
          "goodnessme.ca", "lamoisson.com", "www.vitacost.com", "grasslandbeef.com", "example.com", "shop.example.com", "SHOP", "www.fda.gov", "www.epa.gov", "www.endocrine.org", "www.ul.com", "cdn.shopify.com", "scripts.sil.org", "openfontlicense.org", "ods.od.nih.gov", "abrahamnash.github.io", "stocksnap.io", "pxhere.com", "www.rawpixel.com", "creativecommons.org", "www.ewg.org", "index.madeworks.com", "www.ecocert.com", "fsc.org", "regenorganic.org", "certifiedhumane.org", "www.msc.org", "detoxproject.org", "www.nongmoproject.org", "www.usp.org", "docs.github.com"}
+HOSTS |= {"drhyman.com", "doi.org", "medlineplus.gov", "pmc.ncbi.nlm.nih.gov", "consumer.ftc.gov", "assets.publishing.service.gov.uk", "www.nsf.org", "certifications.nutrasource.ca", "sport.wetestyoutrust.com"}  # the supplement guide's sources
 
 
 def rel(p):

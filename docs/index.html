@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HtwEOoNRw9YbpZdcXEiKtZ/aVckZRY3X1A+cQ7B0oJE='; style-src 'sha256-K/dFuOoGHxtQrIiA+HiNzXeFu1WaXkuQkIOxrHzj1jI='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h7S5yUUxyVAB9eHCrw6GChRfZcgC3sCCwXs4cRlGaMs='; style-src 'sha256-6FTgsAx2VB5Kf1GWdrjS2oCQB5HNj5jK2KJeA0HgTV0='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Household Shopper</title>
 <meta name="description" content="A week, two weeks or a month of functional medicine groceries, checked for your allergies and budget, already in real shop carts. Canada, the USA and the UK.">
@@ -120,6 +120,13 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
 #status.alert{color:#8a2b12;font-weight:600}.askhere{outline:3px solid #b5451f;outline-offset:6px;border-radius:var(--r)}.first{background:#fdf3dc;border-radius:var(--r);padding:18px 22px;margin:24px 0 0}#suppbox .lab{margin-top:18px}.first h3{margin:0 0 4px;font-size:23px}.first p{margin:0;max-width:78ch}
 /* cook */
 /* basics */
+#basics{background:var(--mist);border-radius:12px;padding:26px 32px 14px;margin-bottom:30px}#basics>h2{font-size:clamp(27px,2.8vw,34px)}#basics .food,#basicswait{margin:8px 0 0;max-width:70ch}#basics a{color:var(--green);font-weight:600}
+#basics ul{list-style:none;margin:14px 0 0;padding:0;border-bottom:1px solid var(--line)}#basics li{display:grid;grid-template-columns:15rem minmax(0,1fr) auto;gap:0 20px;align-items:center;border-top:1px solid var(--line);padding:6px 0}#basics li p{margin:0 0 6px;max-width:66ch}#basics li .line{order:1;margin:0}#basics li .open{order:2}#basics .kinds,#basics .hold,#basics .tell{order:3;grid-column:1/-1}#basics li>.hold,#basics .tell{margin-left:36px}
+#basics .pick{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}#basics .pick input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--green)}#basics .pick input:disabled+span{color:var(--soft)}
+#basics li>.pick b,#basics h3{font:400 22px/1.2 "Hedvig",Georgia,serif;margin:0}#basics h3{padding-left:36px}#basics .kinds{display:flex;flex-wrap:wrap;gap:0 32px;padding-left:36px}#basics .tell b{font-weight:600}
+#basics .open{display:flex;align-items:center;gap:8px;min-height:44px;border:0;background:none;padding:0 2px;color:var(--green);font:600 16px/1 "Hanken",sans-serif;cursor:pointer}#basics .open::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}#basics .open[aria-expanded=true]::after{transform:rotate(-135deg) translate(-2px,-2px)}
+#basics .hold,#basics .note{font-weight:600;color:#8a2b12}#basics .note{margin:12px 0 0}#basics .note:empty{display:none}#basics .hint{margin-top:10px}#basics details p{margin:0 0 12px;max-width:74ch}
+@media(max-width:900px){#basics{margin-left:-8px;margin-right:-8px;padding:16px 16px 4px}#basics li{grid-template-columns:minmax(0,1fr) auto;padding:3px 0 9px}#basics li .open{order:1}#basics li .line{order:2;grid-column:1/-1;margin-left:36px}#basics .kinds{gap:0}#basics .kinds .pick{width:100%}}
 /* pickup */
 
 </style>
@@ -771,13 +778,17 @@ const NIH = p => `https://ods.od.nih.gov/factsheets/${p}-Consumer/`, NO_LIQUID =
 const re = (s, extra) => new RegExp(s + (extra ? "|" + extra : ""), "i");
 // max: the most one pill may hold, for each country's own advice. hold: why it stays out in pregnancy, when trying, or while breastfeeding.
 const WAIT = "Its safety in pregnancy and breastfeeding isn't well studied, so ask your midwife or doctor first.", NHS = "https://www.nhs.uk/conditions/vitamins-and-minerals/";
+// Plain omega-3 holds no omega-6 oil, by name or in the shop's description. Phrases such as "no omega-6", and talk about diets in general, don't count.
+const SIX = "omega\\W{0,3}6s?|omega\\W{0,3}3\\W{1,3}(?:and\\W|omega\\W?)?6|evening primrose|primrose oil|borage|starflower|blackcurrant seed|gla|gamma\\W?linolenic|vegepa", HAS_SIX = re(`\\b(?:${SIX})\\b`), NO_SIX = re(`\\b(?:no|not|non|without|zero|free (?:of|from)|(?:doesn't|does not) contain)\\W+(?:any\\W+|added\\W+)?(?:${SIX})\\b(?:\\W+(?:or|and|nor)\\W+(?:${SIX})\\b)*|\\b(?:${SIX})\\W{0,2}free\\b`);
+const blended = text => text.split(/[\n;]|[.!?](?=\s|$)/).some(s => { const t = s.replace(new RegExp(NO_SIX, "gi"), " "), m = HAS_SIX.exec(t); return m && !(/^omega\W{0,3}6/i.test(m[0]) && /\b(diets?|ratio|too much|excess)\b/i.test(t)); });
 const SUPPS = {
   d3: { label: "Vitamin D3", q: "vitamin d3", must: /vitamins? d-?3?\b|\bd3\b/i, not: re("k2|calcium|magnesium|turmeric|bundle", NO_LIQUID), unit: "iu", max: 4000, care: "Most adults shouldn't pass 4,000 IU (100 micrograms) a day, counting your multivitamin. Ask first if you take a water pill (thiazide), a statin or steroids.", more: NIH("VitaminD"), nhs: true },
   d3k2: { label: "Vitamin D3 with K2", q: "vitamin d3 k2", must: /d-?3.*k-?2|k-?2.*d-?3/i, not: re("calcium|magnesium|omega|bundle", NO_LIQUID), unit: "iu", max: 4000, care: "Vitamin K can stop warfarin working properly. Keep D3 to 4,000 IU a day, counting your multivitamin.", more: NIH("VitaminK"), nhs: true },
   mag: { label: "Magnesium glycinate", q: "magnesium glycinate", must: /magnesium.*glycinate|glycinate.*magnesium/i, not: re("melatonin|relax|night|sleep|blueberry|triple|citrate|bundle", NO_LIQUID), unit: "mg", max: { CA: 350, US: 350, GB: 400 }, care: "Keep supplements to 350 mg a day (400 mg in UK advice). It can block some antibiotics and bone medicines. Don't take it with kidney disease unless your doctor agrees.", more: NIH("Magnesium"), nhs: true },
-  omega: { label: "Omega-3 fish oil", q: "omega 3 fish oil", must: /omega|fish oil/i, not: re("alga|seaweed|plant|vegan|3.?6.?9|krill|women|flax|cod|liver|bundle|child", NO_LIQUID), care: "High doses can cause bleeding with warfarin and other blood thinners, so ask first if you take one.", more: NIH("Omega3FattyAcids") },
-  algae: { label: "Omega-3 from algae", q: "algae omega 3", must: /(alga|seaweed|plant|vegan).*(omega|dha|epa|oil)|(omega|dha|epa).*(alga|seaweed|vegan|plant)/i, not: re("3.?6.?9|spirulina|chlorella|calcium|iodine|bundle|vitamin d|d3", NO_LIQUID), care: "High doses can cause bleeding with warfarin and other blood thinners, so ask first if you take one.", more: NIH("Omega3FattyAcids") },
-  multi: { label: "Multivitamin", q: "multivitamin adult", q2: "daily multi vitamin mineral", must: /multi/i, not: re("pre.?natal|pregnan|new mother|chew|probiotic|biotic|strain|purpose|collagen|bundle|trio|duo|immune", NO_LIQUID), hold: "General multivitamins can contain vitamin A (retinol), which can harm a baby. Choose a pregnancy one instead.", care: "Many contain vitamin K, which matters if you take warfarin. Count what's in it before adding single vitamins.", more: NIH("MVMS"), nhs: true },
+  magcit: { label: "Magnesium citrate", q: "magnesium citrate", must: /magnesium.*citrate|citrate.*magnesium/i, not: re("glycinate|melatonin|relax|night|sleep|calm|laxative|triple|calcium|potassium|zinc|malate|bundle", NO_LIQUID), unit: "mg", max: { CA: 350, US: 350, GB: 400 }, care: "It can loosen your stools. Take one kind of magnesium, not two, and keep to 350 mg a day (400 mg in UK advice). It can block some antibiotics and bone medicines. Don't take it with kidney disease unless your doctor agrees.", more: NIH("Magnesium"), nhs: true },
+  omega: { label: "Omega-3 fish oil", plain: true, q: "omega 3 fish oil", must: /omega|fish oil/i, not: re("alga|seaweed|plant|vegan|3.?6.?9|krill|women|flax|cod|liver|bundle|child", NO_LIQUID), care: "High doses can cause bleeding with warfarin and other blood thinners, so ask first if you take one.", more: NIH("Omega3FattyAcids") },
+  algae: { label: "Omega-3 from algae", plain: true, q: "algae omega 3", must: /(alga|seaweed|plant|vegan).*(omega|dha|epa|oil)|(omega|dha|epa).*(alga|seaweed|vegan|plant)/i, not: re("3.?6.?9|spirulina|chlorella|calcium|iodine|bundle|vitamin d|d3", NO_LIQUID), care: "High doses can cause bleeding with warfarin and other blood thinners, so ask first if you take one.", more: NIH("Omega3FattyAcids") },
+  multi: { label: "Multivitamin", q: "multivitamin adult", q2: "daily multi vitamin mineral", must: /multi/i, not: re("pre.?natal|pregnan|new mother|chew|probiotic|biotic|strain|purpose|collagen|bundle|trio|duo|immune", NO_LIQUID), hold: "General multivitamins can contain vitamin A (retinol), which can harm a baby. Choose a pregnancy one instead.", care: "Many contain vitamin K, which matters if you take warfarin. If you smoke or used to, avoid ones high in vitamin A or beta-carotene. Count what's in it before adding single vitamins.", more: NIH("MVMS"), nhs: true },
   prenatal: { label: "Prenatal vitamin", q: "prenatal multivitamin", q2: "pregnancy multivitamin", must: /pr[eé].?natal|ante.?natal|pregnan|preconception/i, not: re("probiotic|biotic|dha only|postnatal|omega|duo|trio|bundle|support|test|balm|cream|\\boil\\b|tea\\b", NO_LIQUID), care: "Choose this with your doctor or midwife. They'll want folic acid, iron and iodine in the right amounts.", more: "https://ods.od.nih.gov/factsheets/Pregnancy-Consumer/", nhs: true },
   folate: { label: "Folate (folic acid)", q: "folic acid folate", must: /fol(ic|ate)/i, not: re("b-?12|b-?6|iron|multi|dha|complex|bundle", NO_LIQUID), unit: "mcg", max: 1000, care: "Keep to 1,000 micrograms a day unless a doctor says otherwise. Some people need a higher dose in pregnancy, which a doctor prescribes.", more: NIH("Folate"), nhs: true },
   b12: { label: "Vitamin B12", q: "vitamin b12 methylcobalamin", must: /b-?12/i, not: re("folate|b6|bundle|test", NO_LIQUID), care: "Tiredness has many causes, so ask for a blood test before treating it with B12.", more: NIH("VitaminB12"), nhs: true },
@@ -789,7 +800,7 @@ const SUPPS = {
   k2: { label: "Vitamin K2", q: "vitamin k2", must: /\bk-?2\b/i, not: re("d-?3|calcium|bundle", NO_LIQUID), care: "Vitamin K can stop warfarin working properly, so don't start it without asking if you take warfarin.", more: NIH("VitaminK"), nhs: true },
   selenium: { label: "Selenium", q: "selenium", must: /selenium/i, not: re("immune|thyroid|multi|bundle|shampoo", NO_LIQUID), unit: "mcg", max: { CA: 400, US: 400, GB: 350 }, care: "Too much can make hair and nails fall out. Count what's in your multivitamin and any Brazil nuts you eat.", more: NIH("Selenium"), nhs: true },
   coq10: { label: "CoQ10", q: "coenzyme q10 ubiquinol", must: /q-?10|ubiquinol/i, not: re("cream|serum|bundle|toothpaste", NO_LIQUID), hold: WAIT, care: "It can weaken warfarin and add to blood pressure medicine.", more: "https://www.nccih.nih.gov/health/coenzyme-q10" },
-  curcumin: { label: "Turmeric (curcumin)", q: "turmeric curcumin capsules", must: /(turmeric|curcumin).*(cap|tab|gel|\bmg\b)/i, not: re("root|ground|spice|tea\\b|latte|cauliflower|bundle|d3|cream", NO_LIQUID), hold: WAIT, care: "Strong forms have been linked to liver injury, though it's rare. Stop and see a doctor if your skin or eyes turn yellow. It can add to blood thinners.", more: "https://www.nccih.nih.gov/health/turmeric" },
+  curcumin: { label: "Turmeric (curcumin)", q: "turmeric curcumin capsules", must: /(turmeric|curcumin).*(cap|tab|gel|\bmg\b)/i, not: re("multi|root|ground|spice|tea\\b|latte|cauliflower|bundle|d3|cream", NO_LIQUID), hold: WAIT, care: "Strong forms have been linked to liver injury, though it's rare. Stop and see a doctor if your skin or eyes turn yellow. It can add to blood thinners.", more: "https://www.nccih.nih.gov/health/turmeric" },
   probiotic: { label: "Probiotic", q: "probiotic capsules", q2: "live cultures bacteria capsules", must: /probio|biotic\b|live (cultures|bacteria)/i, not: re("ibs|antibio|cranrich|travel|prebiotic|cleanse|gumm|new mother|cream|bundle", NO_LIQUID), care: "Not for anyone seriously ill or with a weak immune system unless their doctor agrees.", more: NIH("Probiotics") },
   psyllium: { label: "Psyllium fibre", q: "psyllium husk", must: /psyllium/i, not: /tea\b|cookie|cleanse|bread/i, care: "Take it with a full glass of water and well apart from medicines. Not if you have trouble swallowing or a blocked bowel.", more: "" } };
 for (const s of Object.values(SUPPS)) s.supp = true;
@@ -818,12 +829,15 @@ function addTyped(text, expecting) {
     if (ASK_FIRST.test(word)) { refused.push([raw, "This isn't searched here, because it needs a doctor or pharmacist first."]); continue; }
     if (expecting) { refused.push([raw, "Only the listed supplements have been checked for pregnancy and breastfeeding, so ask your midwife or doctor about this one."]); continue; }
     const parts = word.toLowerCase().split(" ").filter(w => w.length > 2).map(w => w.replace(/[.+]/g, "\\$&")), k = `typed${keys.length}`;
-    NEEDS[k] = SUPPS[k] = { typed: true, supp: true, label: word[0].toUpperCase() + word.slice(1), q: `${word} supplement`, must: new RegExp(parts.map(w => `(?=.*${w})`).join("") || "$^", "i"), not: re("cream|serum|shampoo|soap|tea\\b|bundle|snack|sauce|juice|balm|lotion|\\bbar\\b", NO_LIQUID),
+    NEEDS[k] = SUPPS[k] = { typed: true, plain: /omega\W?3|fish oil|\b(dha|epa)\b/i.test(word) && !HAS_SIX.test(word), supp: true, label: word[0].toUpperCase() + word.slice(1), q: `${word} supplement`, must: new RegExp(parts.map(w => `(?=.*${w})`).join("") || "$^", "i"), not: re("cream|serum|shampoo|soap|tea\\b|bundle|snack|sauce|juice|balm|lotion|\\bbar\\b", NO_LIQUID),
       care: "This page has no strength limit for this one. Show the label to a pharmacist, and ask about any medicine you take.", more: "" };
     keys.push(k);
   }
   return { keys: [...new Set(keys)], refused };
 }
+// Two products that hold the same nutrient can pass the daily limit together, so only one of each pair is filled.
+const PAIRS = [["d3", "d3k2"], ["mag", "magcit"], ["multi", "prenatal"]];
+const twice = keys => { const p = PAIRS.find(([a, b]) => keys.includes(a) && keys.includes(b)); return p && { key: p[1], text: `You've chosen both ${p.map(k => SUPPS[k].label[0].toLowerCase() + SUPPS[k].label.slice(1)).join(" and ")}. Together they could pass the daily limit, so untick one.` }; };
 const EXPECTING = ["pregnant", "trying_to_conceive", "breastfeeding"];
 const expecting = h => h.people.some(p => (p.life_stage || []).some(s => EXPECTING.includes(s)));
 
@@ -831,7 +845,7 @@ function considerSupp(gate, h, key, shop, p, today) {
   const n = SUPPS[key], max = typeof n.max === "object" ? n.max[h.country] : n.max, unitName = { iu: "IU", mcg: "micrograms" }[n.unit] || n.unit, title = p.title.trim(), v = p.variants.nodes.find(x => x.availableForSale !== false && +x.price.amount > 0);
   if (!v || p.requiresSellingPlan || SHOPS[shop].skip?.test(title)) return null;
   const full = v.title && !/^default/i.test(v.title) && !title.replace(/\s/g, "").toLowerCase().includes(v.title.replace(/\s/g, "").toLowerCase()) ? `${title}, ${v.title}` : title;
-  if (!n.must.test(title) || n.not.test(full) || NOT_FOR_US.test(full)) return null;
+  if (!n.must.test(title) || n.not.test(full) || NOT_FOR_US.test(full) || n.plain && blended(`${full}. ${p.description}`)) return null;
   const group = MADE_FOR.filter(([, x]) => x.test(full)), about = h.about || [];
   if (key === "multi" && group.some(([g]) => (g === "woman" && about.includes("man") && !about.includes("woman")) || (g === "man" && about.includes("woman") && !about.includes("man")))) return null;
   // The checker refuses anything called a supplement, because food carts shouldn't hold one. Here the person asked for it, so only the label is judged.
@@ -847,7 +861,7 @@ function considerSupp(gate, h, key, shop, p, today) {
   if (h.country === "CA" && !/\bNPN\b/.test(p.description)) note.push("Look for an NPN on the bottle.");
   return { key, shop, id: v.id.split("/").pop(), name: full, brand: p.vendor || "", price: +v.price.amount, img: photoUrl(p), size: null, count, url: pageLink(shop, p.handle),
     verdict: r.verdict, why: r.reasons.filter(x => x.verdict === r.verdict && x.verdict !== "OK").map(x => x.why), note: note.join(" "), below, marks: marks.map(m => m.id), good: good.map(g => g[0]), score: good.reduce((t, g) => t + g[1], 0),
-    fit: key === "multi" ? (group.some(([g]) => !about.includes(g)) ? 3 : .7 ** group.length) : key === "omega" && /vitamin d|\bd3\b/i.test(title) ? 1.4 : n.typed && /\+|&|\bwith\b|\bplus\b|complex/i.test(title) ? 1.6 : 1 };
+    fit: key === "multi" ? (group.some(([g]) => !about.includes(g)) ? 30 : .7 ** group.length) : key === "omega" && /vitamin d|\bd3\b/i.test(title) ? 1.4 : n.typed && /\+|&|\bwith\b|\bplus\b|complex/i.test(title) ? 1.6 : 1 };
 }
 function suppKeys(h, picked) { const swap = (h.switches || []).some(s => ["fish_free", "vegan", "vegetarian"].includes(s)); return [...new Set(picked.map(k => k === "omega" && swap ? "algae" : k))]; }
 // Price for about two months, so a big bottle isn't punished for being big.
@@ -878,8 +892,50 @@ function planSupps(found, h, o, changes = {}) {
 function drawRecipes(meals, h, o) {
   $("menu").replaceChildren(...meals.map(m => el("li", h.country === "GB" ? m.name.replace("chili", "chilli") : m.name)));
 }
-// A clear starting point for people new to supplements. It explains, and the person chooses.
-function drawBasics() { /* fills #basics */ }
+/* basics */
+// A clear starting point for people new to supplements. It explains, and the person chooses. Each tick sets the same choice in the list below, so every later check still applies.
+const HYMAN = "https://drhyman.com/blogs/content/5-foundational-supplements-you-don-t-want-to-skip", NOT_EQUAL = "guides/not-all-supplements-are-equal.html";
+// line is always in view. more, limit and ask are one tap away. med shows as soon as the person says they take medicine.
+const BASICS = [
+  { keys: ["multi"], name: "Multivitamin", line: "A little of many vitamins.", more: "A mix of vitamins and minerals, mostly in the amounts you need in a day. It can't take the place of food.", ask: "you're pregnant, trying for a baby or breastfeeding, you take warfarin, or you smoke or used to.", med: "Many hold vitamin K, which can stop warfarin working properly." },
+  { keys: ["omega"], name: "Omega-3", line: "A fat found in the brain and eyes.", more: "It helps build every cell. Oily fish such as salmon and sardines has it too.", ask: "you take warfarin or another blood thinner. If you're allergic to fish, choose Omega-3 from algae in the list below.", med: "High doses can cause bleeding with warfarin and other blood thinners." },
+  { keys: ["d3"], name: "Vitamin D3", line: "Helps your body take in calcium.", more: "That's for strong bones. Muscles and nerves use it too. Your skin makes it in sunlight.", limit: "Adults shouldn't pass 4,000 IU (100 micrograms) a day in all. We leave out any pill that says it holds more.", ask: "you take a water pill (thiazide), a statin or steroids.", med: "Check first if you take a water pill (thiazide), a statin or steroids." },
+  { keys: ["mag", "magcit"], name: "Magnesium", line: "Helps muscles and nerves work.", more: "It's part of your bones too. Nuts, beans, whole grains and leafy greens have it. Citrate can loosen stools.", limit: "Keep to 350 mg a day from supplements, or 400 mg in UK advice.", ask: "you have kidney disease, or take antibiotics, bone medicine, a water pill or stomach acid medicine.", med: "It can block some antibiotics and bone medicines. Check first if you take a water pill or stomach acid medicine.", kinds: { mag: ["Glycinate:", "usually gentler"], magcit: ["Citrate:", "if you tend to be constipated"] } },
+  { keys: ["probiotic"], name: "Probiotic", extra: "optional", line: "Live bacteria that act in the gut.", more: "Some are yeasts. No official advice says healthy people should take one.", ask: "you're seriously ill or have a weak immune system." } ];
+function buildBasics(box) {
+  const pick = (k, name, more, about) => { const l = el("label", null, "pick"), i = el("input"), s = el("span"); i.type = "checkbox"; i.id = "basic-" + k; i.setAttribute("aria-describedby", about); s.append(el("b", name), more ? " " + more : ""); l.append(i, s);
+    i.addEventListener("input", () => { $("supps-" + k).checked = i.checked; if (i.checked) for (const o of BASICS.find(b => b.keys.includes(k)).keys) if (o !== k) $("supps-" + o).checked = false; }); return l; };
+  const list = el("ul"), from = el("details"), why = el("p");
+  for (const b of BASICS) {
+    const k = b.keys[0], about = `line-${k} ask-${k} hold-${k}`, li = el("li"), line = el("p", b.line, "line"), more = el("div", null, "tell"), ask = el("p"), hold = el("p", null, "hold"), open = el("button", "Ask first", "open");
+    line.id = "line-" + k; more.id = "more-" + k; ask.id = "ask-" + k; hold.id = "hold-" + k; more.hidden = hold.hidden = true; ask.append(el("b", "Ask first if "), b.ask); more.append(el("p", b.more), ...(b.limit ? [el("p", b.limit)] : []), ask);
+    open.type = "button"; open.setAttribute("aria-label", `Ask first: who should check before taking ${b.name.toLowerCase().replace(" d3", " D3")}`); open.setAttribute("aria-controls", more.id); open.setAttribute("aria-expanded", "false");
+    open.addEventListener("click", () => { more.hidden = !more.hidden; open.setAttribute("aria-expanded", String(!more.hidden)); });
+    li.append(b.kinds ? el("h3", b.name) : pick(k, b.name, b.extra && `(${b.extra})`, about), open, line);
+    if (b.kinds) { const g = el("div", null, "kinds"); g.setAttribute("role", "group"); g.setAttribute("aria-label", "Magnesium: choose one kind"); g.append(...b.keys.map(x => pick(x, ...b.kinds[x], about))); li.append(g); }
+    li.append(hold, more); list.append(li);
+  }
+  why.append("In most studies, multivitamins made little or no difference to people's risk of disease. The list starts from ", out("one by Dr Mark Hyman", HYMAN), ", a US doctor who also sells supplements. We changed two things. He counts a probiotic, with a prebiotic, among his five, and we mark it optional. The vitamin D he lists is 5,000 IU a day, and we stop at 4,000, the official limit for adults. He isn't connected with this site and hasn't endorsed it. What each one does comes from the US National Institutes of Health: ",
+    ...BASICS.flatMap((b, i) => [i ? ", " : "", out(b.name.toLowerCase().replace("vitamin d", "vitamin D"), SUPPS[b.keys[0]].more)]), ".");
+  from.append(el("summary", "Where this list comes from"), why);
+  const first = el("p", null, "food"), read = el("p", "For adults only. On medicine, or have a health condition? Show a pharmacist first. ", "hint"), wait = el("p", "You told us about pregnancy, trying for a baby or breastfeeding, so ask your midwife or doctor before you add any of these.", "hold"), note = el("p", null, "note");
+  first.id = "basicsfood"; wait.id = "basicswait"; wait.hidden = true; note.id = "basicsnote"; note.setAttribute("role", "status"); read.append(out("How to tell a good one from a bad one", NOT_EQUAL));
+  box.append(el("h2", "Start with the basics"), first, wait, list, note, read, from);
+}
+function drawBasics() {
+  const box = $("basics"), h = household(), you = h.people[0], waiting = expecting(h); if (!box.childElementCount) buildBasics(box);
+  $("basicsfood").replaceChildren("Food comes first, and you may not need any of these. Experts disagree on whether healthy people do. ",
+    ...(h.country === "GB" ? ["In the UK, ", out("the NHS says", NHS + "vitamin-d/"), " to consider 10 micrograms (400 IU) of vitamin D a day in autumn and winter."] : []));
+  $("basicswait").hidden = !waiting;
+  for (const b of BASICS) {
+    const k = b.keys[0], held = waiting && SUPPS[k].hold, hold = $("hold-" + k), fish = k !== "omega" ? "" : suppKeys(h, ["omega"])[0] === "algae" ? "You keep out fish, so we'll look for omega-3 from algae instead." : you.allergies.some(a => /(^|[^l])fish|salmon|\bcod\b|tuna/i.test(a)) ? "You told us about a fish allergy, so choose Omega-3 from algae in the list below instead." : "";
+    for (const x of b.keys) { const i = $("basic-" + x); i.checked = $("supps-" + x).checked; i.disabled = !!held && !i.checked; }
+    const say = [held && `Left out for now. ${held} That's “Prenatal vitamin” in the list below. Choose it with your midwife or doctor.`, fish, !held && you.takes_medicine && b.med].filter(Boolean).join(" ");
+    hold.hidden = !say; if (hold.textContent !== say) hold.textContent = say;
+  }
+  const keys = on("supps"), sum = keys.includes("multi") && (keys.includes("d3") || keys.includes("d3k2")) ? "Your multivitamin probably holds vitamin D too. Add up both labels, and keep the total to 4,000 IU (100 micrograms) a day." : "", text = [twice(keys)?.text, sum, you.takes_medicine && keys.length ? "You take regular medicine, so show your pharmacist this list before you buy." : ""].filter(Boolean).join(" ");
+  if ($("basicsnote").textContent !== text) $("basicsnote").textContent = text;
+}
 // Pick it up in person: moves items out of the online cart and onto a list for nearby shops.
 function drawPickup(p, h, o) { /* fills #pickup */ }
 const G = makeGate(ALLERGENS, LIFE, PLAIN, LABEL_WORDS), $ = id => document.getElementById(id);
@@ -949,6 +1005,7 @@ async function fill() {
   const bad = others(), status = $("status"), typed = addTyped(supps() ? $("typed").value : "", supps() && expecting(household()));
   document.querySelectorAll(".askhere").forEach(e => e.classList.remove("askhere")); status.classList.remove("alert");
   if (supps() && !on("supps").length && !typed.keys.length) return stopAt(typed.refused.length ? typed.refused.map(([w, why]) => `“${w}”: ${why}`).join(" ") : "Choose a supplement above, or type one in.", $("suppbox"), typed.refused.length ? $("typed") : $("supps-d3"));
+  const both = supps() && twice([...on("supps"), ...typed.keys]); if (both) return stopAt(both.text, $("suppbox"), $("supps-" + both.key));
   if (!$("agree").checked) return stopAt("One thing first: please read the notice above and tick it.", document.querySelector(".terms"), $("agree"));
   if (bad.stop) { $("extra").open = true; return stopAt("Fix the allergy spelling first. " + bad.unsure.join(" "), $("other"), $("other")); }
   save(); const h = household(), o = options(), pillMode = supps(), look = pillMode ? considerSupp : consider, keys = pillMode ? suppKeys(h, [...on("supps"), ...typed.keys]) : searches(h, o), shops = Object.keys(SHOPS).filter(s => SHOPS[s].country === h.country && (pillMode ? SHOPS[s].supps : !SHOPS[s].only)), jobs = [], failed = new Set();
