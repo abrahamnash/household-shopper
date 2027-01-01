@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5ff/cILlQZD7C7uuXTGPUrb+FMTgxWNepZuzWkfpqvg='; style-src 'sha256-2n2bMOONFBqfr8OWXYIF/VYSnXgSskqJn0//Cwu1gZE='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-urSFLzrAczrevZgrA84pv1QOlzmes6/6QeFmvYy88OU='; style-src 'sha256-6YYBkdL12DQ3lRgWcITZwTGitN0SpR7EfCcNeHbsURQ='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Household Shopper</title>
 <meta name="description" content="A week, two weeks or a month of functional medicine groceries, checked for your allergies and budget, already in real shop carts. Canada, the USA and the UK.">
@@ -33,13 +33,13 @@ h2{font-size:clamp(29px,3.2vw,40px);letter-spacing:-.01em}
 .site nav{display:flex;gap:36px}.site nav a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:500;text-decoration:underline transparent 1.5px;text-underline-offset:7px}
 .site nav a:hover,.site nav a[aria-current]{text-decoration-color:currentColor}
 /* The first screen: a photo page facing an order page */
-.spread{display:grid;grid-template-columns:5fr 7fr}
+.spread{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .spread figure{margin:0;background:var(--ink)}.spread figure img{display:block;position:sticky;top:0;width:100%;height:100vh;max-height:100%;object-fit:cover;object-position:31% 50%}
 .sheet{padding:clamp(32px,4vw,60px) 40px clamp(48px,5vw,72px) clamp(32px,5vw,84px);min-width:0;border-top:1px solid var(--line)}.sheet>*{max-width:700px}
 .lead{font-size:18px;color:var(--soft);margin:16px 0 0;max-width:54ch;text-wrap:pretty}
 .mode{display:flex;gap:28px;margin:26px 0 16px;border-bottom:1px solid var(--line)}.mode label{position:relative}.mode input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
 .mode span{display:flex;align-items:center;min-height:44px;margin-bottom:-1px;border-bottom:2px solid transparent;color:var(--soft);font-weight:500}.mode input:checked+span{border-color:var(--ink);color:var(--ink);font-weight:600}.mode input:hover+span{color:var(--ink)}
-.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--edge);border:1px solid var(--edge);border-radius:var(--r);overflow:hidden;margin-bottom:26px}.fields :focus-visible{outline-offset:-3px}.fields.few{grid-template-columns:1fr 1fr}
+.fields{display:grid;margin-top:26px;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--edge);border:1px solid var(--edge);border-radius:var(--r);overflow:hidden;margin-bottom:26px}.fields :focus-visible{outline-offset:-3px}.fields.few{grid-template-columns:1fr 1fr}
 .fields>div{background:#fff;padding-top:9px}.fields .lab{margin:0;padding:0 14px;font-size:15px;font-weight:500;color:var(--soft)}
 .lab,legend{display:block;font-weight:600;margin:0 0 9px;padding:0}
 .box,.fields select,input[type=text]{width:100%;height:50px;font:inherit;font-size:18px;color:var(--ink);background:#fff;border:1px solid var(--edge);border-radius:var(--r)}.fields .box,.fields select{height:48px;border:0;font-weight:600}
@@ -65,7 +65,7 @@ details[open] summary{margin-bottom:12px}
 .weekly{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:16px 0 0}
 /* The notice. It sits in full view, right above the tick. */
 .terms{margin-top:12px;padding-top:22px;border-top:1px solid var(--line)}.terms h2{font-size:22px;letter-spacing:0}.terms ul{list-style:none;margin:10px 0 0;padding:0;font-size:16px;line-height:1.45}.terms li{margin-top:7px;color:var(--soft)}.terms strong{color:var(--ink);font-weight:600}.terms .tick{margin-top:14px;padding:10px 14px;border:1px solid var(--edge);border-radius:var(--r);font-weight:600;line-height:1.35}.terms .tick:hover{background:var(--mist)}
-.go{margin-top:12px}.go .big{width:100%}.go p{margin:12px 0 0;color:var(--soft)}.go p:empty{display:none}
+.go{margin:12px 0 30px}.run p{margin:16px 0 0;color:var(--soft)}.run p:empty{display:none}.go .big{width:100%}.go p{margin:12px 0 0;color:var(--soft)}.go p:empty{display:none}
 .big{display:inline-flex;align-items:center;justify-content:center;text-align:center;font:600 18px/1.2 "Hanken",sans-serif;min-height:56px;padding:8px 30px;border:0;border-radius:var(--r);background:var(--green);color:#fff;cursor:pointer;text-decoration:none}
 .big:hover{background:var(--ink)}.big:disabled{background:var(--soft);cursor:progress}
 /* While it fills: the list ticks itself off as shops answer */
@@ -107,11 +107,11 @@ footer{margin-top:var(--gap);padding:44px 0 128px;border-top:1px solid var(--lin
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;z-index:5;transition:transform .25s,visibility .25s}.bar.off{transform:translateY(100%);visibility:hidden}.bar .wrap{display:flex;align-items:center;gap:10px 16px;min-height:68px;padding-top:8px;padding-bottom:8px}.bar b{font:400 25px/1 "Hedvig",Georgia,serif}.bar .sp{flex:1}
 .bar a{display:flex;align-items:center;min-height:48px;padding:4px 24px;border-radius:var(--r);background:#fff;color:var(--ink);font-weight:600;text-decoration:none;text-align:center;line-height:1.2}
 @media(max-width:900px){.wrap,.site{padding-left:24px;padding-right:24px}.spread,.bill,.market .wrap,.cook .wrap,footer .wrap,#marks{grid-template-columns:minmax(0,1fr)}.cook p{max-width:60ch}
-.spread figure{height:clamp(112px,26vw,260px)}.spread figure img{position:static;height:100%;object-position:50% 46%}.sheet{padding:26px 24px 48px;border:0}.sheet>*{max-width:none}
+.spread figure{height:clamp(92px,24vw,260px)}.spread figure img{position:static;height:100%;object-position:50% 46%}.sheet{padding:26px 24px 48px;border:0}.sheet>*{max-width:none}
 h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
 @media(max-width:600px){.wrap,.site{padding-left:20px;padding-right:20px}.sheet{padding:20px 20px 44px}
 .site{display:block;padding-top:6px}.name{font-size:22px}.site nav{justify-content:space-between;gap:12px}
-.lead{font-size:17px;line-height:1.45;margin-top:10px}.mode{margin:12px 0 14px}.fields{grid-template-columns:1fr 1fr;margin-bottom:20px}.chips span{padding:0 13px}.either span{padding:4px 6px;font-size:16px}
+.lead{font-size:17px;line-height:1.45;margin-top:10px}.mode{margin:12px 0 14px}.fields{grid-template-columns:1fr 1fr;margin:16px 0 16px}.sheet fieldset{margin-bottom:10px}.chips span{padding:0 13px}.either span{padding:4px 6px;font-size:16px}
 .more,#fresh{grid-template-columns:minmax(0,1fr)}.terms h2{font-size:21px}.terms ul{font-size:15.5px}
 .basket ul{columns:2;column-gap:16px}#menu,#fresh{columns:1}
 .how ul{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:28px}.how li{display:grid;grid-template-columns:112px 1fr;gap:0 18px}.how img{grid-row:1/3;height:100%;min-height:140px;aspect-ratio:auto}.how h3{font-size:22px;margin:0 0 6px;align-self:end}
@@ -154,8 +154,8 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
 <div class="spread"><figure><img src="photos/greens.webp" width="1536" height="873" alt="Fresh cabbage, courgettes and leafy greens"></figure>
 <div class="sheet">
   <h1 id="title">A week of good food, already in your cart.</h1>
-  <p class="lead" id="lead">Tell it who you’re feeding. It picks healthy food, checks the labels for your allergies and fills a real shop’s cart. You pay at the shop.</p>
-  <div class="mode" role="radiogroup" aria-label="What to shop for"><label><input type="radio" name="mode" id="mode-food" value="food" checked><span>Food</span></label><label><input type="radio" name="mode" id="mode-supps" value="supps"><span>Supplements</span></label></div>
+  <p class="lead" id="lead">Tell it who you’re feeding. It checks labels for your allergies and fills a real shop’s cart. You pay there.</p>
+  <div class="mode" hidden role="radiogroup" aria-label="What to shop for"><label><input type="radio" name="mode" id="mode-food" value="food" checked><span>Food</span></label><label><input type="radio" name="mode" id="mode-supps" value="supps"><span>Supplements</span></label></div>
   <div class="fields" id="fields">
     <div data-mode="food"><label class="lab" for="people">People</label><div class="box"><button type="button" data-for="people" data-by="-1" aria-label="One person fewer">−</button><input type="number" id="people" min="1" max="10" value="2" inputmode="numeric"><button type="button" data-for="people" data-by="1" aria-label="One person more">+</button></div></div>
     <div data-mode="food"><label class="lab" for="span">Shop for</label><select id="span"><option value="1">A week</option><option value="2">Two weeks</option><option value="4">A month</option></select></div>
@@ -167,13 +167,14 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
     <label class="lab" for="typed">Search for another</label><input type="text" id="typed" maxlength="160" placeholder="quercetin, glycine"><p class="hint">Up to four, with commas between them. These words go to the shops as a search. Everything here is for adults, so for a child ask a pharmacist.</p></fieldset></details>
   <fieldset data-mode="supps"><legend>About you, if it helps</legend><div class="chips" id="about"></div><p class="hint">All optional. It picks a multivitamin that suits you and warns you about anything to check first.</p></fieldset>
   <fieldset><legend>Keep out completely (allergies and coeliac)</legend><div class="chips" id="switches"></div></fieldset>
-  <details id="extra"><summary id="extralabel">Household items, other allergies, pregnancy and children</summary><fieldset data-mode="food"><legend>Also bring</legend><div class="chips" id="home"></div><p class="hint">Always fragrance-free where it touches skin or clothes, with EWG Verified and other checked products first.</p></fieldset><div class="more">
+  <details id="extra"><summary id="extralabel">Children, pregnancy, other allergies, extras</summary><fieldset data-mode="food"><legend>Also bring</legend><div class="chips" id="home"></div><p class="hint">Always fragrance-free where it touches skin or clothes, with EWG Verified and other checked products first.</p></fieldset><div class="more">
     <div><fieldset><legend>More to keep out</legend><div class="chips" id="switches2"></div></fieldset>
       <label class="lab" for="other">Any other allergy</label><input type="text" id="other" placeholder="kiwi, celery"><p class="hint" id="otherNote"></p></div>
     <div><fieldset data-mode="food"><legend>Who's at home</legend><div class="chips" id="who"></div></fieldset>
       <fieldset><legend>Would rather not eat</legend><div class="chips" id="choices"></div></fieldset>
       <fieldset data-mode="food"><legend>Meals to cover</legend><div class="chips" id="also"></div><p class="weekly"><label for="dinners">Dinners at home each week</label> <span class="box small"><button type="button" data-for="dinners" data-by="-1" aria-label="One dinner fewer">−</button><input type="number" id="dinners" min="1" max="7" value="7" inputmode="numeric"><button type="button" data-for="dinners" data-by="1" aria-label="One dinner more">+</button></span></p></fieldset></div>
   </div><label class="tick"><input type="checkbox" id="keep"> <span>Remember my choices on this device</span></label></details>
+  <div class="go"><button type="submit" class="big" id="go">Fill my cart</button></div>
   <section class="terms" aria-labelledby="termshead"><h2 id="termshead">This is experimental. Please read before you start.</h2>
   <ul>
   <li><strong>You make the final choice.</strong> You're responsible for every food, supplement and household item you buy or use. Read each pack yourself.</li>
@@ -183,7 +184,7 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
   <li><strong>No guarantee.</strong> It's offered as it is. As far as the law allows, its makers accept no responsibility for any loss, reaction or harm from using it.</li>
   </ul>
   <label class="tick"><input type="checkbox" id="agree"> <span>I've read this, and I'm responsible for what I buy and use</span></label></section>
-  <div class="go"><button type="submit" class="big" id="go">Fill my carts</button><p id="status" role="status" aria-live="polite"></p>
+  <div class="run"><p id="status" role="status" aria-live="polite"></p>
   <div class="basket" id="basket" hidden><progress id="back" max="1" value="0" aria-label="Searches finished"></progress><ul id="got" aria-hidden="true"></ul></div></div>
 </div></div>
 </form>
@@ -1212,12 +1213,14 @@ function stopAt(text, box, field) {
   if (box.tagName === "DETAILS") box.open = true;
   $("status").textContent = text; $("status").classList.add("alert"); box.classList.add("askhere"); box.scrollIntoView({ block: "center" }); field.focus({ preventScroll: true });
 }
+let waiting = false; // someone pressed the button before ticking, so it carries on once they have
 async function fill() {
   const bad = others(), status = $("status"), typed = addTyped(supps() ? $("typed").value : "", supps() && expecting(household()));
   document.querySelectorAll(".askhere").forEach(e => e.classList.remove("askhere")); status.classList.remove("alert");
   if (supps() && !on("supps").length && !typed.keys.length) return stopAt(typed.refused.length ? typed.refused.map(([w, why]) => `“${w}”: ${why}`).join(" ") : "Choose at least one supplement above.", typed.refused.length ? $("suppbox") : $("basics"), typed.refused.length ? $("typed") : $("basics").querySelector("input:not(:disabled)"));
   const both = supps() && twice([...on("supps"), ...typed.keys]); if (both) return stopAt(both.text, $("suppbox"), $("supps-" + both.key));
-  if (!$("agree").checked) return stopAt("One thing first: please read the notice above and tick it.", document.querySelector(".terms"), $("agree"));
+  if (!$("agree").checked) { waiting = true; return stopAt("Please read this and tick the box. Then it starts filling.", document.querySelector(".terms"), $("agree")); }
+  waiting = false;
   if (bad.stop) { $("extra").open = true; return stopAt("Fix the allergy spelling first. " + bad.unsure.join(" "), $("other"), $("other")); }
   save(); const h = household(), o = options(), pillMode = supps(), look = pillMode ? considerSupp : consider, keys = pillMode ? suppKeys(h, [...on("supps"), ...typed.keys]) : searches(h, o), shops = Object.keys(SHOPS).filter(s => SHOPS[s].country === h.country && (pillMode ? SHOPS[s].supps : !SHOPS[s].only)), jobs = [], failed = new Set();
   found = Object.fromEntries(keys.map(k => [k, []])); changes = {}; asked = { h, o, pillMode, refused: typed.refused };
@@ -1231,7 +1234,7 @@ async function fill() {
     try { const d = await ask(shop, ks, h.country); for (const k of ks) for (const p of [...(d[k]?.nodes || []), ...(d[k + "2"]?.nodes || [])]) { let c = null; try { c = look(G, h, k, shop, p, today()); } catch (e) { /* a product that can't be checked is left out */ } if (c && !found[k].some(x => x.shop + x.id === c.shop + c.id)) { found[k].push(c); if (c.verdict === "OK") rows[k].className = "got"; } } }
     catch (e) { failed.add(SHOPS[shop].name); } tick(); } };
   let next = 0; await Promise.all([work(), work(), work(), work()]);
-  $("go").disabled = false; $("basket").hidden = true; $("go").textContent = "Fill my carts again";
+  $("go").disabled = false; $("basket").hidden = true; $("go").textContent = "Fill my cart again";
   if (!Object.values(found).flat().length) { status.textContent = `Couldn't reach ${[...failed].join(" or ") || "the shops"}. Check your connection and try again. An ad blocker or a preview window can also stop this. Opening the page in Chrome or Safari usually works.`; return; }
   status.textContent = failed.size ? `Couldn't reach all of ${[...failed].join(" and ")}, so some items may be missing.` : "Done. Look it over below.";
   const top = Math.max(pillMode ? 150 : 300, Math.ceil(o.budget * 2 / 50) * 50); $("slide").min = pillMode ? 10 : 40; $("slide").max = top; $("slide").value = o.budget; show(); $("sum").focus({ preventScroll: true }); $("result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -1245,10 +1248,9 @@ function show() {
   $("sum").textContent = pillMode ? `${cash(p.total)} in all` : p.nearby.length ? `${cash(p.total)} in your cart${by.length > 1 ? "s" : ""}` : `${cash(p.total)} for ${SPANS[o.span][1]}`;
   $("sumnote").textContent = (p.over ? `That's ${cash(p.total - p.limit)} more than planned, and nothing cheaper passes. Take something out or raise the budget.` : `${cash(o.budget - p.total)} is left for ${pillMode || !p.local.length ? "" : "the food on your “Buy nearby” list, "}${costs}.`) + ` It read ${p.checked} products${p.kept ? ` and kept out ${p.kept}` : ""}.`;
   $("trim").textContent = p.trimmed.length ? (p.trimmed.every(t => t.startsWith("A little extra")) ? "" : "To fit the budget: ") + p.trimmed.map(t => t.startsWith("A little extra") ? t : t.toLowerCase()).join(", ").replace(/^./, x => (p.trimmed[0].startsWith("A little extra") ? x.toUpperCase() : x)) + "." : ""; $("trim").hidden = !p.trimmed.length;
-  const names = by.map(([s]) => SHOPS[s].name);
   $("yours").hidden = !by.length; $("yourshead").textContent = by.length > 1 ? `Your ${by.length} carts are ready` : "Your cart is ready";
   $("shopnote").textContent = by.length > 1 ? "Each shop has its own checkout and delivery, so open and pay for each one separately."
-    : `One checkout and one delivery, at ${names[0]}.`;
+    : "One checkout and one delivery.";
   $("open").replaceChildren(...by.map(([shop, lines]) => { const li = el("li", null, by.length > 1 ? "" : "one"), what = el("div"), a = out(`Open ${SHOPS[shop].name} cart`, cartLink(shop, lines), "big"), n = lines.reduce((t, l) => t + l.n, 0);
     const seen = () => { a.classList.add("done"); a.textContent = `Opened. Open ${SHOPS[shop].name} again`; }; if (opened.has(a.href)) seen(); a.addEventListener("click", () => { opened.add(a.href); seen(); });
     what.append(el("b", SHOPS[shop].name), el("span", `${n} ${n === 1 ? "item" : "items"}, ${cash(lines.reduce((t, l) => t + l.c.price * l.n, 0))} before ${costs}`)); if (by.length > 1) li.append(what); li.append(a); return li; }));
@@ -1343,7 +1345,7 @@ function setMode() {
   document.querySelectorAll("[data-mode]").forEach(e => { e.hidden = e.dataset.mode !== m; });
   $("lead").textContent = LEADS[m];
   for (const x of ["food", "supps"]) if (x === m) $("nav-" + x).setAttribute("aria-current", "true"); else $("nav-" + x).removeAttribute("aria-current");
-  $("extralabel").textContent = m === "supps" ? "Other allergies and choices" : "Household items, other allergies, pregnancy and children"; $("slidelabel").textContent = m === "supps" ? "Budget" : `Budget for ${SPANS[$("span").value][1]}`; $("fields").classList.toggle("few", m === "supps");
+  $("extralabel").textContent = m === "supps" ? "Other allergies and choices" : "Children, pregnancy, other allergies, extras"; $("slidelabel").textContent = m === "supps" ? "Budget" : `Budget for ${SPANS[$("span").value][1]}`; $("fields").classList.toggle("few", m === "supps");
 }
 function changed() {
   const s = +$("span").value; if (s !== span) { if (!supps()) $("budget").value = Math.round(num("budget", 30, 6000) * s / span / 10) * 10; span = s; } // a longer shop needs a bigger budget
@@ -1356,7 +1358,7 @@ function changed() {
 }
 document.querySelectorAll("[data-by]").forEach(b => { b.onclick = () => { const i = $(b.dataset.for); i.value = Math.min(+i.max, Math.max(+i.min, (+i.value || 0) + +b.dataset.by)); changed(); }; });
 $("house").addEventListener("input", changed); $("keep").addEventListener("change", save); $("house").addEventListener("input", () => { document.querySelectorAll(".askhere").forEach(e => e.classList.remove("askhere")); $("status").classList.remove("alert"); }, true);
-$("house").addEventListener("submit", e => { e.preventDefault(); fill(); });
+$("house").addEventListener("submit", e => { e.preventDefault(); fill(); }); $("agree").addEventListener("change", () => { if (waiting && $("agree").checked) fill(); });
 $("slide").addEventListener("input", show); $("care").addEventListener("input", show); $("mix").addEventListener("input", show);
 span = +$("span").value; home = place(); changed();
 

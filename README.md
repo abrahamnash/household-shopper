@@ -14,7 +14,7 @@ Say who's at home, what must be kept out and what you can spend. It plans the me
 
 ## Two ways to use it
 
-**In your browser, with no account.** [Open the page](https://abrahamnash.github.io/household-shopper/). Choose **Food** or **Supplements**, answer a few questions, press **Fill my carts**, then open each cart and pay at the shop. It works with Goodness Me! and La Moisson in Canada, Vitacost and US Wellness Meats in the USA, and Whole Food Earth, Planet Organic and Eversfield Organic in the UK, with Igennus and Metabolics for supplements. In the UK the first week of fresh vegetables goes in the cart too.
+**In your browser, with no account.** [Open the page](https://abrahamnash.github.io/household-shopper/). Choose **Food** or **Supplements**, answer a few questions, press **Fill my cart**, then open each cart and pay at the shop. It works with Goodness Me! and La Moisson in Canada, Vitacost and US Wellness Meats in the USA, and Whole Food Earth, Planet Organic and Eversfield Organic in the UK, with Igennus and Metabolics for supplements. In the UK the first week of fresh vegetables goes in the cart too.
 
 **With Claude.** The plugin can use any shop, plan around what's in your cupboard, and look for local farms. In Claude Code:
 
