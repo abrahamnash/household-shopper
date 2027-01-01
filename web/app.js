@@ -104,8 +104,9 @@ function show() {
     what.append(el("b", SHOPS[shop].name), el("span", `${n} ${n === 1 ? "item" : "items"}, ${cash(lines.reduce((t, l) => t + l.c.price * l.n, 0))} before ${costs}`)); if (by.length > 1) li.append(what); li.append(a); return li; }));
   $("carts").replaceChildren(...by.map(([shop, lines]) => cart(shop, lines, p)));
   if (!p.lines.length) $("carts").append(el("p", "Nothing passed every check. Turn off a choice and try again."));
-  $("fresh").replaceChildren(...nearList(p).map(([f, extra]) => { const li = el("li", f[0].toUpperCase() + f.slice(1)); if (extra) li.append(el("b", extra)); return li; }));
+  $("fresh").replaceChildren(...nearList(p).map(([f, extra]) => { const li = el("li"), name = f[0].toUpperCase() + f.slice(1); li.append(h.country === "CA" ? out(name, INSTACART + encodeURIComponent(f)) : el("span", name)); if (extra) li.append(el("b", extra)); return li; }));
   $("freshwhen").textContent = o.weeks <= 1 ? (p.freshInCart ? "The rest of your fresh vegetables are already in your cart." : "") : p.freshInCart ? "Your cart holds the first week of these where the shop had them. Buy them again each week, as they won't keep." : "Buy these each week, as they won't keep.";
+  $("instacart").hidden = h.country !== "CA";
   const later = p.lines.filter(l => l.later > 0), cost = later.reduce((t, l) => t + l.c.price * l.later, 0);
   $("topup").hidden = !later.length;
   if (later.length) {
@@ -142,6 +143,8 @@ function cart(shop, lines, p) {
   return box;
 }
 
+// Checked on 1 January 2027: a plain search link opens local prices without signing in. It can't fill a cart.
+const INSTACART = "https://www.instacart.ca/store/s?k=";
 // Food no cart can bring: the filling things first, with amounts, then vegetables.
 const nearList = p => [...p.local].sort((a, b) => !!p.much?.[b] - !!p.much?.[a] || DIRTY_DOZEN.includes(b) - DIRTY_DOZEN.includes(a)).map(f => [f, p.much?.[f] || (DIRTY_DOZEN.includes(f) ? "organic if you can" : "")]);
 

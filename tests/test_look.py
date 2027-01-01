@@ -41,6 +41,11 @@ class Look(unittest.TestCase):
         self.assertEqual(APP.count("cartLink(shop, lines), \"big\")"), 1)
         self.assertIn('observe($("open"))', APP)  # the bar hides while that button is in sight
 
+    def test_instacart_gets_a_food_name_and_nothing_else(self):
+        self.assertEqual(APP.count("INSTACART +"), 1)
+        self.assertIn("INSTACART + encodeURIComponent(f)", APP)
+        self.assertIn("nothing on Instacart has been checked for your allergies", PAGE)
+
     def test_progress_is_real(self):
         """The line moves only when a shop has answered, and a tick means something passed the gate."""
         self.assertIn('$("back").max = jobs.length', APP)

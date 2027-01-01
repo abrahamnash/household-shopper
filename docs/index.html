@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RVZOVv8zsP6eM+3rv+ceDR5GvZE7fdydMzffRGjCPg4='; style-src 'sha256-2n2bMOONFBqfr8OWXYIF/VYSnXgSskqJn0//Cwu1gZE='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5ff/cILlQZD7C7uuXTGPUrb+FMTgxWNepZuzWkfpqvg='; style-src 'sha256-2n2bMOONFBqfr8OWXYIF/VYSnXgSskqJn0//Cwu1gZE='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Household Shopper</title>
 <meta name="description" content="A week, two weeks or a month of functional medicine groceries, checked for your allergies and budget, already in real shop carts. Canada, the USA and the UK.">
@@ -198,7 +198,7 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
   <div class="topup" id="topup" hidden><h3>Two weeks later</h3><p id="topuptext"></p><p id="topuplinks"></p></div>
 </div></section>
 <section class="pickup" id="pickup" aria-label="Pick it up in person" hidden></section>
-<section class="market"><div class="wrap"><div id="carebox" hidden><h2>Before you take them</h2><ul id="care-list"></ul></div><div id="freshbox"><h2>Buy nearby</h2><p class="hint">Fresh and chilled food, from your usual shop or market. <span id="freshwhen"></span> The ones marked organic are on <a href="https://www.ewg.org/foodnews/" target="_blank" rel="noopener noreferrer">EWG’s 2026 Dirty Dozen</a> for pesticide residue. Eating plenty of vegetables matters more than whether they’re organic.</p><ul id="fresh"></ul></div><div id="missbox"><h2>Left out</h2><ul id="miss"></ul></div></div></section>
+<section class="market"><div class="wrap"><div id="carebox" hidden><h2>Before you take them</h2><ul id="care-list"></ul></div><div id="freshbox"><h2>Buy nearby</h2><p class="hint">Fresh and chilled food, from your usual shop or market. <span id="freshwhen"></span> The ones marked organic are on <a href="https://www.ewg.org/foodnews/" target="_blank" rel="noopener noreferrer">EWG’s 2026 Dirty Dozen</a> for pesticide residue. Eating plenty of vegetables matters more than whether they’re organic.</p><p class="hint" id="instacart" hidden><strong>Want it delivered?</strong> Tap a food to find it on Instacart. Check your postal code there, and read the labels, because nothing on Instacart has been checked for your allergies.</p><ul id="fresh"></ul></div><div id="missbox"><h2>Left out</h2><ul id="miss"></ul></div></div></section>
 <section class="after"><div class="wrap"><div><h2>Did this help?</h2><p>This is an early version, and hearing what went wrong makes it better.</p></div><div class="acts"><a class="big" id="feedback" target="_blank" rel="noopener noreferrer">Give feedback</a><a class="big plain" id="pay" target="_blank" rel="noopener noreferrer" hidden></a><p class="hint" id="paynote" hidden></p></div></div></section>
 </div>
 <section class="cook" id="cook" data-mode="food"><div class="wrap"><div><h2>What you’ll cook</h2><p id="cooknote"></p></div><ul id="menu"></ul></div></section>
@@ -1254,8 +1254,9 @@ function show() {
     what.append(el("b", SHOPS[shop].name), el("span", `${n} ${n === 1 ? "item" : "items"}, ${cash(lines.reduce((t, l) => t + l.c.price * l.n, 0))} before ${costs}`)); if (by.length > 1) li.append(what); li.append(a); return li; }));
   $("carts").replaceChildren(...by.map(([shop, lines]) => cart(shop, lines, p)));
   if (!p.lines.length) $("carts").append(el("p", "Nothing passed every check. Turn off a choice and try again."));
-  $("fresh").replaceChildren(...nearList(p).map(([f, extra]) => { const li = el("li", f[0].toUpperCase() + f.slice(1)); if (extra) li.append(el("b", extra)); return li; }));
+  $("fresh").replaceChildren(...nearList(p).map(([f, extra]) => { const li = el("li"), name = f[0].toUpperCase() + f.slice(1); li.append(h.country === "CA" ? out(name, INSTACART + encodeURIComponent(f)) : el("span", name)); if (extra) li.append(el("b", extra)); return li; }));
   $("freshwhen").textContent = o.weeks <= 1 ? (p.freshInCart ? "The rest of your fresh vegetables are already in your cart." : "") : p.freshInCart ? "Your cart holds the first week of these where the shop had them. Buy them again each week, as they won't keep." : "Buy these each week, as they won't keep.";
+  $("instacart").hidden = h.country !== "CA";
   const later = p.lines.filter(l => l.later > 0), cost = later.reduce((t, l) => t + l.c.price * l.later, 0);
   $("topup").hidden = !later.length;
   if (later.length) {
@@ -1292,6 +1293,8 @@ function cart(shop, lines, p) {
   return box;
 }
 
+// Checked on 1 January 2027: a plain search link opens local prices without signing in. It can't fill a cart.
+const INSTACART = "https://www.instacart.ca/store/s?k=";
 // Food no cart can bring: the filling things first, with amounts, then vegetables.
 const nearList = p => [...p.local].sort((a, b) => !!p.much?.[b] - !!p.much?.[a] || DIRTY_DOZEN.includes(b) - DIRTY_DOZEN.includes(a)).map(f => [f, p.much?.[f] || (DIRTY_DOZEN.includes(f) ? "organic if you can" : "")]);
 
