@@ -1,5 +1,5 @@
 {
- "_note": "Real shop listings seen on 27 December 2026, shortened to the parts the page reads. Used only for tests.",
+ "_note": "Real shop listings seen on 27 December 2026 and, for the UK, 1 January 2027, shortened to the parts the page reads. Used only for tests.",
  "items": [
   {
    "shop": "goodnessme.ca",
@@ -1766,6 +1766,333 @@
        "availableForSale": true,
        "price": {
         "amount": "19.99"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shop": "wholefoodearth.com",
+   "key": "lentils",
+   "node": {
+    "title": "Organic Red Split Lentils",
+    "vendor": "Whole Food Earth®",
+    "handle": "wholefood-earth-organic-red-split-lentils-gmo-free",
+    "description": "Ingredients: Organic Red Split Lentils Allergen Information: Packed in an environment that handles nuts, peanuts, sesame, mustard, celery, soya and products containing gluten. For allergens see ingredients in bold. Suitable for Vegan & Vegetarian diets Country of Origin: Turkey",
+    "requiresSellingPlan": false,
+    "variants": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ProductVariant/13418549149765",
+       "title": "500g",
+       "availableForSale": true,
+       "price": {
+        "amount": "5.35"
+       }
+      },
+      {
+       "id": "gid://shopify/ProductVariant/62839086547331",
+       "title": "600g",
+       "availableForSale": true,
+       "price": {
+        "amount": "6.52"
+       }
+      },
+      {
+       "id": "gid://shopify/ProductVariant/13418549182533",
+       "title": "1kg",
+       "availableForSale": true,
+       "price": {
+        "amount": "9.63"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shop": "wholefoodearth.com",
+   "key": "blackbeans",
+   "node": {
+    "title": "Organic Black Beans - Nóstimo",
+    "vendor": "Nóstimo",
+    "handle": "nostimo-organic-black-beans",
+    "description": "Ingredients Black beans*, water. *Organic. Storage Store in a cool, dry place. For the definitive allergen statement, always check the label on the can.",
+    "requiresSellingPlan": false,
+    "variants": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ProductVariant/58434378367363",
+       "title": "400g",
+       "availableForSale": true,
+       "price": {
+        "amount": "1.66"
+       }
+      },
+      {
+       "id": "gid://shopify/ProductVariant/58449662542211",
+       "title": "6 x 400g",
+       "availableForSale": true,
+       "price": {
+        "amount": "9.38"
+       }
+      },
+      {
+       "id": "gid://shopify/ProductVariant/58434378400131",
+       "title": "12 x 400g",
+       "availableForSale": true,
+       "price": {
+        "amount": "17.68"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shop": "wholefoodearth.com",
+   "key": "v_cabbage",
+   "node": {
+    "title": "Hispi Cabbage",
+    "vendor": "Nearly Naked Veg",
+    "handle": "hispi-cabbage",
+    "description": "perfect for roasting, stir-frying, grilling, or incorporating into soups and salads.",
+    "requiresSellingPlan": false,
+    "variants": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ProductVariant/56656185098627",
+       "title": "Default Title",
+       "availableForSale": true,
+       "price": {
+        "amount": "1.95"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shop": "wholefoodearth.com",
+   "key": "v_carrots",
+   "node": {
+    "title": "Organic Carrot Granules",
+    "vendor": "Wholefood Earth®",
+    "handle": "organic-carrot-granules",
+    "description": "Ingredients: Organic Carrot Granules Allergen Information: Packed in an environment that handles nuts, peanuts, sesame, mustard, celery, soya and products containing gluten. For allergens see ingredients in bold. Suitable for vegan & vegetarian diets Country of Origin: China",
+    "requiresSellingPlan": false,
+    "variants": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ProductVariant/40175598469217",
+       "title": "50g",
+       "availableForSale": false,
+       "price": {
+        "amount": "2.08"
+       }
+      },
+      {
+       "id": "gid://shopify/ProductVariant/40175598501985",
+       "title": "100g",
+       "availableForSale": true,
+       "price": {
+        "amount": "3.72"
+       }
+      },
+      {
+       "id": "gid://shopify/ProductVariant/40175598534753",
+       "title": "250g",
+       "availableForSale": false,
+       "price": {
+        "amount": "7.68"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shop": "www.eversfieldorganic.co.uk",
+   "key": "beef",
+   "node": {
+    "title": "Organic Beef Mince",
+    "vendor": "Eversfield Organic",
+    "handle": "organic-beef-mince",
+    "description": "Good To Know Ingredients & Nutrition Organic and Pasture-Fed for Life Beef Please note this is produced in a factory that handles Gluten Nutritionals per 100g: Energy 193 Kcal/ 806 kJ | Fat 12.6g, of which saturates 5g | Carbohydrates 0g, of which sugars 0g | Fibre 0g | Protein 20g | Salt 0.16g How To Cook if desired, sprinkle with grated Parmesan or fresh basil.",
+    "requiresSellingPlan": false,
+    "variants": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ProductVariant/36054835593373",
+       "title": "400g",
+       "availableForSale": true,
+       "price": {
+        "amount": "7.99"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shop": "www.eversfieldorganic.co.uk",
+   "key": "chicken",
+   "node": {
+    "title": "Organic Chicken Thighs",
+    "vendor": "Eversfield Organic",
+    "handle": "organic-chicken-thighs",
+    "description": "Good To Know 500-650g estimated weight Ingredients & Nutritional's Organic and free-range chicken How To Cook We recommend: Roasted Chicken Thighs Recipe Ingredients: 4 bone-in, skin-on chicken thighs 2 tablespoons olive oil 1 teaspoon garlic powder 1 teaspoon onion powder 1 teaspoon smoked paprika 1 teaspoon dried thyme 1 teaspoon dried rosemary 1/2 teaspoon dried oregano Salt and freshly ground black pepper 1 lemon, sliced (optional, for added flavour) Fresh parsley or coriander (for garnish, optional) Instructions: Preheat Oven:",
+    "requiresSellingPlan": false,
+    "variants": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ProductVariant/36054822158493",
+       "title": "4 Thighs",
+       "availableForSale": true,
+       "price": {
+        "amount": "11.99"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shop": "www.planetorganic.com",
+   "key": "lentils",
+   "node": {
+    "title": "Planet Organic Red Split Lentils 500g",
+    "vendor": "Planet Organic",
+    "handle": "planet-organic-red-split-lentils-500g",
+    "description": "",
+    "requiresSellingPlan": false,
+    "variants": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ProductVariant/56027802829186",
+       "title": "19232",
+       "availableForSale": true,
+       "price": {
+        "amount": "2.60"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shop": "www.planetorganic.com",
+   "key": "chickpeas",
+   "node": {
+    "title": "Biona Chickpeas 350g",
+    "vendor": "Biona",
+    "handle": "biona-chickpeas-350g",
+    "description": "Ready to use straight from the jar without any further cooking or soaking.",
+    "requiresSellingPlan": false,
+    "variants": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ProductVariant/56032830685570",
+       "title": "14507",
+       "availableForSale": true,
+       "price": {
+        "amount": "2.10"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shop": "www.planetorganic.com",
+   "key": "eggs",
+   "node": {
+    "title": "Rookery Large Eggs 6 pack",
+    "vendor": "Rookery Farm",
+    "handle": "rookery-large-eggs-6-pack",
+    "description": "Organic free range large eggs",
+    "requiresSellingPlan": false,
+    "variants": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ProductVariant/56032832192898",
+       "title": "14554",
+       "availableForSale": true,
+       "price": {
+        "amount": "4.70"
+       }
+      }
+     ]
+    },
+    "tags": [
+     "CATEGORY:in-store-only"
+    ]
+   }
+  },
+  {
+   "shop": "www.metabolics.com",
+   "key": "d3",
+   "node": {
+    "title": "Vitamin D3 - 90 capsules",
+    "vendor": "Metabolics",
+    "handle": "vitamin-d-pot-of-90-capsules",
+    "description": "10 µg (400 IU) of Vitamin D3 (cholecalciferol), per capsule for consistent daily intake Please note this product is not suitable for vegans. This product is suitable for vegetarians.",
+    "requiresSellingPlan": false,
+    "variants": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ProductVariant/48071774241100",
+       "title": "Default Title",
+       "availableForSale": true,
+       "price": {
+        "amount": "22.60"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shop": "www.metabolics.com",
+   "key": "mag",
+   "node": {
+    "title": "Magnesium Glycinate (Bisglycinate) 133mg, 90 Vegan Capsules",
+    "vendor": "Metabolics",
+    "handle": "magnesium-bisglycinate-capsules",
+    "description": "Vegan & Vegetarian-Friendly",
+    "requiresSellingPlan": false,
+    "variants": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ProductVariant/48071724597580",
+       "title": "Default Title",
+       "availableForSale": true,
+       "price": {
+        "amount": "25.79"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shop": "igennus.com",
+   "key": "d3",
+   "node": {
+    "title": "Daily Vitamin D3 2000iu Cholecalciferol, 1-a-day, 365 Tablets",
+    "vendor": "Igennus Healthcare Nutrition",
+    "handle": "pure-essentials-daily-vitamin-d3-2000iu-cholecalciferol-1-a-day-365-tablets",
+    "description": "Small tablets deliver 2000iu of vitamin D3, suitable for everyday use throughout the year.",
+    "requiresSellingPlan": false,
+    "variants": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ProductVariant/54478671184257",
+       "title": "365 tablets",
+       "availableForSale": true,
+       "price": {
+        "amount": "11.99"
        }
       }
      ]

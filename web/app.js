@@ -90,10 +90,10 @@ function show() {
   const costs = h.country === "GB" ? "delivery" : "tax and delivery";
   $("result").hidden = false; $("slideout").textContent = cash(o.budget).replace(".00", "");
   if (pillMode) preview(); else serve(p.meals.length ? p.meals : mealsFor(h).slice(0, o.dinners), o.span);
-  $("sum").textContent = pillMode ? `${cash(p.total)} in all` : `${cash(p.total)} for ${SPANS[o.span][1]}`;
-  $("sumnote").textContent = (p.over ? `That's ${cash(p.total - p.limit)} more than planned, and nothing cheaper passes. Take something out or raise the budget.` : `${cash(o.budget - p.total)} is left for ${p.nearby?.length ? "meat from nearby, " : ""}${pillMode || p.freshInCart ? "" : "fresh vegetables, "}${costs}.`) + ` It read ${p.checked} products${p.kept ? ` and kept out ${p.kept}` : ""}.`;
+  $("sum").textContent = pillMode ? `${cash(p.total)} in all` : p.nearby.length ? `${cash(p.total)} in your cart${by.length > 1 ? "s" : ""}` : `${cash(p.total)} for ${SPANS[o.span][1]}`;
+  $("sumnote").textContent = (p.over ? `That's ${cash(p.total - p.limit)} more than planned, and nothing cheaper passes. Take something out or raise the budget.` : `${cash(o.budget - p.total)} is left for ${pillMode || !p.local.length ? "" : "the food on your “Buy nearby” list, "}${costs}.`) + ` It read ${p.checked} products${p.kept ? ` and kept out ${p.kept}` : ""}.`;
   $("trim").textContent = p.trimmed.length ? (p.trimmed.every(t => t.startsWith("A little extra")) ? "" : "To fit the budget: ") + p.trimmed.map(t => t.startsWith("A little extra") ? t : t.toLowerCase()).join(", ").replace(/^./, x => (p.trimmed[0].startsWith("A little extra") ? x.toUpperCase() : x)) + "." : ""; $("trim").hidden = !p.trimmed.length;
-  const names = by.map(([s]) => SHOPS[s].name), other = [...new Set(Object.values(p.options).flat().map(c => c.shop))].filter(s => !by.some(([b]) => b === s)).map(s => SHOPS[s].name);
+  const names = by.map(([s]) => SHOPS[s].name), small = p.missing.map(m => m.key), other = [...new Set(Object.values(p.options).flat().map(c => c.shop))].filter(s => !by.some(([b]) => b === s) && !small.includes(s)).map(s => SHOPS[s].name);
   $("yours").hidden = !by.length; $("yourshead").textContent = by.length > 1 ? `Your ${by.length} carts are ready` : "Your cart is ready";
   $("shopnote").textContent = by.length > 1 ? "Each shop has its own checkout and delivery, so open and pay for each one separately."
     : other.length && !o.mix ? `Everything fits at ${names[0]}, so you pay for one delivery. To use ${other.join(" and ")} too, choose “Best from every shop”, or swap an item.` : `Everything comes from ${names[0]}, so there's one checkout and one delivery.`;
@@ -102,7 +102,7 @@ function show() {
     what.append(el("b", SHOPS[shop].name), el("span", `${n} ${n === 1 ? "item" : "items"}, ${cash(lines.reduce((t, l) => t + l.c.price * l.n, 0))} before ${costs}`)); if (by.length > 1) li.append(what); li.append(a); return li; }));
   $("carts").replaceChildren(...by.map(([shop, lines]) => cart(shop, lines, p)));
   if (!p.lines.length) $("carts").append(el("p", "Nothing passed every check. Turn off a choice and try again."));
-  $("fresh").replaceChildren(...[...p.local].sort((a, b) => DIRTY_DOZEN.includes(b) - DIRTY_DOZEN.includes(a)).map(f => { const li = el("li", f[0].toUpperCase() + f.slice(1)); if (DIRTY_DOZEN.includes(f)) { li.append(el("b", "organic if you can")); } return li; }));
+  $("fresh").replaceChildren(...nearList(p).map(([f, extra]) => { const li = el("li", f[0].toUpperCase() + f.slice(1)); if (extra) li.append(el("b", extra)); return li; }));
   $("freshwhen").textContent = o.weeks <= 1 ? (p.freshInCart ? "The rest of your fresh vegetables are already in your cart." : "") : p.freshInCart ? "Your cart holds the first week of these where the shop had them. Buy them again each week, as they won't keep." : "Buy these each week, as they won't keep.";
   const later = p.lines.filter(l => l.later > 0), cost = later.reduce((t, l) => t + l.c.price * l.later, 0);
   $("topup").hidden = !later.length;
@@ -140,11 +140,14 @@ function cart(shop, lines, p) {
   return box;
 }
 
+// Food no cart can bring: the filling things first, with amounts, then vegetables.
+const nearList = p => [...p.local].sort((a, b) => !!p.much?.[b] - !!p.much?.[a] || DIRTY_DOZEN.includes(b) - DIRTY_DOZEN.includes(a)).map(f => [f, p.much?.[f] || (DIRTY_DOZEN.includes(f) ? "organic if you can" : "")]);
+
 /* A plain list to share or take to a shop. It holds food only, never allergies or health answers. */
 function listText() {
   const o = { ...asked.o, budget: +$("slide").value, care: +on("care")[0], mix: on("mix")[0] === "1" }, p = (asked.pillMode ? planSupps : plan)(found, asked.h, o, changes), rows = [];
-  for (const [shop, lines] of Object.entries(carts(p.lines))) { rows.push(SHOPS[shop].name, ...lines.map(l => `- ${l.n + (l.later || 0)} × ${l.c.name}`), `Open this cart: ${cartLink(shop, lines)}`, ""); const top = lines.filter(l => l.later > 0); if (top.length) rows.push(`Two weeks later: ${cartLink(shop, top, "later")}`, ""); }
-  if (p.local.length) rows.push("Pick up fresh", ...p.local.map(f => `- ${f}${DIRTY_DOZEN.includes(f) ? " (organic if you can)" : ""}`), "");
+  for (const [shop, lines] of Object.entries(carts(p.lines))) { rows.push(SHOPS[shop].name, ...lines.map(l => `- ${l.n} × ${l.c.name}`), `Open this cart: ${cartLink(shop, lines)}`, ""); const top = lines.filter(l => l.later > 0); if (top.length) rows.push("Two weeks later", ...top.map(l => `- ${l.later} × ${l.c.name}`), `Open this cart then: ${cartLink(shop, top, "later")}`, ""); }
+  if (p.local.length) rows.push("Buy nearby", ...nearList(p).map(([f, extra]) => `- ${f}${extra ? ` (${extra})` : ""}`), "");
   return rows.join("\n").trim();
 }
 $("copy").onclick = async () => { try { await navigator.clipboard.writeText(listText()); $("copy").textContent = "Copied"; } catch (e) { $("copy").textContent = "Couldn't copy"; } setTimeout(() => { $("copy").textContent = "Copy this list"; }, 2500); };

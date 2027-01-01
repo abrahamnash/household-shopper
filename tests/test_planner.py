@@ -12,7 +12,7 @@ const g=S.makeGate(d.a,d.l,d.p,d.w);
 console.log(JSON.stringify(d.cases.map(([h,o,noise])=>{const keys=S.searches(h,o),f={};
  for(const k of keys)f[k]=d.items.filter(x=>S.SHOPS[x.shop].country===h.country&&(x.key===k||noise)).map(x=>S.consider(g,h,k,x.shop,x.node,'2026-12-27')).filter(Boolean);
  const p=S.plan(f,h,o);
- return {keys,total:p.total,limit:p.limit,over:p.over,meals:p.meals.map(m=>m.id),lines:p.lines.map(l=>({key:l.key,n:l.n,later:l.later,id:l.c.id,shop:l.c.shop,price:l.c.price,note:l.c.note})),links:Object.entries(S.carts(p.lines)).map(([s,l])=>S.cartLink(s,l)),query:S.searchQuery(keys)}})));
+ return {keys,near:p.nearby,local:p.local,much:p.much,total:p.total,limit:p.limit,over:p.over,meals:p.meals.map(m=>m.id),lines:p.lines.map(l=>({key:l.key,n:l.n,later:l.later,id:l.c.id,shop:l.c.shop,price:l.c.price,note:l.c.note})),links:Object.entries(S.carts(p.lines)).map(([s,l])=>S.cartLink(s,l)),query:S.searchQuery(keys)}})));
 """
 EVERYTHING = json.loads((ROOT / "evals/shop_listings.json").read_text(encoding="utf-8"))["items"]
 LISTINGS = [x for x in EVERYTHING if not x["node"]["handle"].startswith("supp")]
@@ -63,7 +63,11 @@ class Planner(unittest.TestCase):
                 self.assertRegex(link, r"^https://[\w.]+/cart/\d+:\d+(,\d+:\d+)*\?storefront=true$")
 
     def test_only_food_that_spoils_is_topped_up_and_only_in_a_month(self):
-        later = {(x["key"], round(o["weeks"])) for (h, o, _), p in zip(self.cases, self.out) for x in p["lines"] if x["later"]}
+        eggs = {"shop": "lamoisson.com", "key": "eggs", "node": {"title": "Pasture Raised Eggs, 12 Count", "vendor": "V", "handle": "x", "description": "Eggs.", "variants": {"nodes": [{"id": "a/9", "title": "Default Title", "availableForSale": True, "price": {"amount": "6"}}]}}}
+        cases = [({"country": "CA", "switches": [], "people": [{"name": "You", "age": 30}]}, {"people": 2, "weeks": w, "dinners": round(7 * w), "budget": 2000, "care": 1, "breakfast": True, "lunch": True, "home": ["tp"]}, False) for w in (1, 2, 30 / 7)]
+        data = {"a": L.ALLERGENS, "l": L.LIFE, "p": L.PLAIN, "w": sorted(L.LABEL_WORDS), "cases": cases, "items": [x for x in LISTINGS if x["key"] != "eggs"] + [eggs]}
+        out = json.loads(subprocess.run(["node", "-e", RUN, str(ROOT / "web")], input=json.dumps(data), capture_output=True, text=True).stdout)
+        later = {(x["key"], round(o["weeks"])) for (h, o, _), p in zip(cases + self.cases, out + self.out) for x in p["lines"] if x["later"]}
         self.assertLessEqual({k for k, _ in later}, {"eggs", "yogurt", "tofu"})
         self.assertIn("eggs", {k for k, _ in later})
         self.assertEqual({w for _, w in later}, {4})
@@ -84,12 +88,37 @@ class Planner(unittest.TestCase):
                 "variants": {"nodes": [{"id": "a/9", "title": "Default Title", "availableForSale": True, "price": {"amount": "16.51"}}]}}
         h = {"country": "CA", "switches": [], "people": [{"name": "You", "age": 30}]}
         o = {"people": 4, "weeks": 30 / 7, "dinners": 30, "budget": 5000, "care": 1, "breakfast": True, "lunch": True, "home": []}
-        items = [x for x in LISTINGS if x["key"] != "chicken"] + [{"shop": "goodnessme.ca", "key": "chicken", "node": node}]
+        items = [x for x in LISTINGS if x["key"] != "chicken"] + [{"shop": "lamoisson.com", "key": "chicken", "node": node}]
         data = {"a": L.ALLERGENS, "l": L.LIFE, "p": L.PLAIN, "w": sorted(L.LABEL_WORDS), "cases": [(h, o, False)], "items": items}
         got = json.loads(subprocess.run(["node", "-e", RUN, str(ROOT / "web")], input=json.dumps(data), capture_output=True, text=True).stdout)[0]
         line = next(x for x in got["lines"] if x["key"] == "chicken")
         self.assertEqual(line["n"], 3)  # 3 dinners for 4 people is 2.4 kg
         self.assertIn("Pack size not shown", line["note"])
+
+    def test_food_a_shop_only_sells_in_its_stores_never_goes_in_a_cart(self):
+        """Seen live on 1 January 2027: three shops' carts took chilled food that they don't deliver, without a word."""
+        for (h, o, _), p in zip(self.cases, self.out):
+            for x in p["lines"]:
+                if x["shop"] == "goodnessme.ca":
+                    self.assertNotIn(x["key"], ("eggs", "beef", "chicken", "tofu", "yogurt", "berries", "spinach", "broccoli", "peas"))
+        def one(shop, **extra):
+            node = {"title": "Brown Rice, 1 kg", "vendor": "V", "handle": "x", "description": "Brown rice.", "variants": {"nodes": [{"id": "a/1", "title": "Default Title", "availableForSale": True, "price": {"amount": "5"}}]}, **extra}
+            country = "GB" if shop.endswith("organic.com") else "CA"
+            case = ({"country": country, "switches": [], "people": [{"name": "You", "age": 30}]}, {"people": 2, "weeks": 1, "dinners": 7, "budget": 400, "care": 1, "breakfast": False, "lunch": False, "home": []}, False)
+            need = [{"shop": shop, "key": k, "node": {**node, "title": t, "description": t, "tags": []}} for k, t in (("quinoa", "Quinoa, 500 g"), ("blackbeans", "Black Beans, 540 mL can"), ("chickpeas", "Chickpeas, 540 mL can"), ("coconut", "Coconut Milk, 400 mL can"))]
+            data = {"a": L.ALLERGENS, "l": L.LIFE, "p": L.PLAIN, "w": sorted(L.LABEL_WORDS), "cases": [case], "items": need + [{"shop": shop, "key": "rice", "node": node}]}
+            return json.loads(subprocess.run(["node", "-e", RUN, str(ROOT / "web")], input=json.dumps(data), capture_output=True, text=True).stdout)[0]
+        self.assertIn("rice", {x["key"] for x in one("lamoisson.com")["lines"]})
+        for shop, extra in (("lamoisson.com", {"tags": ["magasin-seulement"]}), ("www.planetorganic.com", {"tags": ["CATEGORY:in-store-only"]}), ("goodnessme.ca", {"tags": ["in-store"]}), ("lamoisson.com", {"description": "In-Store Only. Brown rice."})):
+            self.assertNotIn("rice", {x["key"] for x in one(shop, **extra)["lines"]}, (shop, extra))
+
+    def test_chilled_food_no_cart_can_bring_is_listed_with_an_amount(self):
+        case = ({"country": "CA", "switches": [], "people": [{"name": "You", "age": 30}]}, {"people": 2, "weeks": 1, "dinners": 7, "budget": 400, "care": 1, "breakfast": True, "lunch": True, "home": []}, False)
+        egg_free = ({**case[0], "switches": ["egg_free"]}, case[1], False)
+        data = {"a": L.ALLERGENS, "l": L.LIFE, "p": L.PLAIN, "w": sorted(L.LABEL_WORDS), "cases": [case, egg_free], "items": LISTINGS}
+        got, without = json.loads(subprocess.run(["node", "-e", RUN, str(ROOT / "web")], input=json.dumps(data), capture_output=True, text=True).stdout)
+        self.assertIn("eggs", got["local"]); self.assertRegex(got["much"]["eggs"], r"^\d+$"); self.assertEqual(set(got["much"]), set(got["near"]))
+        self.assertNotIn("eggs", without["local"])
 
     def test_marks_are_read_strictly(self):
         """Phrases seen in real shops. A mark counts only when the shop says the product itself has it."""
