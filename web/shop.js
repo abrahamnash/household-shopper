@@ -24,6 +24,8 @@ const NEEDS = {
   eggs: { label: "Eggs", q: "pasture raised eggs", must: /\beggs?\b/i, not: /pasta|nest|substitute|replacer|nog|30 (count|large)/i, unit: "count" },
   beef: { label: "Ground beef", q: "grass fed ground beef", must: /ground beef/i, not: /liver|vegetarian|plant|crumble|base/i },
   chicken: { label: "Chicken thighs", q: "chicken thighs", must: /chicken.*(thigh|leg)|thigh/i, not: /plant|vegetarian|10 packs|broth|nugget/i },
+  turkey: { label: "Ground turkey", q: "ground turkey", must: /ground turkey|turkey.*ground/i, not: /sausage|jerky|bacon|deli|broth|season/i },
+  whitefish: { label: "White fish", q: "frozen cod fillets", must: /\b(cod|haddock|pollock|hake)\b/i, not: /breaded|batter|oil|liver|smoked|salt(ed)? cod|cakes?|fingers?|sticks?|smoked|dog|cat\b/i },
   salmon: { label: "Wild salmon", q: "wild salmon no salt added", must: /salmon/i, not: /candied|smoked|jerky|king|whole|oil|dog|cat\b/i },
   sardines: { label: "Sardines", q: "sardines in olive oil", must: /sardine/i, not: /cat\b|dog/i },
   tofu: { label: "Tofu", q: "organic extra firm tofu", must: /tofu/i, not: /smoked|herb|silken|marinated|garlic|pesto|rotisserie|dessert/i },
@@ -72,13 +74,15 @@ const FRESH = {
   "salad leaves": ["v_salad", "Salad leaves", "baby leaf lettuce", /^(baby leaf|mixed leaf|gem|cos|romaine|oakleaf) ?(lettuce|salad|leaves)?( \(.*\))?$/i, 40, 200], "onions": ["v_onions", "Onions", "onion", /^(large |brown |red |white )?onions?( \(.*\))?$/i, 70],
   "carrots": ["v_carrots", "Carrots", "carrots", /^(bunched |chantenay |british )?carrots \(\d+ ?k?g\)$/i, 60, 250], "bell peppers": ["v_peppers", "Peppers", "red pepper fresh", /^(red|yellow|orange|green|mixed) peppers?( \(.*\))?$/i, 85],
   "avocados": ["v_avocados", "Avocados", "avocado ripe", /^avocados?(, ripe)?( \(.*\))?$/i, 80], "ginger": ["v_ginger", "Fresh ginger", "fresh ginger", /^fresh ginger( \(.*\))?$/i, 6], "kale": ["v_kale", "Kale", "curly kale", /^(curly kale|cavolo nero|kale)( \(.*\))?$/i, 65],
+  "mushrooms": ["v_mushrooms", "Mushrooms", "chestnut mushrooms", /^(chestnut|white|button|portobello|cremini|closed cup)? ?mushrooms?( \(.*\))?$/i, 80], "cauliflower": ["v_cauliflower", "Cauliflower", "cauliflower", /^cauliflowers?( \(.*\))?$/i, 130], "green beans": ["v_greenbeans", "Green beans", "green beans", /^(fine |french |green |round )*beans( \(.*\))?$/i, 80],
+  "leeks": ["v_leeks", "Leeks", "leeks", /^leeks?( \(.*\))?$/i, 100], "parsley": ["v_parsley", "Parsley", "flat leaf parsley", /^(flat leaf |curly |fresh )*parsley( \(.*\))?$/i, 8],
   "tomatoes": ["v_tomatoes", "Tomatoes", "cherry tomatoes", /^(fresh )?(cherry|vine|plum|salad) tomatoes( \(.*\))?$/i, 100], "apples": ["v_apples", "Apples", "pink lady apples", /^(pink lady|gala|braeburn|cox|granny smith) apples?( \(.*\))?$/i, 0, 700], "cucumbers": ["v_cucumbers", "Cucumber", "cucumber", /^cucumbers?$/i, 0, 180] };
 for (const [name, [k, label, q, must, g, weekly]] of Object.entries(FRESH)) NEEDS[k] = { label, q, must, veg: name, any: true, g, weekly: weekly || 0 };
 const needFor = (k, country) => NEEDS[k][country] ? { ...NEEDS[k], ...NEEDS[k][country] } : NEEDS[k];
 const sellsFresh = country => Object.values(SHOPS).some(s => s.country === country && s.fresh);
 
 // When a shop doesn't give a size, a usual pack is assumed and the person is told. Assuming one pack is enough would leave a big shop short.
-const USUAL = { eggs: 12, chicken: 800, beef: 450, salmon: 160, sardines: 120, tofu: 350, oil: 500, rice: 900, seeds: 250, berries: 400, yogurt: 750, spinach: 300, broccoli: 300, peas: 350, tp: 4, towels: 2, v_cabbage: 900, v_lemons: 110, v_sweetpotatoes: 300, v_garlic: 50, v_salad: 100, v_onions: 200, v_carrots: 500, v_peppers: 170, v_avocados: 180, v_ginger: 100, v_kale: 250, v_tomatoes: 250, v_apples: 170, v_cucumbers: 350, dish: 700, laundry: 1500, hand: 500, cleaner: 800, dishwasher: 450, body: 470, shampoo: 470 };
+const USUAL = { eggs: 12, chicken: 800, beef: 450, salmon: 160, sardines: 120, tofu: 350, oil: 500, rice: 900, seeds: 250, berries: 400, yogurt: 750, spinach: 300, broccoli: 300, peas: 350, tp: 4, towels: 2, v_cabbage: 900, v_lemons: 110, v_sweetpotatoes: 300, v_garlic: 50, v_salad: 100, v_onions: 200, v_carrots: 500, v_peppers: 170, v_avocados: 180, v_ginger: 100, v_kale: 250, v_mushrooms: 250, v_cauliflower: 600, v_greenbeans: 250, v_leeks: 400, v_parsley: 30, turkey: 450, whitefish: 400, v_tomatoes: 250, v_apples: 170, v_cucumbers: 350, dish: 700, laundry: 1500, hand: 500, cleaner: 800, dishwasher: 450, body: 470, shampoo: 470 };
 // Soaps and cleaners must say they have no fragrance.
 const MILD = /fragrance.?free|non.?scents?|unscented|free (&|and) clear/i;
 const NEVER = /\bseeds? packet|west coast seeds|capsules?|softgels?|tablets?|vegcaps|\bcaps\b|supplement|protein powder|\bpowder\b|\bdogs?\b|\bcats?\b|\bpets?\b|\bchips?\b|\bsoup\b|\bjuice\b|\bflou?r\b|essential oil|tincture|extract|\bcand(y|ied)\b|\bbaby\b|dehydrated|freeze.?dried|puree|muffin|granola|crackers?\b/i;
@@ -100,10 +104,31 @@ const MEALS = [
   { id: "beans", kind: "beans", name: "Two-bean chili with peppers", good: "Two kinds of beans, for fibre", use: { blackbeans: 130, whitebeans: 130, tomatoes: 200 }, fresh: ["onions", "bell peppers", "kale"], out: [] },
   { id: "coconutchicken", kind: "meat", name: "Chicken, coconut and spinach curry", good: "Protein, greens and spices", use: { chicken: 200, coconut: 130, spinach: 90, rice: 45 }, fresh: ["onions", "ginger", "garlic"], out: ["vegetarian", "vegan"] },
   { id: "chickensoup", kind: "meat", name: "Chicken, white bean and kale soup", good: "Protein, beans and greens in one pot", use: { chicken: 150, whitebeans: 130 }, fresh: ["onions", "carrots", "garlic", "kale"], out: ["vegetarian", "vegan"] },
-  { id: "paneggs", kind: "eggs", name: "Eggs in spiced tomatoes with chickpeas", good: "One pan, with beans for fibre", use: { eggs: 2, tomatoes: 200, chickpeas: 135 }, fresh: ["onions", "bell peppers", "garlic"], out: ["egg_free", "vegan"] } ];
+  { id: "paneggs", kind: "eggs", name: "Eggs in spiced tomatoes with chickpeas", good: "One pan, with beans for fibre", use: { eggs: 2, tomatoes: 200, chickpeas: 135 }, fresh: ["onions", "bell peppers", "garlic"], out: ["egg_free", "vegan"] },
+  { id: "bakedfish", kind: "fish", name: "White fish baked with tomatoes and white beans", good: "Lean fish, with beans for fibre", use: { whitefish: 140, tomatoes: 200, whitebeans: 130 }, fresh: ["onions", "garlic", "parsley"], out: ["fish_free", "vegetarian", "vegan"] },
+  { id: "fishcurry", kind: "fish", name: "Coconut fish curry with green beans", good: "Lean fish and warming spices", use: { whitefish: 140, coconut: 130, rice: 45 }, fresh: ["onions", "green beans", "ginger", "garlic"], out: ["fish_free", "vegetarian", "vegan"] },
+  { id: "salmonquinoa", kind: "fish", name: "Salmon, pea and quinoa salad", good: "Omega-3 and a whole grain", use: { salmon: 85, quinoa: 50, peas: 80 }, fresh: ["lemons", "salad leaves", "parsley"], out: ["fish_free", "vegetarian", "vegan"] },
+  { id: "salmonstew", kind: "fish", name: "Salmon, leek and white bean stew", good: "Omega-3, beans and greens in one pot", use: { salmon: 85, whitebeans: 130, spinach: 90 }, fresh: ["leeks", "garlic", "lemons"], out: ["fish_free", "vegetarian", "vegan"] },
+  { id: "sardinerice", kind: "fish", name: "Sardine and tomato rice with spinach", good: "Omega-3 from the cupboard", use: { sardines: 85, tomatoes: 200, rice: 45, spinach: 90 }, fresh: ["onions", "garlic"], out: ["fish_free", "vegetarian", "vegan"] },
+  { id: "turkeyrice", kind: "meat", name: "Turkey, pepper and black bean rice", good: "Lean protein, with beans for fibre", use: { turkey: 115, blackbeans: 130, rice: 45 }, fresh: ["onions", "bell peppers", "avocados"], out: ["vegetarian", "vegan"] },
+  { id: "turkeycabbage", kind: "meat", name: "Ginger turkey and cabbage with rice", good: "Quick, with two vegetables", use: { turkey: 115, rice: 45 }, fresh: ["cabbage", "carrots", "ginger", "garlic"], out: ["vegetarian", "vegan"] },
+  { id: "turkeyballs", kind: "meat", name: "Turkey meatballs in tomato sauce", good: "Lean protein and a whole grain", use: { turkey: 115, tomatoes: 200, quinoa: 50 }, fresh: ["onions", "green beans", "garlic"], out: ["vegetarian", "vegan"] },
+  { id: "chickenmushroom", kind: "meat", name: "Chicken with mushrooms, leeks and white beans", good: "Protein, with beans for fibre", use: { chicken: 200, whitebeans: 130 }, fresh: ["mushrooms", "leeks", "garlic"], out: ["vegetarian", "vegan"] },
+  { id: "chickencauli", kind: "meat", name: "Roast chicken with cauliflower and chickpeas", good: "One tray, with beans for fibre", use: { chicken: 200, chickpeas: 135 }, fresh: ["cauliflower", "lemons", "parsley"], out: ["vegetarian", "vegan"] },
+  { id: "beeflentil", kind: "meat", name: "Baked sweet potatoes with beef and lentil sauce", good: "Less beef, more fibre", use: { beef: 90, lentils: 40, tomatoes: 200 }, fresh: ["sweet potatoes", "onions", "carrots", "garlic"], out: ["vegetarian", "vegan"] },
+  { id: "eggrice", kind: "eggs", name: "Egg fried rice with peas and cabbage", good: "Three vegetables in one pan", use: { eggs: 2, rice: 60, peas: 80 }, fresh: ["cabbage", "carrots", "ginger", "garlic"], out: ["egg_free", "vegan"] },
+  { id: "frittata", kind: "eggs", name: "Mushroom, leek and spinach frittata", good: "Three vegetables, with beans for fibre", use: { eggs: 2.5, spinach: 90, whitebeans: 130 }, fresh: ["mushrooms", "leeks", "salad leaves"], out: ["egg_free", "vegan"] },
+  { id: "tofucurry", kind: "eggs", name: "Tofu, cauliflower and coconut curry", good: "Plant protein and spices", use: { tofu: 120, coconut: 130, peas: 80, rice: 45 }, fresh: ["cauliflower", "onions", "ginger", "garlic"], out: ["soy_free"] },
+  { id: "tofutray", kind: "eggs", name: "Tray-baked tofu and peppers with quinoa", good: "Plant protein and a whole grain", use: { tofu: 120, quinoa: 50, broccoli: 120 }, fresh: ["bell peppers", "garlic", "lemons"], out: ["soy_free"] },
+  { id: "dal", kind: "beans", name: "Lentil and cauliflower dal with rice", good: "Fibre, greens and spices", use: { lentils: 75, spinach: 90, rice: 45 }, fresh: ["cauliflower", "onions", "ginger", "garlic"], out: [] },
+  { id: "beansoup", kind: "beans", name: "White bean and vegetable soup", good: "Five vegetables in one pot", use: { whitebeans: 130, tomatoes: 200 }, fresh: ["onions", "carrots", "green beans", "kale", "garlic"], out: [] },
+  { id: "ragu", kind: "beans", name: "Mushroom and lentil sauce with quinoa", good: "Hearty, with no meat", use: { lentils: 60, tomatoes: 200, quinoa: 50 }, fresh: ["mushrooms", "onions", "carrots", "garlic"], out: [] },
+  { id: "chickpeatray", kind: "beans", name: "Roasted chickpeas, cauliflower and sweet potato", good: "One tray, lots of fibre", use: { chickpeas: 135, seeds: 10 }, fresh: ["cauliflower", "sweet potatoes", "lemons", "salad leaves"], out: [] },
+  { id: "greenstew", kind: "beans", name: "Chickpea, tomato and green bean stew", good: "Fibre and a whole grain", use: { chickpeas: 135, tomatoes: 200, rice: 45 }, fresh: ["green beans", "onions", "garlic", "parsley"], out: [] },
+  { id: "blackbeansoup", kind: "beans", name: "Black bean and pepper soup with avocado", good: "Fibre and good fats", use: { blackbeans: 200, tomatoes: 100 }, fresh: ["onions", "bell peppers", "garlic", "avocados"], out: [] } ];
 const DAILY = { breakfast: { use: { oats: 200, eggs: 4, yogurt: 400, berries: 250, seeds: 50, flax: 50 }, fresh: ["apples"] }, lunch: { use: { chickpeas: 200, lentils: 60, oil: 90 }, fresh: ["salad leaves", "carrots", "cucumbers"] } };
 // These don't keep for a month, so a long shop buys two weeks now and tops up later.
-const CHILLED = ["eggs", "yogurt", "tofu"], FREEZE = ["beef", "chicken"], KEEPS = 2;
+const CHILLED = ["eggs", "yogurt", "tofu"], FREEZE = ["beef", "chicken", "turkey", "whitefish"], KEEPS = 2;
 const OPTIONAL = ["flax", "berries", "seeds", "yogurt"];
 
 // What functional medicine shoppers leave out. These are standards, not safety rules, so they never override the gate.
@@ -139,14 +164,14 @@ const containsLine = desc => [...flat(desc).matchAll(/\b(?:contains|contient|all
 const pageText = flat;
 
 // Some shops list food that they only sell in their stores, and their carts accept it without a word. Checked at all nine shops on 1 January 2027.
-const STORE_ONLY = /in.?store|magasin.?seulement/i, COLD = ["eggs", "beef", "chicken", "tofu", "yogurt", "berries", "spinach", "broccoli", "peas"];
+const STORE_ONLY = /in.?store|magasin.?seulement/i, COLD = ["eggs", "beef", "turkey", "whitefish", "chicken", "tofu", "yogurt", "berries", "spinach", "broccoli", "peas"];
 const mustCollect = (key, shop, p, name) => (p.tags || []).some(t => STORE_ONLY.test(t)) || /\bin.?store only\b/i.test(p.description || "") || !!SHOPS[shop].dry && (COLD.includes(key) || key === "salmon" && /frozen|fillet|portion|fresh/i.test(name));
 
 // Everyday foods a switch rules out before any searching.
-const RULED_OUT = { egg_free: ["eggs"], vegan: ["eggs", "yogurt"], dairy_free: ["yogurt"], soy_free: ["tofu"], fish_free: ["salmon", "sardines"] };
+const RULED_OUT = { egg_free: ["eggs"], vegan: ["eggs", "yogurt"], dairy_free: ["yogurt"], soy_free: ["tofu"], fish_free: ["salmon", "sardines", "whitefish"] };
 const ruledOut = h => new Set((h.switches || []).flatMap(s => RULED_OUT[s] || []));
 // Food with no label to read, such as a loose carrot, goes through the gate by name. These are the other words someone might type for it.
-const AKA = { oats: "gluten free", lentils: "legume pulse", chickpeas: "garbanzo legume pulse bean", blackbeans: "turtle legume pulse", whitebeans: "cannellini kidney legume pulse", tofu: "soy bean legume", peas: "legume pulse", tomatoes: "nightshade", seeds: "squash pepita", flax: "linseed",
+const AKA = { turkey: "poultry bird meat", whitefish: "cod haddock pollock hake fish", v_mushrooms: "mushroom fungi", v_cauliflower: "brassica cruciferous cabbage family", v_greenbeans: "green bean legume", v_leeks: "leek allium onion family", v_parsley: "herb", oats: "gluten free", lentils: "legume pulse", chickpeas: "garbanzo legume pulse bean", blackbeans: "turtle legume pulse", whitebeans: "cannellini kidney legume pulse", tofu: "soy bean legume", peas: "legume pulse", tomatoes: "nightshade", seeds: "squash pepita", flax: "linseed",
   spinach: "leafy green", broccoli: "brassica cruciferous cabbage family", v_cabbage: "brassica cruciferous", v_kale: "brassica cruciferous cabbage family", v_onions: "allium", v_garlic: "allium", v_peppers: "bell capsicum nightshade", v_tomatoes: "nightshade", v_lemons: "citrus", v_salad: "lettuce", v_cucumbers: "cucurbit" };
 const verdicts = new Map(); // what the gate said about each name, so moving the slider doesn't ask again
 function keepsOut(gate, h, name) { // anything the gate can't read counts as kept out
@@ -311,9 +336,9 @@ function planWith(found, h, o, changes, skip, gate) {
   }
   const all = Object.values(found).flat(), much = {}, weekly = freshFor(h, o, meals); // how much of each to buy nearby, for one week, so nobody has to guess
   for (const f of local) {
-    const k = Object.keys(need).find(x => named(x) === f || veg.includes(x) && (x === "peas" ? "green peas" : x) === f), g = k ? need[k] / (o.weeks > 1 ? o.weeks : 1) : weekly[f], each = { cabbage: 900, lemons: 110, "sweet potatoes": 300, onions: 150, "bell peppers": 170, avocados: 170, apples: 170, cucumbers: 350 }[f];
+    const k = Object.keys(need).find(x => named(x) === f || veg.includes(x) && (x === "peas" ? "green peas" : x) === f), g = k ? need[k] / (o.weeks > 1 ? o.weeks : 1) : weekly[f], each = { cabbage: 900, lemons: 110, "sweet potatoes": 300, onions: 150, "bell peppers": 170, avocados: 170, apples: 170, cucumbers: 350, cauliflower: 600, leeks: 200 }[f];
     if (!g) continue;
-    much[f] = k === "eggs" ? `${Math.ceil(g)}` : f === "garlic" ? `${Math.ceil(g / 50)} ${g > 50 ? "bulbs" : "bulb"}` : k && NEEDS[k] && NEEDS[k].bean ? (n => `${n} ${h.country === "GB" ? "tin" : "can"}${n > 1 ? "s" : ""}`)(Math.max(1, Math.ceil(g / 400 - .15))) : each ? `${Math.ceil(g / each - .15) || 1}` : h.country === "US" ? g < 400 ? `about ${Math.ceil(g / 28.35)} oz` : `about ${Math.ceil(g / 227) / 2} lb` : g < 1000 ? `about ${Math.ceil(g / 50) * 50} g` : `about ${Math.ceil(g / 100) / 10} kg`;
+    much[f] = k === "eggs" ? `${Math.ceil(g)}` : f === "garlic" ? `${Math.ceil(g / 50)} ${g > 50 ? "bulbs" : "bulb"}` : f === "parsley" ? `${Math.ceil(g / 40)} small ${g > 40 ? "bunches" : "bunch"}` : k && NEEDS[k] && NEEDS[k].bean ? (n => `${n} ${h.country === "GB" ? "tin" : "can"}${n > 1 ? "s" : ""}`)(Math.max(1, Math.ceil(g / 400 - .15))) : each ? `${Math.ceil(g / each - .15) || 1}` : h.country === "US" ? g < 400 ? `about ${Math.ceil(g / 28.35)} oz` : `about ${Math.ceil(g / 227) / 2} lb` : g < 1000 ? `about ${Math.ceil(g / 50) * 50} g` : `about ${Math.ceil(g / 100) / 10} kg`;
   }
   return { much, meals, fits: fits.map(m => m.id), lines, options: ok, freshInCart: inCart.size, nearby, local: [...local], missing, total: total(), limit, over: o.budget > 0 && total() > limit, trimmed: [...new Set(trimmed)], checked: all.length, kept: all.filter(c => c.verdict !== "OK" || c.below.length).length };
 }

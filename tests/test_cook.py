@@ -31,7 +31,7 @@ def untidy(text):
 class Cook(unittest.TestCase):
     def test_every_dinner_has_a_recipe_and_every_food_is_used_up(self):
         got = js("""return S.MEALS.map(m=>({id:m.id,steps:S.RECIPES[m.id]?.steps,spice:S.RECIPES[m.id]?.spice,keys:[...Object.keys(m.use),...m.fresh.map(f=>S.FRESH[f][0]),'oil'],r:S.recipeFor(m,H('CA'),2,g)}))""")
-        self.assertEqual(len(got), 13)
+        self.assertEqual(len(got), 34)
         for m in got:
             self.assertTrue(m["steps"], m["id"])
             self.assertEqual({i["key"] for i in m["r"]["list"]} , set(m["keys"]), m["id"])
@@ -73,7 +73,7 @@ class Cook(unittest.TestCase):
         mixes = [list(c) for n in (0, 1, 2) for c in itertools.combinations(names, n)]
         rng = random.Random(3)
         mixes += [rng.sample(names, rng.randint(3, len(names))) for _ in range(250)] + [names]
-        got = js("const out={};for(const sw of %s)for(const m of S.mealsFor({switches:sw}))for(const c of sw.length>1?['CA']:['CA','US','GB']){const r=S.recipeFor(m,H(c,sw),2,g);if(r.stop){if(m.id==='chili'&&sw.includes('no_pork'))continue;throw new Error(m.id+' '+sw+' '+r.stop);}const t=text(r);(out[t]??=[new Set(),m.id]);sw.forEach(s=>out[t][0].add(s));}return Object.entries(out).map(([t,[s,id]])=>[t,[...s],id])" % json.dumps(mixes))
+        got = js("const out={};for(const sw of %s)for(const m of S.mealsFor({switches:sw}))for(const c of sw.length>1?['CA']:['CA','US','GB']){const r=S.recipeFor(m,H(c,sw),2,g);if(r.stop){if(['chili','beeflentil'].includes(m.id)&&sw.includes('no_pork'))continue;throw new Error(m.id+' '+sw+' '+r.stop);}const t=text(r);(out[t]??=[new Set(),m.id]);sw.forEach(s=>out[t][0].add(s));}return Object.entries(out).map(([t,[s,id]])=>[t,[...s],id])" % json.dumps(mixes))
         want = {**L.SWITCHES, **L.CHOICES}
         for text, switches, meal in got:
             plain = L.norm(text)
@@ -87,7 +87,7 @@ class Cook(unittest.TestCase):
                             self.assertNotRegex(plain, rf"\b{re.escape(name)}\b", f"{meal} with {s}")
 
     def test_typed_allergies_come_out_too(self):
-        foods = ["avocado", "onions", "garlic", "ginger", "kale", "cabbage", "lemon", "sweet potato", "carrots", "bell pepper", "pepper", "cumin", "paprika", "oregano", "turmeric", "chilli", "pumpkin seeds", "lettuce", "broccoli", "tomatoes", "salt", "olive"]
+        foods = ["avocado", "onions", "garlic", "ginger", "kale", "cabbage", "lemon", "sweet potato", "carrots", "bell pepper", "pepper", "cumin", "paprika", "oregano", "turmeric", "chilli", "pumpkin seeds", "lettuce", "broccoli", "tomatoes", "salt", "olive", "mushrooms", "cauliflower", "leeks", "parsley", "green beans"]
         for food, c, r in js("return %s.flatMap(f=>['CA','GB'].flatMap(c=>S.MEALS.map(m=>{const r=S.recipeFor(m,H(c,[],[f]),2,g);return [f,c,r.stop?{stop:r.stop}:{t:text(r),n:r.list.concat(r.cupboard).map(i=>i.name).join(' '),s:r.swaps.map(s=>s[1]).join(' ')}]})))" % json.dumps(foods)):
             if "stop" in r:
                 continue
