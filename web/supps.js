@@ -81,11 +81,13 @@ function considerSupp(gate, h, key, shop, p, today) {
   const pill = x => key === "d3k2" && !/\b(i\.?u|u\.?i)\b/i.test(x) ? null : strength(x, n.unit), dose = n.unit ? pill(full) ?? pill(p.description) : null, // a lone microgram figure could be the K2
      below = STANDARDS.slice(0, 3).filter(([, x]) => x.test(ingredients)).map(([w]) => w), marks = marksOn(`${full} . ${p.description}`, "supp"), good = marks.map(m => [m.label, m.score]).sort((a, b) => b[1] - a[1]), count = pills(full);
   if (max && dose > max) below.push(`more in one pill than the daily limit of ${max.toLocaleString("en-CA")} ${unitName}`);
+  if (expecting(h) && /retin(ol|yl)|(cod|fish) liver/i.test(`${full} ${p.description}`)) r = { verdict: "ASK", reasons: [{ verdict: "ASK", why: "It has vitamin A as retinol, which can harm a baby." }] };
+  if (key === "prenatal") note.push("Check the label has no retinol (a kind of vitamin A).");
   if (n.hold && expecting(h)) r = { verdict: "ASK", reasons: [{ verdict: "ASK", why: n.hold }] };
   if (key === "multi" && group.length) note.unshift(`Made for ${group.map(g => g[2]).join(", ")}.`);
   if (n.unit) note.push(dose ? `${dose.toLocaleString("en-CA")} ${unitName} shown.` : "Check the strength on the bottle.");
-  if (h.country === "CA" && !/\bNPN\b/.test(p.description)) note.push("Look for an NPN on the bottle.");
-  return { key, shop, id: v.id.split("/").pop(), name: full, brand: p.vendor || "", price: +v.price.amount, img: photoUrl(p), size: null, count, url: pageLink(shop, p.handle),
+  if (h.country === "CA" && !/\bNPN\b/.test(p.description)) note.push("Look for an NPN, Health Canada's licence number, on the bottle.");
+  return { key, shop, id: v.id.split("/").pop(), name: full, brand: p.vendor || "", price: +v.price.amount, img: photoUrl(p), size: null, count, dose, url: pageLink(shop, p.handle),
     verdict: r.verdict, why: r.reasons.filter(x => x.verdict === r.verdict && x.verdict !== "OK").map(x => x.why), note: note.join(" "), below, marks: marks.map(m => m.id), good: good.map(g => g[0]), score: good.reduce((t, g) => t + g[1], 0),
     fit: key === "multi" ? (group.some(([g]) => !about.includes(g)) ? 30 : .7 ** group.length) : key === "omega" && /vitamin d|\bd3\b/i.test(title) ? 1.4 : n.typed && /\+|&|\bwith\b|\bplus\b|complex/i.test(title) ? 1.6 : 1 };
 }
@@ -93,8 +95,9 @@ function suppKeys(h, picked) { const swap = (h.switches || []).some(s => ["fish_
 // Price for about two months, so a big bottle isn't punished for being big.
 const suppWorth = (c, care) => c.price * c.fit * Math.sqrt(60 / Math.min(240, Math.max(30, c.count || 60))) * Math.max(.4, 1 - [0, .15, .3][care] * c.score);
 function planSupps(found, h, o, changes = {}) {
+  // A multivitamin holds vitamin D too, so a separate one beside it is kept to 2,000 IU to stay well inside 4,000.
   const options = {}, missing = [], trimmed = []; let lines = [], best = null;
-  for (const [k, list] of Object.entries(found)) options[k] = list.filter(c => c.verdict === "OK" && !c.below.length).sort((a, b) => suppWorth(a, o.care) - suppWorth(b, o.care));
+  for (const [k, list] of Object.entries(found)) options[k] = list.filter(c => c.verdict === "OK" && !c.below.length && !(found.multi && ["d3", "d3k2"].includes(k) && c.dose > 2000)).sort((a, b) => suppWorth(a, o.care) - suppWorth(b, o.care));
   const shops = Object.keys(SHOPS).filter(s => SHOPS[s].country === h.country && SHOPS[s].supps);
   for (let mask = 1; mask < 1 << shops.length; mask++) {
     const use = shops.filter((_, i) => mask >> i & 1); let cost = use.length * (o.mix ? 1 : 10); const pick = [];
@@ -110,7 +113,7 @@ function planSupps(found, h, o, changes = {}) {
     for (const l of lines) if (!changes.swap?.[l.key]) for (const c of options[l.key]) { const save = (l.c.price - c.price) * l.n; if (best.use.includes(c.shop) && c.fit <= l.c.fit && save > .5 && (!pick || save > pick.save)) pick = { l, c, save }; }
     if (!pick) break; trimmed.push("Cheaper " + SUPPS[pick.l.key].label.toLowerCase()); pick.l.c = pick.c;
   }
-  for (const k of Object.keys(options)) if (!options[k].length) { const w = found[k].find(c => c.why.length || c.below.length); missing.push({ key: k, label: SUPPS[k].label, why: w ? w.why[0] || `It has ${w.below.join(" and ")}.` : "None of these shops had one that fits.", url: w?.url }); }
+  for (const k of Object.keys(options)) if (!options[k].length) { const w = found[k].find(c => c.why.length || c.below.length); missing.push({ key: k, label: SUPPS[k].label, why: w ? w.why[0] || `It has ${w.below.join(" and ")}.` : found.multi && /^d3/.test(k) ? "Only strong ones were found. Your multivitamin already holds some vitamin D." : "None of these shops had one that fits.", url: w?.url }); }
   const all = Object.values(found).flat();
   return { meals: [], lines, options, local: [], missing, total: total(), limit: o.budget, over: o.budget > 0 && total() > o.budget, trimmed: [...new Set(trimmed)], checked: all.length, kept: all.filter(c => c.verdict !== "OK" || c.below.length).length };
 }

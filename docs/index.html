@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lfovgjyfdGTIuYquwvIr97A0AnTylwakSziCFhQqVJo='; style-src 'sha256-Pju+iBbauLXpJGsATbNtqUeATKWtcX0/IxtJ0i/JOhM='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YvOcAKUHsWF66h8prcyLlUtQ+mSa+5F0xBIHBs2Sg4g='; style-src 'sha256-813zHHzdoQ2LH+pP0KP50owsY3hEL6aB45XA7C9uc+c='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Household Shopper</title>
 <meta name="description" content="A week, two weeks or a month of functional medicine groceries, checked for your allergies and budget, already in real shop carts. Canada, the USA and the UK.">
-<meta property="og:title" content="Household Shopper: good food, already in your cart">
+<meta property="og:title" content="Household Shopper: healthy food, sorted">
 <meta property="og:description" content="Healthy groceries, chosen the functional medicine way and checked for your allergies. Canada, the USA and the UK.">
 <meta property="og:image" content="https://abrahamnash.github.io/household-shopper/photos/share.jpg">
 <meta property="og:url" content="https://abrahamnash.github.io/household-shopper/">
@@ -118,6 +118,8 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
 .goods{grid-template-columns:1fr 1fr;gap:36px 16px}.pic span{font-size:21px;padding:12px 13px}#open .big,#open .one .big,.acts,.acts .big,#topuplinks .big{width:100%;max-width:none}.bar .left{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 #status.alert,#otherNote.alert{color:#8a2b12;font-weight:600}#otherFix{display:flex;flex-wrap:wrap;gap:10px}#otherFix button{min-height:44px;margin:12px 0 0;padding:8px 18px;border:2px solid var(--green);border-radius:var(--r);background:none;color:var(--green);font:600 17px/1.3 "Hanken",sans-serif;cursor:pointer}.askhere{outline:3px solid #b5451f;outline-offset:6px;border-radius:var(--r)}.first{background:#fdf3dc;border-radius:var(--r);padding:18px 22px;margin:24px 0 0}#suppbox .lab{margin-top:18px}.first h3{margin:0 0 4px;font-size:23px}.first p{margin:0;max-width:78ch}
+.both{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 0;max-width:520px}.both a{display:block;padding:14px 16px 15px;border:1px solid var(--edge);border-radius:var(--r);color:var(--soft);text-decoration:none;line-height:1.35}.both a:hover{background:var(--mist)}.both b{display:block;color:var(--ink);font:400 24px/1.2 "Hedvig",Georgia,serif}
+#freshbox{scroll-margin-top:20px}
 /* What you'll cook: a list that opens into recipes */
 #menu{columns:1}#menu li{text-wrap:wrap}#menu>li{padding:0}#menu>li:last-child{border-bottom:1px solid var(--line)}
 .cook .dish>summary{width:100%;min-height:58px;padding:12px 2px;margin:0;color:var(--ink);font-weight:400;font-size:18px}.cook .dish>summary:hover .dishname{text-decoration:underline;text-underline-offset:4px}
@@ -153,8 +155,8 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
 <form id="house" autocomplete="off">
 <div class="spread"><figure><img src="photos/greens.webp" width="1536" height="873" alt="Fresh cabbage, courgettes and leafy greens"></figure>
 <div class="sheet">
-  <h1 id="title">A week of good food, already in your cart.</h1>
-  <p class="lead" id="lead">Tell it who you’re feeding. It checks labels for your allergies and fills a real shop’s cart. You pay there.</p>
+  <h1 id="title">A week of healthy food, sorted.</h1>
+  <p class="lead" id="lead">Tell it who you’re feeding. It checks labels for your allergies, fills a real shop’s cart, and lists the fresh food to buy nearby.</p>
   <div class="mode" hidden role="radiogroup" aria-label="What to shop for"><label><input type="radio" name="mode" id="mode-food" value="food" checked><span>Food</span></label><label><input type="radio" name="mode" id="mode-supps" value="supps"><span>Supplements</span></label></div>
   <div class="fields" id="fields">
     <div data-mode="food"><label class="lab" for="people">People</label><div class="box"><button type="button" data-for="people" data-by="-1" aria-label="One person fewer">−</button><input type="number" id="people" min="1" max="10" value="2" inputmode="numeric"><button type="button" data-for="people" data-by="1" aria-label="One person more">+</button></div></div>
@@ -163,8 +165,7 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
     <div><label class="lab" for="budget">Budget</label><div class="box money"><button type="button" data-for="budget" data-by="-10" aria-label="Spend 10 less">−</button><span aria-hidden="true" id="sign">$</span><input type="number" id="budget" min="30" max="6000" step="1" value="250" inputmode="numeric"><button type="button" data-for="budget" data-by="10" aria-label="Spend 10 more">+</button></div></div>
   </div>
   <div id="basics" data-mode="supps"></div>
-  <details data-mode="supps" id="suppbox"><summary>All 21 supplements, or search for another</summary><fieldset aria-label="All supplements"><div class="chips" id="supps"></div>
-    <label class="lab" for="typed">Search for another</label><input type="text" id="typed" maxlength="160" placeholder="quercetin, glycine"><p class="hint">Up to four, with commas between them. These words go to the shops as a search. Everything here is for adults, so for a child ask a pharmacist.</p></fieldset></details>
+  <details data-mode="supps" id="suppbox"><summary>See all 21 supplements</summary><fieldset aria-label="All supplements"><div class="chips" id="supps"></div><p class="hint">For adults only. For a child, ask a pharmacist.</p></fieldset></details>
   <fieldset data-mode="supps"><legend>About you, if it helps</legend><div class="chips" id="about"></div><p class="hint">All optional. It picks a multivitamin that suits you and warns you about anything to check first.</p></fieldset>
   <fieldset><legend>Keep out completely (allergies and coeliac)</legend><div class="chips" id="switches"></div></fieldset>
   <details id="extra"><summary id="extralabel">Children, pregnancy, other allergies, extras</summary><fieldset data-mode="food"><legend>Also bring</legend><div class="chips" id="home"></div><p class="hint">Always fragrance-free where it touches skin or clothes, with EWG Verified and other checked products first.</p></fieldset><div class="more">
@@ -192,6 +193,7 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
 <section class="out"><div class="wrap">
   <div class="bill"><div><h2 id="sum" tabindex="-1"></h2><p id="sumnote"></p>
     <div class="first" id="askfirst" role="note" hidden><h3>Check these before you buy</h3><p id="askfirsttext"></p></div>
+    <p class="both" id="both" hidden><a href="#yours"><b id="inn"></b><span id="innsub"></span></a><a href="#freshbox"><b id="still"></b><span>to buy nearby</span></a></p>
     <section class="yours" id="yours" aria-labelledby="yourshead"><h3 id="yourshead"></h3><p id="shopnote"></p><ul id="open"></ul></section><button type="button" class="swap" id="copy">Copy this list</button></div>
   <div class="tune"><label class="slide" for="slide"><span id="slidelabel">Budget for the week</span><output id="slideout" for="slide"></output></label><input type="range" id="slide" min="40" max="600" step="5"><p class="lab" id="carelab">Where the money goes</p><div class="chips either" id="care" role="radiogroup" aria-labelledby="carelab"></div><p class="lab" id="mixlab">How many shops</p><div class="chips either" id="mix" role="radiogroup" aria-labelledby="mixlab"></div></div></div>
   <p class="hint" id="trim"></p>
@@ -199,7 +201,7 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
   <div class="topup" id="topup" hidden><h3>Two weeks later</h3><p id="topuptext"></p><p id="topuplinks"></p></div>
 </div></section>
 <section class="pickup" id="pickup" aria-label="Pick it up in person" hidden></section>
-<section class="market"><div class="wrap"><div id="carebox" hidden><h2>Before you take them</h2><ul id="care-list"></ul></div><div id="freshbox"><h2>Buy nearby</h2><p class="hint">Fresh and chilled food, from your usual shop or market. <span id="freshwhen"></span> The ones marked organic are on <a href="https://www.ewg.org/foodnews/" target="_blank" rel="noopener noreferrer">EWG’s 2026 Dirty Dozen</a> for pesticide residue. Eating plenty of vegetables matters more than whether they’re organic.</p><p class="hint" id="instacart" hidden><strong>Want it delivered?</strong> Tap a food to find it on Instacart. Check your postal code there, and read the labels, because nothing on Instacart has been checked for your allergies.</p><ul id="fresh"></ul></div><div id="missbox"><h2>Left out</h2><ul id="miss"></ul></div></div></section>
+<section class="market"><div class="wrap"><div id="carebox" hidden><h2>Before you take them</h2><ul id="care-list"></ul></div><div id="freshbox"><h2>Buy nearby</h2><p class="hint">Fresh and chilled food, from your usual shop or market. <span id="freshwhen"></span> <span id="organic"></span></p><p class="hint" id="instacart" hidden><strong>Want it delivered?</strong> Tap a food to find it on Instacart. Check your postal code there, and read the labels, because nothing on Instacart has been checked for your allergies.</p><ul id="fresh"></ul></div><div id="missbox"><h2>Left out</h2><ul id="miss"></ul></div></div></section>
 <section class="after"><div class="wrap"><div><h2>Did this help?</h2><p>This is an early version, and hearing what went wrong makes it better.</p></div><div class="acts"><a class="big" id="feedback" target="_blank" rel="noopener noreferrer">Give feedback</a><a class="big plain" id="pay" target="_blank" rel="noopener noreferrer" hidden></a><p class="hint" id="paynote" hidden></p></div></div></section>
 </div>
 <section class="cook" id="cook" data-mode="food"><div class="wrap"><div><h2>What you’ll cook</h2><p id="cooknote"></p></div><ul id="menu"></ul></div></section>
@@ -745,7 +747,7 @@ function consider(gate, h, key, shop, p, today) {
   let good = GOOD.filter(([w, re]) => (n.home ? HOME_GOOD : FOOD_GOOD).includes(w) && !(w === "wild" && !["salmon", "sardines", "berries"].includes(key)) && !(w === "glass" && key !== "storage") && re.test(full + " " + (n.home ? p.description : p.description.slice(0, 600)))).map(([w, , s]) => [w, s]);
   if (marks.some(m => m.id === "organic" || m.id === "roc")) good = good.filter(([w]) => w !== "organic");
   good = [...marks.map(m => [m.label, m.score]), ...good].sort((a, b) => b[1] - a[1]);
-  return { key, shop, collect: mustCollect(key, shop, p, full), id: v.id.split("/").pop(), name: full, brand: p.vendor || "", price: +v.price.amount, img: photoUrl(p), size: size && dried ? size * 2.4 : size, known: !!known, url: item.label_source,
+  return { key, shop, collect: mustCollect(key, shop, p, full), id: v.id.split("/").pop(), name: full, brand: p.vendor || "", price: +v.price.amount, img: photoUrl(p), size: size && dried ? size * 2.4 : size, dried: !!dried, known: !!known, url: item.label_source,
     verdict: r.verdict, why: r.reasons.filter(x => x.verdict === r.verdict && x.verdict !== "OK").map(x => x.why), note, below, marks: marks.map(m => m.id), good: good.map(g => g[0]), score: good.reduce((t, g) => t + g[1], 0) };
 }
 
@@ -784,15 +786,16 @@ function plan(found, h, o, changes = {}, gate) {
 }
 function planWith(found, h, o, changes, skip, gate) {
   const ok = {}, held = {}, out = k => avoidsFood(gate, h, k);
-  for (const [k, list] of Object.entries(found)) { ok[k] = out(k) ? [] : list.filter(c => c.verdict === "OK" && !c.below.length && !c.collect && !(changes.drop || []).includes(c.shop + c.id)); held[k] = list.filter(c => !ok[k].includes(c)); }
+  for (const [k, list] of Object.entries(found)) { ok[k] = out(k) ? [] : list.filter(c => c.verdict === "OK" && !c.below.length && !c.collect && !c.dried && !(changes.drop || []).includes(c.shop + c.id)); held[k] = list.filter(c => !ok[k].includes(c)); }
   const veg = ["spinach", "broccoli", "peas"], good = c => c.verdict === "OK" && !c.below.length;
+  // Recipes here use canned beans. Dried ones need a night of soaking and a hard boil, so they never stand in for a can.
   // Plain chilled food that no cart can bring goes on the list to buy nearby. If a label check is what kept it out, it stays out.
-  const near = k => COLD.includes(k) && !out(k) && !ok[k]?.length && (!found[k]?.length || found[k].some(c => c.collect && good(c))), online = m => Object.keys(m.use).every(k => ok[k]?.length || veg.includes(k) || k === "seeds"), can = m => Object.keys(m.use).every(k => ok[k]?.length || veg.includes(k) || k === "seeds" || near(k));
+  const near = k => (COLD.includes(k) || NEEDS[k].bean) && !out(k) && !ok[k]?.length && (!found[k]?.length || found[k].some(c => (c.collect || c.dried) && good(c))), online = m => Object.keys(m.use).every(k => ok[k]?.length || veg.includes(k) || k === "seeds"), can = m => Object.keys(m.use).every(k => ok[k]?.length || veg.includes(k) || k === "seeds" || near(k));
   const side = m => m.fresh.some(f => avoidsFresh(gate, h, f)), fits = dinnersFor(gate, h, can).sort((a, b) => side(a) - side(b) || online(b) - online(a)), keep = fits.filter(m => !skip.includes(m.id)), meals = [];
   const pool = keep.length >= Math.min(4, o.dinners) ? keep : [...keep, ...fits.filter(m => skip.includes(m.id))];
   while (meals.length < o.dinners && pool.length) meals.push(pool.shift());
   for (let i = 0; meals.length && meals.length < o.dinners; i++) meals.push(meals[i]); // go round again once every dinner has been used
-  const { need, fresh } = amounts(meals, o, h), local = new Set(fresh.filter(f => !avoidsFresh(gate, h, f))), missing = [], label = k => needFor(k, h.country).label, inCart = new Set();
+  const { need, fresh } = amounts(meals, o, h), local = new Set(fresh.filter(f => !avoidsFresh(gate, h, f))), missing = [], label = k => needFor(k, h.country).label, inCart = new Set(), named = k => (NEEDS[k].bean ? h.country === "GB" ? "tinned " : "canned " : "") + label(k).toLowerCase();
   // Food this home keeps out is never bought or put on the list to buy nearby. The person is told, so nothing disappears quietly.
   const without = [...new Set([...fresh.filter(f => !local.has(f)).map(f => FRESH[f][1]), ...Object.keys(need).filter(out).map(label)])]; for (const k of Object.keys(need)) if (out(k)) delete need[k];
   if (without.length) missing.push({ key: "without", label: without.join(", "), why: "You avoid this, so it isn't in your cart or on your list, and the recipes leave it out. Pick something else you can eat in its place." });
@@ -828,7 +831,7 @@ function planWith(found, h, o, changes, skip, gate) {
     const min = SHOPS[shop].min, here = () => lines.filter(l => l.c.shop === shop), size = () => here().reduce((t, l) => t + l.n * (min.cost ? l.c.price : l.c.size || 0), 0), goal = min?.cost || min?.grams;
     if (!min || size() >= goal) continue;
     const start = size(), extra = here().filter(l => FREEZE.includes(l.key) && changes.n?.[l.key] == null).sort((a, b) => a.c.price - b.c.price), before = extra.map(l => l.n);
-    for (let i = 0; extra.length && size() < goal && goal <= start * 2.5; i++) { const l = extra[i % extra.length]; if (o.budget > 0 && total() + l.c.price > limit) break; l.n++; }
+    for (let i = 0; extra.length && size() < goal && goal <= start * 1.5; i++) { const l = extra[i % extra.length]; if (o.budget > 0 && total() + l.c.price > limit) break; l.n++; }
     if (size() >= goal) { trimmed.push(`A little extra meat to freeze, because ${min.say}`); continue; }
     extra.forEach((l, i) => { l.n = before[i]; });
     for (const l of here()) {
@@ -837,15 +840,19 @@ function planWith(found, h, o, changes, skip, gate) {
     }
     if (nearby.length) missing.push({ key: shop, label: nearby.join(" and ").replace(/^./, x => x.toUpperCase()), why: `${min.say}, and this shop is too small for that. Get them from a butcher or farm nearby, or shop for longer to reach it.` });
   }
-  for (const k of Object.keys(need)) if (near(k) && !veg.includes(k)) nearby.push(label(k).toLowerCase());
+  for (const k of Object.keys(need)) if (near(k) && !veg.includes(k)) nearby.push(named(k));
   nearby.forEach(f => local.add(f));
   for (const l of lines) if (NEEDS[l.key].veg) { inCart.add(NEEDS[l.key].veg); if (o.weeks <= 1) local.delete(NEEDS[l.key].veg); }
   for (const k of Object.keys(need)) if (!ok[k]?.length && !NEEDS[k].veg && !(near(k) && !veg.includes(k))) {
     const why = (held[k] || []).find(c => c.why.length || c.below.length);
     if (veg.includes(k)) local.add(k === "peas" ? "green peas" : k); else missing.push({ key: k, label: label(k), why: why ? (why.why[0] || `Only found with ${why.below.join(" and ")}.`) : "None of these shops had one that fits.", url: why?.url, name: why?.name });
   }
-  const all = Object.values(found).flat(), much = {}; // how much of each to buy nearby, so nobody has to guess
-  for (const [k, want] of Object.entries(need)) if (nearby.includes(label(k).toLowerCase())) much[label(k).toLowerCase()] = k === "eggs" ? `${Math.ceil(want)}` : h.country === "US" ? `about ${Math.max(.5, Math.ceil(want / 227) / 2)} lb` : want < 1000 ? `about ${Math.ceil(want / 50) * 50} g` : `about ${Math.ceil(want / 100) / 10} kg`;
+  const all = Object.values(found).flat(), much = {}, weekly = freshFor(h, o, meals); // how much of each to buy nearby, for one week, so nobody has to guess
+  for (const f of local) {
+    const k = Object.keys(need).find(x => named(x) === f || veg.includes(x) && (x === "peas" ? "green peas" : x) === f), g = k ? need[k] / (o.weeks > 1 ? o.weeks : 1) : weekly[f], each = { cabbage: 900, lemons: 110, "sweet potatoes": 300, onions: 150, "bell peppers": 170, avocados: 170, apples: 170, cucumbers: 350 }[f];
+    if (!g) continue;
+    much[f] = k === "eggs" ? `${Math.ceil(g)}` : f === "garlic" ? `${Math.ceil(g / 50)} ${g > 50 ? "bulbs" : "bulb"}` : each ? `${Math.ceil(g / each - .15) || 1}` : h.country === "US" ? g < 400 ? `about ${Math.ceil(g / 28.35)} oz` : `about ${Math.ceil(g / 227) / 2} lb` : g < 1000 ? `about ${Math.ceil(g / 50) * 50} g` : `about ${Math.ceil(g / 100) / 10} kg`;
+  }
   return { much, meals, lines, options: ok, freshInCart: inCart.size, nearby, local: [...local], missing, total: total(), limit, over: o.budget > 0 && total() > limit, trimmed: [...new Set(trimmed)], checked: all.length, kept: all.filter(c => c.verdict !== "OK" || c.below.length).length };
 }
 function carts(lines) { const by = {}; for (const l of lines) (by[l.c.shop] ??= []).push(l); return by; }
@@ -936,11 +943,13 @@ function considerSupp(gate, h, key, shop, p, today) {
   const pill = x => key === "d3k2" && !/\b(i\.?u|u\.?i)\b/i.test(x) ? null : strength(x, n.unit), dose = n.unit ? pill(full) ?? pill(p.description) : null, // a lone microgram figure could be the K2
      below = STANDARDS.slice(0, 3).filter(([, x]) => x.test(ingredients)).map(([w]) => w), marks = marksOn(`${full} . ${p.description}`, "supp"), good = marks.map(m => [m.label, m.score]).sort((a, b) => b[1] - a[1]), count = pills(full);
   if (max && dose > max) below.push(`more in one pill than the daily limit of ${max.toLocaleString("en-CA")} ${unitName}`);
+  if (expecting(h) && /retin(ol|yl)|(cod|fish) liver/i.test(`${full} ${p.description}`)) r = { verdict: "ASK", reasons: [{ verdict: "ASK", why: "It has vitamin A as retinol, which can harm a baby." }] };
+  if (key === "prenatal") note.push("Check the label has no retinol (a kind of vitamin A).");
   if (n.hold && expecting(h)) r = { verdict: "ASK", reasons: [{ verdict: "ASK", why: n.hold }] };
   if (key === "multi" && group.length) note.unshift(`Made for ${group.map(g => g[2]).join(", ")}.`);
   if (n.unit) note.push(dose ? `${dose.toLocaleString("en-CA")} ${unitName} shown.` : "Check the strength on the bottle.");
-  if (h.country === "CA" && !/\bNPN\b/.test(p.description)) note.push("Look for an NPN on the bottle.");
-  return { key, shop, id: v.id.split("/").pop(), name: full, brand: p.vendor || "", price: +v.price.amount, img: photoUrl(p), size: null, count, url: pageLink(shop, p.handle),
+  if (h.country === "CA" && !/\bNPN\b/.test(p.description)) note.push("Look for an NPN, Health Canada's licence number, on the bottle.");
+  return { key, shop, id: v.id.split("/").pop(), name: full, brand: p.vendor || "", price: +v.price.amount, img: photoUrl(p), size: null, count, dose, url: pageLink(shop, p.handle),
     verdict: r.verdict, why: r.reasons.filter(x => x.verdict === r.verdict && x.verdict !== "OK").map(x => x.why), note: note.join(" "), below, marks: marks.map(m => m.id), good: good.map(g => g[0]), score: good.reduce((t, g) => t + g[1], 0),
     fit: key === "multi" ? (group.some(([g]) => !about.includes(g)) ? 30 : .7 ** group.length) : key === "omega" && /vitamin d|\bd3\b/i.test(title) ? 1.4 : n.typed && /\+|&|\bwith\b|\bplus\b|complex/i.test(title) ? 1.6 : 1 };
 }
@@ -948,8 +957,9 @@ function suppKeys(h, picked) { const swap = (h.switches || []).some(s => ["fish_
 // Price for about two months, so a big bottle isn't punished for being big.
 const suppWorth = (c, care) => c.price * c.fit * Math.sqrt(60 / Math.min(240, Math.max(30, c.count || 60))) * Math.max(.4, 1 - [0, .15, .3][care] * c.score);
 function planSupps(found, h, o, changes = {}) {
+  // A multivitamin holds vitamin D too, so a separate one beside it is kept to 2,000 IU to stay well inside 4,000.
   const options = {}, missing = [], trimmed = []; let lines = [], best = null;
-  for (const [k, list] of Object.entries(found)) options[k] = list.filter(c => c.verdict === "OK" && !c.below.length).sort((a, b) => suppWorth(a, o.care) - suppWorth(b, o.care));
+  for (const [k, list] of Object.entries(found)) options[k] = list.filter(c => c.verdict === "OK" && !c.below.length && !(found.multi && ["d3", "d3k2"].includes(k) && c.dose > 2000)).sort((a, b) => suppWorth(a, o.care) - suppWorth(b, o.care));
   const shops = Object.keys(SHOPS).filter(s => SHOPS[s].country === h.country && SHOPS[s].supps);
   for (let mask = 1; mask < 1 << shops.length; mask++) {
     const use = shops.filter((_, i) => mask >> i & 1); let cost = use.length * (o.mix ? 1 : 10); const pick = [];
@@ -965,7 +975,7 @@ function planSupps(found, h, o, changes = {}) {
     for (const l of lines) if (!changes.swap?.[l.key]) for (const c of options[l.key]) { const save = (l.c.price - c.price) * l.n; if (best.use.includes(c.shop) && c.fit <= l.c.fit && save > .5 && (!pick || save > pick.save)) pick = { l, c, save }; }
     if (!pick) break; trimmed.push("Cheaper " + SUPPS[pick.l.key].label.toLowerCase()); pick.l.c = pick.c;
   }
-  for (const k of Object.keys(options)) if (!options[k].length) { const w = found[k].find(c => c.why.length || c.below.length); missing.push({ key: k, label: SUPPS[k].label, why: w ? w.why[0] || `It has ${w.below.join(" and ")}.` : "None of these shops had one that fits.", url: w?.url }); }
+  for (const k of Object.keys(options)) if (!options[k].length) { const w = found[k].find(c => c.why.length || c.below.length); missing.push({ key: k, label: SUPPS[k].label, why: w ? w.why[0] || `It has ${w.below.join(" and ")}.` : found.multi && /^d3/.test(k) ? "Only strong ones were found. Your multivitamin already holds some vitamin D." : "None of these shops had one that fits.", url: w?.url }); }
   const all = Object.values(found).flat();
   return { meals: [], lines, options, local: [], missing, total: total(), limit: o.budget, over: o.budget > 0 && total() > o.budget, trimmed: [...new Set(trimmed)], checked: all.length, kept: all.filter(c => c.verdict !== "OK" || c.below.length).length };
 }
@@ -990,22 +1000,22 @@ const RECIPES = {
     "Get the salmon ready {salmon}.|If it's {canned}, it's already cooked: drain it and break it into big flakes. The soft bones are fine for adults to eat. If it's raw, thaw it in the fridge first, then pat it dry. Warm the rest of the oil in a frying pan over medium heat and cook it skin side down for 4 to 5 minutes, until the sides turn pale most of the way up. Turn it over for 2 to 3 minutes more. {safe:fish}",
     "Build the bowls.|Share out the rice and peas, then [v_cabbage:the cabbage and ]the salmon. Spoon over the rest of the oil {oil:1/2} if you haven't used it[!v_cabbage:, with the salt {salt}]. Finish with [seeds:the pumpkin seeds {seeds} and ]black pepper {pepper}."],
     swaps: [["Instead of salmon", ["sardines", "Sardines, straight from the {can}."]], ["For someone who doesn't eat fish", ["chickpeas", "The same weight of {canned} chickpeas, warmed with the peas."], ["whitebeans", "The same weight of {canned} white beans."]], ["To serve", ["Plain yogurt", "A spoonful of plain yogurt."], ["v_avocados", "Half a mashed avocado each."]]] },
-  chicken: { hands: 15, total: 60, pans: "large oven tray, second tray or dish", spice: ["salt", "pepper", "paprika", "oregano"], ahead: "If the chicken is frozen, thaw it in the fridge the day before, on a plate that catches the drips.", steps: [
+  chicken: { hands: 20, total: 70, pans: "large oven tray, second tray or dish", spice: ["salt", "pepper", "paprika", "oregano"], ahead: "If the chicken is frozen, thaw it in the fridge the day before, on a plate that catches the drips.", steps: [
     "Heat the oven to {oven:220}.|Wait until it's fully hot, or the chicken will steam instead of browning.",
     "[v_sweetpotatoes:Cut up the sweet potato.|Scrub it {v_sweetpotatoes} and cut it into {cm:2} chunks. No need to peel. Toss on the large tray with half the oil {oil:1/2}. Spread the pieces out so they don't touch.]",
     "Season the chicken {chicken}.|Pat it dry with kitchen paper, because wet skin won't crisp. Rub with [!v_sweetpotatoes:half the oil {oil:1/2} and ]<paprika,oregano,salt,pepper>[baby:, leaving the salt off the baby's piece]. Put it skin side up on the tray[v_garlic: and tuck in the garlic {v_garlic}, still in its skin]. Wash your hands, the board and the knife with hot soapy water.",
-    "Roast.|Slide the tray into the oven. Thighs with a bone take 35 to 45 minutes, and 25 to 30 without. About 15 minutes before the end, spread the broccoli {broccoli}[gb:, cut into small florets,] on the second tray and slide it in too. Everything is ready when the edges brown.",
+    "Roast.|Slide the tray into the oven. Thighs with a bone take 35 to 45 minutes, and 25 to 30 without. About 15 minutes before the end, spread the broccoli {broccoli}[gb:, cut into small florets,] on the second tray and slide it in too. Browned edges are a good sign, but only the next step tells you the chicken is done.",
     "Check the chicken.|{safe:chicken} If it isn't there yet, give it 5 more minutes and check again.",
     "Serve.|Rest the chicken for 5 minutes. [v_garlic:Squeeze the soft garlic out of its skin and mash it into the rest of the oil {oil:1/2}. Spoon it over everything.][!v_garlic:Spoon the rest of the oil {oil:1/2} over everything.][v_salad: Serve with the salad leaves {v_salad}, washed and dried.]"],
     swaps: [["Instead of sweet potato", ["v_carrots", "Carrots in thick sticks. They take the same time."]], ["For someone who doesn't eat meat", ["chickpeas", "{Canned} chickpeas, dried well and roasted on their own tray for 25 minutes, until crisp."], ["whitebeans", "{Canned} white beans, warmed in a small pan with a little oil."]]] },
-  lentil: { hands: 15, total: 45, pans: "large pan with a lid", spice: ["salt", "pepper", "cumin", "turmeric"], steps: [
+  lentil: { hands: 20, total: 60, pans: "large pan with a lid", spice: ["salt", "pepper", "cumin", "turmeric"], steps: [
     "Chop.|[v_onions:Peel and chop the onions {v_onions}. ][v_carrots:Scrub the carrots {v_carrots} and cut them into thin coins, so they soften in time. ][v_garlic:Peel and finely chop the garlic {v_garlic}.]",
     "Soften the vegetables.|Warm the oil {oil} in the large pan over medium heat. Add <-v_onions,-v_carrots> and stir now and then for 8 to 10 minutes, until soft but not brown. Stir in <-v_garlic,cumin,turmeric> for 1 minute, until you can smell them.",
     "Simmer the lentils.|Rinse the lentils {lentils} in a sieve until the water runs clearer. Add them with {water:400} water. Bring to a boil, then turn down to a gentle bubble with the lid half on. Cook for 15 minutes, stirring the bottom so nothing sticks, until they collapse when you press one.",
     "Add the tomatoes {tomatoes}.|They go in now because their acid can keep lentils hard. If they're whole, crush them first. Bubble for 10 minutes.",
-    "Finish.|Stir in the spinach {spinach}[gb:, washed, a few handfuls at a time,] and cook until it's hot and dark green, about [gb:2][!gb:5] minutes. Add <salt,pepper>[baby:, after you've taken out the baby's share]. If it's too thick, add a splash of hot water. If it's thin, bubble it a little longer."],
-    swaps: [["On top", ["Plain yogurt", "A spoonful of plain yogurt."], ["coconut", "A spoonful of coconut milk."]], ["Instead of spinach", ["v_kale", "Kale, sliced thinly and cooked for 5 minutes longer."]]] },
-  chili: { hands: 20, total: 50, pans: "large pan with a lid", spice: ["salt", "pepper", "cumin", "paprika", "oregano", "flakes"], ahead: "If the beef is frozen, thaw it in the fridge the day before, on a plate that catches the drips.", steps: [
+    "Finish.|Stir in the spinach {spinach}[gb:, washed, a few handfuls at a time,] and cook until it's hot and dark green, about [gb:2][!gb:5] minutes. Add <salt,pepper>[baby:, after you've taken out the baby's share]. If it's too thick, add a splash of hot water. If it's thin, bubble it a little longer. Taste it, because a pot this size often needs more salt."],
+    swaps: [["To sharpen it", ["v_lemons", "A good squeeze of lemon."]], ["On top", ["Plain yogurt", "A spoonful of plain yogurt."], ["coconut", "A spoonful of coconut milk."]], ["Instead of spinach", ["v_kale", "Kale, sliced thinly and cooked for 5 minutes longer."]]] },
+  chili: { hands: 20, total: 60, pans: "large pan with a lid", spice: ["salt", "pepper", "cumin", "paprika", "oregano", "flakes"], ahead: "If the beef is frozen, thaw it in the fridge the day before, on a plate that catches the drips.", steps: [
     "Chop.|[v_onions:Peel and chop the onions {v_onions}. ][v_peppers:Cut the peppers {v_peppers} into small squares and throw away the seeds. ]Drain and rinse the black beans {blackbeans}.",
     "Brown the beef {beef}.|Warm half the oil {oil:1/2} in the large pan over high heat. Add the beef and leave it alone for 3 minutes, so it browns instead of going grey. Break it up, then cook for 5 minutes more, until there's no pink and the edges look crisp. Lift it onto a clean plate.",
     "Soften the vegetables.|Turn the heat to medium and add the rest of the oil {oil:1/2}. [v_onions:Cook the onions[v_peppers: and peppers] for 8 minutes, until soft. ][!v_onions:[v_peppers:Cook the peppers for 8 minutes, until soft. ]]Stir in <cumin,paprika,oregano[!young:,flakes]> for 1 minute.",
@@ -1018,13 +1028,13 @@ const RECIPES = {
     "Simmer.|Shake the coconut milk {coconut}, because the thick part sits on top. Stir it in with the chickpeas and {water:50} water. Bubble gently for 10 minutes, until it coats the back of a spoon.",
     "Add the spinach {spinach}.|[gb:Wash it and add a few handfuls at a time. ]Cook until it's hot all through, about [gb:2][!gb:5] minutes. Add <salt,pepper[young:,flakes]>[young:, after you've taken out the children's share]. Serve over the rice while both are hot."],
     swaps: [["On top", ["Roasted cashews", "A few roasted cashews for crunch. Not whole for children under 5."], ["seeds", "A spoonful of pumpkin seeds. Not whole for young children."]], ["Instead of rice", ["quinoa", "The same weight of quinoa, boiled for 15 minutes."]], ["Instead of spinach", ["v_kale", "Kale, sliced thinly and cooked for 5 minutes longer."]]] },
-  eggs: { hands: 25, total: 35, pans: "non-stick frying pan, second pan with a lid", spice: ["salt", "pepper", "oregano"], steps: [
+  eggs: { hands: 30, total: 50, pans: "non-stick frying pan, second pan with a lid", spice: ["salt", "pepper", "oregano"], steps: [
     "Chop.|[v_onions:Peel and thinly slice the onions {v_onions}. ][v_peppers:Cut the peppers {v_peppers} into thin strips and throw away the seeds. ][v_kale:Wash the kale {v_kale}, pull the leaves off the tough stems and slice them. ][gb:Cut the broccoli {broccoli} into small florets. ][!gb:Measure out the frozen broccoli {broccoli}. No need to thaw it. ]Drain and rinse the white beans {whitebeans}.",
     "Cook the filling.|Warm a third of the oil {oil:1/3} in the frying pan over medium heat. Add <-v_onions,-v_peppers,-broccoli,oregano>. Stir now and then for 10 minutes, until soft and any water has gone. Wet vegetables make a soggy omelette. Tip onto a plate and wipe the pan.",
     "Warm the beans[v_kale: and greens].|In the second pan, warm another third of the oil {oil:1/3}. Add the beans[v_kale:, the kale] and {water:30} water. Cover for 5 minutes, until [v_kale:the kale is soft and ]the beans are hot.",
     "Beat the eggs {eggs}.|Crack them into a jug and beat with <salt,pepper> until one even yellow.[baby: Beat the baby's share without salt.]",
-    "Make one omelette at a time.|Put a little of the last of the oil {oil:1/3} in the frying pan over medium heat. When a drop of egg sizzles, pour in one person's share. Pull the set edges into the middle and tip the pan so the runny egg fills the gaps, for about 2 minutes. Spread some filling on one half, fold, and cook for 1 to 2 minutes more.",
-    "Check it's set.|{safe:eggs} Serve each one as it's ready, with the beans[v_kale: and kale]."],
+    "Make one omelette at a time.|Put a little of the last of the oil {oil:1/3} in the frying pan over medium heat. When a drop of egg sizzles, pour in one person's share. Pull the set edges into the middle and tip the pan so the runny egg fills the gaps, for about 2 minutes. Spread a small handful of filling on one half, fold, and cook for 1 to 2 minutes more.",
+    "Check it's set.|{safe:eggs} Serve each one as it's ready, with the beans[v_kale: and kale] and the rest of the filling beside it. Allow about 5 minutes for each omelette."],
     swaps: [["For someone who doesn't eat eggs", ["tofu", "Crumble plain firm tofu, about 120 g each, and fry it with the filling until the edges brown."], ["chickpeas", "Mash {canned} chickpeas, about half a {can} each, and fry them with the filling until the edges brown."]], ["Inside", ["Cheddar cheese", "A little grated cheddar."], ["v_tomatoes", "A few chopped tomatoes."]], ["Instead of kale", ["v_cabbage", "Cabbage, sliced thinly."]]] },
   tofu: { hands: 25, total: 45, pans: "large pan, large non-stick frying pan", spice: ["salt", "pepper", "coriander", "flakes"], steps: [RICE,
     "Dry the tofu {tofu}.|Drain it, wrap it in a clean cloth and rest something heavy on it for 10 minutes. Dry tofu browns and wet tofu sticks. Cut it into {cm:2} cubes.",
@@ -1047,7 +1057,7 @@ const RECIPES = {
     "Warm the black beans {blackbeans}.|[v_sweetpotatoes:Drain and rinse them, then put them on the tray for the last 5 minutes.][!v_sweetpotatoes:They come straight from the tray.]",
     "Build the bowls.|Share out <-quinoa,-blackbeans,-v_sweetpotatoes,-v_kale>. [v_avocados:Add slices of the avocado {v_avocados}. ][!v_kale:Spoon over the rest of the oil {oil:1/2} and the salt {salt}. ]Top with [seeds:the pumpkin seeds {seeds} and ]black pepper {pepper}."],
     swaps: [["To drizzle", ["Tahini", "A spoonful of tahini, thinned with warm water."], ["Plain yogurt", "A spoonful of plain yogurt."], ["v_lemons", "A squeeze of lemon."]], ["Instead of quinoa", ["rice", "The same weight of brown rice, boiled for 25 to 30 minutes."]], ["Instead of avocado", ["v_tomatoes", "A handful of chopped tomatoes."]]] },
-  beans: { hands: 20, total: 50, pans: "large pan with a lid", spice: ["salt", "pepper", "cumin", "paprika", "oregano", "flakes"], steps: [
+  beans: { hands: 20, total: 60, pans: "large pan with a lid", spice: ["salt", "pepper", "cumin", "paprika", "oregano", "flakes"], steps: [
     "Chop.|[v_onions:Peel and chop the onions {v_onions}. ][v_peppers:Cut the peppers {v_peppers} into small squares and throw away the seeds. ][v_kale:Wash the kale {v_kale}, pull the leaves off the tough stems and slice them. ]Drain and rinse the black beans {blackbeans} and white beans {whitebeans}.",
     "Soften the vegetables.|Warm the oil {oil} in the large pan over medium heat. [v_onions:Cook the onions[v_peppers: and peppers] for 10 minutes, until soft and starting to brown. ][!v_onions:[v_peppers:Cook the peppers for 10 minutes, until soft. ]]Stir in <cumin,paprika,oregano[!young:,flakes]> for 1 minute, until you can smell them.",
     "Simmer.|Add the tomatoes {tomatoes}, all the beans and {water:100} water. If the tomatoes are whole, crush them first. Bubble gently with the lid half on for 20 minutes.",
@@ -1081,11 +1091,11 @@ function measure(key, g, country) {
   const k = KITCHEN[key], gb = country === "GB", us = country === "US", w = grams(g, k.ml ? "ml" : "g"), pair = (own, short = own) => gb ? [`${w} (${own})`, short] : us ? [`${own} (${w})`, short] : [`${w} (${own})`, short];
   if (k.egg) { const n = Math.ceil(g); return [String(n), String(n)]; }
   if (k.spoon) return pair(spoons(g / k.spoon * 3));
-  if (k.can) { const size = key === "coconut" ? 400 : us ? (key === "tomatoes" ? 411 : 425) : 400, say = key === "coconut" ? (us ? "13.5 oz" : "400 ml") : gb ? "400 g" : us ? (key === "tomatoes" ? "14.5 oz" : "15 oz") : "398 ml", n = part(g / size), c = gb ? "tin" : "can";
+  if (k.can) { const size = key === "coconut" ? 400 : us ? (key === "tomatoes" ? 411 : 425) : 400, say = key === "coconut" ? (us ? "13.5 oz" : "400 ml") : gb ? "400 g" : us ? (key === "tomatoes" ? "14.5 oz" : "15 oz") : "398 ml", n = part(Math.max(.5, g / size), HALVES), c = gb ? "tin" : "can";
     return [`${/\d/.test(n) ? `${n} × ${say} ${c}${more(0, n)}` : `${n} of a ${say} ${c}`} (${w}${NEEDS[key].bean ? " with the liquid" : ""})`, `${n} ${c}${more(0, n)}`]; }
   if (k.tin) return pair(`about ${part(g / k.tin, HALVES)} small ${gb ? "tin" : "can"}${more(0, part(g / k.tin, HALVES))}`, w);
   if (k.root) return pair(us ? `${part(g / 8, QUARTERS)} inch piece` : `${Math.round(g / 3)} cm piece`);
-  if (k.each && (!k.cup || gb)) { const n = k.whole ? String(Math.round(g / k.each[0])) : part(g / k.each[0], QUARTERS); return pair(`${n} ${k.each[more(0, n) ? 2 : 1]}`); }
+  if (k.each && (!k.cup || gb)) { const n = k.whole ? String(Math.round(g / k.each[0])) : part(Math.max(.5, g / k.each[0]), HALVES); return pair(`${n} ${k.each[more(0, n) ? 2 : 1]}`); }
   if (k.hand && (!k.cup || gb)) { const n = Math.max(1, Math.round(g / k.hand)); return pair(`${n} ${k.big ? "big " : ""}handful${n > 1 ? "s" : ""}`); }
   if (gb) return [w, w];
   if (k.oz) { const oz = g / 28.35, own = oz >= 16 ? `${part(oz / 16, QUARTERS)} lb` : `${Math.round(oz)} oz`; return pair(own, us ? own : w); }
@@ -1162,7 +1172,7 @@ function recipeBody(r, h, people, li) {
   print.onclick = () => { li.classList.add("printme"); document.body.classList.add("printone"); addEventListener("afterprint", () => { li.classList.remove("printme"); document.body.classList.remove("printone"); }, { once: true }); window.print(); };
   copy.onclick = async () => { try { await navigator.clipboard.writeText(askText(r, people)); said.textContent = "Copied. Paste it into your AI app. It doesn't know about any allergies, so tell it or check what it suggests."; } catch (e) { said.textContent = "Couldn't copy. Your browser blocked it."; } };
   acts.append(print, copy, said);
-  return [el("p", `For ${people}. About ${r.hands} minutes of work, ${people > 4 ? "and longer for this many" : `${r.total} in all`}. You need: ${r.pans}.`, "facts"), cols, safely, extra, acts];
+  return [el("p", `For ${people}. About ${r.hands} minutes of work, ${people > 4 ? "and longer for this many" : `${r.total} in all`}. You need: ${r.pans}.`, "facts"), cols, ...(safely.childElementCount > 1 ? [safely] : []), extra, acts];
 }
 /* basics */
 // A clear starting point for people new to supplements. It explains, and the person chooses. Each tick sets the same choice in the list below, so every later check still applies.
@@ -1278,15 +1288,15 @@ function stopAt(text, box, field) {
 }
 let waiting = false; // someone pressed the button before ticking, so it carries on once they have
 async function fill() {
-  const bad = others(), status = $("status"), typed = addTyped(supps() ? $("typed").value : "", supps() && expecting(household()));
+  const bad = others(), status = $("status");
   document.querySelectorAll(".askhere").forEach(e => e.classList.remove("askhere")); status.classList.remove("alert");
-  if (supps() && !on("supps").length && !typed.keys.length) return stopAt(typed.refused.length ? typed.refused.map(([w, why]) => `“${w}”: ${why}`).join(" ") : "Choose at least one supplement above.", typed.refused.length ? $("suppbox") : $("basics"), typed.refused.length ? $("typed") : $("basics").querySelector("input:not(:disabled)"));
-  const both = supps() && twice([...on("supps"), ...typed.keys]); if (both) return stopAt(both.text, $("suppbox"), $("supps-" + both.key));
+  if (supps() && !on("supps").length) return stopAt("Choose at least one supplement above.", $("basics"), $("basics").querySelector("input:not(:disabled)"));
+  const both = supps() && twice(on("supps")); if (both) return stopAt(both.text, $("suppbox"), $("supps-" + both.key));
   if (!$("agree").checked) { waiting = true; return stopAt("Please read this and tick the box. Then it starts filling.", document.querySelector(".terms"), $("agree")); }
   waiting = false;
   if (bad.stop) { $("extra").open = true; return stopAt("One allergy needs a quick check first. " + bad.unsure.join(" "), $("other").parentElement, $("otherFix").firstChild || $("other")); }
-  save(); const h = household(), o = options(), pillMode = supps(), look = pillMode ? considerSupp : consider, keys = pillMode ? suppKeys(h, [...on("supps"), ...typed.keys]) : searches(h, o), shops = Object.keys(SHOPS).filter(s => SHOPS[s].country === h.country && (pillMode ? SHOPS[s].supps : !SHOPS[s].only)), jobs = [], failed = new Set();
-  found = Object.fromEntries(keys.map(k => [k, []])); changes = {}; asked = { h, o, pillMode, refused: typed.refused };
+  save(); const h = household(), o = options(), pillMode = supps(), look = pillMode ? considerSupp : consider, keys = pillMode ? suppKeys(h, on("supps")) : searches(h, o), shops = Object.keys(SHOPS).filter(s => SHOPS[s].country === h.country && (pillMode ? SHOPS[s].supps : !SHOPS[s].only)), jobs = [], failed = new Set();
+  found = Object.fromEntries(keys.map(k => [k, []])); changes = {}; asked = { h, o, pillMode };
   $("go").disabled = true; $("go").textContent = "Filling your carts"; $("result").hidden = $("bar").hidden = true;
   for (const shop of shops) for (let i = 0; i < keys.length; i += 5) jobs.push([shop, keys.slice(i, i + 5)]);
   // Real progress only: the line moves when a shop answers, and a name is ticked once something for it has passed every check.
@@ -1306,12 +1316,12 @@ async function fill() {
 }
 function photo(c) { const i = document.createElement("img"); i.alt = ""; i.loading = "lazy"; i.referrerPolicy = "no-referrer"; i.onload = () => { i.className = "in"; }; i.src = c.img; i.onerror = () => { i.remove(); }; return i; }
 function show() {
-  const { h, pillMode } = asked, o = { ...asked.o, budget: +$("slide").value, care: +on("care")[0], mix: on("mix")[0] === "1" }, p = (pillMode ? planSupps : plan)(found, h, o, changes, G), by = Object.entries(carts(p.lines));
+  const { h, pillMode } = asked, o = { ...asked.o, budget: +$("slide").value, care: +on("care")[0], mix: on("mix")[0] === "1" }, p = (pillMode ? planSupps : plan)(found, h, o, changes, G), by = Object.entries(carts(p.lines)); p.shops = by.map(([s]) => s); p.mix = o.mix;
   const costs = h.country === "GB" ? "delivery" : "tax and delivery";
   $("result").hidden = false; $("slideout").textContent = cash(o.budget).replace(".00", "");
   if (pillMode) preview(); else serve(p.meals.length ? p.meals : dinnersFor(G, h).slice(0, o.dinners), o.span);
   $("sum").textContent = pillMode ? `${cash(p.total)} in all` : p.nearby.length ? `${cash(p.total)} in your cart${by.length > 1 ? "s" : ""}` : `${cash(p.total)} for ${SPANS[o.span][1]}`;
-  $("sumnote").textContent = (p.over ? `That's ${cash(p.total - p.limit)} more than planned, and nothing cheaper passes. Take something out or raise the budget.` : `${cash(o.budget - p.total)} is left for ${pillMode || !p.local.length ? "" : "the food on your “Buy nearby” list, "}${costs}.`) + ` It read ${p.checked} products${p.kept ? ` and kept out ${p.kept}` : ""}.`;
+  $("sumnote").textContent = (p.over ? `${p.total > o.budget ? `That's ${cash(p.total - o.budget)} over your budget` : `That leaves only ${cash(o.budget - p.total)} for fresh food and ${costs}`}, and nothing cheaper passes. Take something out or raise the budget.` : `${cash(o.budget - p.total)} is left for ${pillMode || !p.local.length ? "" : "the food on your “Buy nearby” list, "}${costs}.`) + ` It read ${p.checked} products${p.kept ? ` and kept out ${p.kept}` : ""}.`;
   $("trim").textContent = p.trimmed.length ? (p.trimmed.every(t => t.startsWith("A little extra")) ? "" : "To fit the budget: ") + p.trimmed.map(t => t.startsWith("A little extra") ? t : t.toLowerCase()).join(", ").replace(/^./, x => (p.trimmed[0].startsWith("A little extra") ? x.toUpperCase() : x)) + "." : ""; $("trim").hidden = !p.trimmed.length;
   $("yours").hidden = !by.length; $("yourshead").textContent = by.length > 1 ? `Your ${by.length} carts are ready` : "Your cart is ready";
   $("shopnote").textContent = by.length > 1 ? "Each shop has its own checkout and delivery, so open and pay for each one separately."
@@ -1320,10 +1330,12 @@ function show() {
     const seen = () => { a.classList.add("done"); a.textContent = `Opened. Open ${SHOPS[shop].name} again`; }; if (opened.has(a.href)) seen(); a.addEventListener("click", () => { opened.add(a.href); seen(); });
     what.append(el("b", SHOPS[shop].name), el("span", `${n} ${n === 1 ? "item" : "items"}, ${cash(lines.reduce((t, l) => t + l.c.price * l.n, 0))} before ${costs}`)); if (by.length > 1) li.append(what); li.append(a); return li; }));
   $("carts").replaceChildren(...by.map(([shop, lines]) => cart(shop, lines, p)));
-  if (!p.lines.length) $("carts").append(el("p", "Nothing passed every check. Turn off a choice and try again."));
+  if (!p.lines.length) $("carts").append(el("p", "There's nothing in your cart. Fill it again to start over, or try a bigger budget. Leave your allergies on."));
   $("fresh").replaceChildren(...nearList(p).map(([f, extra]) => { const li = el("li"), name = f[0].toUpperCase() + f.slice(1); li.append(h.country === "CA" ? out(name, INSTACART + encodeURIComponent(f)) : el("span", name)); if (extra) li.append(el("b", extra)); return li; }));
-  $("freshwhen").textContent = o.weeks <= 1 ? (p.freshInCart ? "The rest of your fresh vegetables are already in your cart." : "") : p.freshInCart ? "Your cart holds the first week of these where the shop had them. Buy them again each week, as they won't keep." : "Buy these each week, as they won't keep.";
+  $("freshwhen").textContent = o.weeks <= 1 ? (p.freshInCart ? "The rest of your fresh vegetables are already in your cart." : "") : p.freshInCart ? "Amounts are for one week. Your cart holds the first week where the shop had them. Buy them again each week, as they won't keep." : "Amounts are for one week. Buy them again each week, as they won't keep.";
   $("instacart").hidden = h.country !== "CA";
+  const organic = p.local.filter(f => DIRTY_DOZEN.includes(f)); $("organic").textContent = organic.length ? `If you buy some of it organic, start with ${organic.join(", ").replace(/, ([^,]+)$/, " and $1")}.` : "";
+  const count = p.lines.reduce((t, l) => t + l.n, 0); $("both").hidden = pillMode || !by.length || !p.local.length; $("inn").textContent = `${count} ${count === 1 ? "item" : "items"}`; $("innsub").textContent = by.length > 1 ? `in your ${by.length} carts` : "in your cart"; $("still").textContent = `${p.local.length} ${p.local.length === 1 ? "food" : "foods"}`;
   const later = p.lines.filter(l => l.later > 0), cost = later.reduce((t, l) => t + l.c.price * l.later, 0);
   $("topup").hidden = !later.length;
   if (later.length) {
@@ -1331,11 +1343,13 @@ function show() {
     $("topuplinks").replaceChildren(...Object.entries(carts(later)).map(([shop, ls]) => out(`Open the top-up at ${SHOPS[shop].name}`, cartLink(shop, ls, "later"), "big")));
   }
   $("freshbox").hidden = pillMode || !p.local.length;
-  const life = h.people[0].life_stage, carer = life.length ? "midwife or doctor" : "pharmacist or doctor"; $("askfirst").hidden = !pillMode || !p.lines.length || !(life.length || h.people[0].takes_medicine);
-  $("askfirsttext").textContent = `You said ${[life.includes("pregnant") && "you're pregnant", life.includes("trying_to_conceive") && "you're trying for a baby", life.includes("breastfeeding") && "you're breastfeeding", h.people[0].takes_medicine && "you take regular medicine"].filter(Boolean).join(" and ")}. This page can't tell whether each one is safe with that. Press “Copy this list” and show it to your ${carer} first.`; $("carebox").hidden = !pillMode;
+  const life = h.people[0].life_stage, carer = life.length ? "midwife or doctor" : "pharmacist or doctor"; const med = h.people[0].takes_medicine, said = [life.includes("pregnant") && "you're pregnant", life.includes("trying_to_conceive") && "you're trying for a baby", life.includes("breastfeeding") && "you're breastfeeding", med && "you take regular medicine"].filter(Boolean).join(" and ");
+  $("askfirst").hidden = !p.lines.length || !(pillMode || med); $("askfirsttext").replaceChildren(...(pillMode
+    ? [said ? `You said ${said}. This page can't tell whether each one is safe with that. Press “Copy this list” and show it to your ${carer} first.` : "If you take any medicine, are pregnant or have a health condition, show this list to a pharmacist first. Some supplements are risky with blood thinners and other medicines."]
+    : ["If you take warfarin, a sudden change in how many leafy greens you eat can affect it. Ask your pharmacist or clinic before you change. ", out("What the NHS says", "https://www.nhs.uk/medicines/warfarin/")])); $("carebox").hidden = !pillMode;
   if (pillMode) $("care-list").replaceChildren(...Object.keys(found).map(k => { const s = SUPPS[k], li = el("li"); li.append(el("strong", s.label + ". "), s.care + " "); const more = s.nhs && h.country === "GB" ? NHS : s.more; if (more) li.append(out("Official fact sheet", more)); return li; }), el("li", "Tell your doctor and pharmacist everything you take, and stop and ask before any surgery."));
-  const gone = [...p.missing, ...(asked.refused || []).map(([label, why]) => ({ label, why }))]; $("missbox").hidden = !gone.length;
-  $("miss").replaceChildren(...gone.map(m => { const li = el("li"); li.append(el("strong", m.label + ". "), m.why + " "); if (m.url) li.append(out("See the closest one", m.url)); return li; }));
+  const gone = p.missing; $("missbox").hidden = !gone.length;
+  $("miss").replaceChildren(...gone.map(m => { const li = el("li"); li.append(el("strong", m.label + ". "), m.why + " "); return li; }));
   drawPickup(p, h, o);
   $("bar").hidden = !p.lines.length; $("barsum").textContent = cash(p.lines.reduce((t, l) => t + l.c.price * l.n, 0)); $("barleft").textContent = p.over ? "over budget" : by.length > 1 ? "in your carts" : "in your cart";
   $("barlinks").replaceChildren(by.length === 1 ? out(`Open ${SHOPS[by[0][0]].name} cart`, cartLink(...by[0])) : (() => { const a = el("a", `Open your ${by.length} carts`); a.href = "#yours"; return a; })());
@@ -1346,11 +1360,11 @@ function cart(shop, lines, p) {
   words.append(el("h3", `${count} ${count === 1 ? "item" : "items"} from ${SHOPS[shop].name}`), el("p", `Change or swap anything here before you open the cart.${asked.pillMode && shop === "goodnessme.ca" ? "" : " " + SHOPS[shop].about}`));
   top.append(words); box.append(top, list);
   for (const l of lines) {
-    const li = el("li"), pic = el("div", null, "pic"), buy = el("div", null, "buy"), why = el("div", l.c.good.slice(0, 3).join(", ").replace(/^./, x => x.toUpperCase()), "why"), alt = p.options[l.key];
+    const li = el("li"), pic = el("div", null, "pic"), buy = el("div", null, "buy"), why = el("div", l.c.good.slice(0, 3).join(", ").replace(/^./, x => x.toUpperCase()), "why"), alt = p.options[l.key].filter(c => c === l.c || p.mix || p.shops.includes(c.shop));
     if (l.c.img) pic.append(photo(l.c)); const tag = el("span", needFor(l.key, asked.h.country).label); tag.setAttribute("aria-hidden", "true"); pic.append(tag); // shown until there is a photo, and instead of one
     const note = [l.c.note, !asked.pillMode && asked.o.weeks > 1 && FREEZE.includes(l.key) ? "Freeze what you won't cook in a day or two." : ""].filter(Boolean).join(" "); if (note) why.append(el("i", note));
     const seal = ["ewg", "safer", "madesafe"].find(m => l.c.marks?.includes(m)); if (seal) why.append(out(`Check it on ${seal === "ewg" ? "EWG" : seal === "safer" ? "the EPA list" : "MADE SAFE"}`, checkLink(seal, l.key, l.c.name), "seal"));
-    const b = (t, say, f, cls) => { const x = el("button", t, cls); x.type = "button"; x.setAttribute("aria-label", say); x.onclick = () => { const at = `${l.key}|${t}`; f(); show(); document.querySelector(`[data-at="${at}"]`)?.focus({ preventScroll: true }); }; x.dataset.at = `${l.key}|${t}`; return x; };
+    const b = (t, say, f, cls) => { const x = el("button", t, cls); x.type = "button"; x.setAttribute("aria-label", say); x.onclick = () => { const at = `${l.key}|${t}`; f(); show(); (document.querySelector(`[data-at="${at}"]`) || $("sum")).focus({ preventScroll: true }); }; x.dataset.at = `${l.key}|${t}`; return x; };
     const setN = n => { (changes.n ??= {})[l.key] = n; };
     buy.append(el("b", cash(l.c.price * l.n)), b("−", l.n > 1 ? "One fewer " + l.c.name : "Take out " + l.c.name, () => setN(l.n - 1)), el("span", l.n), b("+", "One more " + l.c.name, () => setN(l.n + 1)));
     li.append(pic, out(l.c.name.replace(/(\d) (\w+)$/, "$1\u00a0$2"), l.c.url, "nm"), why);
@@ -1363,7 +1377,7 @@ function cart(shop, lines, p) {
 // Checked on 1 January 2027: a plain search link opens local prices without signing in. It can't fill a cart.
 const INSTACART = "https://www.instacart.ca/store/s?k=";
 // Food no cart can bring: the filling things first, with amounts, then vegetables.
-const nearList = p => [...p.local].sort((a, b) => !!p.much?.[b] - !!p.much?.[a] || DIRTY_DOZEN.includes(b) - DIRTY_DOZEN.includes(a)).map(f => [f, p.much?.[f] || (DIRTY_DOZEN.includes(f) ? "organic if you can" : "")]);
+const nearList = p => [...p.local].sort((a, b) => p.nearby.includes(b) - p.nearby.includes(a)).map(f => [f, p.much?.[f] || ""]);
 
 /* A plain list to share or take to a shop. It holds food only, never allergies or health answers. */
 function listText() {
@@ -1387,7 +1401,7 @@ if (LAUNCH.pay) { $("pay").href = LAUNCH.pay; $("pay").textContent = LAUNCH.pay_
 /* What you'll cook */
 const COUNT = ["", "One dinner", "Two dinners", "Three dinners", "Four dinners", "Five dinners", "Six dinners", "Seven dinners", "Eight dinners", "Nine dinners", "Ten dinners"];
 function serve(meals, n) {
-  meals = meals.filter((m, i) => meals.indexOf(m) === i); $("title").textContent = `${SPANS[n][0]} of good food, already in your cart.`;
+  meals = meals.filter((m, i) => meals.indexOf(m) === i); $("title").textContent = `${SPANS[n][0]} of healthy food, sorted.`;
   const also = on("also").map(k => NAMES.also[k].toLowerCase()).join(" and ");
   $("cooknote").textContent = `${COUNT[meals.length]}${n > 1 ? " that take turns" : ""}${also ? `, plus ${also} for every day` : ""}.`;
   drawRecipes(meals, household(), options());
@@ -1398,7 +1412,7 @@ function preview() {
 }
 
 /* Remembering, only if asked */
-const FIELDS = ["people", "span", "dinners", "budget", "other", "country", "typed"], GROUPS = ["switches", "choices", "who", "about", "also", "home", "supps"];
+const FIELDS = ["people", "span", "dinners", "budget", "other", "country", ], GROUPS = ["switches", "choices", "who", "about", "also", "home", "supps"];
 function save() { try { if (!$("keep").checked) return localStorage.removeItem("shopper"); localStorage.setItem("shopper", JSON.stringify({ f: Object.fromEntries(FIELDS.map(f => [f, $(f).value])), g: Object.fromEntries(GROUPS.map(g => [g, on(g)])) })); } catch (e) { /* storage is off, so nothing is kept */ } }
 try { const s = JSON.parse(localStorage.getItem("shopper")); if (s) { $("keep").checked = true; for (const f of FIELDS) if (typeof s.f?.[f] === "string") $(f).value = s.f[f]; for (const g of GROUPS) document.querySelectorAll(`input[name=${g}]`).forEach(i => { i.checked = (s.g?.[g] || []).includes(i.value); }); } } catch (e) { /* start fresh */ }
 

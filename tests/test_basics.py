@@ -143,5 +143,22 @@ class Guide(unittest.TestCase):
         self.assertIn("default-src 'none'", page)
 
 
+@unittest.skipUnless(shutil.which("node"), "needs Node.js")
+class AfterTheReview(unittest.TestCase):
+    """Faults a pharmacist's-eye review found on 1 January 2027."""
+    def test_nobody_can_type_their_way_past_a_limit(self):
+        self.assertNotIn('id="typed"', (ROOT / "web/page.html").read_text(encoding="utf-8"))
+        self.assertNotIn("addTyped", (ROOT / "web/app.js").read_text(encoding="utf-8"))
+
+    def test_retinol_stays_out_in_pregnancy(self):
+        got = js("""const t='Pregnancy Multivitamin, 60 tablets',x='Ingredients: Vitamin A (retinyl palmitate) 6000 mcg, Folic Acid.';return [['pregnant'],[]].map(s=>pill(H('GB',{life_stage:s}),'prenatal','www.planetorganic.com',t,9,x)?.verdict)""")
+        self.assertEqual(got, ["ASK", "OK"])
+
+    def test_d3_is_gentler_beside_a_multivitamin(self):
+        got = js("""const h=H('GB'),s='www.planetorganic.com',d=[pill(h,'d3',s,'Vitamin D3 4000 IU, 60 tablets',5),pill(h,'d3',s,'Vitamin D3 1000 IU, 60 tablets',15)],m=[pill(h,'multi',s,'Daily Multivitamin, 60 tablets',9)],o={budget:200,care:1};
+          return [{d3:d},{d3:d,multi:m}].map(f=>S.planSupps(f,h,o).lines.find(l=>l.key==='d3').c.name)""")
+        self.assertIn("4000", got[0]); self.assertIn("1000", got[1])
+
+
 if __name__ == "__main__":
     unittest.main()

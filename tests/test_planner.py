@@ -117,7 +117,7 @@ class Planner(unittest.TestCase):
         egg_free = ({**case[0], "switches": ["egg_free"]}, case[1], False)
         data = {"a": L.ALLERGENS, "l": L.LIFE, "p": L.PLAIN, "w": sorted(L.LABEL_WORDS), "cases": [case, egg_free], "items": LISTINGS}
         got, without = json.loads(subprocess.run(["node", "-e", RUN, str(ROOT / "web")], input=json.dumps(data), capture_output=True, text=True).stdout)
-        self.assertIn("eggs", got["local"]); self.assertRegex(got["much"]["eggs"], r"^\d+$"); self.assertEqual(set(got["much"]), set(got["near"]))
+        self.assertIn("eggs", got["local"]); self.assertRegex(got["much"]["eggs"], r"^\d+$"); self.assertEqual(set(got["much"]), set(got["local"]))  # every food to buy nearby says how much
         self.assertNotIn("eggs", without["local"])
 
     def test_marks_are_read_strictly(self):

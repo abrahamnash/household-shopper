@@ -5,7 +5,7 @@
 {{CSP}}
 <title>Household Shopper</title>
 <meta name="description" content="A week, two weeks or a month of functional medicine groceries, checked for your allergies and budget, already in real shop carts. Canada, the USA and the UK.">
-<meta property="og:title" content="Household Shopper: good food, already in your cart">
+<meta property="og:title" content="Household Shopper: healthy food, sorted">
 <meta property="og:description" content="Healthy groceries, chosen the functional medicine way and checked for your allergies. Canada, the USA and the UK.">
 <meta property="og:image" content="https://abrahamnash.github.io/household-shopper/photos/share.jpg">
 <meta property="og:url" content="https://abrahamnash.github.io/household-shopper/">
@@ -115,6 +115,8 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
 .goods{grid-template-columns:1fr 1fr;gap:36px 16px}.pic span{font-size:21px;padding:12px 13px}#open .big,#open .one .big,.acts,.acts .big,#topuplinks .big{width:100%;max-width:none}.bar .left{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 #status.alert,#otherNote.alert{color:#8a2b12;font-weight:600}#otherFix{display:flex;flex-wrap:wrap;gap:10px}#otherFix button{min-height:44px;margin:12px 0 0;padding:8px 18px;border:2px solid var(--green);border-radius:var(--r);background:none;color:var(--green);font:600 17px/1.3 "Hanken",sans-serif;cursor:pointer}.askhere{outline:3px solid #b5451f;outline-offset:6px;border-radius:var(--r)}.first{background:#fdf3dc;border-radius:var(--r);padding:18px 22px;margin:24px 0 0}#suppbox .lab{margin-top:18px}.first h3{margin:0 0 4px;font-size:23px}.first p{margin:0;max-width:78ch}
+.both{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 0;max-width:520px}.both a{display:block;padding:14px 16px 15px;border:1px solid var(--edge);border-radius:var(--r);color:var(--soft);text-decoration:none;line-height:1.35}.both a:hover{background:var(--mist)}.both b{display:block;color:var(--ink);font:400 24px/1.2 "Hedvig",Georgia,serif}
+#freshbox{scroll-margin-top:20px}
 {{PIECES}}
 </style>
 </head>
@@ -125,8 +127,8 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
 <form id="house" autocomplete="off">
 <div class="spread"><figure><img src="photos/greens.webp" width="1536" height="873" alt="Fresh cabbage, courgettes and leafy greens"></figure>
 <div class="sheet">
-  <h1 id="title">A week of good food, already in your cart.</h1>
-  <p class="lead" id="lead">Tell it who you’re feeding. It checks labels for your allergies and fills a real shop’s cart. You pay there.</p>
+  <h1 id="title">A week of healthy food, sorted.</h1>
+  <p class="lead" id="lead">Tell it who you’re feeding. It checks labels for your allergies, fills a real shop’s cart, and lists the fresh food to buy nearby.</p>
   <div class="mode" hidden role="radiogroup" aria-label="What to shop for"><label><input type="radio" name="mode" id="mode-food" value="food" checked><span>Food</span></label><label><input type="radio" name="mode" id="mode-supps" value="supps"><span>Supplements</span></label></div>
   <div class="fields" id="fields">
     <div data-mode="food"><label class="lab" for="people">People</label><div class="box"><button type="button" data-for="people" data-by="-1" aria-label="One person fewer">−</button><input type="number" id="people" min="1" max="10" value="2" inputmode="numeric"><button type="button" data-for="people" data-by="1" aria-label="One person more">+</button></div></div>
@@ -135,8 +137,7 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
     <div><label class="lab" for="budget">Budget</label><div class="box money"><button type="button" data-for="budget" data-by="-10" aria-label="Spend 10 less">−</button><span aria-hidden="true" id="sign">$</span><input type="number" id="budget" min="30" max="6000" step="1" value="250" inputmode="numeric"><button type="button" data-for="budget" data-by="10" aria-label="Spend 10 more">+</button></div></div>
   </div>
   <div id="basics" data-mode="supps"></div>
-  <details data-mode="supps" id="suppbox"><summary>All 21 supplements, or search for another</summary><fieldset aria-label="All supplements"><div class="chips" id="supps"></div>
-    <label class="lab" for="typed">Search for another</label><input type="text" id="typed" maxlength="160" placeholder="quercetin, glycine"><p class="hint">Up to four, with commas between them. These words go to the shops as a search. Everything here is for adults, so for a child ask a pharmacist.</p></fieldset></details>
+  <details data-mode="supps" id="suppbox"><summary>See all 21 supplements</summary><fieldset aria-label="All supplements"><div class="chips" id="supps"></div><p class="hint">For adults only. For a child, ask a pharmacist.</p></fieldset></details>
   <fieldset data-mode="supps"><legend>About you, if it helps</legend><div class="chips" id="about"></div><p class="hint">All optional. It picks a multivitamin that suits you and warns you about anything to check first.</p></fieldset>
   <fieldset><legend>Keep out completely (allergies and coeliac)</legend><div class="chips" id="switches"></div></fieldset>
   <details id="extra"><summary id="extralabel">Children, pregnancy, other allergies, extras</summary><fieldset data-mode="food"><legend>Also bring</legend><div class="chips" id="home"></div><p class="hint">Always fragrance-free where it touches skin or clothes, with EWG Verified and other checked products first.</p></fieldset><div class="more">
@@ -164,6 +165,7 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
 <section class="out"><div class="wrap">
   <div class="bill"><div><h2 id="sum" tabindex="-1"></h2><p id="sumnote"></p>
     <div class="first" id="askfirst" role="note" hidden><h3>Check these before you buy</h3><p id="askfirsttext"></p></div>
+    <p class="both" id="both" hidden><a href="#yours"><b id="inn"></b><span id="innsub"></span></a><a href="#freshbox"><b id="still"></b><span>to buy nearby</span></a></p>
     <section class="yours" id="yours" aria-labelledby="yourshead"><h3 id="yourshead"></h3><p id="shopnote"></p><ul id="open"></ul></section><button type="button" class="swap" id="copy">Copy this list</button></div>
   <div class="tune"><label class="slide" for="slide"><span id="slidelabel">Budget for the week</span><output id="slideout" for="slide"></output></label><input type="range" id="slide" min="40" max="600" step="5"><p class="lab" id="carelab">Where the money goes</p><div class="chips either" id="care" role="radiogroup" aria-labelledby="carelab"></div><p class="lab" id="mixlab">How many shops</p><div class="chips either" id="mix" role="radiogroup" aria-labelledby="mixlab"></div></div></div>
   <p class="hint" id="trim"></p>
@@ -171,7 +173,7 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
   <div class="topup" id="topup" hidden><h3>Two weeks later</h3><p id="topuptext"></p><p id="topuplinks"></p></div>
 </div></section>
 <section class="pickup" id="pickup" aria-label="Pick it up in person" hidden></section>
-<section class="market"><div class="wrap"><div id="carebox" hidden><h2>Before you take them</h2><ul id="care-list"></ul></div><div id="freshbox"><h2>Buy nearby</h2><p class="hint">Fresh and chilled food, from your usual shop or market. <span id="freshwhen"></span> The ones marked organic are on <a href="https://www.ewg.org/foodnews/" target="_blank" rel="noopener noreferrer">EWG’s 2026 Dirty Dozen</a> for pesticide residue. Eating plenty of vegetables matters more than whether they’re organic.</p><p class="hint" id="instacart" hidden><strong>Want it delivered?</strong> Tap a food to find it on Instacart. Check your postal code there, and read the labels, because nothing on Instacart has been checked for your allergies.</p><ul id="fresh"></ul></div><div id="missbox"><h2>Left out</h2><ul id="miss"></ul></div></div></section>
+<section class="market"><div class="wrap"><div id="carebox" hidden><h2>Before you take them</h2><ul id="care-list"></ul></div><div id="freshbox"><h2>Buy nearby</h2><p class="hint">Fresh and chilled food, from your usual shop or market. <span id="freshwhen"></span> <span id="organic"></span></p><p class="hint" id="instacart" hidden><strong>Want it delivered?</strong> Tap a food to find it on Instacart. Check your postal code there, and read the labels, because nothing on Instacart has been checked for your allergies.</p><ul id="fresh"></ul></div><div id="missbox"><h2>Left out</h2><ul id="miss"></ul></div></div></section>
 <section class="after"><div class="wrap"><div><h2>Did this help?</h2><p>This is an early version, and hearing what went wrong makes it better.</p></div><div class="acts"><a class="big" id="feedback" target="_blank" rel="noopener noreferrer">Give feedback</a><a class="big plain" id="pay" target="_blank" rel="noopener noreferrer" hidden></a><p class="hint" id="paynote" hidden></p></div></div></section>
 </div>
 <section class="cook" id="cook" data-mode="food"><div class="wrap"><div><h2>What you’ll cook</h2><p id="cooknote"></p></div><ul id="menu"></ul></div></section>

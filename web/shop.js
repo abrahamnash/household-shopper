@@ -195,7 +195,7 @@ function consider(gate, h, key, shop, p, today) {
   let good = GOOD.filter(([w, re]) => (n.home ? HOME_GOOD : FOOD_GOOD).includes(w) && !(w === "wild" && !["salmon", "sardines", "berries"].includes(key)) && !(w === "glass" && key !== "storage") && re.test(full + " " + (n.home ? p.description : p.description.slice(0, 600)))).map(([w, , s]) => [w, s]);
   if (marks.some(m => m.id === "organic" || m.id === "roc")) good = good.filter(([w]) => w !== "organic");
   good = [...marks.map(m => [m.label, m.score]), ...good].sort((a, b) => b[1] - a[1]);
-  return { key, shop, collect: mustCollect(key, shop, p, full), id: v.id.split("/").pop(), name: full, brand: p.vendor || "", price: +v.price.amount, img: photoUrl(p), size: size && dried ? size * 2.4 : size, known: !!known, url: item.label_source,
+  return { key, shop, collect: mustCollect(key, shop, p, full), id: v.id.split("/").pop(), name: full, brand: p.vendor || "", price: +v.price.amount, img: photoUrl(p), size: size && dried ? size * 2.4 : size, dried: !!dried, known: !!known, url: item.label_source,
     verdict: r.verdict, why: r.reasons.filter(x => x.verdict === r.verdict && x.verdict !== "OK").map(x => x.why), note, below, marks: marks.map(m => m.id), good: good.map(g => g[0]), score: good.reduce((t, g) => t + g[1], 0) };
 }
 
@@ -234,15 +234,16 @@ function plan(found, h, o, changes = {}, gate) {
 }
 function planWith(found, h, o, changes, skip, gate) {
   const ok = {}, held = {}, out = k => avoidsFood(gate, h, k);
-  for (const [k, list] of Object.entries(found)) { ok[k] = out(k) ? [] : list.filter(c => c.verdict === "OK" && !c.below.length && !c.collect && !(changes.drop || []).includes(c.shop + c.id)); held[k] = list.filter(c => !ok[k].includes(c)); }
+  for (const [k, list] of Object.entries(found)) { ok[k] = out(k) ? [] : list.filter(c => c.verdict === "OK" && !c.below.length && !c.collect && !c.dried && !(changes.drop || []).includes(c.shop + c.id)); held[k] = list.filter(c => !ok[k].includes(c)); }
   const veg = ["spinach", "broccoli", "peas"], good = c => c.verdict === "OK" && !c.below.length;
+  // Recipes here use canned beans. Dried ones need a night of soaking and a hard boil, so they never stand in for a can.
   // Plain chilled food that no cart can bring goes on the list to buy nearby. If a label check is what kept it out, it stays out.
-  const near = k => COLD.includes(k) && !out(k) && !ok[k]?.length && (!found[k]?.length || found[k].some(c => c.collect && good(c))), online = m => Object.keys(m.use).every(k => ok[k]?.length || veg.includes(k) || k === "seeds"), can = m => Object.keys(m.use).every(k => ok[k]?.length || veg.includes(k) || k === "seeds" || near(k));
+  const near = k => (COLD.includes(k) || NEEDS[k].bean) && !out(k) && !ok[k]?.length && (!found[k]?.length || found[k].some(c => (c.collect || c.dried) && good(c))), online = m => Object.keys(m.use).every(k => ok[k]?.length || veg.includes(k) || k === "seeds"), can = m => Object.keys(m.use).every(k => ok[k]?.length || veg.includes(k) || k === "seeds" || near(k));
   const side = m => m.fresh.some(f => avoidsFresh(gate, h, f)), fits = dinnersFor(gate, h, can).sort((a, b) => side(a) - side(b) || online(b) - online(a)), keep = fits.filter(m => !skip.includes(m.id)), meals = [];
   const pool = keep.length >= Math.min(4, o.dinners) ? keep : [...keep, ...fits.filter(m => skip.includes(m.id))];
   while (meals.length < o.dinners && pool.length) meals.push(pool.shift());
   for (let i = 0; meals.length && meals.length < o.dinners; i++) meals.push(meals[i]); // go round again once every dinner has been used
-  const { need, fresh } = amounts(meals, o, h), local = new Set(fresh.filter(f => !avoidsFresh(gate, h, f))), missing = [], label = k => needFor(k, h.country).label, inCart = new Set();
+  const { need, fresh } = amounts(meals, o, h), local = new Set(fresh.filter(f => !avoidsFresh(gate, h, f))), missing = [], label = k => needFor(k, h.country).label, inCart = new Set(), named = k => (NEEDS[k].bean ? h.country === "GB" ? "tinned " : "canned " : "") + label(k).toLowerCase();
   // Food this home keeps out is never bought or put on the list to buy nearby. The person is told, so nothing disappears quietly.
   const without = [...new Set([...fresh.filter(f => !local.has(f)).map(f => FRESH[f][1]), ...Object.keys(need).filter(out).map(label)])]; for (const k of Object.keys(need)) if (out(k)) delete need[k];
   if (without.length) missing.push({ key: "without", label: without.join(", "), why: "You avoid this, so it isn't in your cart or on your list, and the recipes leave it out. Pick something else you can eat in its place." });
@@ -278,7 +279,7 @@ function planWith(found, h, o, changes, skip, gate) {
     const min = SHOPS[shop].min, here = () => lines.filter(l => l.c.shop === shop), size = () => here().reduce((t, l) => t + l.n * (min.cost ? l.c.price : l.c.size || 0), 0), goal = min?.cost || min?.grams;
     if (!min || size() >= goal) continue;
     const start = size(), extra = here().filter(l => FREEZE.includes(l.key) && changes.n?.[l.key] == null).sort((a, b) => a.c.price - b.c.price), before = extra.map(l => l.n);
-    for (let i = 0; extra.length && size() < goal && goal <= start * 2.5; i++) { const l = extra[i % extra.length]; if (o.budget > 0 && total() + l.c.price > limit) break; l.n++; }
+    for (let i = 0; extra.length && size() < goal && goal <= start * 1.5; i++) { const l = extra[i % extra.length]; if (o.budget > 0 && total() + l.c.price > limit) break; l.n++; }
     if (size() >= goal) { trimmed.push(`A little extra meat to freeze, because ${min.say}`); continue; }
     extra.forEach((l, i) => { l.n = before[i]; });
     for (const l of here()) {
@@ -287,15 +288,19 @@ function planWith(found, h, o, changes, skip, gate) {
     }
     if (nearby.length) missing.push({ key: shop, label: nearby.join(" and ").replace(/^./, x => x.toUpperCase()), why: `${min.say}, and this shop is too small for that. Get them from a butcher or farm nearby, or shop for longer to reach it.` });
   }
-  for (const k of Object.keys(need)) if (near(k) && !veg.includes(k)) nearby.push(label(k).toLowerCase());
+  for (const k of Object.keys(need)) if (near(k) && !veg.includes(k)) nearby.push(named(k));
   nearby.forEach(f => local.add(f));
   for (const l of lines) if (NEEDS[l.key].veg) { inCart.add(NEEDS[l.key].veg); if (o.weeks <= 1) local.delete(NEEDS[l.key].veg); }
   for (const k of Object.keys(need)) if (!ok[k]?.length && !NEEDS[k].veg && !(near(k) && !veg.includes(k))) {
     const why = (held[k] || []).find(c => c.why.length || c.below.length);
     if (veg.includes(k)) local.add(k === "peas" ? "green peas" : k); else missing.push({ key: k, label: label(k), why: why ? (why.why[0] || `Only found with ${why.below.join(" and ")}.`) : "None of these shops had one that fits.", url: why?.url, name: why?.name });
   }
-  const all = Object.values(found).flat(), much = {}; // how much of each to buy nearby, so nobody has to guess
-  for (const [k, want] of Object.entries(need)) if (nearby.includes(label(k).toLowerCase())) much[label(k).toLowerCase()] = k === "eggs" ? `${Math.ceil(want)}` : h.country === "US" ? `about ${Math.max(.5, Math.ceil(want / 227) / 2)} lb` : want < 1000 ? `about ${Math.ceil(want / 50) * 50} g` : `about ${Math.ceil(want / 100) / 10} kg`;
+  const all = Object.values(found).flat(), much = {}, weekly = freshFor(h, o, meals); // how much of each to buy nearby, for one week, so nobody has to guess
+  for (const f of local) {
+    const k = Object.keys(need).find(x => named(x) === f || veg.includes(x) && (x === "peas" ? "green peas" : x) === f), g = k ? need[k] / (o.weeks > 1 ? o.weeks : 1) : weekly[f], each = { cabbage: 900, lemons: 110, "sweet potatoes": 300, onions: 150, "bell peppers": 170, avocados: 170, apples: 170, cucumbers: 350 }[f];
+    if (!g) continue;
+    much[f] = k === "eggs" ? `${Math.ceil(g)}` : f === "garlic" ? `${Math.ceil(g / 50)} ${g > 50 ? "bulbs" : "bulb"}` : each ? `${Math.ceil(g / each - .15) || 1}` : h.country === "US" ? g < 400 ? `about ${Math.ceil(g / 28.35)} oz` : `about ${Math.ceil(g / 227) / 2} lb` : g < 1000 ? `about ${Math.ceil(g / 50) * 50} g` : `about ${Math.ceil(g / 100) / 10} kg`;
+  }
   return { much, meals, lines, options: ok, freshInCart: inCart.size, nearby, local: [...local], missing, total: total(), limit, over: o.budget > 0 && total() > limit, trimmed: [...new Set(trimmed)], checked: all.length, kept: all.filter(c => c.verdict !== "OK" || c.below.length).length };
 }
 function carts(lines) { const by = {}; for (const l of lines) (by[l.c.shop] ??= []).push(l); return by; }
