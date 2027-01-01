@@ -1,6 +1,6 @@
 // Plans the week, picks products and fills carts. It decides nothing about safety: every product must pass gate.js first.
 const SHOPS = {
-  "goodnessme.ca": { name: "Goodness Me!", country: "CA", supps: true, dry: true, about: "Free delivery from $59 to the provinces when checked in January 2027. Chilled and frozen food is sold in their stores only, so it's on your list to buy nearby." },
+  "goodnessme.ca": { name: "Goodness Me!", country: "CA", supps: true, dry: true, about: "Free delivery from $59 to the provinces when checked in January 2027. They don't seem to post chilled food, so that's on your “Buy nearby” list." },
   "lamoisson.com": { name: "La Moisson", country: "CA", supps: true, about: "Delivery $9.95, or free from $95 in Quebec and Ontario, when checked in January 2027. Elsewhere, check the price in their basket." },
   "www.vitacost.com": { name: "Vitacost", country: "US", supps: true, about: "Free US shipping from $25 when checked in December 2026." },
   "grasslandbeef.com": { name: "US Wellness Meats", country: "US", min: { grams: 3175, say: "US Wellness Meats warns that orders under 7 lb may thaw on the way" }, about: "Free delivery from 15 lb when checked in December 2026." },
