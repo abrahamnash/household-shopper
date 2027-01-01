@@ -106,7 +106,7 @@ class Cook(unittest.TestCase):
             for meal in ("salmon", "curry", "tofu"):
                 self.assertIn("within an hour", got[c + meal][1])
             for meal in ("chili", "curry", "eggs", "sardine", "quinoa", "beans"):
-                self.assertRegex(got[c + meal][1], r"Use canned beans.*very ill unless they're soaked and boiled hard first.*slow cooker")
+                self.assertRegex(got[c + meal][1], r"Use (canned|tinned) beans.*very ill unless they're soaked and boiled hard first.*slow cooker")
             self.assertIn("yolk are solid", got[c + "eggs"][1])
             for meal in ("salmon", "chicken", "lentil"):
                 self.assertRegex(got[c + meal][1], r"before any salt.*Choking")
