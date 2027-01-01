@@ -65,6 +65,7 @@ async function fill() {
   const bad = others(), status = $("status"), typed = addTyped(supps() ? $("typed").value : "", supps() && expecting(household()));
   document.querySelectorAll(".askhere").forEach(e => e.classList.remove("askhere")); status.classList.remove("alert");
   if (supps() && !on("supps").length && !typed.keys.length) return stopAt(typed.refused.length ? typed.refused.map(([w, why]) => `“${w}”: ${why}`).join(" ") : "Choose a supplement above, or type one in.", $("suppbox"), typed.refused.length ? $("typed") : $("supps-d3"));
+  const both = supps() && twice([...on("supps"), ...typed.keys]); if (both) return stopAt(both.text, $("suppbox"), $("supps-" + both.key));
   if (!$("agree").checked) return stopAt("One thing first: please read the box above and tick it.", document.querySelector(".terms"), $("agree"));
   if (bad.stop) { $("extra").open = true; return stopAt("Fix the allergy spelling first. " + bad.unsure.join(" "), $("other"), $("other")); }
   save(); const h = household(), o = options(), pillMode = supps(), look = pillMode ? considerSupp : consider, keys = pillMode ? suppKeys(h, [...on("supps"), ...typed.keys]) : searches(h, o), shops = Object.keys(SHOPS).filter(s => SHOPS[s].country === h.country && (pillMode ? SHOPS[s].supps : !SHOPS[s].only)), jobs = [], failed = new Set();
