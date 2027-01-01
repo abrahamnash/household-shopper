@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YvOcAKUHsWF66h8prcyLlUtQ+mSa+5F0xBIHBs2Sg4g='; style-src 'sha256-813zHHzdoQ2LH+pP0KP50owsY3hEL6aB45XA7C9uc+c='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9PNnChkwrTbvX1wuxiT1N0oDGBMCosaE9/dEAmaAj1c='; style-src 'sha256-813zHHzdoQ2LH+pP0KP50owsY3hEL6aB45XA7C9uc+c='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Household Shopper</title>
 <meta name="description" content="A week, two weeks or a month of functional medicine groceries, checked for your allergies and budget, already in real shop carts. Canada, the USA and the UK.">
@@ -851,7 +851,7 @@ function planWith(found, h, o, changes, skip, gate) {
   for (const f of local) {
     const k = Object.keys(need).find(x => named(x) === f || veg.includes(x) && (x === "peas" ? "green peas" : x) === f), g = k ? need[k] / (o.weeks > 1 ? o.weeks : 1) : weekly[f], each = { cabbage: 900, lemons: 110, "sweet potatoes": 300, onions: 150, "bell peppers": 170, avocados: 170, apples: 170, cucumbers: 350 }[f];
     if (!g) continue;
-    much[f] = k === "eggs" ? `${Math.ceil(g)}` : f === "garlic" ? `${Math.ceil(g / 50)} ${g > 50 ? "bulbs" : "bulb"}` : each ? `${Math.ceil(g / each - .15) || 1}` : h.country === "US" ? g < 400 ? `about ${Math.ceil(g / 28.35)} oz` : `about ${Math.ceil(g / 227) / 2} lb` : g < 1000 ? `about ${Math.ceil(g / 50) * 50} g` : `about ${Math.ceil(g / 100) / 10} kg`;
+    much[f] = k === "eggs" ? `${Math.ceil(g)}` : f === "garlic" ? `${Math.ceil(g / 50)} ${g > 50 ? "bulbs" : "bulb"}` : k && NEEDS[k] && NEEDS[k].bean ? (n => `${n} ${h.country === "GB" ? "tin" : "can"}${n > 1 ? "s" : ""}`)(Math.max(1, Math.ceil(g / 400 - .15))) : each ? `${Math.ceil(g / each - .15) || 1}` : h.country === "US" ? g < 400 ? `about ${Math.ceil(g / 28.35)} oz` : `about ${Math.ceil(g / 227) / 2} lb` : g < 1000 ? `about ${Math.ceil(g / 50) * 50} g` : `about ${Math.ceil(g / 100) / 10} kg`;
   }
   return { much, meals, lines, options: ok, freshInCart: inCart.size, nearby, local: [...local], missing, total: total(), limit, over: o.budget > 0 && total() > limit, trimmed: [...new Set(trimmed)], checked: all.length, kept: all.filter(c => c.verdict !== "OK" || c.below.length).length };
 }
@@ -1124,7 +1124,7 @@ function recipeFor(m, h, people, gate) {
   const stepsFor = w => r.steps.map(s => write(s, w)).filter(Boolean).map(s => s.split("|")), notes = [], beans = Object.keys(m.use).filter(k => NEEDS[k].bean), kinds = ["chicken", "beef", "eggs", "salmon"].filter(k => m.use[k]);
   if (kinds.length) notes.push(["Use a food thermometer if you have one.", "The temperature in the steps is the official one:", temps]);
   if (m.use.rice) notes.push(["Leftover rice.", "Don't leave it sitting warm. Get it into the fridge within an hour, eat it within a day, and reheat it only once, until steaming hot.", SAFELY.rice]);
-  if (beans.length) notes.push(["If your beans are dried, start the night before.", `Use about ${beans.map(k => `${grams(all[k] * people / 2.4)} of ${say(k)}`).join(" and ")}. Soak them in three times as much water for at least 5 hours, then pour that water away. Boil hard in fresh water for 30 minutes, then simmer until one squashes easily, often an hour or more. Never put them in a slow cooker raw: undercooked kidney beans, white ones included, can make you very ill. ${gb ? "Tinned" : "Canned"} beans are already cooked.`, SAFELY.beans]);
+  if (beans.length) notes.push([`Use ${gb ? "tinned" : "canned"} beans.`, "These steps are for cooked beans. Dried ones can make you very ill unless they're soaked and boiled hard first, and never start them in a slow cooker.", SAFELY.beans]);
   const left = [m.use.rice ? "Other leftovers." : "Leftovers.", "Get them into the fridge within two hours. Eat them within two days, and reheat once, until steaming hot all the way through." + (Object.keys(m.use).some(k => KITCHEN[k].can) ? word(" What's left in a {can} goes in a covered tub in the fridge, ready for another dinner.") : ""), SAFELY.left];
   const personal = [];
   if (who.baby) personal.push(["For your baby.", "Take their share out before any salt goes in, and don't use stock cubes. " + (m.use.eggs ? "Cook their egg until the white and yolk are solid." : "From around 6 months, mash it or cut it to suit them."), SAFELY.baby]);
@@ -1321,7 +1321,7 @@ function show() {
   $("result").hidden = false; $("slideout").textContent = cash(o.budget).replace(".00", "");
   if (pillMode) preview(); else serve(p.meals.length ? p.meals : dinnersFor(G, h).slice(0, o.dinners), o.span);
   $("sum").textContent = pillMode ? `${cash(p.total)} in all` : p.nearby.length ? `${cash(p.total)} in your cart${by.length > 1 ? "s" : ""}` : `${cash(p.total)} for ${SPANS[o.span][1]}`;
-  $("sumnote").textContent = (p.over ? `${p.total > o.budget ? `That's ${cash(p.total - o.budget)} over your budget` : `That leaves only ${cash(o.budget - p.total)} for fresh food and ${costs}`}, and nothing cheaper passes. Take something out or raise the budget.` : `${cash(o.budget - p.total)} is left for ${pillMode || !p.local.length ? "" : "the food on your “Buy nearby” list, "}${costs}.`) + ` It read ${p.checked} products${p.kept ? ` and kept out ${p.kept}` : ""}.`;
+  $("sumnote").textContent = (p.over ? `${p.total > o.budget ? `That's ${cash(p.total - o.budget)} over your budget` : `That leaves only ${cash(o.budget - p.total)} for fresh food and ${costs}`}, and nothing cheaper passes. Take something out or raise the budget.` : `${cash(o.budget - p.total)} is left for ${pillMode || !p.local.length ? "" : `the food on your “Buy nearby” list${h.country === "GB" ? " and " : ", "}`}${costs}.`) + ` It read ${p.checked} products${p.kept ? ` and kept out ${p.kept}` : ""}.`;
   $("trim").textContent = p.trimmed.length ? (p.trimmed.every(t => t.startsWith("A little extra")) ? "" : "To fit the budget: ") + p.trimmed.map(t => t.startsWith("A little extra") ? t : t.toLowerCase()).join(", ").replace(/^./, x => (p.trimmed[0].startsWith("A little extra") ? x.toUpperCase() : x)) + "." : ""; $("trim").hidden = !p.trimmed.length;
   $("yours").hidden = !by.length; $("yourshead").textContent = by.length > 1 ? `Your ${by.length} carts are ready` : "Your cart is ready";
   $("shopnote").textContent = by.length > 1 ? "Each shop has its own checkout and delivery, so open and pay for each one separately."

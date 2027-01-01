@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.0 (preview, not live yet)
+
+- A plainer first screen: what it does in one line, the questions, and the **Fill my cart** button without scrolling on a phone.
+- Two clear parts to every result: what's in your cart, and what to buy nearby, with an amount for every food.
+- Allergy checks read whole labels, hold back more hidden names, and cover the fresh list and the dinners too. An allergy it doesn't recognise stops the shop until you correct or confirm it.
+- Chilled food that shops sell only in store stays out of the cart. Beans are always canned.
+- In Canada, each food to buy nearby links to a search on Instacart. Nothing there has been checked for allergies.
+- Ten step-by-step dinner recipes with cooking temperatures and safety notes.
+- Supplements start with a few basics. Products with retinol are held back in pregnancy, and a separate vitamin D3 is kept to 2,000 IU beside a multivitamin. The box for typing in other supplements is gone, because those had no strength limits.
+- A short guide: how to tell a good supplement from a bad one.
+
 ## 0.7.3
 
 - Fixed: links to Whole Food Earth's basket and products went to a page that doesn't exist.

@@ -51,7 +51,7 @@ This is a way of choosing food, not a treatment. The case for vegetables, beans,
 
 ## Supplements
 
-The web page can also find supplements you already take, or that your clinician suggested. It never recommends one. It leaves out children's products, gummies, anything stronger in one pill than the adult daily limit, and anything that clashes with your allergies. If you say you're pregnant, breastfeeding, trying to conceive or on medicine, it shows a clear warning to check the list with a professional, and holds back a few products such as general multivitamins. You can type in others, but it has no strength limits for those, and it refuses risky ones such as kava, melatonin and hormones.
+The web page can also find supplements you already take, or that your clinician suggested. It never recommends one. It leaves out children's products, gummies, anything stronger in one pill than the adult daily limit, and anything that clashes with your allergies. If you say you're pregnant, breastfeeding, trying to conceive or on medicine, it shows a clear warning to check the list with a professional, and holds back a few products such as general multivitamins. You pick from a list of 21, each with its own strength limit.
 
 ## How it works
 
