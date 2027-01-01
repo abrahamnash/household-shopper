@@ -34,7 +34,7 @@ class Cook(unittest.TestCase):
         self.assertEqual(len(got), 10)
         for m in got:
             self.assertTrue(m["steps"], m["id"])
-            self.assertEqual({i["key"] for i in m["r"]["list"]} | {"oil"}, set(m["keys"]), m["id"])
+            self.assertEqual({i["key"] for i in m["r"]["list"]} , set(m["keys"]), m["id"])
             for gb in (False, True):  # the two sets of words, with everything in
                 words = "\n".join(m["steps"])
                 for _ in range(4):
@@ -50,7 +50,7 @@ class Cook(unittest.TestCase):
         for c in ("CA", "US", "GB"):
             for n in (1, 2, 3, 4, 7, 10):
                 for m in js(f"return S.MEALS.map(m=>({{use:{{...m.use,oil:15,...Object.fromEntries(m.fresh.map(f=>[S.FRESH[f][0],S.FRESH[f][4]]))}},r:S.recipeFor(m,H('{c}'),{n},g)}}))"):
-                    for i in [*m["r"]["list"], m["r"]["cupboard"][0]]:
+                    for i in m["r"]["list"]:
                         want, a = m["use"][i["key"]] * n, i["amount"]
                         if i["key"] == "eggs":
                             self.assertEqual(int(a), -(-want // 1)); continue
@@ -112,15 +112,13 @@ class Cook(unittest.TestCase):
                 self.assertRegex(got[c + meal][1], r"before any salt.*Choking")
         self.assertIn("two portions of oily fish", got["GBsardine"][1])
 
-    def test_the_ai_question_says_nothing_about_the_person_unless_ticked(self):
-        quiet, same, told = js("""const m=S.MEALS.find(m=>m.id==='lentil'),h=H('CA',['coeliac','dairy_free'],['kiwi'],[{name:'B',age:.5},{name:'C',age:4}],{life_stage:['pregnant'],takes_medicine:true}),r=S.recipeFor(m,h,3,g);
-          return [S.askText(r,3,h,false),S.askText(S.recipeFor(m,H('CA'),3,g),3,H('CA'),false),S.askText(r,3,h,true)]""")
+    def test_the_ai_question_says_nothing_about_the_person(self):
+        quiet, same = js("""const m=S.MEALS.find(m=>m.id==='lentil'),h=H('CA',['coeliac','dairy_free'],['kiwi'],[{name:'B',age:.5},{name:'C',age:4}],{life_stage:['pregnant'],takes_medicine:true});
+          return [h,H('CA')].map(h=>S.askText(S.recipeFor(m,h,3,g),3))""")
         self.assertEqual(quiet, same)
-        for word in ("gluten", "dairy", "kiwi", "pregnant", "baby", "medicine"):
-            self.assertNotIn(word, quiet.lower()); self.assertIn(word, told.lower())
-        code = (ROOT / "web/cook.js").read_text(encoding="utf-8")
-        self.assertNotIn("checked = true", code)  # the box starts empty
-        self.assertNotIn("fetch", code)
+        for word in ("gluten", "dairy", "kiwi", "pregnant", "baby", "child", "medicine"):
+            self.assertNotIn(word, quiet.lower())
+        self.assertNotIn("fetch", (ROOT / "web/cook.js").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

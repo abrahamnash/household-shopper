@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-K8MzPNY/Lqo8LLzEA3XXbajqSqeHhnXZR4152eKTfoI='; style-src 'sha256-47ENgtpHOSiy4lafGS9v9Ce8jfgvdS3k0JJt8PezAj4='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hho7/Bbj7EPSOlrXLn4rt6GvT3L1q5akpsXqWnGXbBY='; style-src 'sha256-q4asoVs58GIr5VkJt6itGJUblFQBw+IV2OXqsEXprfQ='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Household Shopper</title>
 <meta name="description" content="A week, two weeks or a month of functional medicine groceries, checked for your allergies and budget, already in real shop carts. Canada, the USA and the UK.">
@@ -108,20 +108,20 @@ footer{padding:48px 0 120px;color:var(--soft);font-size:15.5px}footer p{max-widt
 #status.alert{color:#8a2b12;font-weight:600}.askhere{outline:3px solid #b5451f;outline-offset:8px;border-radius:6px}.first{background:#fdf3dc;border-radius:10px;padding:18px 24px;margin:26px 0 22px}#suppbox .lab{margin-top:18px}.first h3{margin:0 0 4px}.first p{margin:0;max-width:78ch}
 /* What you'll cook: a list that opens into recipes */
 #menu{columns:1}#menu li{text-wrap:wrap}#menu>li{padding:0}#menu>li:last-child{border-bottom:1px solid var(--line)}
-.cook .dish summary{width:100%;min-height:58px;padding:12px 2px;margin:0;color:var(--ink);font-weight:400;font-size:18px}.cook .dish summary:hover .dishname{text-decoration:underline;text-underline-offset:4px}
+.cook .dish>summary{width:100%;min-height:58px;padding:12px 2px;margin:0;color:var(--ink);font-weight:400;font-size:18px}.cook .dish>summary:hover .dishname{text-decoration:underline;text-underline-offset:4px}
 .dishname{flex:1;text-wrap:balance}.mins{color:var(--soft);font-size:16px;white-space:nowrap}.dish[open] .dishname{font:400 clamp(24px,2.4vw,30px)/1.15 "Hedvig",Georgia,serif}
-.cook .dish p{max-width:68ch}.dish h3{font-size:21px;margin:26px 0 8px}.dish b{font-weight:600;color:var(--ink)}
-.facts{display:flex;flex-wrap:wrap;gap:12px 30px;margin:6px 0 0;background:var(--mist);border-radius:10px;padding:16px 20px}.facts div{max-width:30ch}.facts dt{color:var(--soft);font-size:15px}.facts dd{margin:0;font-weight:600;line-height:1.35}
+.cook .dish p{max-width:68ch}.cook .dish .facts{margin:0;color:var(--ink)}.dish h3{font-size:21px;margin:26px 0 8px}.dish b{font-weight:600;color:var(--ink)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:0 36px}
 .dish ul,.dish ol{margin:0;padding:0;list-style:none}#menu .dish li{border:0;font-size:17px;line-height:1.5;padding:0}
-#menu .needs li{padding:7px 0;border-bottom:1px solid var(--line);line-height:1.35}.needs b{display:block}.cook .dish .fine{font-size:15.5px;line-height:1.45;margin:10px 0 0}.cook .dish .ahead{margin:0 0 14px;padding:12px 16px;background:#fdf3dc;border-radius:8px;color:var(--ink)}
+#menu .needs li{padding:7px 0;border-bottom:1px solid var(--line);line-height:1.35}.needs b{display:block}.cook .dish .ahead{margin:0 0 14px;padding:12px 16px;background:#fdf3dc;border-radius:8px;color:var(--ink)}
 .steps{counter-reset:step}#menu .steps li{counter-increment:step;position:relative;padding:0 0 18px 44px;max-width:62ch}.steps li::before{content:counter(step);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:600;font-size:16px;line-height:30px;text-align:center}
-#menu .swaps li{padding:3px 0;max-width:68ch}.cook .dish .safely p{margin:0 0 12px}.safely a{color:var(--green);font-weight:600;white-space:nowrap}
-.dishacts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding:10px 0 30px}.dishacts .tick{flex:1 0 100%;margin:0}.cook .dish .dishacts .fine{flex:1 0 100%;margin:0}
-@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.facts{gap:10px 24px}}
-@media print{body.printone main>:not(.cook),body.printone footer,body.printone .bar,body.printone .cook .wrap>div,body.printone #menu>li:not(.printme),body.printone .dishacts{display:none!important}
-.printone .cook,.printone .cook .wrap{display:block;padding:0;max-width:none}.printone #menu>li{border:0!important}.printone .dish summary{padding:0 0 6px}.printone .dish summary::after,.printone .mins{display:none}.printone .facts,.printone .ahead{background:none!important;padding:0!important}
-.printone{font-size:11pt;line-height:1.4}.printone #menu .dish li,.printone .dish p,.printone .dish .fine{font-size:10.5pt!important;color:#000}.printone .dish h3{font-size:13pt;margin:12px 0 4px;break-after:avoid}.printone .steps li{break-inside:avoid;padding-bottom:8px!important}.printone .steps li::before{background:none;color:#000;text-align:left;width:auto}.printone .needs li{padding:3px 0!important}.printone .needs b{display:inline}.printone .cols{grid-template-columns:1fr 1.9fr;gap:0 24px}.printone .safely p{margin:0 0 5px!important}}
+.cook .dish .safely p,.cook .dish .extras p{margin:0 0 12px}.safely a,.extras a{color:var(--green);font-weight:600;white-space:nowrap}
+.cook .extras summary{margin:6px 0 0}.cook .extras:not([open]) summary::after{transform:rotate(45deg) translate(-2px,-2px)}
+.dishacts{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding:4px 0 26px}.cook .dish .dishacts p{flex:1 0 100%;margin:0}
+@media(max-width:700px){#menu .needs li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 14px}.cols{grid-template-columns:minmax(0,1fr)}}
+@media print{body.printone main>:not(.cook),body.printone footer,body.printone .bar,body.printone .cook .wrap>div,body.printone #menu>li:not(.printme),body.printone .dishacts,body.printone .extras:not([open]){display:none!important}
+.printone .cook,.printone .cook .wrap{display:block;padding:0;max-width:none}.printone #menu>li{border:0!important}.printone .dish>summary{padding:0 0 6px}.printone .dish>summary::after,.printone .extras summary,.printone .mins{display:none}.printone .ahead{background:none!important;padding:0!important}
+.printone{font-size:11pt;line-height:1.4}.printone #menu .dish li,.printone .dish p{font-size:10pt!important;line-height:1.35;color:#000}.printone .dish h3{font-size:13pt;margin:12px 0 4px;break-after:avoid}.printone .steps li{break-inside:avoid;padding-bottom:8px!important}.printone .steps li::before{background:none;color:#000;text-align:left;width:auto}.printone .needs li{padding:3px 0!important}.printone #menu .needs li{display:block}.printone .needs b{display:inline}.printone .cols{grid-template-columns:1fr 1.9fr;gap:0 24px}.printone .dish p{max-width:none}.printone .safely p{margin:0 0 4px!important}}
 /* basics */
 /* pickup */
 
@@ -874,7 +874,7 @@ const KITCHEN = {
   salmon: { oz: 1, say: "salmon", tip: "{canned} or as fillets" }, chicken: { oz: 1, say: "chicken" }, beef: { oz: 1 }, tofu: { oz: 1, say: "tofu", aka: "soy bean legume" },
   rice: { cup: 185, say: "rice", tip: "dry" }, quinoa: { cup: 170, tip: "dry" }, lentils: { cup: 190, say: "lentils", tip: "dry", aka: "legume pulse" }, peas: { cup: 135, say: "peas", aka: "legume" }, spinach: { cup: 156, hand: 30, say: "spinach" }, broccoli: { cup: 90, each: [350, "head", "heads"], say: "broccoli" },
   blackbeans: { can: 1, aka: "turtle beans legume pulse" }, whitebeans: { can: 1, aka: "cannellini kidney beans legume pulse" }, chickpeas: { can: 1, aka: "garbanzo legume pulse" }, tomatoes: { can: 1, say: "tomatoes", aka: "nightshade" }, coconut: { can: 1, ml: 1 },
-  sardines: { tin: 120, tip: "ready to eat from the {can}" }, eggs: { egg: 1 }, seeds: { spoon: 8, tip: "nice, but not needed", aka: "squash" }, oil: { spoon: 15, ml: 1, say: "olive oil" },
+  sardines: { tin: 120, tip: "ready to eat from the {can}" }, eggs: { egg: 1 }, seeds: { spoon: 8, tip: "optional", aka: "squash" }, oil: { spoon: 15, ml: 1, say: "olive oil" },
   v_onions: { each: [150, "medium", "medium"] }, v_carrots: { each: [80, "medium", "medium"] }, v_garlic: { each: [3, "clove", "cloves"], whole: 1, say: "garlic" }, v_peppers: { each: [170, "large", "large"], say: "peppers", aka: "bell capsicum nightshade" }, v_lemons: { each: [110, "lemon", "lemons"], say: "lemon" },
   v_sweetpotatoes: { each: [300, "large", "large"], say: "sweet potato" }, v_avocados: { each: [170, "avocado", "avocados"], say: "avocado" }, v_ginger: { root: 1, say: "ginger" }, v_cabbage: { hand: 90, big: 1, say: "cabbage" }, v_kale: { hand: 30, say: "kale", aka: "cabbage family" }, v_salad: { hand: 20, say: "salad leaves", aka: "lettuce" }, v_tomatoes: { each: [15, "cherry tomato", "cherry tomatoes"], whole: 1, aka: "nightshade" } };
 // From the person's own cupboard. tsp for one person. No stock cubes: many hold celery, wheat or milk.
@@ -1014,34 +1014,28 @@ function recipeFor(m, h, people, gate) {
       .replace(/ ?\{(\w+)(?::(\d)\/(\d))?\}/g, (_, k, a, b) => has.has(k) ? ` (${dose(k, a ? a / b : 1)})` : "").replace(/,? and ([.,])/g, "$1").replace(/ +/g, " ").trim();
   };
   const stepsFor = w => r.steps.map(s => write(s, w)).filter(Boolean).map(s => s.split("|")), notes = [], beans = Object.keys(m.use).filter(k => NEEDS[k].bean), kinds = ["chicken", "beef", "eggs", "salmon"].filter(k => m.use[k]);
-  if (kinds.length) notes.push(["A food thermometer is the surest way to know.", `These temperatures come from ${temps[0]}.`, temps]);
-  if (m.use.rice) notes.push(["Leftover rice.", "Don't leave it sitting in the warm pan. Get it out of the pan and into the fridge within an hour, eat it within a day, and reheat it only once, until steaming hot. Germs in rice can survive cooking.", SAFELY.rice]);
+  if (kinds.length) notes.push(["Use a food thermometer if you have one.", "The temperature in the steps is the official one:", temps]);
+  if (m.use.rice) notes.push(["Leftover rice.", "Don't leave it sitting warm. Get it into the fridge within an hour, eat it within a day, and reheat it only once, until steaming hot.", SAFELY.rice]);
   if (beans.length) notes.push(["If your beans are dried, start the night before.", `Use about ${beans.map(k => `${grams(all[k] * people / 2.4)} of ${say(k)}`).join(" and ")}. Soak them in three times as much water for at least 5 hours, then pour that water away. Boil hard in fresh water for 30 minutes, then simmer until one squashes easily, often an hour or more. Never put them in a slow cooker raw: undercooked kidney beans, white ones included, can make you very ill. ${gb ? "Tinned" : "Canned"} beans are already cooked.`, SAFELY.beans]);
-  notes.push([m.use.rice ? "Other leftovers." : "Leftovers.", "Get them into the fridge within two hours. Eat them within two days, and reheat once, until steaming hot all the way through." + (Object.keys(m.use).some(k => KITCHEN[k].can) ? word(" What's left in a {can} goes in a covered tub in the fridge, ready for another dinner.") : ""), SAFELY.left]);
+  const left = [m.use.rice ? "Other leftovers." : "Leftovers.", "Get them into the fridge within two hours. Eat them within two days, and reheat once, until steaming hot all the way through." + (Object.keys(m.use).some(k => KITCHEN[k].can) ? word(" What's left in a {can} goes in a covered tub in the fridge, ready for another dinner.") : ""), SAFELY.left];
   const personal = [];
   if (who.baby) personal.push(["For your baby.", "Take their share out before any salt goes in, and don't use stock cubes. " + (m.use.eggs ? "Cook their egg until the white and yolk are solid." : "From around 6 months, mash it or cut it to suit them."), SAFELY.baby]);
   if (who.young) personal.push(["For small children.", ["Choking is the main risk, so mash or cut up their share.", (beans.length || m.use.peas) && "Squash whole beans and peas.", (m.use.salmon || m.use.sardines || m.use.chicken) && "Take out every bone.", has.has("seeds") && "Leave the whole seeds off.", has.has("v_tomatoes") && "Cut up the cherry tomatoes."].filter(Boolean).join(" "), SAFELY.choke]);
   if (who.pregnant) personal.push(["While you're pregnant.", [kinds.length && "Follow the cooking check above every time, with nothing pink or runny.", "Wash the vegetables and salad well.", (m.use.salmon || m.use.sardines) && gb && "The NHS says no more than two portions of oily fish a week, and this is one.", "Eat leftovers only if they've been chilled quickly and reheated until steaming."].filter(Boolean).join(" "), SAFELY.pregnant[c]]);
   const swaps = r.swaps.map(([why, ...from]) => { const pick = from.find(([x]) => !avoids(KITCHEN[x] ? test(x) : x)); return pick && [why, word(pick[1])]; }).filter(Boolean);
-  const list = Object.keys(all).filter(k => has.has(k) && k !== "oil").map(k => ({ key: k, name: named(k), amount: measure(k, all[k] * people, c)[0], tip: word(KITCHEN[k].tip || "") }));
-  return { id: m.id, name: word(m.name), hands: r.hands, total: r.total, pans: word(r.pans), ahead: r.ahead || "", lost, swaps, notes, personal, list,
-    cupboard: [{ key: "oil", name: named("oil"), amount: measure("oil", 15 * people, c)[0], tip: "from your cart" }, ...spice.map(k => ({ key: k, name: named(k), amount: dose(k), tip: "" }))], steps: stepsFor(who), plain: stepsFor({ baby: false, young: false }) };
+  const list = Object.keys(all).filter(k => has.has(k)).map(k => ({ key: k, name: named(k), amount: measure(k, all[k] * people, c)[0], tip: word(KITCHEN[k].tip || "") }));
+  return { id: m.id, name: word(m.name), hands: r.hands, total: r.total, pans: word(r.pans), ahead: r.ahead || "", lost, swaps, notes, left, personal, list,
+    cupboard: spice.map(k => ({ key: k, name: named(k), amount: dose(k), tip: "" })), steps: stepsFor(who), plain: stepsFor({ baby: false, young: false }) };
 }
-// The question to paste into an AI app. It says nothing about the person unless they tick the box.
-function askText(r, people, h, tell) {
-  const rows = [`Please help me cook this. I'm new to cooking, so take me through it one step at a time and wait for me before the next one. Don't add any ingredient without asking me first. Keep the cooking temperatures as written.`, "", `${r.name}, for ${people}`, `About ${r.total} minutes. Pans: ${r.pans}.`, "", "Ingredients", ...[...r.list, ...r.cupboard].map(i => `- ${i.name}: ${i.amount}`), "", "Steps", ...r.plain.map(([a, b], i) => `${i + 1}. ${a} ${b || ""}`.trim())];
-  if (tell) { const facts = aboutHome(h); if (facts.length) rows.push("", "About my home", ...facts.map(f => `- ${f}`), "Check every ingredient and suggestion against this list."); }
-  return rows.join("\n");
-}
-function aboutHome(h) {
-  const on = (h.switches || []).map(s => KEEPS_OUT[s] || s), typed = h.people.flatMap(p => p.allergies || []), stage = h.people.flatMap(p => p.life_stage || []), ages = h.people.map(p => p.age);
-  return [on.length && `We keep out: ${on.join(", ")}`, typed.length && `Other allergies: ${typed.join(", ")}`, stage.length && `Someone is ${stage.map(s => s.replaceAll("_", " ").replace("trying to conceive", "trying for a baby")).join(" and ")}`, ages.some(a => a < 1) && "There's a baby under 1", ages.some(a => a >= 1 && a < 5) && "There's a child aged 1 to 4", h.people.some(p => p.takes_medicine) && "Someone takes regular medicine"].filter(Boolean);
+// The question to paste into an AI app. It never mentions allergies, pregnancy or anything else about the person.
+function askText(r, people) {
+  return ["Please help me cook this. I'm new to cooking, so take me through it one step at a time and wait for me before the next one. Don't add any ingredient without asking me first. Keep the cooking temperatures as written.", "", `${r.name}, for ${people}`, `About ${r.total} minutes. Pans: ${r.pans}.`, "", "Ingredients", ...[...r.list, ...r.cupboard].map(i => `- ${i.name}: ${i.amount}`), "", "Steps", ...r.plain.map(([a, b], i) => `${i + 1}. ${a} ${b || ""}`.trim())].join("\n");
 }
 
 let drawn = "";
 function drawRecipes(meals, h, o) {
   const now = JSON.stringify([meals.map(m => m.id), h, o.people]); if (now === drawn) return; // moving the budget slider shouldn't close what someone is reading
-  const open = new Set([...document.querySelectorAll("#menu details[open]")].map(d => d.dataset.id)); drawn = now;
+  const open = new Set([...document.querySelectorAll("#menu .dish[open]")].map(d => d.dataset.id)); drawn = now;
   $("menu").replaceChildren(...meals.map(m => {
     const li = el("li"), box = el("details", null, "dish"), top = el("summary"); box.dataset.id = m.id; li.append(box);
     top.append(el("span", h.country === "GB" ? m.name.replace("chili", "chilli") : m.name, "dishname"), el("span", `${RECIPES[m.id].total} min`, "mins")); box.append(top);
@@ -1054,23 +1048,23 @@ function drawRecipes(meals, h, o) {
   }));
 }
 function recipeBody(r, h, people, li) {
-  const facts = el("dl", null, "facts"), cols = el("div", null, "cols"), left = el("div"), right = el("div"), steps = el("ol", null, "steps"), more = el("div", null, "safely"), acts = el("div", null, "dishacts");
-  for (const [k, v] of [["For", `${people} ${people === 1 ? "person" : "people"}`], ["Hands-on", `${r.hands} minutes`], ["Start to finish", `${r.total} minutes${people > 4 ? ", and up to 20 more for this many" : ""}`], ["Pans", r.pans]]) { const d = el("div"); d.append(el("dt", k), el("dd", v)); facts.append(d); }
-  const list = items => { const ul = el("ul", null, "needs"); ul.append(...items.map(i => { const x = el("li"); x.append(el("b", i.amount), ` ${i.name}${i.tip ? `, ${i.tip}` : ""}`); return x; })); return ul; };
-  left.append(el("h3", "From your shop"), list(r.list), el("h3", "From your cupboard"), list(r.cupboard), el("p", "Use single spices. Mixes and stock cubes can hide celery, wheat, milk or mustard, so they're left out here. Read each jar if anyone has an allergy.", "fine"));
+  const cols = el("div", null, "cols"), left = el("div"), right = el("div"), steps = el("ol", null, "steps"), safely = el("div", null, "safely"), extra = el("details", null, "extras"), acts = el("div", null, "dishacts");
+  const list = items => { const ul = el("ul", null, "needs"); ul.append(...items.map(i => { const x = el("li"); x.append(el("b", i.amount), " ", el("span", i.name + (i.tip ? ` (${i.tip})` : ""))); return x; })); return ul; };
+  const line = ([a, b, src]) => { const p = el("p"); p.append(el("b", a), ` ${b} `); if (src) p.append(out(src[0], src[1])); return p; };
+  left.append(el("h3", "Ingredients"), list(r.list), el("h3", "From your cupboard"), list(r.cupboard));
   steps.append(...r.steps.map(([a, b]) => { const x = el("li"); x.append(el("b", a)); if (b) x.append(" " + b); return x; }));
-  right.append(el("h3", "Steps")); if (r.ahead) right.append(el("p", r.ahead, "ahead")); if (people > 4) right.append(el("p", "For more than four, use two pans or trays, or cook in turns. A crowded pan steams food instead of browning it.", "ahead")); right.append(steps); cols.append(left, right);
-  const line = ([a, b, src]) => { const p = el("p"); p.append(el("b", a), ` ${b} `, out(src[0], src[1])); return p; };
-  const home = (h.switches || []).map(s => KEEPS_OUT[s]).filter(Boolean), typed = h.people.flatMap(p => p.allergies || []);
-  if (home.length || typed.length || r.lost.length) { const p = el("p"); p.append(el("b", "What you keep out. "), `${r.lost.length ? `Left out of this recipe for you: ${r.lost.join(", ")}. ` : ""}${home.length || typed.length ? `The ingredients and swaps here were checked by name for ${[...home, ...typed].join(", ")}. Still read every pack, spices too, and use clean pans and boards.${(h.switches || []).includes("coeliac") ? " Look for a gluten-free label on grains, lentils, seeds and spices." : ""}` : ""}`); more.append(p); }
-  more.append(...[...r.personal, ...r.notes].map(line));
-  if (r.swaps.length) { const ul = el("ul", null, "swaps"); ul.append(...r.swaps.map(([why, t]) => { const x = el("li"); x.append(el("b", why + ". "), t); return x; })); more.prepend(el("h3", "Swaps and extras"), ul, el("h3", "Keep it safe")); } else more.prepend(el("h3", "Keep it safe"));
-  const print = el("button", "Print this recipe", "swap"), copy = el("button", "Copy as a question for your AI app", "swap"), tell = el("label", null, "tick"), box = el("input"), said = el("p", "", "fine"); print.type = copy.type = "button"; box.type = "checkbox"; said.setAttribute("role", "status");
+  const first = [r.ahead, people > 4 && "For more than four, use two pans or trays. A crowded pan steams food instead of browning it."].filter(Boolean).join(" ");
+  right.append(el("h3", "Steps")); if (first) right.append(el("p", first, "ahead")); right.append(steps); cols.append(left, right);
+  const home = [...(h.switches || []).map(s => KEEPS_OUT[s]).filter(Boolean), ...h.people.flatMap(p => p.allergies || [])];
+  safely.append(el("h3", "Keep it safe"));
+  if (home.length) safely.append(line(["What you keep out.", `${r.lost.length ? `Left out of this recipe: ${r.lost.join(", ")}. ` : ""}The foods here were checked by name for ${home.join(", ")}. Still read every pack, spices too, and use clean pans and boards.${(h.switches || []).includes("coeliac") ? " Look for a gluten-free label on grains, lentils, seeds and spices." : ""}`]));
+  safely.append(...[...r.personal, ...r.notes].map(line));
+  extra.append(el("summary", "Swaps and leftovers"), ...r.swaps.map(([why, t]) => line([why + ".", t])), line(r.left));
+  const print = el("button", "Print", "swap"), copy = el("button", "Copy as a question for your AI app", "swap"), said = el("p"); print.type = copy.type = "button"; said.setAttribute("role", "status");
   print.onclick = () => { li.classList.add("printme"); document.body.classList.add("printone"); addEventListener("afterprint", () => { li.classList.remove("printme"); document.body.classList.remove("printone"); }, { once: true }); window.print(); };
-  const known = aboutHome(h).length > 0;
-  copy.onclick = async () => { try { await navigator.clipboard.writeText(askText(r, people, h, box.checked)); said.textContent = "Copied. Paste it into the AI app you use. AI can be wrong, so trust the packs and the temperatures here over its answer." + (known && !box.checked ? " It doesn't know what you keep out, so tell it or check what it suggests." : ""); } catch (e) { said.textContent = "Couldn't copy. Your browser blocked it."; } };
-  acts.append(print, copy); if (known) { tell.append(box, el("span", "Also tell the AI app what I keep out and who I'm cooking for")); acts.append(tell); } acts.append(said);
-  return [facts, cols, more, acts];
+  copy.onclick = async () => { try { await navigator.clipboard.writeText(askText(r, people)); said.textContent = "Copied. Paste it into your AI app. It doesn't know about any allergies, so tell it or check what it suggests."; } catch (e) { said.textContent = "Couldn't copy. Your browser blocked it."; } };
+  acts.append(print, copy, said);
+  return [el("p", `For ${people}. About ${r.hands} minutes of work, ${people > 4 ? "and longer for this many" : `${r.total} in all`}. You need: ${r.pans}.`, "facts"), cols, safely, extra, acts];
 }
 // A clear starting point for people new to supplements. It explains, and the person chooses.
 function drawBasics() { /* fills #basics */ }
