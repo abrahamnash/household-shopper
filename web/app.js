@@ -113,6 +113,7 @@ function show() {
   if (pillMode) $("care-list").replaceChildren(...Object.keys(found).map(k => { const s = SUPPS[k], li = el("li"); li.append(el("strong", s.label + ". "), s.care + " "); const more = s.nhs && h.country === "GB" ? NHS : s.more; if (more) li.append(out("Official fact sheet", more)); return li; }), el("li", "Tell your doctor and pharmacist everything you take, and stop and ask before any surgery."));
   const gone = [...p.missing, ...(asked.refused || []).map(([label, why]) => ({ label, why }))]; $("missbox").hidden = !gone.length;
   $("miss").replaceChildren(...gone.map(m => { const li = el("li"); li.append(el("strong", m.label + ". "), m.why + " "); if (m.url) li.append(out("See the closest one", m.url)); return li; }));
+  drawPickup(p, h, o);
   $("bar").hidden = !p.lines.length; $("barsum").textContent = cash(p.lines.reduce((t, l) => t + l.c.price * l.n, 0)); $("barleft").textContent = p.over ? "over budget" : "in your carts";
   $("barlinks").replaceChildren(by.length === 1 ? out("Open my cart", cartLink(...by[0])) : (() => { const a = el("a", `Open your ${by.length} carts`); a.href = "#yours"; return a; })());
 }
@@ -160,7 +161,7 @@ function serve(meals, n) {
   meals = meals.filter((m, i) => meals.indexOf(m) === i); $("title").textContent = `${SPANS[n][0]} of good food, already in your cart.`;
   const also = on("also").map(k => NAMES.also[k].toLowerCase()).join(" and ");
   $("cooknote").textContent = `${COUNT[meals.length]}${n > 1 ? " that take turns" : ""}${also ? `, plus ${also} for every day` : ""}.`;
-  $("menu").replaceChildren(...meals.map(m => el("li", place() === "GB" ? m.name.replace("chili", "chilli") : m.name)));
+  drawRecipes(meals, household(), options());
 }
 function preview() {
   if (supps()) { $("title").textContent = "Your supplements, checked and in your cart."; return; }
@@ -184,7 +185,7 @@ function setMode() {
 function changed() {
   const s = +$("span").value; if (s !== span) { if (!supps()) $("budget").value = Math.round(num("budget", 30, 6000) * s / span / 10) * 10; span = s; } // a longer shop needs a bigger budget
   if (inPounds(place()) !== inPounds(home)) { const by = inPounds(place()) ? .64 : 1 / .64, to = v => Math.max(30, Math.round(v * by / 5) * 5); $("budget").value = to(num("budget", 30, 6000)); for (const m of ["food", "supps"]) if (m !== mode()) budgets[m] = to(+budgets[m]); } // pounds go further than dollars
-  home = place(); $("sign").textContent = sign(); setMode(); guide();
+  home = place(); $("sign").textContent = sign(); setMode(); guide(); drawBasics();
   for (const k of Object.keys(NAMES.home)) $("home-" + k).nextElementSibling.textContent = place() === "GB" && UK[k]?.label || NAMES.home[k];
   const u = others().unsure; $("otherNote").textContent = u.length ? u.join(" ") : "Separate foods with commas.";
   if (!$("result").hidden) { $("status").textContent = "You changed something. Fill the carts again to update them."; $("result").hidden = $("bar").hidden = true; }

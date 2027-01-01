@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7XHp5OrD/+H6O/0PcGgaETguY7bkOtIKVXsQkMGL1uM='; style-src 'sha256-YL64fl0/CZ3an2wrmWoddVC3K647TV0Im/GF+5m3pH8='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aX/PD6Y9C9lK53WDQ+6LSZkzj0DskHWje7+TDLEyV9I='; style-src 'sha256-7BHqUa48k/QnsKS3ANrS8srop8UkJoI6tXhLqQQw17s='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Household Shopper</title>
 <meta name="description" content="A week, two weeks or a month of functional medicine groceries, checked for your allergies and budget, already in real shop carts. Canada, the USA and the UK.">
@@ -106,6 +106,10 @@ footer{padding:48px 0 120px;color:var(--soft);font-size:15.5px}footer p{max-widt
 @media(max-width:460px){.fields.few{grid-template-columns:1fr 1fr}.box button{width:40px}.fields select{padding-left:12px}.mode span{padding:0 14px}.name{font-size:20px;max-width:6em}#menu{columns:1}.big{width:100%}.goods{grid-template-columns:1fr 1fr;gap:28px 14px}.buy{flex-wrap:wrap}.buy b{flex:1 0 100%}.bar .left{display:none}.bar a{padding:4px 16px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 #status.alert{color:#8a2b12;font-weight:600}.askhere{outline:3px solid #b5451f;outline-offset:8px;border-radius:6px}.first{background:#fdf3dc;border-radius:10px;padding:18px 24px;margin:26px 0 22px}#suppbox .lab{margin-top:18px}.first h3{margin:0 0 4px}.first p{margin:0;max-width:78ch}
+/* cook */
+/* basics */
+/* pickup */
+
 </style>
 </head>
 <body>
@@ -123,6 +127,7 @@ footer{padding:48px 0 120px;color:var(--soft);font-size:15.5px}footer p{max-widt
     <div><label class="lab" for="country">Country</label><select id="country"><option value="CA">Canada</option><option value="US">USA</option><option value="GB">UK</option></select></div>
     <div><label class="lab" for="budget">Budget</label><div class="box money"><button type="button" data-for="budget" data-by="-10" aria-label="Spend 10 less">−</button><span aria-hidden="true" id="sign">$</span><input type="number" id="budget" min="30" max="6000" step="1" value="250" inputmode="numeric"><button type="button" data-for="budget" data-by="10" aria-label="Spend 10 more">+</button></div></div>
   </div>
+  <div id="basics" data-mode="supps"></div>
   <fieldset data-mode="supps" id="suppbox"><legend>What are you looking for?</legend><div class="chips" id="supps"></div>
     <label class="lab" for="typed">Something else</label><input type="text" id="typed" maxlength="160" placeholder="quercetin, glycine"><p class="hint">Up to four, with commas between them. These words go to the shops as a search. Everything here is for adults, so for a child ask a pharmacist.</p></fieldset>
   <fieldset data-mode="supps"><legend>About you, if it helps</legend><div class="chips" id="about"></div><p class="hint">All optional. It picks a multivitamin that suits you and warns you about anything to check first.</p></fieldset>
@@ -157,6 +162,7 @@ footer{padding:48px 0 120px;color:var(--soft);font-size:15.5px}footer p{max-widt
   <div id="carts"></div>
   <div class="topup" id="topup" hidden><h3>Two weeks later</h3><p id="topuptext"></p><p id="topuplinks"></p></div>
 </div></section>
+<section class="pickup" id="pickup" aria-label="Pick it up in person" hidden></section>
 <section class="market"><div class="wrap"><div id="carebox" hidden><h2>Before you take them</h2><ul id="care-list"></ul></div><div id="freshbox"><h2>Pick up fresh</h2><p class="hint"><span id="freshwhen"></span> Get these from a market, or your usual delivery. The marked ones are on <a href="https://www.ewg.org/foodnews/" target="_blank" rel="noopener noreferrer">EWG’s 2026 Dirty Dozen</a> for pesticide residue. Eating plenty of vegetables matters more than whether they’re organic.</p><ul id="fresh"></ul></div><div id="missbox"><h2>Left out</h2><ul id="miss"></ul></div></div></section>
 <section class="after"><div class="wrap"><div><h2>Did this help?</h2><p>This is an early version, and hearing what went wrong makes it better.</p></div><div class="acts"><a class="big" id="feedback" target="_blank" rel="noopener noreferrer">Give feedback</a><a class="big plain" id="pay" target="_blank" rel="noopener noreferrer" hidden></a><p class="hint" id="paynote" hidden></p></div></div></section>
 </div>
@@ -846,6 +852,14 @@ function planSupps(found, h, o, changes = {}) {
   const all = Object.values(found).flat();
   return { meals: [], lines, options, local: [], missing, total: total(), limit: o.budget, over: o.budget > 0 && total() > o.budget, trimmed: [...new Set(trimmed)], checked: all.length, kept: all.filter(c => c.verdict !== "OK" || c.below.length).length };
 }
+// What you'll cook: each dinner opens to a recipe. It never decides what is safe to buy; gate.js does that.
+function drawRecipes(meals, h, o) {
+  $("menu").replaceChildren(...meals.map(m => el("li", h.country === "GB" ? m.name.replace("chili", "chilli") : m.name)));
+}
+// A clear starting point for people new to supplements. It explains, and the person chooses.
+function drawBasics() { /* fills #basics */ }
+// Pick it up in person: moves items out of the online cart and onto a list for nearby shops.
+function drawPickup(p, h, o) { /* fills #pickup */ }
 const G = makeGate(ALLERGENS, LIFE, PLAIN, LABEL_WORDS), $ = id => document.getElementById(id);
 const NAMES = {
   switches: { coeliac: "Gluten (coeliac)", dairy_free: "Dairy", nut_free: "Nuts and peanuts", egg_free: "Eggs", shellfish_free: "Shellfish", soy_free: "Soy" },
@@ -961,6 +975,7 @@ function show() {
   if (pillMode) $("care-list").replaceChildren(...Object.keys(found).map(k => { const s = SUPPS[k], li = el("li"); li.append(el("strong", s.label + ". "), s.care + " "); const more = s.nhs && h.country === "GB" ? NHS : s.more; if (more) li.append(out("Official fact sheet", more)); return li; }), el("li", "Tell your doctor and pharmacist everything you take, and stop and ask before any surgery."));
   const gone = [...p.missing, ...(asked.refused || []).map(([label, why]) => ({ label, why }))]; $("missbox").hidden = !gone.length;
   $("miss").replaceChildren(...gone.map(m => { const li = el("li"); li.append(el("strong", m.label + ". "), m.why + " "); if (m.url) li.append(out("See the closest one", m.url)); return li; }));
+  drawPickup(p, h, o);
   $("bar").hidden = !p.lines.length; $("barsum").textContent = cash(p.lines.reduce((t, l) => t + l.c.price * l.n, 0)); $("barleft").textContent = p.over ? "over budget" : "in your carts";
   $("barlinks").replaceChildren(by.length === 1 ? out("Open my cart", cartLink(...by[0])) : (() => { const a = el("a", `Open your ${by.length} carts`); a.href = "#yours"; return a; })());
 }
@@ -1008,7 +1023,7 @@ function serve(meals, n) {
   meals = meals.filter((m, i) => meals.indexOf(m) === i); $("title").textContent = `${SPANS[n][0]} of good food, already in your cart.`;
   const also = on("also").map(k => NAMES.also[k].toLowerCase()).join(" and ");
   $("cooknote").textContent = `${COUNT[meals.length]}${n > 1 ? " that take turns" : ""}${also ? `, plus ${also} for every day` : ""}.`;
-  $("menu").replaceChildren(...meals.map(m => el("li", place() === "GB" ? m.name.replace("chili", "chilli") : m.name)));
+  drawRecipes(meals, household(), options());
 }
 function preview() {
   if (supps()) { $("title").textContent = "Your supplements, checked and in your cart."; return; }
@@ -1032,7 +1047,7 @@ function setMode() {
 function changed() {
   const s = +$("span").value; if (s !== span) { if (!supps()) $("budget").value = Math.round(num("budget", 30, 6000) * s / span / 10) * 10; span = s; } // a longer shop needs a bigger budget
   if (inPounds(place()) !== inPounds(home)) { const by = inPounds(place()) ? .64 : 1 / .64, to = v => Math.max(30, Math.round(v * by / 5) * 5); $("budget").value = to(num("budget", 30, 6000)); for (const m of ["food", "supps"]) if (m !== mode()) budgets[m] = to(+budgets[m]); } // pounds go further than dollars
-  home = place(); $("sign").textContent = sign(); setMode(); guide();
+  home = place(); $("sign").textContent = sign(); setMode(); guide(); drawBasics();
   for (const k of Object.keys(NAMES.home)) $("home-" + k).nextElementSibling.textContent = place() === "GB" && UK[k]?.label || NAMES.home[k];
   const u = others().unsure; $("otherNote").textContent = u.length ? u.join(" ") : "Separate foods with commas.";
   if (!$("result").hidden) { $("status").textContent = "You changed something. Fill the carts again to update them."; $("result").hidden = $("bar").hidden = true; }

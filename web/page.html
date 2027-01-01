@@ -103,6 +103,7 @@ footer{padding:48px 0 120px;color:var(--soft);font-size:15.5px}footer p{max-widt
 @media(max-width:460px){.fields.few{grid-template-columns:1fr 1fr}.box button{width:40px}.fields select{padding-left:12px}.mode span{padding:0 14px}.name{font-size:20px;max-width:6em}#menu{columns:1}.big{width:100%}.goods{grid-template-columns:1fr 1fr;gap:28px 14px}.buy{flex-wrap:wrap}.buy b{flex:1 0 100%}.bar .left{display:none}.bar a{padding:4px 16px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 #status.alert{color:#8a2b12;font-weight:600}.askhere{outline:3px solid #b5451f;outline-offset:8px;border-radius:6px}.first{background:#fdf3dc;border-radius:10px;padding:18px 24px;margin:26px 0 22px}#suppbox .lab{margin-top:18px}.first h3{margin:0 0 4px}.first p{margin:0;max-width:78ch}
+{{PIECES}}
 </style>
 </head>
 <body>
@@ -120,6 +121,7 @@ footer{padding:48px 0 120px;color:var(--soft);font-size:15.5px}footer p{max-widt
     <div><label class="lab" for="country">Country</label><select id="country"><option value="CA">Canada</option><option value="US">USA</option><option value="GB">UK</option></select></div>
     <div><label class="lab" for="budget">Budget</label><div class="box money"><button type="button" data-for="budget" data-by="-10" aria-label="Spend 10 less">−</button><span aria-hidden="true" id="sign">$</span><input type="number" id="budget" min="30" max="6000" step="1" value="250" inputmode="numeric"><button type="button" data-for="budget" data-by="10" aria-label="Spend 10 more">+</button></div></div>
   </div>
+  <div id="basics" data-mode="supps"></div>
   <fieldset data-mode="supps" id="suppbox"><legend>What are you looking for?</legend><div class="chips" id="supps"></div>
     <label class="lab" for="typed">Something else</label><input type="text" id="typed" maxlength="160" placeholder="quercetin, glycine"><p class="hint">Up to four, with commas between them. These words go to the shops as a search. Everything here is for adults, so for a child ask a pharmacist.</p></fieldset>
   <fieldset data-mode="supps"><legend>About you, if it helps</legend><div class="chips" id="about"></div><p class="hint">All optional. It picks a multivitamin that suits you and warns you about anything to check first.</p></fieldset>
@@ -154,6 +156,7 @@ footer{padding:48px 0 120px;color:var(--soft);font-size:15.5px}footer p{max-widt
   <div id="carts"></div>
   <div class="topup" id="topup" hidden><h3>Two weeks later</h3><p id="topuptext"></p><p id="topuplinks"></p></div>
 </div></section>
+<section class="pickup" id="pickup" aria-label="Pick it up in person" hidden></section>
 <section class="market"><div class="wrap"><div id="carebox" hidden><h2>Before you take them</h2><ul id="care-list"></ul></div><div id="freshbox"><h2>Pick up fresh</h2><p class="hint"><span id="freshwhen"></span> Get these from a market, or your usual delivery. The marked ones are on <a href="https://www.ewg.org/foodnews/" target="_blank" rel="noopener noreferrer">EWG’s 2026 Dirty Dozen</a> for pesticide residue. Eating plenty of vegetables matters more than whether they’re organic.</p><ul id="fresh"></ul></div><div id="missbox"><h2>Left out</h2><ul id="miss"></ul></div></div></section>
 <section class="after"><div class="wrap"><div><h2>Did this help?</h2><p>This is an early version, and hearing what went wrong makes it better.</p></div><div class="acts"><a class="big" id="feedback" target="_blank" rel="noopener noreferrer">Give feedback</a><a class="big plain" id="pay" target="_blank" rel="noopener noreferrer" hidden></a><p class="hint" id="paynote" hidden></p></div></div></section>
 </div>

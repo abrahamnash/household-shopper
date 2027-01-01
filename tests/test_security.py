@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKIP = {".git", "__pycache__"}
 FILES = [p for p in ROOT.rglob("*") if p.is_file() and not SKIP & set(p.relative_to(ROOT).parts)
          and p.suffix not in {".woff2", ".webp", ".jpg", ".png"} and not p.name.startswith(("my-household", "my-basket"))]
-TEXT = {".md", ".json", ".py", ".yml", ".js", ".html", ""}
+TEXT = {".md", ".json", ".py", ".yml", ".js", ".css", ".html", ""}
 STDLIB_OK = {"__future__", "argparse", "datetime", "json", "re", "sys", "unicodedata", "functools", "pathlib", "urllib"}
 BANNED_CALLS = {"eval", "exec", "compile", "__import__", "open", "input", "breakpoint", "getattr", "globals", "vars"}
 BANNED_ATTRS = {"system", "popen", "write_text", "write_bytes", "unlink", "rmdir", "mkdir", "rename", "chmod", "urlopen",
