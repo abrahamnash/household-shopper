@@ -1,5 +1,5 @@
 """Start with the basics, magnesium citrate, and the first guide."""
-import re, shutil, unittest
+import json, re, shutil, unittest
 from pathlib import Path
 from test_uk_and_supplements import js
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,6 +42,15 @@ class Basics(unittest.TestCase):
         self.assertIn("4,000 IU", a[0])
         self.assertIn("pharmacist", a[0])
         self.assertIn("algae", a[1])
+        self.assertIn("blood thinners", a[1])
+        b = js(PAGE + "return ['Fish','salmon','shellfish'].map(f=>{home=H('CA',{allergies:[f]});B.drawBasics();return $('hold-omega').hidden})")
+        self.assertEqual(b, [False, False, True])
+
+    def test_who_should_ask_first_is_one_tap_away(self):
+        a = js(PAGE + "const shut=B.BASICS.every(b=>$('more-'+b.keys[0]).hidden),b=all.filter(e=>e.type==='button');b[0].on.click();return {shut,n:b.length,open:!$('more-multi').hidden,says:$('more-multi').textContent}")
+        self.assertTrue(a["shut"] and a["open"])
+        self.assertEqual(a["n"], 5)
+        self.assertIn("warfarin", a["says"])
 
     def test_two_of_the_same_nutrient_are_stopped_before_shopping(self):
         self.assertEqual(js(PAGE + "return [['mag','magcit'],['d3','d3k2'],['multi','prenatal']].map(k=>!!B.twice(k)).concat(!!B.twice(['multi','omega','d3','mag','probiotic']))"), [True, True, True, False])
@@ -61,6 +70,53 @@ class Basics(unittest.TestCase):
         self.assertEqual(js("return [4000,5000].map(n=>pill(H('CA'),'d3','goodnessme.ca',`Vitamin D3 ${n} IU 60 softgels`).below.length)"), [0, 1])
 
 
+@unittest.skipUnless(shutil.which("node"), "needs Node.js")
+class OldMistakes(unittest.TestCase):
+    """Things that went wrong once, replayed so they can't come back. The numbers are from the worst moments list."""
+    def test_6_a_baby_or_child_at_home_doesnt_stop_an_adults_supplements(self):
+        app = (ROOT / "web/app.js").read_text(encoding="utf-8")
+        code = app[app.index("function household()"):app.index("const weeks = ()")]
+        a = js("""const ticked={who:['baby','child'],about:[],switches:[],choices:[]};const household=new Function('on','supps','place','others',%s+';return household')(id=>ticked[id]||[],()=>true,()=>'CA',()=>({entries:[]}));
+          const h=household();return [h.people.length,S.considerSupp(g,h,'d3','goodnessme.ca',node('Vitamin D3 1000 IU 60 softgels',9),'2026-12-27').verdict]""" % json.dumps(code))
+        self.assertEqual(a, [1, "OK"])
+
+    def test_7_a_tight_budget_never_picks_the_other_sexs_multivitamin(self):
+        got = js("""return [['woman'],['man'],[]].map(a=>{const h=H('US',{},a),v='www.vitacost.com',f={multi:[['Men Multivitamin 60 tablets',5],['Women Multivitamin 60 tablets',6],['Daily Multivitamin 60 tablets',40]].map(([t,p])=>pill(h,'multi',v,t,p)).filter(Boolean)};return S.planSupps(f,h,{budget:30,care:0}).lines[0].c.name})""")
+        self.assertEqual(got, ["Women Multivitamin 60 tablets", "Men Multivitamin 60 tablets", "Daily Multivitamin 60 tablets"])
+
+    def test_8_a_spice_jar_a_multivitamin_and_a_d3_stay_what_they_are(self):
+        got = js("""const t=['Organic Turmeric Powder 40g','Ground Turmeric Spice Jar, 35g','Multivitamin with Zinc & Turmeric 60 tablets','Vegan Vitamin D3 1000iu, Algae Extract, 365 Tablets','Vegan Vitamin D3 from Lichen 60 capsules'];
+          return ['curcumin','zinc','algae'].map(k=>t.map(x=>S.considerSupp(g,H('GB'),k,'igennus.com',node(x,9),'2026-12-27')))""")
+        self.assertEqual(got[1:], [[None] * 5] * 2)
+        self.assertEqual(got[0], [None] * 5)
+
+    def test_9_an_omega_6_blend_is_never_plain_omega_3(self):
+        blends = [("Vegepa E-EPA 70 Omega 3 60 capsules", ""), ("Omega 3 & 6 Fish Oil 60 capsules", ""), ("Omega 3-6-9 Fish Oil 60 capsules", ""), ("Omega-3 with Evening Primrose 60 capsules", ""), ("Omega 3 Fish Oil with GLA 60 capsules", ""),
+                  ("Omega-3 Fish Oil 60 capsules", "High EPA with organic evening primrose oil."), ("Omega-3 Fish Oil 60 capsules", "Ingredients: Fish oil, borage oil, gelatin."), ("Omega-3 Fish Oil 60 capsules", "Ingredients: fish oil, starflower seed oil"),
+                  ("Omega-3 Fish Oil 60 capsules", "Each capsule gives EPA 280 mg, GLA 9 mg"), ("Omega-3 Fish Oil 60 capsules", "Gives omega-3 and omega-6 in one capsule."), ("Omega-3 Fish Oil 60 capsules", "No added sugar. Contains omega-6"), ("Omega-3 Fish Oil 60 capsules", "Ideal ratio, with gamma-linolenic acid.")]
+        plain = ["", "Contains no omega-6.", "Free from omega-6 and omega-9.", "Omega-6 free.", "Without evening primrose or borage oil.", "Most diets hold too much omega-6.", "A better omega-6 to omega-3 ratio starts with fish.", "Omega 3 600 mg from England, in a glass jar."]
+        for k, swap in (("omega", "{0}"), ("algae", "Vegan Algae {0}")):
+            look = lambda rows: js(f"return {json.dumps(rows)}.map(([t,x])=>S.considerSupp(g,H('GB'),'{k}','igennus.com',node(t,9,x),'2026-12-27')?.verdict??null)")
+            name = lambda t: swap.format(t).replace("Fish Oil", "Oil") if k == "algae" else t
+            self.assertEqual(look([[name(t), x] for t, x in blends]), [None] * len(blends), k)
+            self.assertEqual(look([[name("Omega-3 Fish Oil 60 capsules"), x] for x in plain]), ["OK"] * len(plain), k)
+        typed = js("const k=S.addTyped('fish oil',false).keys[0];return ['Fish Oil 60 capsules','Fish Oil and Evening Primrose 60 capsules'].map(t=>S.considerSupp(g,H('GB'),k,'igennus.com',node(t,9),'2026-12-27')?.verdict??null)")
+        self.assertEqual(typed, ["OK", None])
+
+    def test_10_british_shoppers_see_british_and_european_marks_first(self):
+        app = (ROOT / "web/app.js").read_text(encoding="utf-8")
+        code = app[app.index("const near = "):app.index("/* Feedback, and")]
+        for place, first in (("GB", {"GB", "EU"}), ("CA", {"CA"}), ("US", {"US"})):
+            got = js("""const mk=(tag,t)=>({t:t||'',kids:[],append(...x){this.kids.push(...x)},replaceChildren(...x){this.kids=x}}),box=mk();const {guide,MARKS}=new Function('$','el','out','place',fs.readFileSync(dir+'/marks.js','utf8')+%s+';return {guide,MARKS}')(()=>box,mk,t=>mk('a',t),()=>'%s');guide();
+              return box.kids.map(d=>d.kids.slice(1).map(q=>MARKS.find(m=>m.label.toLowerCase()===q.kids[0].t.toLowerCase()).from||null))""" % (json.dumps(code), place))
+            self.assertEqual(len(got), 3)
+            for group in got:
+                near = [i for i, f in enumerate(group) if f in first]
+                far = [i for i, f in enumerate(group) if f and f not in {"GB": {"GB", "EU"}, "CA": {"CA", "US"}, "US": {"US", "CA"}}[place]]
+                self.assertTrue(near or place != "GB")
+                self.assertTrue(not near or not far or max(near) < min(far), (place, group))
+
+
 class Guide(unittest.TestCase):
     def test_the_study_numbers_match_the_paper(self):
         """Crawford 2022, doi 10.1001/jamanetworkopen.2022.26040: 17 of 30 inaccurate, 13 missing something, 9 with extras, 5 both."""
@@ -71,6 +127,7 @@ class Guide(unittest.TestCase):
 
     def test_it_claims_no_brand_has_passed_and_shows_its_date(self):
         self.assertIn("No brand has passed yet", GUIDE)
+        self.assertIn("A seal covers the product it’s on, not the whole brand", GUIDE)
         self.assertIn("checked on 1 January 2027", GUIDE)
         self.assertIn("aren’t connected with any seal, brand or shop", GUIDE)
 
