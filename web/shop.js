@@ -1,6 +1,6 @@
 // Plans the week, picks products and fills carts. It decides nothing about safety: every product must pass gate.js first.
 const SHOPS = {
-  "goodnessme.ca": { name: "Goodness Me!", country: "CA", supps: true, dry: true, about: "Free delivery from $59 to the provinces when checked in January 2027. Chilled and frozen food is sold in their stores only, so it's on your list to buy nearby." },
+  "goodnessme.ca": { name: "Goodness Me!", country: "CA", supps: true, dry: true, about: "Free delivery from $59 to the provinces when checked in January 2027. They don't seem to post chilled food, so that's on your “Buy nearby” list." },
   "lamoisson.com": { name: "La Moisson", country: "CA", supps: true, about: "Delivery $9.95, or free from $95 in Quebec and Ontario, when checked in January 2027. Elsewhere, check the price in their basket." },
   "www.vitacost.com": { name: "Vitacost", country: "US", supps: true, about: "Free US shipping from $25 when checked in December 2026." },
   "grasslandbeef.com": { name: "US Wellness Meats", country: "US", min: { grams: 3175, say: "US Wellness Meats warns that orders under 7 lb may thaw on the way" }, about: "Free delivery from 15 lb when checked in December 2026." },
@@ -140,7 +140,7 @@ const mustCollect = (key, shop, p, name) => (p.tags || []).some(t => STORE_ONLY.
 const RULED_OUT = { egg_free: ["eggs"], vegan: ["eggs", "yogurt"], dairy_free: ["yogurt"], soy_free: ["tofu"], fish_free: ["salmon", "sardines"] };
 const ruledOut = h => new Set((h.switches || []).flatMap(s => RULED_OUT[s] || []));
 // Food with no label to read, such as a loose carrot, goes through the gate by name. These are the other words someone might type for it.
-const AKA = { lentils: "legume pulse", chickpeas: "garbanzo legume pulse bean", blackbeans: "turtle legume pulse", whitebeans: "cannellini kidney legume pulse", tofu: "soy bean legume", peas: "legume pulse", tomatoes: "nightshade", seeds: "squash pepita", flax: "linseed",
+const AKA = { oats: "gluten free", lentils: "legume pulse", chickpeas: "garbanzo legume pulse bean", blackbeans: "turtle legume pulse", whitebeans: "cannellini kidney legume pulse", tofu: "soy bean legume", peas: "legume pulse", tomatoes: "nightshade", seeds: "squash pepita", flax: "linseed",
   spinach: "leafy green", broccoli: "brassica cruciferous cabbage family", v_cabbage: "brassica cruciferous", v_kale: "brassica cruciferous cabbage family", v_onions: "allium", v_garlic: "allium", v_peppers: "bell capsicum nightshade", v_tomatoes: "nightshade", v_lemons: "citrus", v_salad: "lettuce", v_cucumbers: "cucurbit" };
 const verdicts = new Map(); // what the gate said about each name, so moving the slider doesn't ask again
 function keepsOut(gate, h, name) { // anything the gate can't read counts as kept out

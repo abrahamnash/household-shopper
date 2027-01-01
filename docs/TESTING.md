@@ -7,6 +7,7 @@ Results for version 0.7.3, on 27 December 2026. The tests cover the checker, whi
 | Independent word exam | Ingredient names tagged with allergens by Open Food Facts, in English and French | 2,251 of 2,273 main names caught (99.0%), and 1,376 of 1,398 other names (98.4%) |
 | Tricky labels | Hand-written traps, such as "almond milk chocolate" and lists that are cut off | 89 of 89 |
 | Real products | Nine products copied from a Canadian shop's pages | 33 of 33 |
+| Labels from Open Food Facts | 121 real labels from Canada, the USA and the UK, with the answers written first | Before fixes, 2 labels had a wrong "OK". None after |
 | How people describe allergies | "milk and eggs", "penuts", "not sure" | 44 of 44 |
 | Random labels | An allergen hidden at random in made-up labels, plus typos | No misses in the last 90,000 |
 | Web page's copy of the checker | 6,000 random products and households, compared with the main checker | Identical every time |
@@ -40,6 +41,11 @@ On 27 December 2026 the web page's searches ran against all the shops, and a car
 
 - Plain lentils, quinoa and flax with no gluten-free claim passed for coeliac disease. They are now held.
 - The planner put sardines in olive oil in the cart as the olive oil.
+- In round 1, an attack on the checker and the page found a dozen more kinds of mistake. Words stuck together ("soylecithin"), footnotes ("milk¹"), leftovers of web pages ("bl&eacute;"), "fruits à coque" (French for tree nuts), "not made in a nut-free facility" read as nut-free, a "Contains" line after the nutrition facts, and only the last list of a multipack being read. All are in `tests/test_real_labels.py`.
+- Typing "oats" let gluten-free oats through. They're still oats.
+- Typing "carrot" left carrots on the list to buy nearby, because loose food never went through the checker. It does now.
+- An allergy the page didn't know was only mentioned in small text. It now stops the shop until the person fixes the spelling or confirms it.
+- Ticking an allergy while the shops were still answering showed carts that hadn't been checked for it.
 - A month's shop held one box of eggs and one pack of chicken, because the shop didn't state the size clearly. A usual size is now assumed, and the page says so.
 
 ## Not tested yet
@@ -49,7 +55,8 @@ On 27 December 2026 the web page's searches ran against all the shops, and a car
 
 - Whether Claude follows the skills well from start to finish: copying labels exactly, asking the right questions, and stopping at the cart. This needs runs by real people.
 - Real households with allergies.
-- Labels in languages other than English and French, beyond checking that they are held.
+- Labels in languages other than English and French, beyond the main allergen words in Spanish, Italian, German, Dutch and Portuguese.
+- Words run together in lower case, such as "saltegg".
 - Review by an allergist or dietitian.
 
 ## Run them yourself

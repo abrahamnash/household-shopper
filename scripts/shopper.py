@@ -247,6 +247,19 @@ def singular(word: str) -> str:
     return word[:-1] if word.endswith("s") and not word.endswith("ss") else word
 
 
+def far_slip(a: str, b: str) -> bool:
+    """True when two letters are wrong, missing or extra, and the first letter is right: "cashoo" for cashew."""
+    if a[0] != b[0] or abs(len(a) - len(b)) > 2:
+        return False
+    row = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        new = [i]
+        for j, y in enumerate(b, 1):
+            new.append(min(new[-1] + 1, row[j] + 1, row[j - 1] + (x != y)))
+        row = new
+    return row[-1] <= 2
+
+
 FILLERS = {"and", "or", "in", "on", "at", "my", "is", "raw", "red", "not", "so", "it", "i", "we", "tea", "fig", "broad"}
 
 
@@ -261,6 +274,9 @@ def suggest(words: str) -> str | None:
         for k in ["egg", "nut", "soy", "milk"] if len(w) < 4 else [*known, *foods]:
             if (len(k) >= 4 or len(w) < 4) and (one_slip(w, k) or one_slip(singular(w), k)):
                 return k
+        far = [k for k in known if len(w) >= 6 and len(k) >= 6 and far_slip(w, k)]
+        if far:
+            return far[0]
     return None
 
 
@@ -476,8 +492,21 @@ def claims_gluten_free(item: dict) -> bool:
     return any(GLUTEN_FREE.search(ELSEWHERE.sub(" ~ ", t)) for t in (plainly(norm(item.get("name") or "")), page))
 
 
+OATS = pattern(["oat", "oatmeal", "avoine", "gruau"])
+
+
+def means_oats(entry) -> bool:
+    """An oat allergy, not coeliac disease: gluten-free oats are still oats."""
+    title = norm(entry.get("name") if isinstance(entry, dict) else entry)
+    return bool(re.search(r"\b(?:oats?|oatmeal|avoine)\b", title)) and not re.search(r"gluten|celiac|coeliac", title)
+
+
 def check_page(res, who, entry, page, claimed):
     """The page talks about an allergen that the ingredient list doesn't name."""
+    if means_oats(entry):
+        claimed = False
+        if find(page, OATS) and not any(r["for"] == who and r["verdict"] == BLOCK for r in res.reasons):
+            res.add(ASK, who, "The page mentions oats, but the ingredient list doesn't. Check which is right.")
     found, extra = resolve_allergy(entry)
     for k, name in found:
         hit = find(page, *allergen_patterns(k, claimed)[:2]) if k else find(page, pattern([name, singular(name), *extra]))
@@ -486,6 +515,11 @@ def check_page(res, who, entry, page, claimed):
 
 
 def check_allergy(res, who, entry, contains, maybe, plain, market, claimed=False, home=False):
+    if means_oats(entry):
+        claimed = False
+        if find(contains + " | " + maybe, OATS):
+            res.add(BLOCK, who, "Contains or may contain oats. Gluten-free oats are still oats.")
+            return
     found, extra = resolve_allergy(entry)
     strict = not (isinstance(entry, dict) and entry.get("may_contain") == "ok")
     unknown = [label for key, label in found if key is None]

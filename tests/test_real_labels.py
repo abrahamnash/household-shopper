@@ -94,7 +94,12 @@ class RealLabels(unittest.TestCase):
 
     def test_typed_allergies(self):
         self.kept_out([(None, "Product", f"Ingredients: Rice, {label}, salt", "CA", [typed]) for typed, label in [("nut free", "cashews"), ("dairy-free", "milk"), ("no eggs", "egg"), ("kiwi fruit", "kiwi"), ("kiwi", "kiwifruit"), ("kiwi ingredients", "natural flavour"), ("shell fish", "crab"), ("sea food", "squid"), ("CMPA", "whey"), ("tomatoes", "tomato paste")]])
-        slips = ["carot", "avacado", "tomatoe", "garlick", "pepers", "egs", "eg", "pistacio", "kiwy", "glutin", "lentel"]
+        oats = [(None, "Gluten Free Rolled Oats", "Certified gluten free. Ingredients: Gluten free rolled oats.", "CA", [t]) for t in ("oats", "oat allergy", "avoine")]
+        self.kept_out(oats)  # gluten-free oats are fine for coeliac disease, but they are still oats
+        self.assertEqual(listings([("coeliac", *oats[0][1:4], ())]), ["OK"])
+        near = {"cashoo": "cashew", "pecaan": "pecan", "wallnut": "walnut", "sesamy": "sesame", "shrimps": None, "almund": "almond"}
+        self.assertEqual(js("return d.n.map(w=>g.resolve(w)[0].filter(x=>!x[0]).map(x=>g.suggest(x[1]))[0]??null)", n=list(near)), list(near.values()))
+        slips = ["cashoo", "sesamy", "carot", "avacado", "tomatoe", "garlick", "pepers", "egs", "eg", "pistacio", "kiwy", "glutin", "lentel"]
         fine = ["beets", "pears", "peaches", "lime", "dates", "sago", "cinnamon", "courgette", "latex", "citrus", "lychee", "rice", "olives", "broad beans", "MSG", "tea"]
         self.assertEqual(js("return [d.s,d.f].map(l=>l.filter(w=>{const u=g.resolve(w)[0].filter(x=>!x[0]);return u.some(x=>g.suggest(x[1]))}))", s=slips, f=fine), [slips, []])
         for w in slips + fine:
@@ -108,6 +113,17 @@ class RealLabels(unittest.TestCase):
         for j, got in zip(jobs, js(f"return d.jobs.map(j=>{{const r=g.checkItem(j.i,j.h,'{DAY}');return [r.verdict,r.reasons.map(x=>x.why)]}})", jobs=jobs)):
             r = L.check_item(j["i"], j["h"], dt.date.fromisoformat(DAY))
             self.assertEqual([r.verdict, [x["why"] for x in r.reasons]], got, j)
+
+
+@unittest.skipUnless(shutil.which("node"), "needs Node.js")
+class UnknownAllergy(unittest.TestCase):
+    def test_it_stops_the_shop_until_someone_confirms_it(self):
+        app = (ROOT / "web/app.js").read_text(encoding="utf-8")
+        code = app[app.index("const sure = new Set();"):app.index("function household()")]
+        got = js("""const box={other:{value:''}},T=new Function('$','G',d.code+';return {others,sure}')(k=>box[k],g);
+            const ask=w=>{box.other.value=w;const o=T.others();return [o.stop,o.fix.map(f=>f[1]||null)]};
+            const out=['cashoo','kiwi','kiwi, milk','milk, nuts','zorbleberry'].map(ask);T.sure.add('kiwi');return [...out,ask('Kiwi'),ask('kiwi, cashoo')]""", code=code)
+        self.assertEqual(got, [[True, ["cashew"]], [True, [None]], [True, [None]], [False, []], [True, [None]], [False, []], [True, ["cashew"]]])
 
 
 @unittest.skipUnless(shutil.which("node"), "needs Node.js")
@@ -144,6 +160,12 @@ class FreshFood(unittest.TestCase):
         self.assertNotIn("garlic", first)  # dinners without it come first
         only = js("return S.dinnersFor(g,d.h,m=>m.id==='salmon').map(m=>m.id)", h=home(typed=["cabbage"]))
         self.assertEqual(only, ["salmon"])  # nothing else to cook, so it stays, and is cooked without the cabbage
+
+    def test_coeliac_homes_keep_their_gluten_free_oats(self):
+        self.assertFalse(js("return S.NEEDS.oats&&!S.dinnersFor(g,d.h).length", h=home("coeliac")))
+        p = js(f"""const f={{oats:d.items.filter(x=>x.key==='oats'&&x.shop==='goodnessme.ca').map(x=>S.consider(g,d.h,'oats',x.shop,x.node,'{DAY}')).filter(Boolean)}};
+            return S.plan(f,d.h,d.o,{{}},g).lines.map(l=>l.key)""", h=home("coeliac"), items=self.items, o={"people": 2, "weeks": 1, "dinners": 1, "budget": 400, "care": 1, "breakfast": True, "lunch": False, "home": []})
+        self.assertIn("oats", p)
 
     def test_no_gate_means_no_food(self):
         self.assertEqual(js("return S.dinnersFor(undefined,d.h).length", h=home()), 0)

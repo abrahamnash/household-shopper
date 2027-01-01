@@ -27,12 +27,14 @@ class Look(unittest.TestCase):
         menu = re.search(r"<nav.*?</nav>", PAGE, re.S)[0]
         self.assertEqual(re.findall(r'href="([^"]+)"[^>]*>([^<]+)', menu), [("#shop", "Shop"), ("#cook", "Cook"), ("#supplements", "Supplements"), ("guides/not-all-supplements-are-equal.html", "Guides")])
 
-    def test_the_notice_is_in_full_view_before_the_tick_and_the_button(self):
+    def test_the_notice_is_in_full_view_before_the_tick_and_nothing_starts_without_it(self):
         """Short, but never folded away, and always read before the tick."""
         notice = re.search(r'<section class="terms".*?</section>', PAGE, re.S)[0]
         self.assertNotRegex(notice, r"<details|hidden|title=")
         self.assertLess(notice.index("No guarantee."), notice.index('id="agree"'))
-        self.assertLess(PAGE.index('id="agree"'), PAGE.index('id="go"'))
+        # The button comes first so people can see what to do. It starts nothing until the notice under it is ticked.
+        self.assertLess(APP.index('if (!$("agree").checked) { waiting = true; return stopAt('), APP.index("await ask("))
+        self.assertIn('if (waiting && $("agree").checked) fill();', APP)
         before = PAGE[:PAGE.index(notice)]
         self.assertEqual(before.count("<details"), before.count("</details>"))
         self.assertGreaterEqual(min(float(x) for x in re.findall(r"\.terms ul\{[^}]*?font-size:([\d.]+)px", PAGE)), 15)
@@ -40,6 +42,11 @@ class Look(unittest.TestCase):
     def test_there_is_one_way_to_open_each_cart(self):
         self.assertEqual(APP.count("cartLink(shop, lines), \"big\")"), 1)
         self.assertIn('observe($("open"))', APP)  # the bar hides while that button is in sight
+
+    def test_instacart_gets_a_food_name_and_nothing_else(self):
+        self.assertEqual(APP.count("INSTACART +"), 1)
+        self.assertIn("INSTACART + encodeURIComponent(f)", APP)
+        self.assertIn("nothing on Instacart has been checked for your allergies", PAGE)
 
     def test_progress_is_real(self):
         """The line moves only when a shop has answered, and a tick means something passed the gate."""

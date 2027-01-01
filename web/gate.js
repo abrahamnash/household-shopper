@@ -111,10 +111,20 @@ function makeGate(ALLERGENS, LIFE, PLAIN, LABEL_WORDS) {
     if (!out.length && !extra.length) throw new Error(`'${name}' doesn't name a food. Ask which food it means.`);
     return [out, extra];
   }
+  function farSlip(a, b) {
+    if (a[0] !== b[0] || Math.abs(a.length - b.length) > 2) return false;
+    let row = [...Array(b.length + 1).keys()];
+    for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next.push(Math.min(next[j - 1] + 1, row[j] + 1, row[j - 1] + (a[i - 1] !== b[j - 1]))); row = next; }
+    return row[b.length] <= 2;
+  }
   const FILLERS = ["and", "or", "in", "on", "at", "my", "is", "raw", "red", "not", "so", "it", "i", "we", "tea", "fig", "broad"];
   function suggest(words) {
     const known = ["shellfish", "seafood", ...Object.values(ALLERGENS).flatMap(d => [...d.aliases, ...(d.stems || [])].map(norm))], terms = Object.values(ALLERGENS).flatMap(d => d.terms.map(norm)), foods = [...PLAIN.words.map(norm), ...[...ALLERGENS.gluten.needs_claim.map(norm), ...terms].filter(n => n.length > 4)], all = new Set([...known, ...foods, ...terms, ...FILLERS, "sago", "mace"]);
-    for (const w of words.match(/[a-z]{2,}/g) || []) if (![w, singular(w), w.length > 5 ? w.slice(0, -2) : w].some(x => all.has(x))) for (const k of w.length < 4 ? ["egg", "nut", "soy", "milk"] : [...known, ...foods]) if ((k.length >= 4 || w.length < 4) && (oneSlip(w, k) || oneSlip(singular(w), k))) return k;
+    for (const w of words.match(/[a-z]{2,}/g) || []) {
+      if ([w, singular(w), w.length > 5 ? w.slice(0, -2) : w].some(x => all.has(x))) continue;
+      const near = (w.length < 4 ? ["egg", "nut", "soy", "milk"] : [...known, ...foods]).find(k => (k.length >= 4 || w.length < 4) && (oneSlip(w, k) || oneSlip(singular(w), k))) || known.find(k => w.length >= 6 && k.length >= 6 && farSlip(w, k));
+      if (near) return near;
+    }
     return null;
   }
 
@@ -169,7 +179,14 @@ function makeGate(ALLERGENS, LIFE, PLAIN, LABEL_WORDS) {
       if (RANK[verdict] > RANK[this.verdict]) this.verdict = verdict;
     }
   }
+  // An oat allergy, not coeliac disease: gluten-free oats are still oats.
+  const OATS = pattern(["oat", "oatmeal", "avoine", "gruau"]);
+  const meansOats = entry => { const t = norm(typeof entry === "object" ? entry.name : entry); return /\b(?:oats?|oatmeal|avoine)\b/.test(t) && !/gluten|celiac|coeliac/.test(t); };
   function checkAllergy(res, who, entry, contains, maybe, plain, market, claimed, home) {
+    if (meansOats(entry)) {
+      claimed = false;
+      if (find(contains + " | " + maybe, OATS)) { res.add(BLOCK, who, "Contains or may contain oats. Gluten-free oats are still oats."); return; }
+    }
     const [found, extra] = resolve(entry), strict = !(typeof entry === "object" && entry.may_contain === "ok");
     const unknown = found.filter(f => !f[0]).map(f => f[1]), title = String(typeof entry === "object" ? entry.name : entry);
     if (unknown.length || extra.length) {
@@ -201,6 +218,10 @@ function makeGate(ALLERGENS, LIFE, PLAIN, LABEL_WORDS) {
     }
   }
   function checkPage(res, who, entry, page, claimed) {
+    if (meansOats(entry)) {
+      claimed = false;
+      if (find(page, OATS) && !res.reasons.some(r => r.for === who && r.verdict === BLOCK)) res.add(ASK, who, "The page mentions oats, but the ingredient list doesn't. Check which is right.");
+    }
     const [found, extra] = resolve(entry);
     for (const [k, name] of found) {
       const hit = k ? find(page, pats(k, claimed)[0], pats(k, claimed)[1]) : find(page, pattern([name, singular(name), ...extra]));
