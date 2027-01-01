@@ -623,7 +623,10 @@
 "allergy": "celiac",
 "name": "Quinoa (not gluten-free)",
 "ingredients": "Quinoa",
-"want": "ASK"
+"want": [
+"ASK",
+"BLOCK"
+]
 },
 {
 "n": "claim doesn't excuse wheat",

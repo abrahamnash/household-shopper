@@ -16,7 +16,8 @@
   "https://www.celiac.ca/wp-content/uploads/2024/01/CCA-Labelling-Document-AUG23.pdf",
   "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-allergies-intolerances/celiac-disease/gluten-free-labelling-claims-products-containing-specially-produced-gluten-free-oats.html",
   "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
-  "https://www.food.gov.uk/business-guidance/allergen-guidance-for-food-businesses"
+  "https://www.food.gov.uk/business-guidance/allergen-guidance-for-food-businesses",
+  "https://www.canada.ca/en/health-canada/services/drugs-health-products/natural-non-prescription/regulation/improved-labelling.html"
  ],
  "peanut": {
   "label": "peanut",
@@ -48,7 +49,10 @@
    "satay",
    "nut",
    "noix melangee",
-   "arachis hypogaea"
+   "arachis hypogaea",
+   "cacahuate",
+   "amendoim",
+   "arachidi"
   ],
   "safe": [
    "tree nut",
@@ -73,7 +77,8 @@
    "sans noix",
    "ginkgo nut",
    "nutmeg nut",
-   "noix de coco"
+   "noix de coco",
+   "cob nut"
   ],
   "vague": [
    "hydrolyzed plant protein",
@@ -90,6 +95,10 @@
    "peanut",
    "arachide",
    "cacahuet"
+  ],
+  "abroad": [
+   "erdnuss",
+   "pinda"
   ]
  },
  "tree_nut": {
@@ -186,7 +195,45 @@
    "bertholletia excelsa",
    "pistacia vera",
    "macadamia ternifolia",
-   "macadamia integrifolia"
+   "macadamia integrifolia",
+   "fruit a coque",
+   "fruit de coque",
+   "fruit sec a coque",
+   "fruit a ecale",
+   "fruit a ecales",
+   "fruit a coque dure",
+   "avellana",
+   "almendra",
+   "amendoa",
+   "mandorla",
+   "mandorle",
+   "mandeln",
+   "nuez",
+   "nueces",
+   "nocciole",
+   "noci",
+   "nusse",
+   "schalenfruchte",
+   "hasselnoot",
+   "hazelnoot",
+   "hazelnoten",
+   "amandelen",
+   "walnoten",
+   "frutos secos",
+   "frutos de cascara",
+   "frutta a guscio",
+   "anacardi",
+   "pistacchi",
+   "pistachos",
+   "pinoli",
+   "pinenut",
+   "pine kernel",
+   "brazilnut",
+   "cobnut",
+   "cob nut",
+   "whole brazil",
+   "shelled brazil",
+   "hazels"
   ],
   "safe": [
    "peanut",
@@ -252,6 +299,10 @@
    "pistach",
    "macadamia",
    "noisette"
+  ],
+  "abroad": [
+   "haselnuss",
+   "walnuss"
   ]
  },
  "milk": {
@@ -264,7 +315,9 @@
    "cow's milk",
    "cows milk",
    "lait",
-   "milk protein"
+   "milk protein",
+   "cmpa",
+   "cmpi"
   ],
   "terms": [
    "milk",
@@ -488,7 +541,19 @@
    "galactose",
    "lac",
    "colostrum",
-   "caprae lac"
+   "caprae lac",
+   "leite",
+   "lacteos",
+   "latticini",
+   "manteiga",
+   "boter",
+   "kaas",
+   "kase",
+   "queijo",
+   "formaggio",
+   "sahne",
+   "molke",
+   "half half"
   ],
   "safe": [
    "dairy free",
@@ -657,6 +722,14 @@
    "fromage",
    "buttermilk",
    "lactoserum"
+  ],
+  "abroad": [
+   "milch",
+   "vollmilch",
+   "magermilch",
+   "buttermilch",
+   "melk",
+   "karnemelk"
   ]
  },
  "egg": {
@@ -722,7 +795,12 @@
    "yolk",
    "jaune d oeuf",
    "blanc d oeuf",
-   "ovum"
+   "ovum",
+   "uova",
+   "uovo",
+   "ovos",
+   "eieren",
+   "eigelb"
   ],
   "safe": [
    "eggplant",
@@ -761,6 +839,9 @@
    "albumen",
    "mayonnaise",
    "meringue"
+  ],
+  "abroad": [
+   "eier"
   ]
  },
  "soy": {
@@ -821,7 +902,8 @@
    "yuba skin",
    "tonyu",
    "glycine soja",
-   "glycine soybean"
+   "glycine soybean",
+   "soia"
   ],
   "safe": [
    "soy free",
@@ -861,6 +943,9 @@
    "soyabean",
    "soymilk",
    "edamame"
+  ],
+  "abroad": [
+   "soja"
   ]
  },
  "wheat": {
@@ -984,7 +1069,17 @@
    "sevai",
    "triticum vulgare",
    "triticum aestivum",
-   "wholemeal"
+   "wholemeal",
+   "cake meal",
+   "matzo meal",
+   "matzah meal",
+   "trigo",
+   "frumento",
+   "grano duro",
+   "grano tenero",
+   "graham crumb",
+   "graham wafer",
+   "weetabix"
   ],
   "safe": [
    "buckwheat",
@@ -1108,6 +1203,10 @@
    "couscous",
    "triticale",
    "epeautre"
+  ],
+  "abroad": [
+   "weizen",
+   "tarwe"
   ]
  },
  "gluten": {
@@ -1119,7 +1218,8 @@
    "celiac",
    "coeliac disease",
    "celiac disease",
-   "gluten sources"
+   "gluten sources",
+   "gluten"
   ],
   "includes": [
    "wheat"
@@ -1175,7 +1275,15 @@
    "avena sativa",
    "hordeum vulgare",
    "secale cereale",
-   "wholemeal"
+   "wholemeal",
+   "marmite",
+   "vegemite",
+   "bovril",
+   "segale",
+   "orzo perlato",
+   "aveia",
+   "cevada",
+   "centeio"
   ],
   "safe": [
    "gluten free oat",
@@ -1287,6 +1395,11 @@
    "vanilla bean",
    "cocoa bean",
    "cacao bean"
+  ],
+  "abroad": [
+   "roggen",
+   "gerste",
+   "hafer"
   ]
  },
  "sesame": {
@@ -1334,7 +1447,10 @@
    "tahineh",
    "goma",
    "ajonjoli",
-   "sesamum indicum"
+   "sesamum indicum",
+   "sesamo",
+   "sesam",
+   "gergelim"
   ],
   "safe": [
    "sesame free",
@@ -1382,7 +1498,12 @@
    "dijonnaise",
    "seneve",
    "moutarde de dijon",
-   "honey mustard"
+   "honey mustard",
+   "mostaza",
+   "senape",
+   "senf",
+   "mosterd",
+   "mostarda"
   ],
   "safe": [
    "mustard free",
@@ -1696,7 +1817,16 @@
    "vive poisson",
    "eglefin",
    "worcester sauce",
-   "worcestershire"
+   "worcestershire",
+   "pescado",
+   "pesce",
+   "peixe",
+   "fisch",
+   "marine collagen",
+   "collagene marin",
+   "collagene de poisson",
+   "marine gelatin",
+   "gelatine marine"
   ],
   "safe": [
    "fish free",
@@ -1818,7 +1948,18 @@
    "poing clos",
    "clos poing",
    "ouvet",
-   "imitation crab"
+   "imitation crab",
+   "camaron",
+   "camarones",
+   "gambero",
+   "gamberi",
+   "gamberetti",
+   "garnelen",
+   "garnalen",
+   "crostacei",
+   "crustaceos",
+   "krebstiere",
+   "schaaldieren"
   ],
   "safe": [
    "shellfish free",
@@ -1947,7 +2088,11 @@
    "st jacques",
    "peigne du",
    "peigne hauturier",
-   "vanneau"
+   "vanneau",
+   "moluscos",
+   "molluschi",
+   "weichtiere",
+   "weekdieren"
   ],
   "safe": [
    "shellfish free",
@@ -1957,7 +2102,10 @@
    "sans mollusque",
    "vegetarian oyster sauce",
    "vegan oyster sauce",
-   "scalloped potato"
+   "scalloped potato",
+   "fruit a coque",
+   "fruit de coque",
+   "fruit sec a coque"
   ],
   "vague": [
    "surimi",
@@ -2023,7 +2171,23 @@
    "e 225",
    "e 226",
    "e 227",
-   "e 228"
+   "e 228",
+   "sulphurdioxide",
+   "sulfurdioxide",
+   "solfiti",
+   "sulfitos",
+   "ins 220",
+   "ins 221",
+   "ins 222",
+   "ins 223",
+   "ins 224",
+   "ins 225",
+   "ins 226",
+   "ins 227",
+   "ins 228",
+   "sulphured",
+   "sulfured",
+   "so2"
   ],
   "safe": [
    "sulphite free",
@@ -2104,7 +2268,10 @@
    "cornflour",
    "tortilla",
    "ble d inde",
-   "zea mays"
+   "zea mays",
+   "maiz",
+   "milho",
+   "granturco"
   ],
   "safe": [
    "corn free",
@@ -2130,7 +2297,18 @@
    "natural flavor",
    "sorbitol",
    "confectioner s sugar",
-   "icing sugar"
+   "icing sugar",
+   "amidon",
+   "amidon modifie",
+   "maltodextrine",
+   "acide citrique",
+   "gomme de xanthane",
+   "gomme xanthane",
+   "poudre a pate",
+   "levure chimique",
+   "huile vegetale",
+   "arome naturel",
+   "glucose fructose"
   ],
   "stems": [
    "cornstarch",
@@ -2150,7 +2328,11 @@
    "celeri",
    "celeriac",
    "celery salt",
-   "celery seed"
+   "celery seed",
+   "apio",
+   "sedano",
+   "sellerie",
+   "selderij"
   ],
   "safe": [
    "celery free"

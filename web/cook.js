@@ -1,13 +1,13 @@
 // What you'll cook: each dinner opens to a recipe, using the same amounts as the cart. It never decides what is safe to buy; gate.js does that,
 // and every food named here, extras and swaps included, is put through the gate first.
-// g to a US cup, to one piece, to a handful or to a can. aka: other words someone might type for the same food.
+// g to a US cup, to one piece, to a handful or to a can.
 const KITCHEN = {
-  salmon: { oz: 1, say: "salmon", tip: "{canned} or as fillets" }, chicken: { oz: 1, say: "chicken" }, beef: { oz: 1 }, tofu: { oz: 1, say: "tofu", aka: "soy bean legume" },
-  rice: { cup: 185, say: "rice", tip: "dry" }, quinoa: { cup: 170, tip: "dry" }, lentils: { cup: 190, say: "lentils", tip: "dry", aka: "legume pulse" }, peas: { cup: 135, say: "peas", aka: "legume" }, spinach: { cup: 156, hand: 30, say: "spinach" }, broccoli: { cup: 90, each: [350, "head", "heads"], say: "broccoli" },
-  blackbeans: { can: 1, aka: "turtle beans legume pulse" }, whitebeans: { can: 1, aka: "cannellini kidney beans legume pulse" }, chickpeas: { can: 1, aka: "garbanzo legume pulse" }, tomatoes: { can: 1, say: "tomatoes", aka: "nightshade" }, coconut: { can: 1, ml: 1 },
-  sardines: { tin: 120, tip: "ready to eat from the {can}" }, eggs: { egg: 1 }, seeds: { spoon: 8, tip: "optional", aka: "squash" }, oil: { spoon: 15, ml: 1, say: "olive oil" },
-  v_onions: { each: [150, "medium", "medium"] }, v_carrots: { each: [80, "medium", "medium"] }, v_garlic: { each: [3, "clove", "cloves"], whole: 1, say: "garlic" }, v_peppers: { each: [170, "large", "large"], say: "peppers", aka: "bell capsicum nightshade" }, v_lemons: { each: [110, "lemon", "lemons"], say: "lemon" },
-  v_sweetpotatoes: { each: [300, "large", "large"], say: "sweet potato" }, v_avocados: { each: [170, "avocado", "avocados"], say: "avocado" }, v_ginger: { root: 1, say: "ginger" }, v_cabbage: { hand: 90, big: 1, say: "cabbage" }, v_kale: { hand: 30, say: "kale", aka: "cabbage family" }, v_salad: { hand: 20, say: "salad leaves", aka: "lettuce" }, v_tomatoes: { each: [15, "cherry tomato", "cherry tomatoes"], whole: 1, aka: "nightshade" } };
+  salmon: { oz: 1, say: "salmon", tip: "{canned} or as fillets" }, chicken: { oz: 1, say: "chicken" }, beef: { oz: 1 }, tofu: { oz: 1, say: "tofu" },
+  rice: { cup: 185, say: "rice", tip: "dry" }, quinoa: { cup: 170, tip: "dry" }, lentils: { cup: 190, say: "lentils", tip: "dry" }, peas: { cup: 135, say: "peas" }, spinach: { cup: 156, hand: 30, say: "spinach" }, broccoli: { cup: 90, each: [350, "head", "heads"], say: "broccoli" },
+  blackbeans: { can: 1 }, whitebeans: { can: 1 }, chickpeas: { can: 1 }, tomatoes: { can: 1, say: "tomatoes" }, coconut: { can: 1, ml: 1 },
+  sardines: { tin: 120, tip: "ready to eat from the {can}" }, eggs: { egg: 1 }, seeds: { spoon: 8, tip: "optional" }, oil: { spoon: 15, ml: 1, say: "olive oil" },
+  v_onions: { each: [150, "medium", "medium"] }, v_carrots: { each: [80, "medium", "medium"] }, v_garlic: { each: [3, "clove", "cloves"], whole: 1, say: "garlic" }, v_peppers: { each: [170, "large", "large"], say: "peppers" }, v_lemons: { each: [110, "lemon", "lemons"], say: "lemon" },
+  v_sweetpotatoes: { each: [300, "large", "large"], say: "sweet potato" }, v_avocados: { each: [170, "avocado", "avocados"], say: "avocado" }, v_ginger: { root: 1, say: "ginger" }, v_cabbage: { hand: 90, big: 1, say: "cabbage" }, v_kale: { hand: 30, say: "kale" }, v_salad: { hand: 20, say: "salad leaves" }, v_tomatoes: { each: [15, "cherry tomato", "cherry tomatoes"], whole: 1 } };
 // From the person's own cupboard. tsp for one person. No stock cubes: many hold celery, wheat or milk.
 const CUPBOARD = { salt: ["Fine salt", .25], pepper: ["Black pepper", .125], cumin: ["Ground cumin", .5], coriander: ["Ground coriander", .5], turmeric: ["Ground turmeric", .25], paprika: ["Paprika", .5, "bell capsicum chili chilli nightshade"], oregano: ["Dried oregano", .5], flakes: ["Chili flakes", .125, "chilli capsicum nightshade pepper"] };
 const RICE = "Start the rice.|Rinse the rice {rice} in a sieve. Boil it in a large pan of water, with at least {deep} of water above it, for 25 to 30 minutes, or the time on the pack. You'll pour the water away, so you can't add too much. It's ready when a few grains taste soft with a little chew. Drain it well.";
@@ -121,16 +121,12 @@ function measure(key, g, country) {
   return pair(cupsOf(g / k.cup), us ? cupsOf(g / k.cup) : w);
 }
 
-const kept = new Map(); // what the gate said about each food, so ten recipes don't ask it the same thing
 // Everything one dinner needs for this home. h: who's eating. Returns { stop } if the dinner is built on something they keep out.
 function recipeFor(m, h, people, gate) {
   const r = RECIPES[m.id], c = h.country, gb = c === "GB", word = t => (gb ? t.replace(/\bchili\b/gi, x => x[0] + "hilli").replace(/yogurt/g, "yoghurt").replace("to a boil", "to the boil") : c === "US" ? t.replace(/flavour/g, "flavor").replace(/kitchen paper/g, "paper towel").replace(/grey/g, "gray") : t.replace(/kitchen paper/g, "paper towel"))
     .replace(/\{can\}/g, gb ? "tin" : "can").replace(/\{canned\}/g, gb ? "tinned" : "canned").replace(/\{Canned\}/g, gb ? "Tinned" : "Canned");
-  const avoids = name => { // the gate decides, and anything it can't read counts as kept out
-    const home = JSON.stringify([h, name]); if (!kept.has(home)) { let bad = true; try { bad = gate.checkItem({ name, ingredients: null, kind: "plain_food" }, h, "2000-01-01").verdict === "BLOCK"; } catch (e) { /* stays kept out */ } kept.set(home, bad); }
-    return kept.get(home);
-  };
-  const named = k => CUPBOARD[k] ? word(CUPBOARD[k][0]) : needFor(k, c).label, test = k => `${named(k)} ${(CUPBOARD[k] ? CUPBOARD[k][2] : KITCHEN[k].aka) || ""}`.trim(), say = k => KITCHEN[k]?.say ? word(KITCHEN[k].say) : named(k).toLowerCase();
+  const avoids = name => keepsOut(gate, h, name);
+  const named = k => CUPBOARD[k] ? word(CUPBOARD[k][0]) : needFor(k, c).label, test = k => `${named(k)} ${(CUPBOARD[k] ? CUPBOARD[k][2] : AKA[k]) || ""}`.trim(), say = k => KITCHEN[k]?.say ? word(KITCHEN[k].say) : named(k).toLowerCase();
   const all = { ...m.use, oil: 15, ...Object.fromEntries(m.fresh.map(f => [FRESH[f][0], FRESH[f][4]])) }, gone = Object.keys(all).filter(k => avoids(test(k))), core = gone.filter(k => m.use[k] && k !== "seeds" || k === "oil");
   if (core.length) return { stop: core.map(say) };
   const spice = r.spice.filter(k => !avoids(test(k))), lost = [...gone, ...r.spice.filter(k => !spice.includes(k))].map(say), has = new Set([...Object.keys(all).filter(k => !gone.includes(k)), ...spice]);

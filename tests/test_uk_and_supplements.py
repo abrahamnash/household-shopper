@@ -33,7 +33,7 @@ class UnitedKingdom(unittest.TestCase):
         self.assertEqual(no, [None] * 6)
 
     def test_a_month_buys_one_week_of_fresh_food_and_lists_the_rest(self):
-        week, month = js("""return [1,30/7].map(w=>{const h=H('GB'),f={v_carrots:[look(h,'v_carrots','wholefoodearth.com','Carrots (500g)')],oil:[look(h,'oil','wholefoodearth.com','Extra Virgin Olive Oil 500ml',9,'Ingredients: Organic extra virgin olive oil.')]};const p=S.plan(f,h,O(w));return {n:p.lines.find(l=>l.key==='v_carrots').n,local:p.local.includes('carrots')}})""")
+        week, month = js("""return [1,30/7].map(w=>{const h=H('GB'),f={v_carrots:[look(h,'v_carrots','wholefoodearth.com','Carrots (500g)')],oil:[look(h,'oil','wholefoodearth.com','Extra Virgin Olive Oil 500ml',9,'Ingredients: Organic extra virgin olive oil.')]};const p=S.plan(f,h,O(w),{},g);return {n:p.lines.find(l=>l.key==='v_carrots').n,local:p.local.includes('carrots')}})""")
         self.assertEqual(week["n"], month["n"])
         self.assertFalse(week["local"])
         self.assertTrue(month["local"])
@@ -51,7 +51,7 @@ class UnitedKingdom(unittest.TestCase):
         week, month, roomy = js("""return [[1,160],[30/7,900],[1,900]].map(([w,b])=>{const h=H('GB'),s='www.eversfieldorganic.co.uk',f={};
           for(const k of S.searches(h,O(w)))f[k]=[look(h,k,'www.planetorganic.com','none')].filter(Boolean);
           f.beef=[look(h,'beef',s,'Organic Beef Mince, 400g',7.99)];f.chicken=[look(h,'chicken',s,'Organic Chicken Thighs, 600g',9.44)];f.rice=[look(h,'rice','www.planetorganic.com','Brown Rice 500g',2.35)];f.blackbeans=[look(h,'blackbeans','www.planetorganic.com','Black Beans 400g',1.5)];f.tomatoes=[look(h,'tomatoes','www.planetorganic.com','Chopped Tomatoes 400g',1.5)];
-          const p=S.plan(f,h,{...O(w),...(b===160?{people:1,dinners:2,budget:30}:{budget:b})});return {meat:p.lines.filter(l=>l.c.shop===s).reduce((t,l)=>t+l.c.price*l.n,0),near:p.nearby,local:p.local,why:p.missing.map(m=>m.why).join(' ')}})""")
+          const p=S.plan(f,h,{...O(w),...(b===160?{people:1,dinners:2,budget:30}:{budget:b})},{},g);return {meat:p.lines.filter(l=>l.c.shop===s).reduce((t,l)=>t+l.c.price*l.n,0),near:p.nearby,local:p.local,why:p.missing.map(m=>m.why).join(' ')}})""")
         self.assertEqual(week["meat"], 0)
         self.assertLessEqual({"beef mince", "chicken thighs"}, set(week["near"]))
         self.assertIn("chicken thighs", week["local"])
@@ -63,7 +63,7 @@ class UnitedKingdom(unittest.TestCase):
     def test_a_big_shop_never_drops_the_dear_things_without_saying(self):
         got = js("""return [2,8].map(n=>{const h=H('GB'),s='www.eversfieldorganic.co.uk',o='www.planetorganic.com',f={};for(const k of S.searches(h,O(30/7)))f[k]=[];
           f.beef=[look(h,'beef',s,'Organic Beef Mince, 400g',7.99)];f.chicken=[look(h,'chicken',s,'Organic Chicken Thighs, 600g',9.44)];f.rice=[look(h,'rice',o,'Brown Rice 500g',2.35)];f.blackbeans=[look(h,'blackbeans',o,'Black Beans 400g',1.5)];f.tomatoes=[look(h,'tomatoes',o,'Chopped Tomatoes 400g',1.5)];
-          return S.plan(f,h,{...O(30/7),people:n,budget:5000}).lines.map(l=>l.key).sort()})""")
+          return S.plan(f,h,{...O(30/7),people:n,budget:5000},{},g).lines.map(l=>l.key).sort()})""")
         for keys in got:
             self.assertLessEqual({"beef", "blackbeans", "chicken", "tomatoes"}, set(keys))
 

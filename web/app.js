@@ -81,16 +81,18 @@ async function fill() {
     catch (e) { failed.add(SHOPS[shop].name); } tick(); } };
   let next = 0; await Promise.all([work(), work(), work(), work()]);
   $("go").disabled = false; $("basket").hidden = true; $("go").textContent = "Fill my carts again";
+  // An allergy ticked while the shops were answering wasn't in these checks, so these carts are never shown.
+  if (JSON.stringify([household(), supps(), options()]) !== JSON.stringify([h, pillMode, o])) { found = {}; status.textContent = "You changed something while it was working. Press “Fill my carts again” to check everything against it."; return; }
   if (!Object.values(found).flat().length) { status.textContent = `Couldn't reach ${[...failed].join(" or ") || "the shops"}. Check your connection and try again. An ad blocker or a preview window can also stop this. Opening the page in Chrome or Safari usually works.`; return; }
   status.textContent = failed.size ? `Couldn't reach all of ${[...failed].join(" and ")}, so some items may be missing.` : "Done. Look it over below.";
   const top = Math.max(pillMode ? 150 : 300, Math.ceil(o.budget * 2 / 50) * 50); $("slide").min = pillMode ? 10 : 40; $("slide").max = top; $("slide").value = o.budget; show(); $("sum").focus({ preventScroll: true }); $("result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 function photo(c) { const i = document.createElement("img"); i.alt = ""; i.loading = "lazy"; i.referrerPolicy = "no-referrer"; i.onload = () => { i.className = "in"; }; i.src = c.img; i.onerror = () => { i.remove(); }; return i; }
 function show() {
-  const { h, pillMode } = asked, o = { ...asked.o, budget: +$("slide").value, care: +on("care")[0], mix: on("mix")[0] === "1" }, p = (pillMode ? planSupps : plan)(found, h, o, changes), by = Object.entries(carts(p.lines));
+  const { h, pillMode } = asked, o = { ...asked.o, budget: +$("slide").value, care: +on("care")[0], mix: on("mix")[0] === "1" }, p = (pillMode ? planSupps : plan)(found, h, o, changes, G), by = Object.entries(carts(p.lines));
   const costs = h.country === "GB" ? "delivery" : "tax and delivery";
   $("result").hidden = false; $("slideout").textContent = cash(o.budget).replace(".00", "");
-  if (pillMode) preview(); else serve(p.meals.length ? p.meals : mealsFor(h).slice(0, o.dinners), o.span);
+  if (pillMode) preview(); else serve(p.meals.length ? p.meals : dinnersFor(G, h).slice(0, o.dinners), o.span);
   $("sum").textContent = pillMode ? `${cash(p.total)} in all` : p.nearby.length ? `${cash(p.total)} in your cart${by.length > 1 ? "s" : ""}` : `${cash(p.total)} for ${SPANS[o.span][1]}`;
   $("sumnote").textContent = (p.over ? `That's ${cash(p.total - p.limit)} more than planned, and nothing cheaper passes. Take something out or raise the budget.` : `${cash(o.budget - p.total)} is left for ${pillMode || !p.local.length ? "" : "the food on your “Buy nearby” list, "}${costs}.`) + ` It read ${p.checked} products${p.kept ? ` and kept out ${p.kept}` : ""}.`;
   $("trim").textContent = p.trimmed.length ? (p.trimmed.every(t => t.startsWith("A little extra")) ? "" : "To fit the budget: ") + p.trimmed.map(t => t.startsWith("A little extra") ? t : t.toLowerCase()).join(", ").replace(/^./, x => (p.trimmed[0].startsWith("A little extra") ? x.toUpperCase() : x)) + "." : ""; $("trim").hidden = !p.trimmed.length;
@@ -146,7 +148,7 @@ const nearList = p => [...p.local].sort((a, b) => !!p.much?.[b] - !!p.much?.[a] 
 
 /* A plain list to share or take to a shop. It holds food only, never allergies or health answers. */
 function listText() {
-  const o = { ...asked.o, budget: +$("slide").value, care: +on("care")[0], mix: on("mix")[0] === "1" }, p = (asked.pillMode ? planSupps : plan)(found, asked.h, o, changes), rows = [];
+  const o = { ...asked.o, budget: +$("slide").value, care: +on("care")[0], mix: on("mix")[0] === "1" }, p = (asked.pillMode ? planSupps : plan)(found, asked.h, o, changes, G), rows = [];
   for (const [shop, lines] of Object.entries(carts(p.lines))) { rows.push(SHOPS[shop].name, ...lines.map(l => `- ${l.n} × ${l.c.name}`), `Open this cart: ${cartLink(shop, lines)}`, ""); const top = lines.filter(l => l.later > 0); if (top.length) rows.push("Two weeks later", ...top.map(l => `- ${l.later} × ${l.c.name}`), `Open this cart then: ${cartLink(shop, top, "later")}`, ""); }
   if (p.local.length) rows.push("Buy nearby", ...nearList(p).map(([f, extra]) => `- ${f}${extra ? ` (${extra})` : ""}`), "");
   return rows.join("\n").trim();
@@ -173,7 +175,7 @@ function serve(meals, n) {
 }
 function preview() {
   if (supps()) { $("title").textContent = "Supplements, checked and in your cart."; return; }
-  const h = household(), o = options(); serve(mealsFor(h).slice(0, o.dinners), o.span);
+  const h = household(), o = options(); serve(dinnersFor(G, h).slice(0, o.dinners), o.span);
 }
 
 /* Remembering, only if asked */

@@ -11,7 +11,7 @@ const S=new Function(fs.readFileSync(dir+'/gate.js','utf8')+fs.readFileSync(dir+
 const g=S.makeGate(d.a,d.l,d.p,d.w);
 console.log(JSON.stringify(d.cases.map(([h,o,noise])=>{const keys=S.searches(h,o),f={};
  for(const k of keys)f[k]=d.items.filter(x=>S.SHOPS[x.shop].country===h.country&&(x.key===k||noise)).map(x=>S.consider(g,h,k,x.shop,x.node,'2026-12-27')).filter(Boolean);
- const p=S.plan(f,h,o);
+ const p=S.plan(f,h,o,{},g);
  return {keys,near:p.nearby,local:p.local,much:p.much,total:p.total,limit:p.limit,over:p.over,meals:p.meals.map(m=>m.id),lines:p.lines.map(l=>({key:l.key,n:l.n,later:l.later,id:l.c.id,shop:l.c.shop,price:l.c.price,note:l.c.note})),links:Object.entries(S.carts(p.lines)).map(([s,l])=>S.cartLink(s,l)),query:S.searchQuery(keys)}})));
 """
 EVERYTHING = json.loads((ROOT / "evals/shop_listings.json").read_text(encoding="utf-8"))["items"]

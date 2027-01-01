@@ -5,20 +5,32 @@ function makeGate(ALLERGENS, LIFE, PLAIN, LABEL_WORDS) {
   LABEL_WORDS = new Set(LABEL_WORDS);
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const memo = f => { const m = new Map(); return (...a) => { const k = JSON.stringify(a); if (!m.has(k)) m.set(k, f(...a)); return m.get(k); }; };
-  const PRECAUTION = "\\b(?:may (?:also )?contain|might contain|can contain|could contain|traces?(?: amounts?)? of|" +
+  const PRECAUTION = "\\b(?:may (?:also )?contain|might contain|can contain|could contain|traces?(?: amounts?)? of|traces? (?:eventuelles? )?(?:de|d)|" +
     "peut (?:aussi )?contenir|peuvent contenir|pourrait contenir|" +
     "(?:made|produced|processed|packaged|packed|manufactured|prepared|roasted) (?:in|on|with)[a-z ]{0,40}?" +
     "(?:facility|plant|equipment|line|machinery|kitchen|factory|bakery)|" +
     "shared (?:facility|equipment|line)|same (?:facility|equipment|line)|" +
     "(?:fabrique|produit|emballe|transforme) dans)\\b";
-  const NOT_BEFORE = "(?! (?:chocolate|chocolat|toffee|caramel|cookie|cookies|biscuit|biscuits|cake|crunch|brittle|croissant|croissants|fudge|solids|powder solids))";
+  const NOT_BEFORE = "(?! (?:chocolate|chocolat|toffee|caramel|cookie|cookies|biscuit|biscuits|cake|crunch|brittle|croissant|croissants|fudge|solids|powder solids))(?!(?<= free) (?:from|of|range|run|roam|roaming)\\b)";
+  const BEFORE = "whole|dried|rolled|plain|flat|short|ginger|sour|sweet|salted|unsalted|mixed|skim|skimmed|modified|roasted|toasted|ice|organic|white|brown|raw|ground|fresh|hydrolysed|hydrolyzed";
+  const AFTER = "oil|flour|starch|powder|protein|isolate|lecithine?|syrup|sauce|paste|meal|meat|milk|cream|butter|bread|cake|stick|flake|white|yolk|juice|" +
+    "extract|bran|germ|seed|solid|fat|scotch|vinegar|gelatine?|stock|broth|finger|concentrate|malt|curd|cheese|roll|crumb|loaf";
+  const LOOKALIKE = Object.fromEntries([..."аеорсухіѕјԁӏοανιρκτυχεı"].map((c, i) => [c, "aeopcyxisjdloavipktuxei"[i]]));
 
   function norm(text) {
-    text = String(text).replace(/\p{Cf}/gu, "").replace(/(?<=\p{L})[-\u2010\u00ad]\s*[\r\n]+\s*(?=\p{L})/gu, "");
+    text = String(text).replace(/&amp;/gi, "&").replace(/&([a-z])(?:acute|grave|circ|uml|cedil|tilde|ring|caron);|&(oe|ae)lig;/gi, (_, a, b) => a || b)
+      .replace(/&#(?:([0-9]{1,7})|x([0-9a-f]{1,6}));/gi, (_, d, x) => { const n = d ? +d : parseInt(x, 16); return n < 0x110000 ? String.fromCodePoint(n) : " "; }).replace(/&[a-z]{2,8};/gi, " ").replace(/[\u2070\u00b9\u00b2\u00b3\u2074-\u2079]/g, " ");
+    text = text.replace(/\p{Cf}/gu, "").replace(/(?<=\p{L})[-\u2010\u00ad]\s*[\r\n]+\s*(?=\p{L})/gu, "");
     text = text.replace(/œ|Œ/g, "oe").replace(/ß/g, "ss").replace(/æ/g, "ae");
-    text = text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
-    text = text.replace(/[,;:()[\]{}•·\n\r\t/]|\.(?=\s|$)/g, " | ").replace(/[^a-z0-9|]+/g, " ");
+    text = text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\x00-\x7f]/g, c => LOOKALIKE[c] || c);
+    text = text.replace(/[,;:()[\]{}•·\n\r\t/]|\.(?=\s|$)/g, " | ").replace(/[^a-z0-9|]+/g, " ").replace(/(?<=[a-z]{3})(?=[0-9])|(?<=[0-9])(?=[a-z]{3})/g, " ");
     return text.replace(/\s+/g, " ").trim();
+  }
+  const UNFREE = /\b(?:(?<!do )not|do not (?:claim|guarantee|promise)|cannot|can t|isn t|aren t|doesn t|don t|won t|no longer|never|unable to|almost|nearly|virtually|mostly)(?: [a-z]+){0,12}? free\b/g, FREE_NO = /\bfree(?: \|)? no\b(?= \||$| [a-z]+ free\b)/g;
+  const plainly = text => text.replace(UNFREE, m => m.slice(0, -5)).replace(FREE_NO, "no");
+  function readings(raw) {
+    raw = String(raw || "");
+    return [...new Set([raw, raw.replace(/(?<=[a-zà-öø-ÿ])(?=[A-ZÀ-ÖØ-Þ])|(?<=[A-Z]{2})(?=[A-Z][a-z]{2})/g, " | ")])].map(t => plainly(norm(t)));
   }
   const source = memo(terms => {
     const parts = [...new Set(terms.map(norm).filter(Boolean))].sort((a, b) => b.length - a.length);
@@ -36,7 +48,9 @@ function makeGate(ALLERGENS, LIFE, PLAIN, LABEL_WORDS) {
     for (const o of inc) { terms.push(...ALLERGENS[o].terms); safe.push(...ALLERGENS[o].safe); vague.push(...ALLERGENS[o].vague); }
     if (key === "gluten") safe = safe.filter(s => !/\b(oat|barley|rye|avoine|orge|seigle)\b/.test(s) || s.includes("gluten"));
     const stems = [key, ...inc].flatMap(k => ALLERGENS[k].stems || []).filter(w => !(claimed && fine.includes(w)));
-    const glued = stems.length ? "|(?<![a-z0-9])[a-z]*(?:" + stems.map(esc).join("|") + ")[a-z]*(?![a-z0-9])" : "";
+    const abroad = [key, ...inc].flatMap(k => ALLERGENS[k].abroad || []), short = [...new Set(terms.map(norm).filter(w => /^[a-z]{3,}$/.test(w)))].sort((a, b) => b.length - a.length);
+    const glued = `|(?<![a-z0-9])(?:${BEFORE})*(?:${short.join("|")})(?:s|es)?(?:${AFTER})*s?(?![a-z0-9])` + (stems.length ? "|(?<![a-z0-9])[a-z]*(?:" + stems.map(esc).join("|") + ")[a-z]*(?![a-z0-9])" : "")
+      + (abroad.length ? `|(?<![a-z0-9])(?:${abroad.join("|")})[a-z]*(?![a-z0-9])` : "");
     return [new RegExp(source(terms) + glued), new RegExp(source(safe) + NOT_BEFORE, "g"), new RegExp(source(vague))];
   });
   const pats = (k, claimed) => patterns(k, !!claimed);
@@ -66,17 +80,17 @@ function makeGate(ALLERGENS, LIFE, PLAIN, LABEL_WORDS) {
     return null;
   }
 
-  const FILLER = /\b(?:allergy|allergies|allergic|allergen|to|intolerance|intolerant|sensitivity|sensitive|severe|mild|serious|anaphylaxis|anaphylactic|reaction|reactions|diagnosed|confirmed|has|have|a|an|the|all|any|every|most|types?|kinds?|of|products?|protein|foods?|containing|based|cow s|cows|allergique|allergie|aux|au|les|le|la|des|de|du|tous|toutes)\b/g;
+  const FILLER = /\b(?:allergy|allergies|allergic|allergen|free|no|avoid|avoids|without|sans|ingredients?|to|intolerance|intolerant|sensitivity|sensitive|severe|mild|serious|anaphylaxis|anaphylactic|reaction|reactions|diagnosed|confirmed|has|have|a|an|the|all|any|every|most|types?|kinds?|of|products?|protein|foods?|containing|based|cow s|cows|allergique|allergie|aux|au|les|le|la|des|de|du|tous|toutes)\b/g;
   const NONE = new Set(["none", "no", "nil", "n a", "na", "nothing", "aucune", "aucun", "no known", "none known", "nka", "nkda"]);
   const singular = w => w.endsWith("ies") && w.length > 4 ? w.slice(0, -3) + "y" : w.endsWith("oes") ? w.slice(0, -2)
     : w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w;
   const label = k => ALLERGENS[k].label;
   function oneAllergy(text) {
-    const plain = text.replace(/\|/g, " ").replace(FILLER, " ").replace(/\s+/g, " ").trim();
+    const plain = text.replace(/\|/g, " ").replace(/\b(shell|sea) (fish|food)\b/g, "$1$2").replace(FILLER, " ").replace(/\s+/g, " ").trim().replace(/^(?!passion |dragon |star )(.+) fruits?$/, "$1");
     if (!plain) return [];
     if (["shellfish", "seafood", "fruits mer"].includes(plain))
       return ["crustacean", "mollusc", ...(plain === "shellfish" ? [] : ["fish"])].map(k => [k, label(k)]);
-    if (["nut", "nuts", "noix"].includes(plain)) return [["tree_nut", label("tree_nut")], ["peanut", label("peanut")]];
+    if (["nut", "nuts", "noix", "fruits coque", "fruit coque"].includes(plain)) return [["tree_nut", label("tree_nut")], ["peanut", label("peanut")]];
     const keys = Object.keys(ALLERGENS), bare = plain.replace(/s+$/, "");
     const exact = keys.find(k => { const n = [k.replaceAll("_", " "), label(k), ...ALLERGENS[k].aliases].map(norm); return n.includes(plain) || n.includes(bare); });
     if (exact) return [[exact, label(exact)]];
@@ -97,9 +111,10 @@ function makeGate(ALLERGENS, LIFE, PLAIN, LABEL_WORDS) {
     if (!out.length && !extra.length) throw new Error(`'${name}' doesn't name a food. Ask which food it means.`);
     return [out, extra];
   }
+  const FILLERS = ["and", "or", "in", "on", "at", "my", "is", "raw", "red", "not", "so", "it", "i", "we", "tea", "fig", "broad"];
   function suggest(words) {
-    const known = ["shellfish", "seafood", ...Object.values(ALLERGENS).flatMap(d => [...d.aliases, ...(d.stems || [])].map(norm))];
-    for (const w of words.match(/[a-z]{4,}/g) || []) for (const k of known) if (k.length >= 4 && (oneSlip(w, k) || oneSlip(singular(w), k))) return k;
+    const known = ["shellfish", "seafood", ...Object.values(ALLERGENS).flatMap(d => [...d.aliases, ...(d.stems || [])].map(norm))], terms = Object.values(ALLERGENS).flatMap(d => d.terms.map(norm)), foods = [...PLAIN.words.map(norm), ...[...ALLERGENS.gluten.needs_claim.map(norm), ...terms].filter(n => n.length > 4)], all = new Set([...known, ...foods, ...terms, ...FILLERS, "sago", "mace"]);
+    for (const w of words.match(/[a-z]{2,}/g) || []) if (![w, singular(w), w.length > 5 ? w.slice(0, -2) : w].some(x => all.has(x))) for (const k of w.length < 4 ? ["egg", "nut", "soy", "milk"] : [...known, ...foods]) if ((k.length >= 4 || w.length < 4) && (oneSlip(w, k) || oneSlip(singular(w), k))) return k;
     return null;
   }
 
@@ -111,31 +126,37 @@ function makeGate(ALLERGENS, LIFE, PLAIN, LABEL_WORDS) {
     const text = String(raw).trim(), letters = text.match(/\p{L}/gu) || [];
     if (letters.length < 3) return "The ingredient list is empty or unreadable.";
     if (/(\.\.\.|…)\s*$|\bsee (?:more|full|pack|package|label)|\bread more|\bvoir plus|\[?(?:illegible|unreadable)\]?|\?\?|\uFFFD/i.test(text)) return "The ingredient list looks cut off or partly unreadable.";
-    if (letters.some(c => !/\p{Script=Latin}/u.test(c))) return "Part of the label uses letters that aren't English or French.";
+    if ([...new Set(letters)].some(c => !/\p{Script=Latin}/u.test(c) || !norm(c))) return "Part of the label uses letters that aren't English or French.";
     if (text.split("(").length !== text.split(")").length) return "The ingredient list looks incomplete: a bracket never closes.";
     const words = norm(text).split(" ").filter(w => w !== "|" && w.length > 2);
     if (words.length >= 6 && !words.some(w => LABEL_WORDS.has(w) || LABEL_WORDS.has(w.replace(/s+$/, "")))) return "The label doesn't look like English or French.";
     return null;
   }
   function itemTexts(item) {
-    let maybe = norm(item.may_contain || ""); const contains = [];
-    for (const f of ["name", "ingredients", "contains"]) {
-      const t = norm(item[f] || ""), m = new RegExp(PRECAUTION).exec(t);
+    let maybe = readings(item.may_contain).join(" | "); const contains = [];
+    for (const t of ["name", "ingredients", "contains"].flatMap(f => readings(item[f]))) {
+      const m = new RegExp(PRECAUTION).exec(t);
       if (!m) { contains.push(t); continue; }
       contains.push(t.slice(0, m.index));
       const rest = t.slice(m.index + m[0].length); maybe += " | " + rest;
-      const after = /\| (?:contains|contient) \| ?(.*)/.exec(rest);
+      const after = /\| (?:contains|contient|ingredients) (?:\| )?(.*)/.exec(rest);
       if (after) contains.push(after[1]);
     }
     return [contains.join(" | "), maybe];
   }
   const NEGATED = /\b(?:without|no|never any|free of|free from|excluded|excludes|sans)(?: (?:the|any|added|of))? [a-z]+(?: free)?/g;
   function readPage(item) {
-    const t = norm(item.page_text || "");
+    const t = readings(item.page_text).join(" | ");
     return [[...t.matchAll(new RegExp(PRECAUTION, "g"))].map(m => t.slice(m.index + m[0].length, m.index + m[0].length + 200)).join(" | "), t.replace(NEGATED, " ~ ")];
   }
-  const GLUTEN_FREE = /(?<!not )(?<!non )(?<!pas )\b(?:gluten free|sans gluten)\b/;
-  const claims = item => ["name", "page_text"].some(f => GLUTEN_FREE.test(norm(item[f] || "")));
+  const GLUTEN_FREE = /(?<!not )(?<!non )(?<!pas )\b(?:gluten free(?! (?:range|version|option|alternative|recipe|variet|line|collection))|sans gluten)\b/;
+  const ELSEWHERE = /\b(?:also (?:make|sell|offer|stock|have|do|come|available)|try our|see our|looking for|prefer)(?: [a-z]+){0,4} (?:gluten free|sans gluten)\b/g;
+  const WHOLE = /^(?:.* )?gluten free(?: (?:and|vegan|certified|by|products?|non|dairy|nut|soy|kosher|organic|foods?)\b.*)?$|^(?:produit )?sans gluten$/;
+  function claims(item) {
+    let page = plainly(norm(item.page_text || ""));
+    for (const piece of norm(item.ingredients || "").split(" | ")) if (/gluten free|sans gluten/.test(piece) && !WHOLE.test(piece)) page = page.replaceAll(piece, " ~ ");
+    return [plainly(norm(item.name || "")), page].some(t => GLUTEN_FREE.test(t.replace(ELSEWHERE, " ~ ")));
+  }
   const HIDES = ["spice", "spices", "epice", "epices", "seasoning", "assaisonnement", "natural flavour", "natural flavor", "arome", "arome naturel", "flavouring", "flavoring", "artificial flavour", "vegetable", "fruit", "extract", "vegetable oil"];
 
   class Result {
@@ -152,7 +173,7 @@ function makeGate(ALLERGENS, LIFE, PLAIN, LABEL_WORDS) {
     const [found, extra] = resolve(entry), strict = !(typeof entry === "object" && entry.may_contain === "ok");
     const unknown = found.filter(f => !f[0]).map(f => f[1]), title = String(typeof entry === "object" ? entry.name : entry);
     if (unknown.length || extra.length) {
-      const own = pattern([...unknown, ...extra, ...[...unknown, ...extra].map(singular)]), hit = find(contains, own);
+      const own = pattern([...unknown, ...extra].flatMap(w => [w, singular(w), singular(w) + "fruit"])), hit = find(contains, own);
       if (hit) res.add(BLOCK, who, `Contains ${hit} (${title} allergy).`);
       else if (find(maybe, own)) res.add(strict ? BLOCK : ASK, who, `May contain ${title}.`);
     }
@@ -167,7 +188,7 @@ function makeGate(ALLERGENS, LIFE, PLAIN, LABEL_WORDS) {
       if (hit && home && k === "gluten") { res.add(ASK, who, `Contains ${hit} (gluten). Coeliac disease is about swallowing it, so this matters most for lips, hands and dishes. Your choice.`, null, true); continue; }
       if (hit) { res.add(BLOCK, who, k === "gluten" ? `Contains ${hit} (${name}).` : `Contains ${hit} (${name} allergy).`); continue; }
       if (D.needs_claim && !claimed && !home) {
-        const risky = find(contains, pattern(D.needs_claim));
+        const risky = find(contains, pattern(D.needs_claim), /\bgluten free(?: [a-z]+){1,3}/);
         if (risky && !find(contains, pattern(D.no_claim_needed))) res.add(ASK, who, `No gluten-free claim. Foods like ${risky} often pick up gluten in fields and mills, so choose one labelled gluten-free.`);
       }
       hit = find(maybe, terms, safe);

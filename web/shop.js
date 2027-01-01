@@ -119,15 +119,18 @@ function sizeOf(text, unit) {
   const m = /(\d+(?:\.\d+)?)\s*(kg|g|ml|l)\b/i.exec(t) || /(\d+(?:\.\d+)?)\s*(?:fl\.?\s*)?(lbs?|oz)\b/i.exec(t);
   return m ? m[1] * F[m[2].toLowerCase()] : null;
 }
-// Shops put the label inside the description. Take the real list, not a phrase such as "Simple Ingredients".
+// A shop's text on one line, with invisible characters gone and words that were split over two lines joined again.
+const flat = desc => String(desc || "").replace(/\p{Cf}/gu, "").replace(/(?<=\p{L})[-\u2010]\s*[\r\n]+\s*(?=\p{L})/gu, "").replace(/\s+/g, " ");
+// Shops put the label inside the description. Take every real list, as a multipack has several, and not a phrase such as "Simple Ingredients".
 function labelFrom(desc) {
-  const text = String(desc || "").replace(/\s+/g, " "), hits = [...text.matchAll(/(^|[^A-Za-z]|[a-z)])(INGREDIENTS|Ingredients)\b\s*:?\s*(?=[A-Z0-9*[(a-z])/g)]
+  const text = flat(desc), hits = [...text.matchAll(/(^|[^A-Za-z]|[a-z)])(INGREDIENTS|Ingredients)\b\s*:?\s*(?=[A-Z0-9*[(a-z])/g)]
     .filter(m => !/(real|natural|simple|quality|few|short|finest|premium|with|of|clean|pure|our|the|these|derived|organic) ?$/i.test(text.slice(Math.max(0, m.index - 12), m.index + m[1].length)));
-  if (!hits.length) return "";
-  const last = hits[hits.length - 1];
-  return text.slice(last.index + last[0].length).split(/\b(?:Suggested Use|Directions|Nutrition Facts|Nutritional|Warnings?|Storage|Preparation|Prepared|How to|Country of Origin|Product of|UPC|Manufacturer|Free Of|Serving Size)\b/)[0].trim().slice(0, 1500);
+  const all = hits.map((m, i) => text.slice(m.index + m[0].length, hits[i + 1]?.index).split(/\b(?:Suggested Use|Directions|Nutrition Facts|Nutritional|Warnings?|Storage|Preparation|Prepared (?=in|by|for|with|from|according)|How to|Country of Origin|Product of|UPC|Manufacturer|Free Of|Serving Size)\b/)[0].trim()).filter(Boolean).join(" ; Ingredients: ");
+  return all.length > 4000 ? all.slice(0, 4000) + " …" : all; // the checker holds a list that is cut off
 }
-const pageText = desc => String(desc || "").replace(/\s+/g, " ").replace(/Nutrition ?Facts.*?(?=(Warnings?|Manufactured|Produced|Allergen|May contain|$))/i, " ");
+// The label's own "Contains:" line, wherever the shop put it.
+const containsLine = desc => [...flat(desc).matchAll(/\b(?:contains|contient|allerg[eè]nes?|allergens?)\s*:\s*([^.]*)/gi)].map(m => m[1]).filter(t => !/\b(no|none|free|without|sans|see|voir)\b/i.test(t)).join(" ; ");
+const pageText = flat;
 
 // Some shops list food that they only sell in their stores, and their carts accept it without a word. Checked at all nine shops on 1 January 2027.
 const STORE_ONLY = /in.?store|magasin.?seulement/i, COLD = ["eggs", "beef", "chicken", "tofu", "yogurt", "berries", "spinach", "broccoli", "peas"];
@@ -136,6 +139,21 @@ const mustCollect = (key, shop, p, name) => (p.tags || []).some(t => STORE_ONLY.
 // Everyday foods a switch rules out before any searching.
 const RULED_OUT = { egg_free: ["eggs"], vegan: ["eggs", "yogurt"], dairy_free: ["yogurt"], soy_free: ["tofu"], fish_free: ["salmon", "sardines"] };
 const ruledOut = h => new Set((h.switches || []).flatMap(s => RULED_OUT[s] || []));
+// Food with no label to read, such as a loose carrot, goes through the gate by name. These are the other words someone might type for it.
+const AKA = { lentils: "legume pulse", chickpeas: "garbanzo legume pulse bean", blackbeans: "turtle legume pulse", whitebeans: "cannellini kidney legume pulse", tofu: "soy bean legume", peas: "legume pulse", tomatoes: "nightshade", seeds: "squash pepita", flax: "linseed",
+  spinach: "leafy green", broccoli: "brassica cruciferous cabbage family", v_cabbage: "brassica cruciferous", v_kale: "brassica cruciferous cabbage family", v_onions: "allium", v_garlic: "allium", v_peppers: "bell capsicum nightshade", v_tomatoes: "nightshade", v_lemons: "citrus", v_salad: "lettuce", v_cucumbers: "cucurbit" };
+const verdicts = new Map(); // what the gate said about each name, so moving the slider doesn't ask again
+function keepsOut(gate, h, name) { // anything the gate can't read counts as kept out
+  const id = JSON.stringify([h, name]); if (!verdicts.has(id)) { let bad = true; try { bad = gate.checkItem({ name, ingredients: null, kind: "plain_food" }, h, "2000-01-01").verdict === "BLOCK"; } catch (e) { /* stays kept out */ } verdicts.set(id, bad); }
+  return verdicts.get(id);
+}
+const avoidsFood = (gate, h, k) => !NEEDS[k].home && keepsOut(gate, h, `${needFor(k, h.country).label} ${AKA[k] || ""}`.trim());
+const avoidsFresh = (gate, h, f) => avoidsFood(gate, h, FRESH[f][0]);
+// Dinners this home can eat. One that only has a kept-out vegetable on the side comes last, and is cooked without it. One named after that food is used only if there's nothing else.
+function dinnersFor(gate, h, buyable = () => true) {
+  const can = mealsFor(h).filter(m => buyable(m) && !Object.keys({ ...m.use, oil: 1 }).some(k => k !== "seeds" && avoidsFood(gate, h, k))), lost = m => m.fresh.filter(f => avoidsFresh(gate, h, f)), named = m => lost(m).some(f => m.name.toLowerCase().includes(f.replace(/^bell |e?s$/g, ""))) ? 2 : lost(m).length ? 1 : 0;
+  const some = can.filter(m => named(m) < 2); return (some.length ? some : can).sort((a, b) => named(a) - named(b));
+}
 function mealsFor(h) { const s = new Set(h.switches || []); return MEALS.filter(m => !m.out.some(x => s.has(x))); }
 // How much of each fresh food one week needs. Later weeks are bought when they come, because it won't keep.
 function freshFor(h, o, meals = mealsFor(h)) {
@@ -153,6 +171,7 @@ function searches(h, o) {
   ruledOut(h).forEach(k => keys.delete(k));
   return [...keys];
 }
+const NO_LIST = /^(No ingredient list|The ingredient list|This isn't on the plain-food list)/; // the only hold a home with no allergies may pass
 // One product from a shop, checked. Returns null if it isn't what was asked for.
 function consider(gate, h, key, shop, p, today) {
   const n = needFor(key, SHOPS[shop].country), title = p.title.trim();
@@ -162,13 +181,13 @@ function consider(gate, h, key, shop, p, today) {
   const full = v.title && !/^(default|\d{4,}$)/i.test(v.title) && !title.replace(/\s/g, "").toLowerCase().includes(v.title.replace(/\s/g, "").toLowerCase()) ? `${title}, ${v.title}` : title;
   if (!n.must.test(title) || (n.not && n.not.test(full)) || !n.tabs && !n.any && NEVER.test(title)) return null;
   // Loose fresh food from a shop that sells it is judged as itself, so a serving idea on its page doesn't hold it up.
-  const whole = n.veg ? n.veg.replace(/^bell /, "") : SHOPS[shop].fresh && n.bare?.[0].test(title) ? n.bare[1] : "", ingredients = whole ? "" : labelFrom(p.description), item = { name: whole || full, ingredients, page_text: whole ? title : pageText(p.description) || title, kind: n.home ? "household" : ingredients ? null : "plain_food",
+  const whole = n.veg ? n.veg.replace(/^bell /, "") : SHOPS[shop].fresh && n.bare?.[0].test(title) ? n.bare[1] : "", ingredients = whole ? "" : labelFrom(p.description), item = { name: whole || full, ingredients, contains: whole ? "" : containsLine(p.description), page_text: whole ? title : pageText(p.description) || title, kind: n.home ? "household" : ingredients ? null : "plain_food",
     label_market: SHOPS[shop].country, label_source: pageLink(shop, p.handle), label_checked: today };
   if (n.notIn && n.notIn.test(ingredients) || n.mild && !(MILD.test(`${title} ${p.vendor}`) && !/parfum|\bfragrance\b(?!.?free)|essential oil/i.test(ingredients))) return null;
   let r = gate.checkItem(item, h, today);
   // With no allergy in the house, a missing ingredient list is shown to the person instead of stopping the item.
   let note = "";
-  if (r.verdict === "ASK" && r.reasons.filter(x => x.verdict === "ASK").every(x => x.person_can_settle && /ingredient/i.test(x.why))) { r = { ...r, verdict: "OK" }; note = "No ingredient list could be read here, so check the shop's page."; }
+  if (r.verdict === "ASK" && r.reasons.filter(x => x.verdict === "ASK").every(x => x.person_can_settle && NO_LIST.test(x.why))) { r = { ...r, verdict: "OK" }; note = "No ingredient list could be read here, so check the shop's page."; }
   const known = sizeOf(full, n.unit) || sizeOf(p.description.slice(0, 200), n.unit), size = known || (key === "storage" ? null : USUAL[key] || 400), dried = n.bean && !/\bml\b/i.test(full.replace(/\d+/g, "")) && !/water/i.test(ingredients) && !/\b(can(ned|s)?|tin(ned|s)?|jars?)\b/i.test(full + p.description) && !(SHOPS[shop].country === "GB" && known > 330 && known < 430); // UK tins often give only the weight
   if (dried) note = [note, "Dried, so soak them the night before."].filter(Boolean).join(" ");
   if (!known && size && !n.veg) note = [note, "Pack size not shown, so check the amount."].filter(Boolean).join(" ");
@@ -202,28 +221,31 @@ const worth = (c, want, care) => c.price * packs(c, want) * Math.max(.35, 1 - [0
 // Vegetables are the biggest part of this way of eating and are mostly bought fresh, so part of the budget is kept back.
 const FRESH_SHARE = .2;
 // If the week costs too much, change the dearest dinners before giving up.
-function plan(found, h, o, changes = {}) {
-  let best = planWith(found, h, o, changes, []); const skip = [];
+function plan(found, h, o, changes = {}, gate) {
+  let best = planWith(found, h, o, changes, [], gate); const skip = [];
   for (const id of ["chicken", "salmon", "chili", "sardine", "tofu"]) {
     if (!best.over) break;
     if (!best.meals.some(m => m.id === id)) continue;
-    const next = planWith(found, h, o, changes, [...skip, id]);
+    const next = planWith(found, h, o, changes, [...skip, id], gate);
     if (next.meals.length < best.meals.length) continue;
     if (next.total < best.total) { skip.push(id); next.trimmed.unshift("Changed to cheaper dinners"); best = next; }
   }
   return best;
 }
-function planWith(found, h, o, changes, skip) {
-  const ok = {}, held = {};
-  for (const [k, list] of Object.entries(found)) { ok[k] = list.filter(c => c.verdict === "OK" && !c.below.length && !c.collect && !(changes.drop || []).includes(c.shop + c.id)); held[k] = list.filter(c => !ok[k].includes(c)); }
+function planWith(found, h, o, changes, skip, gate) {
+  const ok = {}, held = {}, out = k => avoidsFood(gate, h, k);
+  for (const [k, list] of Object.entries(found)) { ok[k] = out(k) ? [] : list.filter(c => c.verdict === "OK" && !c.below.length && !c.collect && !(changes.drop || []).includes(c.shop + c.id)); held[k] = list.filter(c => !ok[k].includes(c)); }
   const veg = ["spinach", "broccoli", "peas"], good = c => c.verdict === "OK" && !c.below.length;
   // Plain chilled food that no cart can bring goes on the list to buy nearby. If a label check is what kept it out, it stays out.
-  const near = k => COLD.includes(k) && !ok[k]?.length && (!found[k]?.length || found[k].some(c => c.collect && good(c))), online = m => Object.keys(m.use).every(k => ok[k]?.length || veg.includes(k) || k === "seeds"), can = m => Object.keys(m.use).every(k => ok[k]?.length || veg.includes(k) || k === "seeds" || near(k));
-  const fits = mealsFor(h).filter(can).sort((a, b) => online(b) - online(a)), keep = fits.filter(m => !skip.includes(m.id)), meals = [];
+  const near = k => COLD.includes(k) && !out(k) && !ok[k]?.length && (!found[k]?.length || found[k].some(c => c.collect && good(c))), online = m => Object.keys(m.use).every(k => ok[k]?.length || veg.includes(k) || k === "seeds"), can = m => Object.keys(m.use).every(k => ok[k]?.length || veg.includes(k) || k === "seeds" || near(k));
+  const side = m => m.fresh.some(f => avoidsFresh(gate, h, f)), fits = dinnersFor(gate, h, can).sort((a, b) => side(a) - side(b) || online(b) - online(a)), keep = fits.filter(m => !skip.includes(m.id)), meals = [];
   const pool = keep.length >= Math.min(4, o.dinners) ? keep : [...keep, ...fits.filter(m => skip.includes(m.id))];
   while (meals.length < o.dinners && pool.length) meals.push(pool.shift());
   for (let i = 0; meals.length && meals.length < o.dinners; i++) meals.push(meals[i]); // go round again once every dinner has been used
-  const { need, fresh } = amounts(meals, o, h), local = new Set(fresh), missing = [], label = k => needFor(k, h.country).label, inCart = new Set();
+  const { need, fresh } = amounts(meals, o, h), local = new Set(fresh.filter(f => !avoidsFresh(gate, h, f))), missing = [], label = k => needFor(k, h.country).label, inCart = new Set();
+  // Food this home keeps out is never bought or put on the list to buy nearby. The person is told, so nothing disappears quietly.
+  const without = [...new Set([...fresh.filter(f => !local.has(f)).map(f => FRESH[f][1]), ...Object.keys(need).filter(out).map(label)])]; for (const k of Object.keys(need)) if (out(k)) delete need[k];
+  if (without.length) missing.push({ key: "without", label: without.join(", "), why: "You avoid this, so it isn't in your cart or on your list, and the recipes leave it out. Pick something else you can eat in its place." });
   const shops = Object.keys(SHOPS).filter(s => SHOPS[s].country === h.country && !SHOPS[s].only && (!o.shops || o.shops.includes(s)));
   let best = null;
   for (let mask = 1; mask < 1 << shops.length; mask++) { // fewer shops means fewer delivery fees
