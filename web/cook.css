@@ -1,1 +1,16 @@
-/* cook */
+/* What you'll cook: a list that opens into recipes */
+#menu{columns:1}#menu li{text-wrap:wrap}#menu>li{padding:0}#menu>li:last-child{border-bottom:1px solid var(--line)}
+.cook .dish>summary{width:100%;min-height:58px;padding:12px 2px;margin:0;color:var(--ink);font-weight:400;font-size:18px}.cook .dish>summary:hover .dishname{text-decoration:underline;text-underline-offset:4px}
+.dishname{flex:1;text-wrap:balance}.mins{color:var(--soft);font-size:16px;white-space:nowrap}.dish[open] .dishname{font:400 clamp(24px,2.4vw,30px)/1.15 "Hedvig",Georgia,serif}
+.cook .dish p{max-width:68ch}.cook .dish .facts{margin:0;color:var(--ink)}.dish h3{font-size:21px;margin:26px 0 8px}.dish b{font-weight:600;color:var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:0 36px}
+.dish ul,.dish ol{margin:0;padding:0;list-style:none}#menu .dish li{border:0;font-size:17px;line-height:1.5;padding:0}
+#menu .needs li{padding:7px 0;border-bottom:1px solid var(--line);line-height:1.35}.needs b{display:block}.cook .dish .ahead{margin:0 0 14px;padding:12px 16px;background:#fdf3dc;border-radius:8px;color:var(--ink)}
+.steps{counter-reset:step}#menu .steps li{counter-increment:step;position:relative;padding:0 0 18px 44px;max-width:62ch}.steps li::before{content:counter(step);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:600;font-size:16px;line-height:30px;text-align:center}
+.cook .dish .safely p,.cook .dish .extras p{margin:0 0 12px}.safely a,.extras a{color:var(--green);font-weight:600;white-space:nowrap}
+.cook .extras summary{margin:6px 0 0}.cook .extras:not([open]) summary::after{transform:rotate(45deg) translate(-2px,-2px)}
+.dishacts{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding:4px 0 26px}.cook .dish .dishacts p{flex:1 0 100%;margin:0}
+@media(max-width:700px){#menu .needs li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 14px}.cols{grid-template-columns:minmax(0,1fr)}}
+@media print{body.printone main>:not(.cook),body.printone footer,body.printone .bar,body.printone .cook .wrap>div,body.printone #menu>li:not(.printme),body.printone .dishacts,body.printone .extras:not([open]){display:none!important}
+.printone .cook,.printone .cook .wrap{display:block;padding:0;max-width:none}.printone #menu>li{border:0!important}.printone .dish>summary{padding:0 0 6px}.printone .dish>summary::after,.printone .extras summary,.printone .mins{display:none}.printone .ahead{background:none!important;padding:0!important}
+.printone{font-size:11pt;line-height:1.4}.printone #menu .dish li,.printone .dish p{font-size:10pt!important;line-height:1.35;color:#000}.printone .dish h3{font-size:13pt;margin:12px 0 4px;break-after:avoid}.printone .steps li{break-inside:avoid;padding-bottom:8px!important}.printone .steps li::before{background:none;color:#000;text-align:left;width:auto}.printone .needs li{padding:3px 0!important}.printone #menu .needs li{display:block}.printone .needs b{display:inline}.printone .cols{grid-template-columns:1fr 1.9fr;gap:0 24px}.printone .dish p{max-width:none}.printone .safely p{margin:0 0 4px!important}}
