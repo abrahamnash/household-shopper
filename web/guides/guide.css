@@ -20,3 +20,4 @@ table{width:100%;border-collapse:collapse;margin:22px 0}caption{text-align:left;
 @media(max-width:520px){figure{padding:20px 18px 14px}h2{margin-top:58px}.steps li{padding-left:42px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,.back{display:none}h2{break-after:avoid}}
+.colours{list-style:none;padding:0;margin:20px 0 0;columns:2;column-gap:24px;font-size:17px}.colours li{break-inside:avoid;margin-bottom:6px}@media(max-width:520px){.colours{columns:1}}

@@ -146,7 +146,7 @@ class FreshFood(unittest.TestCase):
 
     def test_the_person_is_told(self):
         self.assertIn("Carrots. You avoid this", self.plan("carrot")["why"])
-        self.assertIn("Avocados", self.plan("avocado, banana, kiwi".split(", ")[0], "banana", "kiwi")["why"])
+        self.assertIn("Garlic", self.plan("garlic", "banana", "kiwi")["why"])
         self.assertEqual(self.plan("kiwi")["why"], "")  # nothing here holds kiwi
         p = self.plan("kiwi")
         self.assertLessEqual(set(p["fresh"]), set(p["local"]))  # so no vegetable is taken off the list

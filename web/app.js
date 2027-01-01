@@ -13,6 +13,7 @@ NAMES.supps = Object.fromEntries(Object.entries(SUPPS).map(([k, s]) => [k, s.lab
 const SPANS = { 1: ["A week", "the week"], 2: ["Two weeks", "two weeks"], 4: ["A month", "the month"] };
 const opened = new Set(); // which carts have been opened on this visit
 let found = null, asked = null, changes = {};
+let picked = null; // the dinners someone chose, or null while the page picks for them
 
 function chips(id, type) {
   for (const [v, text] of Object.entries(NAMES[id])) {
@@ -94,10 +95,11 @@ async function fill() {
 }
 function photo(c) { const i = document.createElement("img"); i.alt = ""; i.loading = "lazy"; i.referrerPolicy = "no-referrer"; i.onload = () => { i.className = "in"; }; i.src = c.img; i.onerror = () => { i.remove(); }; return i; }
 function show() {
-  const { h, pillMode } = asked, o = { ...asked.o, budget: +$("slide").value, care: +on("care")[0], mix: on("mix")[0] === "1" }, p = (pillMode ? planSupps : plan)(found, h, o, changes, G), by = Object.entries(carts(p.lines)); p.shops = by.map(([s]) => s); p.mix = o.mix;
+  const { h, pillMode } = asked, o = { ...asked.o, budget: +$("slide").value, care: +on("care")[0], mix: on("mix")[0] === "1", picked }, p = (pillMode ? planSupps : plan)(found, h, o, changes, G), by = Object.entries(carts(p.lines)); p.shops = by.map(([s]) => s); p.mix = o.mix;
   const costs = h.country === "GB" ? "delivery" : "tax and delivery";
   $("result").hidden = false; $("slideout").textContent = cash(o.budget).replace(".00", "");
-  if (pillMode) preview(); else serve(p.meals.length ? p.meals : dinnersFor(G, h).slice(0, o.dinners), o.span);
+  if (pillMode) preview(); else serve(p);
+  $("dinnerline").hidden = pillMode || !by.length; if (!pillMode) { const n = new Set(p.meals).size; $("dinnersay").textContent = picked && n < picked.length ? `These shops have the food for ${n || "none"} of the ${picked.length} dinners you chose.` : n ? `It covers ${n === 1 ? "1 dinner" : `${n} dinners`}${n < o.dinners && n > 1 ? " that take turns" : ""}.` : "It covers no dinners."; }
   $("sum").textContent = pillMode ? `${cash(p.total)} in all` : p.nearby.length ? `${cash(p.total)} in your cart${by.length > 1 ? "s" : ""}` : `${cash(p.total)} for ${SPANS[o.span][1]}`;
   $("sumnote").textContent = (p.over ? `${p.total > o.budget ? `That's ${cash(p.total - o.budget)} over your budget` : `That leaves only ${cash(o.budget - p.total)} for fresh food and ${costs}`}, and nothing cheaper passes. Take something out or raise the budget.` : `${cash(o.budget - p.total)} is left for ${pillMode || !p.local.length ? "" : `the food on your “Buy nearby” list${h.country === "GB" ? " and " : ", "}`}${costs}.`) + ` It read ${p.checked} products${p.kept ? ` and kept out ${p.kept}` : ""}.`;
   $("trim").textContent = p.trimmed.length ? (p.trimmed.every(t => t.startsWith("A little extra")) ? "" : "To fit the budget: ") + p.trimmed.map(t => t.startsWith("A little extra") ? t : t.toLowerCase()).join(", ").replace(/^./, x => (p.trimmed[0].startsWith("A little extra") ? x.toUpperCase() : x)) + "." : ""; $("trim").hidden = !p.trimmed.length;
@@ -109,9 +111,8 @@ function show() {
     what.append(el("b", SHOPS[shop].name), el("span", `${n} ${n === 1 ? "item" : "items"}, ${cash(lines.reduce((t, l) => t + l.c.price * l.n, 0))} before ${costs}`)); if (by.length > 1) li.append(what); li.append(a); return li; }));
   $("carts").replaceChildren(...by.map(([shop, lines]) => cart(shop, lines, p)));
   if (!p.lines.length) $("carts").append(el("p", "There's nothing in your cart. Fill it again to start over, or try a bigger budget. Leave your allergies on."));
-  $("fresh").replaceChildren(...nearList(p).map(([f, extra]) => { const li = el("li"), name = f[0].toUpperCase() + f.slice(1); li.append(h.country === "CA" ? out(name, INSTACART + encodeURIComponent(f)) : el("span", name)); if (extra) li.append(el("b", extra)); return li; }));
+  $("fresh").replaceChildren(...nearList(p).map(([f, extra]) => { const li = el("li"), name = f[0].toUpperCase() + f.slice(1); li.append(el("span", name)); if (extra) li.append(el("b", extra)); return li; }));
   $("freshwhen").textContent = o.weeks <= 1 ? (p.freshInCart ? "The rest of your fresh vegetables are already in your cart." : "") : p.freshInCart ? "Amounts are for one week. Your cart holds the first week where the shop had them. Buy them again each week, as they won't keep." : "Amounts are for one week. Buy them again each week, as they won't keep.";
-  $("instacart").hidden = h.country !== "CA";
   const organic = p.local.filter(f => DIRTY_DOZEN.includes(f)); $("organic").textContent = organic.length ? `If you buy some of it organic, start with ${organic.join(", ").replace(/, ([^,]+)$/, " and $1")}.` : "";
   const count = p.lines.reduce((t, l) => t + l.n, 0); $("both").hidden = pillMode || !by.length || !p.local.length; $("inn").textContent = `${count} ${count === 1 ? "item" : "items"}`; $("innsub").textContent = by.length > 1 ? `in your ${by.length} carts` : "in your cart"; $("still").textContent = `${p.local.length} ${p.local.length === 1 ? "food" : "foods"}`;
   const later = p.lines.filter(l => l.later > 0), cost = later.reduce((t, l) => t + l.c.price * l.later, 0);
@@ -152,14 +153,12 @@ function cart(shop, lines, p) {
   return box;
 }
 
-// Checked on 1 January 2027: a plain search link opens local prices without signing in. It can't fill a cart.
-const INSTACART = "https://www.instacart.ca/store/s?k=";
 // Food no cart can bring: the filling things first, with amounts, then vegetables.
 const nearList = p => [...p.local].sort((a, b) => p.nearby.includes(b) - p.nearby.includes(a)).map(f => [f, p.much?.[f] || ""]);
 
 /* A plain list to share or take to a shop. It holds food only, never allergies or health answers. */
 function listText() {
-  const o = { ...asked.o, budget: +$("slide").value, care: +on("care")[0], mix: on("mix")[0] === "1" }, p = (asked.pillMode ? planSupps : plan)(found, asked.h, o, changes, G), rows = [];
+  const o = { ...asked.o, budget: +$("slide").value, care: +on("care")[0], mix: on("mix")[0] === "1", picked }, p = (asked.pillMode ? planSupps : plan)(found, asked.h, o, changes, G), rows = [];
   for (const [shop, lines] of Object.entries(carts(p.lines))) { rows.push(SHOPS[shop].name, ...lines.map(l => `- ${l.n} × ${l.c.name}`), `Open this cart: ${cartLink(shop, lines)}`, ""); const top = lines.filter(l => l.later > 0); if (top.length) rows.push("Two weeks later", ...top.map(l => `- ${l.later} × ${l.c.name}`), `Open this cart then: ${cartLink(shop, top, "later")}`, ""); }
   if (p.local.length) rows.push("Buy nearby", ...nearList(p).map(([f, extra]) => `- ${f}${extra ? ` (${extra})` : ""}`), "");
   return rows.join("\n").trim();
@@ -176,23 +175,44 @@ function guide() { // marks from the person's own part of the world come first
 $("feedback").href = LAUNCH.feedback;
 if (LAUNCH.pay) { $("pay").href = LAUNCH.pay; $("pay").textContent = LAUNCH.pay_button; $("paynote").textContent = LAUNCH.pay_note; $("pay").hidden = $("paynote").hidden = false; }
 
-/* What you'll cook */
-const COUNT = ["", "One dinner", "Two dinners", "Three dinners", "Four dinners", "Five dinners", "Six dinners", "Seven dinners", "Eight dinners", "Nine dinners", "Ten dinners"];
-function serve(meals, n) {
-  meals = meals.filter((m, i) => meals.indexOf(m) === i); $("title").textContent = `${SPANS[n][0]} of healthy food, sorted.`;
-  const also = on("also").map(k => NAMES.also[k].toLowerCase()).join(" and ");
-  $("cooknote").textContent = `${COUNT[meals.length]}${n > 1 ? " that take turns" : ""}${also ? `, plus ${also} for every day` : ""}.`;
-  drawRecipes(meals, household(), options());
+/* Choosing dinners. The cart is worked out again from what's ticked, with no need to ask the shops a second time. */
+const nights = o => o.weeks > 1 ? Infinity : o.dinners; // a longer shop can hold every dinner, and they take turns
+let shownDinners = []; // what is ticked now
+function serve(p) { // p: the filled plan, or null before filling
+  const h = household(), o = options(), all = dinnersFor(G, h); $("title").textContent = `${SPANS[o.span][0]} of healthy food, sorted.`;
+  const mine = picked ? (x => p ? x.filter(m => p.meals.includes(m) || !p.fits.includes(m.id)) : o.weeks > 1 ? x : x.slice(0, o.dinners))(all.filter(m => picked.includes(m.id))) : p ? [...new Set(p.meals)] : all.slice(0, Math.min(o.dinners, AUTO)), nightly = [];
+  shownDinners = mine.map(m => m.id); for (let i = 0; mine.length && i < o.dinners; i++) nightly.push(mine[i % mine.length]);
+  drawRecipes(all, h, o, choose);
+  for (const m of all) { $("dish-" + m.id).checked = mine.includes(m); const lost = p && !p.fits.includes(m.id); $("good-" + m.id).textContent = lost ? "These shops don't have all its food today." : `${m.good}. ${RECIPES[m.id].total} minutes.`; }
+  const n = mine.length, per = Math.round(o.dinners / o.weeks), also = on("also").map(k => NAMES.also[k].toLowerCase()).join(" and "), b = balance(G, h, nightly, o), unit = o.weeks > 1 ? " a week" : "";
+  $("cooknote").textContent = n ? `${n} ${n === 1 ? "dinner" : "dinners"} ${picked ? "chosen" : "picked for you"}${n < o.dinners ? `, taking turns over ${o.weeks > 1 ? SPANS[o.span][1] : `${per} nights`}` : ""}.${also ? ` Your cart covers ${also} too.` : ""}` : `No dinners chosen.${also ? ` Your cart still covers ${also}.` : ""}`;
+  const say = { fish: "fish", meat: "chicken or beef", eggs: "eggs or tofu", beans: "beans or lentils" }, hidden = MEALS.length - all.length;
+  $("weeknote").textContent = [n && `${Object.keys(KINDS).filter(k => b.kinds[k]).map(k => `${say[k]} ${b.kinds[k] === 1 ? "once" : b.kinds[k] === 2 ? "twice" : `${b.kinds[k]} times`}`).join(", ").replace(/^./, x => x.toUpperCase())}${unit}, and ${b.plants} different plants.`,
+    b.kinds.fish > 2 && "That's a lot of oily fish. The NHS says no more than two portions a week for girls, and for women who are pregnant, breastfeeding or may have a baby one day.", hidden > 0 && `${hidden} ${hidden === 1 ? "dinner is" : "dinners are"} hidden because of what you keep out.`].filter(Boolean).join(" ");
+  $("weekstop").textContent = ""; $("pickforme").hidden = !picked; $("picknone").hidden = !n; $("go2").hidden = !!p || !n && !on("also").length;
 }
+function choose(id, yes) {
+  const o = options();
+  if (yes && shownDinners.length >= nights(o)) { $("dish-" + id).checked = false; $("weekstop").textContent = `You have ${o.dinners === 1 ? "your 1 dinner" : `${o.dinners} dinners`} already. Take one off first, then add this one.`; $("week").scrollIntoView({ block: "nearest" }); return; }
+  setPicks(yes ? [...shownDinners, id] : shownDinners.filter(x => x !== id), [id]);
+}
+function setPicks(list, moved) {
+  picked = list; // amounts set by hand for these foods start again, so the cart really matches the dinners
+  for (const m of MEALS.filter(x => moved.includes(x.id))) for (const k of [...Object.keys(m.use), ...m.fresh.map(f => FRESH[f][0])]) if (changes.n) delete changes.n[k];
+  save(); if (!$("result").hidden) show(); else preview();
+}
+$("picknone").onclick = () => { setPicks([], shownDinners); $("pickforme").focus(); };
+$("pickforme").onclick = () => { setPicks(null, MEALS.map(m => m.id)); $("picknone").focus(); };
+$("go2").onclick = () => fill();
 function preview() {
   if (supps()) { $("title").textContent = "Supplements, checked and in your cart."; return; }
-  const h = household(), o = options(); serve(dinnersFor(G, h).slice(0, o.dinners), o.span);
+  serve(null);
 }
 
 /* Remembering, only if asked */
 const FIELDS = ["people", "span", "dinners", "budget", "other", "country", ], GROUPS = ["switches", "choices", "who", "about", "also", "home", "supps"];
-function save() { try { if (!$("keep").checked) return localStorage.removeItem("shopper"); localStorage.setItem("shopper", JSON.stringify({ f: Object.fromEntries(FIELDS.map(f => [f, $(f).value])), g: Object.fromEntries(GROUPS.map(g => [g, on(g)])) })); } catch (e) { /* storage is off, so nothing is kept */ } }
-try { const s = JSON.parse(localStorage.getItem("shopper")); if (s) { $("keep").checked = true; for (const f of FIELDS) if (typeof s.f?.[f] === "string") $(f).value = s.f[f]; for (const g of GROUPS) document.querySelectorAll(`input[name=${g}]`).forEach(i => { i.checked = (s.g?.[g] || []).includes(i.value); }); } } catch (e) { /* start fresh */ }
+function save() { try { if (!$("keep").checked) return localStorage.removeItem("shopper"); localStorage.setItem("shopper", JSON.stringify({ f: Object.fromEntries(FIELDS.map(f => [f, $(f).value])), g: Object.fromEntries(GROUPS.map(g => [g, on(g)])), d: picked })); } catch (e) { /* storage is off, so nothing is kept */ } }
+try { const s = JSON.parse(localStorage.getItem("shopper")); if (s) { $("keep").checked = true; for (const f of FIELDS) if (typeof s.f?.[f] === "string") $(f).value = s.f[f]; for (const g of GROUPS) document.querySelectorAll(`input[name=${g}]`).forEach(i => { i.checked = (s.g?.[g] || []).includes(i.value); }); if (Array.isArray(s.d)) picked = MEALS.map(m => m.id).filter(id => s.d.includes(id)); } } catch (e) { /* start fresh */ }
 
 const LEADS = { food: $("lead").textContent, supps: "Pick what you're after. It finds the products, checks the strength, the label and your allergies, then fills your carts." }, budgets = { food: 250, supps: 100 };
 let was = "food", span = 1, home = "CA";

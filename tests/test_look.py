@@ -25,7 +25,7 @@ class Look(unittest.TestCase):
 
     def test_the_menu_goes_to_all_four_parts(self):
         menu = re.search(r"<nav.*?</nav>", PAGE, re.S)[0]
-        self.assertEqual(re.findall(r'href="([^"]+)"[^>]*>([^<]+)', menu), [("#shop", "Shop"), ("#cook", "Cook"), ("#supplements", "Supplements"), ("guides/not-all-supplements-are-equal.html", "Guides")])
+        self.assertEqual(re.findall(r'href="([^"]+)"[^>]*>([^<]+)', menu), [("#shop", "Shop"), ("#cook", "Dinners"), ("#supplements", "Supplements"), ("guides/eating-well.html", "Guides")])
 
     def test_the_notice_is_in_full_view_before_the_tick_and_nothing_starts_without_it(self):
         """Short, but never folded away, and always read before the tick."""
@@ -43,10 +43,9 @@ class Look(unittest.TestCase):
         self.assertEqual(APP.count("cartLink(shop, lines), \"big\")"), 1)
         self.assertIn('observe($("open"))', APP)  # the bar hides while that button is in sight
 
-    def test_instacart_gets_a_food_name_and_nothing_else(self):
-        self.assertEqual(APP.count("INSTACART +"), 1)
-        self.assertIn("INSTACART + encodeURIComponent(f)", APP)
-        self.assertIn("nothing on Instacart has been checked for your allergies", PAGE)
+    def test_instacart_is_gone(self):
+        """It can't fill a cart without an account, a secret key and a server."""
+        self.assertNotIn("instacart", (APP + PAGE).lower())
 
     def test_progress_is_real(self):
         """The line moves only when a shop has answered, and a tick means something passed the gate."""

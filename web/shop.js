@@ -84,17 +84,23 @@ const MILD = /fragrance.?free|non.?scents?|unscented|free (&|and) clear/i;
 const NEVER = /\bseeds? packet|west coast seeds|capsules?|softgels?|tablets?|vegcaps|\bcaps\b|supplement|protein powder|\bpowder\b|\bdogs?\b|\bcats?\b|\bpets?\b|\bchips?\b|\bsoup\b|\bjuice\b|\bflou?r\b|essential oil|tincture|extract|\bcand(y|ied)\b|\bbaby\b|dehydrated|freeze.?dried|puree|muffin|granola|crackers?\b/i;
 
 // The functional medicine base: vegetables at every meal, protein at every meal, small portions of whole grains, beans, seeds, olive oil.
+// The first seven are what a week gets if nobody chooses: fish twice, beans often, and vegetables and protein every night.
+const AUTO = 10; // a long shop takes turns with ten dinners unless the person picks more, so the cart stays a sensible size
+const KINDS = { fish: "Fish", meat: "Chicken and beef", eggs: "Eggs and tofu", beans: "Beans and lentils" };
 const MEALS = [
-  { id: "salmon", name: "Wild salmon bowls with peas and cabbage", use: { salmon: 85, rice: 45, peas: 80, seeds: 10 }, fresh: ["cabbage", "lemons"], out: ["fish_free", "vegetarian", "vegan"] },
-  { id: "chicken", name: "Roast chicken thighs with sweet potato and broccoli", use: { chicken: 200, broccoli: 120 }, fresh: ["sweet potatoes", "garlic", "salad leaves"], out: ["vegetarian", "vegan"] },
-  { id: "lentil", name: "Red lentil, tomato and spinach soup", use: { lentils: 75, tomatoes: 200, spinach: 90 }, fresh: ["onions", "carrots", "garlic"], out: [] },
-  { id: "chili", name: "Grass-fed beef and black bean chili", use: { beef: 115, blackbeans: 130, tomatoes: 200 }, fresh: ["onions", "bell peppers", "avocados"], out: ["vegetarian", "vegan"] },
-  { id: "curry", name: "Chickpea, coconut and spinach curry", use: { chickpeas: 135, coconut: 130, spinach: 90, rice: 45 }, fresh: ["onions", "ginger", "garlic"], out: [] },
-  { id: "eggs", name: "Vegetable omelettes with white beans and greens", use: { eggs: 2.5, whitebeans: 130, broccoli: 100 }, fresh: ["kale", "bell peppers", "onions"], out: ["egg_free", "vegan"] },
-  { id: "tofu", name: "Tofu, broccoli and brown rice", use: { tofu: 120, broccoli: 130, rice: 45 }, fresh: ["ginger", "garlic", "cabbage"], out: ["soy_free"] },
-  { id: "sardine", name: "Sardine and white bean salad", use: { sardines: 85, whitebeans: 130 }, fresh: ["salad leaves", "tomatoes", "lemons"], out: ["fish_free", "vegetarian", "vegan"] },
-  { id: "quinoa", name: "Quinoa, black bean and sweet potato bowls", use: { quinoa: 50, blackbeans: 130, seeds: 10 }, fresh: ["sweet potatoes", "kale", "avocados"], out: [] },
-  { id: "beans", name: "Two-bean chili with peppers", use: { blackbeans: 130, whitebeans: 130, tomatoes: 200 }, fresh: ["onions", "bell peppers", "kale"], out: [] } ];
+  { id: "salmon", kind: "fish", name: "Wild salmon bowls with peas and cabbage", good: "Omega-3 from oily fish", use: { salmon: 85, rice: 45, peas: 80, seeds: 10 }, fresh: ["cabbage", "lemons"], out: ["fish_free", "vegetarian", "vegan"] },
+  { id: "chicken", kind: "meat", name: "Roast chicken thighs with sweet potato and broccoli", good: "Protein with three vegetables", use: { chicken: 200, broccoli: 120 }, fresh: ["sweet potatoes", "garlic", "salad leaves"], out: ["vegetarian", "vegan"] },
+  { id: "lentil", kind: "beans", name: "Red lentil, tomato and spinach soup", good: "Fibre and plant protein", use: { lentils: 75, tomatoes: 200, spinach: 90 }, fresh: ["onions", "carrots", "garlic"], out: [] },
+  { id: "chili", kind: "meat", name: "Grass-fed beef and black bean chili", good: "Beef stretched with beans, for fibre", use: { beef: 115, blackbeans: 130, tomatoes: 200 }, fresh: ["onions", "bell peppers", "avocados"], out: ["vegetarian", "vegan"] },
+  { id: "curry", kind: "beans", name: "Chickpea, coconut and spinach curry", good: "Fibre, greens and spices", use: { chickpeas: 135, coconut: 130, spinach: 90, rice: 45 }, fresh: ["onions", "ginger", "garlic"], out: [] },
+  { id: "eggs", kind: "eggs", name: "Vegetable omelettes with white beans and greens", good: "Four vegetables in one dinner", use: { eggs: 2.5, whitebeans: 130, broccoli: 100 }, fresh: ["kale", "bell peppers", "onions"], out: ["egg_free", "vegan"] },
+  { id: "sardine", kind: "fish", name: "Sardine and white bean salad", good: "Omega-3, and nothing to cook", use: { sardines: 85, whitebeans: 130 }, fresh: ["salad leaves", "tomatoes", "lemons"], out: ["fish_free", "vegetarian", "vegan"] },
+  { id: "tofu", kind: "eggs", name: "Tofu, broccoli and brown rice", good: "Plant protein with two greens", use: { tofu: 120, broccoli: 130, rice: 45 }, fresh: ["ginger", "garlic", "cabbage"], out: ["soy_free"] },
+  { id: "quinoa", kind: "beans", name: "Quinoa, black bean and sweet potato bowls", good: "Whole grain, beans and greens", use: { quinoa: 50, blackbeans: 130, seeds: 10 }, fresh: ["sweet potatoes", "kale", "avocados"], out: [] },
+  { id: "beans", kind: "beans", name: "Two-bean chili with peppers", good: "Two kinds of beans, for fibre", use: { blackbeans: 130, whitebeans: 130, tomatoes: 200 }, fresh: ["onions", "bell peppers", "kale"], out: [] },
+  { id: "coconutchicken", kind: "meat", name: "Chicken, coconut and spinach curry", good: "Protein, greens and spices", use: { chicken: 200, coconut: 130, spinach: 90, rice: 45 }, fresh: ["onions", "ginger", "garlic"], out: ["vegetarian", "vegan"] },
+  { id: "chickensoup", kind: "meat", name: "Chicken, white bean and kale soup", good: "Protein, beans and greens in one pot", use: { chicken: 150, whitebeans: 130 }, fresh: ["onions", "carrots", "garlic", "kale"], out: ["vegetarian", "vegan"] },
+  { id: "paneggs", kind: "eggs", name: "Eggs in spiced tomatoes with chickpeas", good: "One pan, with beans for fibre", use: { eggs: 2, tomatoes: 200, chickpeas: 135 }, fresh: ["onions", "bell peppers", "garlic"], out: ["egg_free", "vegan"] } ];
 const DAILY = { breakfast: { use: { oats: 200, eggs: 4, yogurt: 400, berries: 250, seeds: 50, flax: 50 }, fresh: ["apples"] }, lunch: { use: { chickpeas: 200, lentils: 60, oil: 90 }, fresh: ["salad leaves", "carrots", "cucumbers"] } };
 // These don't keep for a month, so a long shop buys two weeks now and tops up later.
 const CHILLED = ["eggs", "yogurt", "tofu"], FREEZE = ["beef", "chicken"], KEEPS = 2;
@@ -154,6 +160,13 @@ function dinnersFor(gate, h, buyable = () => true) {
   const can = mealsFor(h).filter(m => buyable(m) && !Object.keys({ ...m.use, oil: 1 }).some(k => k !== "seeds" && avoidsFood(gate, h, k))), lost = m => m.fresh.filter(f => avoidsFresh(gate, h, f)), named = m => lost(m).some(f => m.name.toLowerCase().includes(f.replace(/^bell |e?s$/g, ""))) ? 2 : lost(m).length ? 1 : 0;
   const some = can.filter(m => named(m) < 2); return (some.length ? some : can).sort((a, b) => named(a) - named(b));
 }
+// What a set of dinners adds up to in a week: how many of each kind, and how many different plants, with breakfasts and lunches.
+const PLANTS = { rice: 1, peas: 1, seeds: 1, broccoli: 1, lentils: 1, tomatoes: 1, spinach: 1, blackbeans: 1, whitebeans: 1, chickpeas: 1, coconut: 1, tofu: 1, quinoa: 1, oats: 1, berries: 1, flax: 1 };
+function balance(gate, h, meals, o) {
+  const week = meals.slice(0, Math.max(1, Math.round(o.dinners / o.weeks))), plants = new Set(), kinds = {}; for (const m of week) kinds[m.kind] = (kinds[m.kind] || 0) + 1;
+  for (const d of [...week, o.breakfast && DAILY.breakfast, o.lunch && DAILY.lunch].filter(Boolean)) { for (const k of Object.keys(d.use)) if (PLANTS[k] && !avoidsFood(gate, h, k)) plants.add(k); for (const f of d.fresh) if (!avoidsFresh(gate, h, f)) plants.add(f); }
+  return { kinds, plants: plants.size };
+}
 function mealsFor(h) { const s = new Set(h.switches || []); return MEALS.filter(m => !m.out.some(x => s.has(x))); }
 // How much of each fresh food one week needs. Later weeks are bought when they come, because it won't keep.
 function freshFor(h, o, meals = mealsFor(h)) {
@@ -167,7 +180,7 @@ function searches(h, o) {
   for (const m of mealsFor(h)) Object.keys(m.use).forEach(k => keys.add(k));
   for (const d of ["breakfast", "lunch"]) if (o[d]) Object.keys(DAILY[d].use).forEach(k => keys.add(k));
   keys.add("oil"); o.home.forEach(k => keys.add(k));
-  if (sellsFresh(h.country)) for (const [name, f] of Object.entries(FRESH)) if (freshFor(h, o)[name]) keys.add(f[0]);
+  if (sellsFresh(h.country)) { const daily = freshFor(h, o, []); for (const [name, f] of Object.entries(FRESH)) if (daily[name] || mealsFor(h).some(m => m.fresh.includes(name))) keys.add(f[0]); } // every dinner, so the person can change their mind without asking the shops again
   ruledOut(h).forEach(k => keys.delete(k));
   return [...keys];
 }
@@ -224,7 +237,7 @@ const FRESH_SHARE = .2;
 function plan(found, h, o, changes = {}, gate) {
   let best = planWith(found, h, o, changes, [], gate); const skip = [];
   for (const id of ["chicken", "salmon", "chili", "sardine", "tofu"]) {
-    if (!best.over) break;
+    if (!best.over || o.picked) break; // dinners the person chose are never changed for them
     if (!best.meals.some(m => m.id === id)) continue;
     const next = planWith(found, h, o, changes, [...skip, id], gate);
     if (next.meals.length < best.meals.length) continue;
@@ -239,14 +252,15 @@ function planWith(found, h, o, changes, skip, gate) {
   // Recipes here use canned beans. Dried ones need a night of soaking and a hard boil, so they never stand in for a can.
   // Plain chilled food that no cart can bring goes on the list to buy nearby. If a label check is what kept it out, it stays out.
   const near = k => (COLD.includes(k) || NEEDS[k].bean) && !out(k) && !ok[k]?.length && (!found[k]?.length || found[k].some(c => (c.collect || c.dried) && good(c))), online = m => Object.keys(m.use).every(k => ok[k]?.length || veg.includes(k) || k === "seeds"), can = m => Object.keys(m.use).every(k => ok[k]?.length || veg.includes(k) || k === "seeds" || near(k));
-  const side = m => m.fresh.some(f => avoidsFresh(gate, h, f)), fits = dinnersFor(gate, h, can).sort((a, b) => side(a) - side(b) || online(b) - online(a)), keep = fits.filter(m => !skip.includes(m.id)), meals = [];
-  const pool = keep.length >= Math.min(4, o.dinners) ? keep : [...keep, ...fits.filter(m => skip.includes(m.id))];
-  while (meals.length < o.dinners && pool.length) meals.push(pool.shift());
+  const side = m => m.fresh.some(f => avoidsFresh(gate, h, f)), fits = dinnersFor(gate, h, can).sort((a, b) => side(a) - side(b) || online(b) - online(a)), keep = fits.filter(m => o.picked ? o.picked.includes(m.id) : !skip.includes(m.id)), meals = [];
+  const pool = o.picked || keep.length >= Math.min(4, o.dinners) ? keep : [...keep, ...fits.filter(m => skip.includes(m.id))];
+  while (meals.length < (o.picked ? o.dinners : Math.min(o.dinners, AUTO)) && pool.length) meals.push(pool.shift());
   for (let i = 0; meals.length && meals.length < o.dinners; i++) meals.push(meals[i]); // go round again once every dinner has been used
   const { need, fresh } = amounts(meals, o, h), local = new Set(fresh.filter(f => !avoidsFresh(gate, h, f))), missing = [], label = k => needFor(k, h.country).label, inCart = new Set(), named = k => (NEEDS[k].bean ? h.country === "GB" ? "tinned " : "canned " : "") + label(k).toLowerCase();
   // Food this home keeps out is never bought or put on the list to buy nearby. The person is told, so nothing disappears quietly.
   const without = [...new Set([...fresh.filter(f => !local.has(f)).map(f => FRESH[f][1]), ...Object.keys(need).filter(out).map(label)])]; for (const k of Object.keys(need)) if (out(k)) delete need[k];
   if (without.length) missing.push({ key: "without", label: without.join(", "), why: "You avoid this, so it isn't in your cart or on your list, and the recipes leave it out. Pick something else you can eat in its place." });
+  for (const m of dinnersFor(gate, h)) if (o.picked?.includes(m.id) && !fits.includes(m)) missing.push({ key: m.id, label: m.name, why: `We couldn't find ${Object.keys(m.use).filter(k => !ok[k]?.length && !veg.includes(k) && k !== "seeds" && !near(k)).map(k => label(k).toLowerCase()).join(" or ")} that fits, so this dinner isn't counted. Pick another one.` });
   const shops = Object.keys(SHOPS).filter(s => SHOPS[s].country === h.country && !SHOPS[s].only && (!o.shops || o.shops.includes(s)));
   let best = null;
   for (let mask = 1; mask < 1 << shops.length; mask++) { // fewer shops means fewer delivery fees
@@ -301,7 +315,7 @@ function planWith(found, h, o, changes, skip, gate) {
     if (!g) continue;
     much[f] = k === "eggs" ? `${Math.ceil(g)}` : f === "garlic" ? `${Math.ceil(g / 50)} ${g > 50 ? "bulbs" : "bulb"}` : k && NEEDS[k] && NEEDS[k].bean ? (n => `${n} ${h.country === "GB" ? "tin" : "can"}${n > 1 ? "s" : ""}`)(Math.max(1, Math.ceil(g / 400 - .15))) : each ? `${Math.ceil(g / each - .15) || 1}` : h.country === "US" ? g < 400 ? `about ${Math.ceil(g / 28.35)} oz` : `about ${Math.ceil(g / 227) / 2} lb` : g < 1000 ? `about ${Math.ceil(g / 50) * 50} g` : `about ${Math.ceil(g / 100) / 10} kg`;
   }
-  return { much, meals, lines, options: ok, freshInCart: inCart.size, nearby, local: [...local], missing, total: total(), limit, over: o.budget > 0 && total() > limit, trimmed: [...new Set(trimmed)], checked: all.length, kept: all.filter(c => c.verdict !== "OK" || c.below.length).length };
+  return { much, meals, fits: fits.map(m => m.id), lines, options: ok, freshInCart: inCart.size, nearby, local: [...local], missing, total: total(), limit, over: o.budget > 0 && total() > limit, trimmed: [...new Set(trimmed)], checked: all.length, kept: all.filter(c => c.verdict !== "OK" || c.below.length).length };
 }
 function carts(lines) { const by = {}; for (const l of lines) (by[l.c.shop] ??= []).push(l); return by; }
 // Some shops keep their basket on another address, which only accepts a link straight to its checkout page.

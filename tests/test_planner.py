@@ -92,7 +92,7 @@ class Planner(unittest.TestCase):
         data = {"a": L.ALLERGENS, "l": L.LIFE, "p": L.PLAIN, "w": sorted(L.LABEL_WORDS), "cases": [(h, o, False)], "items": items}
         got = json.loads(subprocess.run(["node", "-e", RUN, str(ROOT / "web")], input=json.dumps(data), capture_output=True, text=True).stdout)[0]
         line = next(x for x in got["lines"] if x["key"] == "chicken")
-        self.assertEqual(line["n"], 3)  # 3 dinners for 4 people is 2.4 kg
+        self.assertEqual(line["n"], 9)  # 9 chicken dinners for 4 people is 6.6 kg, and a usual pack is 800 g
         self.assertIn("Pack size not shown", line["note"])
 
     def test_food_a_shop_only_sells_in_its_stores_never_goes_in_a_cart(self):

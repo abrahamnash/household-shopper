@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9PNnChkwrTbvX1wuxiT1N0oDGBMCosaE9/dEAmaAj1c='; style-src 'sha256-813zHHzdoQ2LH+pP0KP50owsY3hEL6aB45XA7C9uc+c='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SOLB2+1Zea388rrGb2z6XZ6roSPPb9IXgEcm8bAKCcY='; style-src 'sha256-sMm673dYwP/aZowa8lA2HsDFWk97gimCWV2KsYr/Xh4='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Household Shopper</title>
 <meta name="description" content="A week, two weeks or a month of functional medicine groceries, checked for your allergies and budget, already in real shop carts. Canada, the USA and the UK.">
@@ -119,11 +119,12 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 #status.alert,#otherNote.alert{color:#8a2b12;font-weight:600}#otherFix{display:flex;flex-wrap:wrap;gap:10px}#otherFix button{min-height:44px;margin:12px 0 0;padding:8px 18px;border:2px solid var(--green);border-radius:var(--r);background:none;color:var(--green);font:600 17px/1.3 "Hanken",sans-serif;cursor:pointer}.askhere{outline:3px solid #b5451f;outline-offset:6px;border-radius:var(--r)}.first{background:#fdf3dc;border-radius:var(--r);padding:18px 22px;margin:24px 0 0}#suppbox .lab{margin-top:18px}.first h3{margin:0 0 4px;font-size:23px}.first p{margin:0;max-width:78ch}
 .both{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 0;max-width:520px}.both a{display:block;padding:14px 16px 15px;border:1px solid var(--edge);border-radius:var(--r);color:var(--soft);text-decoration:none;line-height:1.35}.both a:hover{background:var(--mist)}.both b{display:block;color:var(--ink);font:400 24px/1.2 "Hedvig",Georgia,serif}
-#freshbox{scroll-margin-top:20px}
+#freshbox{scroll-margin-top:20px}#dinnerline a,.cook .hint a{color:var(--green);font-weight:600}
 /* What you'll cook: a list that opens into recipes */
-#menu{columns:1}#menu li{text-wrap:wrap}#menu>li{padding:0}#menu>li:last-child{border-bottom:1px solid var(--line)}
-.cook .dish>summary{width:100%;min-height:58px;padding:12px 2px;margin:0;color:var(--ink);font-weight:400;font-size:18px}.cook .dish>summary:hover .dishname{text-decoration:underline;text-underline-offset:4px}
-.dishname{flex:1;text-wrap:balance}.mins{color:var(--soft);font-size:16px;white-space:nowrap}.dish[open] .dishname{font:400 clamp(24px,2.4vw,30px)/1.15 "Hedvig",Georgia,serif}
+#menu{columns:1}#menu li{text-wrap:wrap}#menu>li{padding:0}#menu>li:last-child{border-bottom:1px solid var(--line)}#menu>.kind{border:0;padding:26px 0 8px}#menu>.kind:first-child{padding-top:0}.kind h3{font-size:22px}
+.row{display:flex;align-items:center;gap:12px}.pick{display:flex;align-items:center;gap:14px;flex:1;min-width:0;min-height:60px;padding:10px 0;cursor:pointer}.pick input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--green);cursor:pointer}.row .swap{flex:none;min-width:60px;text-align:right}
+.dishname{display:block;font-weight:600;line-height:1.3}.pick:hover .dishname{text-decoration:underline;text-underline-offset:4px}.good{display:block;color:var(--soft);font-size:16px;line-height:1.4}.dish{padding:4px 0 10px}
+#week{margin:22px 0 0;padding:16px 18px;border-radius:var(--r);background:var(--mist);max-width:none}#week p{margin:0;color:var(--ink);max-width:none}#week p+p{margin-top:6px;color:var(--soft);font-size:16px}#week .alert{color:#8a2b12;font-weight:600}.picks{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:6px}#go2{margin-top:28px;width:100%}.cook .wrap>div:first-child{align-self:start}
 .cook .dish p{max-width:68ch}.cook .dish .facts{margin:0;color:var(--ink)}.dish h3{font-size:21px;margin:26px 0 8px}.dish b{font-weight:600;color:var(--ink)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:0 36px}
 .dish ul,.dish ol{margin:0;padding:0;list-style:none}#menu .dish li{border:0;font-size:17px;line-height:1.5;padding:0}
@@ -133,8 +134,8 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
 .cook .extras summary{margin:6px 0 0}.cook .extras:not([open]) summary::after{transform:rotate(45deg) translate(-2px,-2px)}
 .dishacts{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding:4px 0 26px}.cook .dish .dishacts p{flex:1 0 100%;margin:0}
 @media(max-width:700px){#menu .needs li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 14px}.cols{grid-template-columns:minmax(0,1fr)}}
-@media print{body.printone main>:not(.cook),body.printone footer,body.printone .bar,body.printone .cook .wrap>div,body.printone #menu>li:not(.printme),body.printone .dishacts,body.printone .extras:not([open]){display:none!important}
-.printone .cook,.printone .cook .wrap{display:block;padding:0;max-width:none}.printone #menu>li{border:0!important}.printone .dish>summary{padding:0 0 6px}.printone .dish>summary::after,.printone .extras summary,.printone .mins{display:none}.printone .ahead{background:none!important;padding:0!important}
+@media print{body.printone main>:not(.cook),body.printone footer,body.printone .bar,body.printone .cook .wrap>div:first-child,body.printone #menu>li:not(.printme),body.printone .dishacts,body.printone .extras:not([open]){display:none!important}
+.printone .cook,.printone .cook .wrap{display:block;padding:0;max-width:none}.printone #menu>li{border:0!important}.printone .pick{padding:0;min-height:0}.printone .pick input,.printone .row .swap,.printone .extras summary,.printone .good,.printone #go2{display:none}.printone .dishname{font:400 20pt/1.15 "Hedvig",Georgia,serif}.printone .ahead{background:none!important;padding:0!important}
 .printone{font-size:11pt;line-height:1.4}.printone #menu .dish li,.printone .dish p{font-size:10pt!important;line-height:1.35;color:#000}.printone .dish h3{font-size:13pt;margin:12px 0 4px;break-after:avoid}.printone .steps li{break-inside:avoid;padding-bottom:8px!important}.printone .steps li::before{background:none;color:#000;text-align:left;width:auto}.printone .needs li{padding:3px 0!important}.printone #menu .needs li{display:block}.printone .needs b{display:inline}.printone .cols{grid-template-columns:1fr 1.9fr;gap:0 24px}.printone .dish p{max-width:none}.printone .safely p{margin:0 0 4px!important}}
 /* basics */
 #basics{background:var(--mist);border-radius:12px;padding:26px 32px 14px;margin-bottom:30px}#basics>h2{font-size:clamp(27px,2.8vw,34px)}#basics .food,#basicswait{margin:8px 0 0;max-width:70ch}#basics a{color:var(--green);font-weight:600}
@@ -150,7 +151,7 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
 </head>
 <body>
 <header class="site" id="shop"><a class="name" href="#shop">Household Shopper</a>
-<nav aria-label="Main"><a href="#shop" id="nav-food">Shop</a><a href="#cook">Cook</a><a href="#supplements" id="nav-supps">Supplements</a><a href="guides/not-all-supplements-are-equal.html">Guides</a></nav></header>
+<nav aria-label="Main"><a href="#shop" id="nav-food">Shop</a><a href="#cook">Dinners</a><a href="#supplements" id="nav-supps">Supplements</a><a href="guides/eating-well.html">Guides</a></nav></header>
 <main>
 <form id="house" autocomplete="off">
 <div class="spread"><figure><img src="photos/greens.webp" width="1536" height="873" alt="Fresh cabbage, courgettes and leafy greens"></figure>
@@ -194,6 +195,7 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
   <div class="bill"><div><h2 id="sum" tabindex="-1"></h2><p id="sumnote"></p>
     <div class="first" id="askfirst" role="note" hidden><h3>Check these before you buy</h3><p id="askfirsttext"></p></div>
     <p class="both" id="both" hidden><a href="#yours"><b id="inn"></b><span id="innsub"></span></a><a href="#freshbox"><b id="still"></b><span>to buy nearby</span></a></p>
+    <p id="dinnerline" hidden><span id="dinnersay"></span> <a href="#cook">Change them</a></p>
     <section class="yours" id="yours" aria-labelledby="yourshead"><h3 id="yourshead"></h3><p id="shopnote"></p><ul id="open"></ul></section><button type="button" class="swap" id="copy">Copy this list</button></div>
   <div class="tune"><label class="slide" for="slide"><span id="slidelabel">Budget for the week</span><output id="slideout" for="slide"></output></label><input type="range" id="slide" min="40" max="600" step="5"><p class="lab" id="carelab">Where the money goes</p><div class="chips either" id="care" role="radiogroup" aria-labelledby="carelab"></div><p class="lab" id="mixlab">How many shops</p><div class="chips either" id="mix" role="radiogroup" aria-labelledby="mixlab"></div></div></div>
   <p class="hint" id="trim"></p>
@@ -201,10 +203,10 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
   <div class="topup" id="topup" hidden><h3>Two weeks later</h3><p id="topuptext"></p><p id="topuplinks"></p></div>
 </div></section>
 <section class="pickup" id="pickup" aria-label="Pick it up in person" hidden></section>
-<section class="market"><div class="wrap"><div id="carebox" hidden><h2>Before you take them</h2><ul id="care-list"></ul></div><div id="freshbox"><h2>Buy nearby</h2><p class="hint">Fresh and chilled food, from your usual shop or market. <span id="freshwhen"></span> <span id="organic"></span></p><p class="hint" id="instacart" hidden><strong>Want it delivered?</strong> Tap a food to find it on Instacart. Check your postal code there, and read the labels, because nothing on Instacart has been checked for your allergies.</p><ul id="fresh"></ul></div><div id="missbox"><h2>Left out</h2><ul id="miss"></ul></div></div></section>
+<section class="market"><div class="wrap"><div id="carebox" hidden><h2>Before you take them</h2><ul id="care-list"></ul></div><div id="freshbox"><h2>Buy nearby</h2><p class="hint">Fresh and chilled food, from your usual shop or market. <span id="freshwhen"></span> <span id="organic"></span></p><ul id="fresh"></ul></div><div id="missbox"><h2>Left out</h2><ul id="miss"></ul></div></div></section>
 <section class="after"><div class="wrap"><div><h2>Did this help?</h2><p>This is an early version, and hearing what went wrong makes it better.</p></div><div class="acts"><a class="big" id="feedback" target="_blank" rel="noopener noreferrer">Give feedback</a><a class="big plain" id="pay" target="_blank" rel="noopener noreferrer" hidden></a><p class="hint" id="paynote" hidden></p></div></div></section>
 </div>
-<section class="cook" id="cook" data-mode="food"><div class="wrap"><div><h2>What you’ll cook</h2><p id="cooknote"></p></div><ul id="menu"></ul></div></section>
+<section class="cook" id="cook" data-mode="food"><div class="wrap"><div><h2>Choose your dinners</h2><p>Healthy dinners are already picked for you. Tick the ones you’d rather have, and your cart changes to match.</p><div id="week"><p id="cooknote" role="status"></p><p id="weeknote"></p><p class="alert" id="weekstop" role="alert"></p><div class="picks"><button type="button" class="swap" id="pickforme" hidden>Pick for me</button><button type="button" class="swap" id="picknone">Clear all</button></div></div><p class="hint">Every dinner has vegetables, protein and fibre, in line with functional medicine’s basic food plan. <a href="guides/eating-well.html">Why these foods</a></p></div><div><ul id="menu"></ul><button type="button" class="big" id="go2">Fill my cart with these</button></div></div></section>
 <section class="how" data-mode="food"><div class="wrap"><h2>How it chooses</h2><ul>
 <li><img src="photos/leeks.webp" width="900" height="600" loading="lazy" alt="Leeks and leafy greens in a market crate"><h3>Real food first</h3><p>Vegetables, beans, fish, eggs and whole grains. It puts certified organic, wild and pasture-raised first when your budget allows.</p></li>
 <li><img src="photos/blueberries.webp" width="900" height="610" loading="lazy" alt="Punnets of fresh blueberries"><h3>Labels read for you</h3><p>It checks each product against your allergies, and looks for food without added sugar, sweeteners or refined seed oils.</p></li>
@@ -636,17 +638,23 @@ const MILD = /fragrance.?free|non.?scents?|unscented|free (&|and) clear/i;
 const NEVER = /\bseeds? packet|west coast seeds|capsules?|softgels?|tablets?|vegcaps|\bcaps\b|supplement|protein powder|\bpowder\b|\bdogs?\b|\bcats?\b|\bpets?\b|\bchips?\b|\bsoup\b|\bjuice\b|\bflou?r\b|essential oil|tincture|extract|\bcand(y|ied)\b|\bbaby\b|dehydrated|freeze.?dried|puree|muffin|granola|crackers?\b/i;
 
 // The functional medicine base: vegetables at every meal, protein at every meal, small portions of whole grains, beans, seeds, olive oil.
+// The first seven are what a week gets if nobody chooses: fish twice, beans often, and vegetables and protein every night.
+const AUTO = 10; // a long shop takes turns with ten dinners unless the person picks more, so the cart stays a sensible size
+const KINDS = { fish: "Fish", meat: "Chicken and beef", eggs: "Eggs and tofu", beans: "Beans and lentils" };
 const MEALS = [
-  { id: "salmon", name: "Wild salmon bowls with peas and cabbage", use: { salmon: 85, rice: 45, peas: 80, seeds: 10 }, fresh: ["cabbage", "lemons"], out: ["fish_free", "vegetarian", "vegan"] },
-  { id: "chicken", name: "Roast chicken thighs with sweet potato and broccoli", use: { chicken: 200, broccoli: 120 }, fresh: ["sweet potatoes", "garlic", "salad leaves"], out: ["vegetarian", "vegan"] },
-  { id: "lentil", name: "Red lentil, tomato and spinach soup", use: { lentils: 75, tomatoes: 200, spinach: 90 }, fresh: ["onions", "carrots", "garlic"], out: [] },
-  { id: "chili", name: "Grass-fed beef and black bean chili", use: { beef: 115, blackbeans: 130, tomatoes: 200 }, fresh: ["onions", "bell peppers", "avocados"], out: ["vegetarian", "vegan"] },
-  { id: "curry", name: "Chickpea, coconut and spinach curry", use: { chickpeas: 135, coconut: 130, spinach: 90, rice: 45 }, fresh: ["onions", "ginger", "garlic"], out: [] },
-  { id: "eggs", name: "Vegetable omelettes with white beans and greens", use: { eggs: 2.5, whitebeans: 130, broccoli: 100 }, fresh: ["kale", "bell peppers", "onions"], out: ["egg_free", "vegan"] },
-  { id: "tofu", name: "Tofu, broccoli and brown rice", use: { tofu: 120, broccoli: 130, rice: 45 }, fresh: ["ginger", "garlic", "cabbage"], out: ["soy_free"] },
-  { id: "sardine", name: "Sardine and white bean salad", use: { sardines: 85, whitebeans: 130 }, fresh: ["salad leaves", "tomatoes", "lemons"], out: ["fish_free", "vegetarian", "vegan"] },
-  { id: "quinoa", name: "Quinoa, black bean and sweet potato bowls", use: { quinoa: 50, blackbeans: 130, seeds: 10 }, fresh: ["sweet potatoes", "kale", "avocados"], out: [] },
-  { id: "beans", name: "Two-bean chili with peppers", use: { blackbeans: 130, whitebeans: 130, tomatoes: 200 }, fresh: ["onions", "bell peppers", "kale"], out: [] } ];
+  { id: "salmon", kind: "fish", name: "Wild salmon bowls with peas and cabbage", good: "Omega-3 from oily fish", use: { salmon: 85, rice: 45, peas: 80, seeds: 10 }, fresh: ["cabbage", "lemons"], out: ["fish_free", "vegetarian", "vegan"] },
+  { id: "chicken", kind: "meat", name: "Roast chicken thighs with sweet potato and broccoli", good: "Protein with three vegetables", use: { chicken: 200, broccoli: 120 }, fresh: ["sweet potatoes", "garlic", "salad leaves"], out: ["vegetarian", "vegan"] },
+  { id: "lentil", kind: "beans", name: "Red lentil, tomato and spinach soup", good: "Fibre and plant protein", use: { lentils: 75, tomatoes: 200, spinach: 90 }, fresh: ["onions", "carrots", "garlic"], out: [] },
+  { id: "chili", kind: "meat", name: "Grass-fed beef and black bean chili", good: "Beef stretched with beans, for fibre", use: { beef: 115, blackbeans: 130, tomatoes: 200 }, fresh: ["onions", "bell peppers", "avocados"], out: ["vegetarian", "vegan"] },
+  { id: "curry", kind: "beans", name: "Chickpea, coconut and spinach curry", good: "Fibre, greens and spices", use: { chickpeas: 135, coconut: 130, spinach: 90, rice: 45 }, fresh: ["onions", "ginger", "garlic"], out: [] },
+  { id: "eggs", kind: "eggs", name: "Vegetable omelettes with white beans and greens", good: "Four vegetables in one dinner", use: { eggs: 2.5, whitebeans: 130, broccoli: 100 }, fresh: ["kale", "bell peppers", "onions"], out: ["egg_free", "vegan"] },
+  { id: "sardine", kind: "fish", name: "Sardine and white bean salad", good: "Omega-3, and nothing to cook", use: { sardines: 85, whitebeans: 130 }, fresh: ["salad leaves", "tomatoes", "lemons"], out: ["fish_free", "vegetarian", "vegan"] },
+  { id: "tofu", kind: "eggs", name: "Tofu, broccoli and brown rice", good: "Plant protein with two greens", use: { tofu: 120, broccoli: 130, rice: 45 }, fresh: ["ginger", "garlic", "cabbage"], out: ["soy_free"] },
+  { id: "quinoa", kind: "beans", name: "Quinoa, black bean and sweet potato bowls", good: "Whole grain, beans and greens", use: { quinoa: 50, blackbeans: 130, seeds: 10 }, fresh: ["sweet potatoes", "kale", "avocados"], out: [] },
+  { id: "beans", kind: "beans", name: "Two-bean chili with peppers", good: "Two kinds of beans, for fibre", use: { blackbeans: 130, whitebeans: 130, tomatoes: 200 }, fresh: ["onions", "bell peppers", "kale"], out: [] },
+  { id: "coconutchicken", kind: "meat", name: "Chicken, coconut and spinach curry", good: "Protein, greens and spices", use: { chicken: 200, coconut: 130, spinach: 90, rice: 45 }, fresh: ["onions", "ginger", "garlic"], out: ["vegetarian", "vegan"] },
+  { id: "chickensoup", kind: "meat", name: "Chicken, white bean and kale soup", good: "Protein, beans and greens in one pot", use: { chicken: 150, whitebeans: 130 }, fresh: ["onions", "carrots", "garlic", "kale"], out: ["vegetarian", "vegan"] },
+  { id: "paneggs", kind: "eggs", name: "Eggs in spiced tomatoes with chickpeas", good: "One pan, with beans for fibre", use: { eggs: 2, tomatoes: 200, chickpeas: 135 }, fresh: ["onions", "bell peppers", "garlic"], out: ["egg_free", "vegan"] } ];
 const DAILY = { breakfast: { use: { oats: 200, eggs: 4, yogurt: 400, berries: 250, seeds: 50, flax: 50 }, fresh: ["apples"] }, lunch: { use: { chickpeas: 200, lentils: 60, oil: 90 }, fresh: ["salad leaves", "carrots", "cucumbers"] } };
 // These don't keep for a month, so a long shop buys two weeks now and tops up later.
 const CHILLED = ["eggs", "yogurt", "tofu"], FREEZE = ["beef", "chicken"], KEEPS = 2;
@@ -706,6 +714,13 @@ function dinnersFor(gate, h, buyable = () => true) {
   const can = mealsFor(h).filter(m => buyable(m) && !Object.keys({ ...m.use, oil: 1 }).some(k => k !== "seeds" && avoidsFood(gate, h, k))), lost = m => m.fresh.filter(f => avoidsFresh(gate, h, f)), named = m => lost(m).some(f => m.name.toLowerCase().includes(f.replace(/^bell |e?s$/g, ""))) ? 2 : lost(m).length ? 1 : 0;
   const some = can.filter(m => named(m) < 2); return (some.length ? some : can).sort((a, b) => named(a) - named(b));
 }
+// What a set of dinners adds up to in a week: how many of each kind, and how many different plants, with breakfasts and lunches.
+const PLANTS = { rice: 1, peas: 1, seeds: 1, broccoli: 1, lentils: 1, tomatoes: 1, spinach: 1, blackbeans: 1, whitebeans: 1, chickpeas: 1, coconut: 1, tofu: 1, quinoa: 1, oats: 1, berries: 1, flax: 1 };
+function balance(gate, h, meals, o) {
+  const week = meals.slice(0, Math.max(1, Math.round(o.dinners / o.weeks))), plants = new Set(), kinds = {}; for (const m of week) kinds[m.kind] = (kinds[m.kind] || 0) + 1;
+  for (const d of [...week, o.breakfast && DAILY.breakfast, o.lunch && DAILY.lunch].filter(Boolean)) { for (const k of Object.keys(d.use)) if (PLANTS[k] && !avoidsFood(gate, h, k)) plants.add(k); for (const f of d.fresh) if (!avoidsFresh(gate, h, f)) plants.add(f); }
+  return { kinds, plants: plants.size };
+}
 function mealsFor(h) { const s = new Set(h.switches || []); return MEALS.filter(m => !m.out.some(x => s.has(x))); }
 // How much of each fresh food one week needs. Later weeks are bought when they come, because it won't keep.
 function freshFor(h, o, meals = mealsFor(h)) {
@@ -719,7 +734,7 @@ function searches(h, o) {
   for (const m of mealsFor(h)) Object.keys(m.use).forEach(k => keys.add(k));
   for (const d of ["breakfast", "lunch"]) if (o[d]) Object.keys(DAILY[d].use).forEach(k => keys.add(k));
   keys.add("oil"); o.home.forEach(k => keys.add(k));
-  if (sellsFresh(h.country)) for (const [name, f] of Object.entries(FRESH)) if (freshFor(h, o)[name]) keys.add(f[0]);
+  if (sellsFresh(h.country)) { const daily = freshFor(h, o, []); for (const [name, f] of Object.entries(FRESH)) if (daily[name] || mealsFor(h).some(m => m.fresh.includes(name))) keys.add(f[0]); } // every dinner, so the person can change their mind without asking the shops again
   ruledOut(h).forEach(k => keys.delete(k));
   return [...keys];
 }
@@ -776,7 +791,7 @@ const FRESH_SHARE = .2;
 function plan(found, h, o, changes = {}, gate) {
   let best = planWith(found, h, o, changes, [], gate); const skip = [];
   for (const id of ["chicken", "salmon", "chili", "sardine", "tofu"]) {
-    if (!best.over) break;
+    if (!best.over || o.picked) break; // dinners the person chose are never changed for them
     if (!best.meals.some(m => m.id === id)) continue;
     const next = planWith(found, h, o, changes, [...skip, id], gate);
     if (next.meals.length < best.meals.length) continue;
@@ -791,14 +806,15 @@ function planWith(found, h, o, changes, skip, gate) {
   // Recipes here use canned beans. Dried ones need a night of soaking and a hard boil, so they never stand in for a can.
   // Plain chilled food that no cart can bring goes on the list to buy nearby. If a label check is what kept it out, it stays out.
   const near = k => (COLD.includes(k) || NEEDS[k].bean) && !out(k) && !ok[k]?.length && (!found[k]?.length || found[k].some(c => (c.collect || c.dried) && good(c))), online = m => Object.keys(m.use).every(k => ok[k]?.length || veg.includes(k) || k === "seeds"), can = m => Object.keys(m.use).every(k => ok[k]?.length || veg.includes(k) || k === "seeds" || near(k));
-  const side = m => m.fresh.some(f => avoidsFresh(gate, h, f)), fits = dinnersFor(gate, h, can).sort((a, b) => side(a) - side(b) || online(b) - online(a)), keep = fits.filter(m => !skip.includes(m.id)), meals = [];
-  const pool = keep.length >= Math.min(4, o.dinners) ? keep : [...keep, ...fits.filter(m => skip.includes(m.id))];
-  while (meals.length < o.dinners && pool.length) meals.push(pool.shift());
+  const side = m => m.fresh.some(f => avoidsFresh(gate, h, f)), fits = dinnersFor(gate, h, can).sort((a, b) => side(a) - side(b) || online(b) - online(a)), keep = fits.filter(m => o.picked ? o.picked.includes(m.id) : !skip.includes(m.id)), meals = [];
+  const pool = o.picked || keep.length >= Math.min(4, o.dinners) ? keep : [...keep, ...fits.filter(m => skip.includes(m.id))];
+  while (meals.length < (o.picked ? o.dinners : Math.min(o.dinners, AUTO)) && pool.length) meals.push(pool.shift());
   for (let i = 0; meals.length && meals.length < o.dinners; i++) meals.push(meals[i]); // go round again once every dinner has been used
   const { need, fresh } = amounts(meals, o, h), local = new Set(fresh.filter(f => !avoidsFresh(gate, h, f))), missing = [], label = k => needFor(k, h.country).label, inCart = new Set(), named = k => (NEEDS[k].bean ? h.country === "GB" ? "tinned " : "canned " : "") + label(k).toLowerCase();
   // Food this home keeps out is never bought or put on the list to buy nearby. The person is told, so nothing disappears quietly.
   const without = [...new Set([...fresh.filter(f => !local.has(f)).map(f => FRESH[f][1]), ...Object.keys(need).filter(out).map(label)])]; for (const k of Object.keys(need)) if (out(k)) delete need[k];
   if (without.length) missing.push({ key: "without", label: without.join(", "), why: "You avoid this, so it isn't in your cart or on your list, and the recipes leave it out. Pick something else you can eat in its place." });
+  for (const m of dinnersFor(gate, h)) if (o.picked?.includes(m.id) && !fits.includes(m)) missing.push({ key: m.id, label: m.name, why: `We couldn't find ${Object.keys(m.use).filter(k => !ok[k]?.length && !veg.includes(k) && k !== "seeds" && !near(k)).map(k => label(k).toLowerCase()).join(" or ")} that fits, so this dinner isn't counted. Pick another one.` });
   const shops = Object.keys(SHOPS).filter(s => SHOPS[s].country === h.country && !SHOPS[s].only && (!o.shops || o.shops.includes(s)));
   let best = null;
   for (let mask = 1; mask < 1 << shops.length; mask++) { // fewer shops means fewer delivery fees
@@ -853,7 +869,7 @@ function planWith(found, h, o, changes, skip, gate) {
     if (!g) continue;
     much[f] = k === "eggs" ? `${Math.ceil(g)}` : f === "garlic" ? `${Math.ceil(g / 50)} ${g > 50 ? "bulbs" : "bulb"}` : k && NEEDS[k] && NEEDS[k].bean ? (n => `${n} ${h.country === "GB" ? "tin" : "can"}${n > 1 ? "s" : ""}`)(Math.max(1, Math.ceil(g / 400 - .15))) : each ? `${Math.ceil(g / each - .15) || 1}` : h.country === "US" ? g < 400 ? `about ${Math.ceil(g / 28.35)} oz` : `about ${Math.ceil(g / 227) / 2} lb` : g < 1000 ? `about ${Math.ceil(g / 50) * 50} g` : `about ${Math.ceil(g / 100) / 10} kg`;
   }
-  return { much, meals, lines, options: ok, freshInCart: inCart.size, nearby, local: [...local], missing, total: total(), limit, over: o.budget > 0 && total() > limit, trimmed: [...new Set(trimmed)], checked: all.length, kept: all.filter(c => c.verdict !== "OK" || c.below.length).length };
+  return { much, meals, fits: fits.map(m => m.id), lines, options: ok, freshInCart: inCart.size, nearby, local: [...local], missing, total: total(), limit, over: o.budget > 0 && total() > limit, trimmed: [...new Set(trimmed)], checked: all.length, kept: all.filter(c => c.verdict !== "OK" || c.below.length).length };
 }
 function carts(lines) { const by = {}; for (const l of lines) (by[l.c.shop] ??= []).push(l); return by; }
 // Some shops keep their basket on another address, which only accepts a link straight to its checkout page.
@@ -1063,7 +1079,31 @@ const RECIPES = {
     "Simmer.|Add the tomatoes {tomatoes}, all the beans and {water:100} water. If the tomatoes are whole, crush them first. Bubble gently with the lid half on for 20 minutes.",
     "Thicken it.|Mash a few spoonfuls of beans against the side of the pan and stir them in. That makes the sauce thick without adding anything.",
     "Finish.|[v_kale:Stir in the kale and cook for 5 minutes, until soft. ]Add <salt,pepper[young:,flakes]>[young:, after you've taken out the children's share]. Taste, and serve hot."],
-    swaps: [["On top", ["Plain yogurt", "A spoonful of plain yogurt."], ["v_avocados", "Half a mashed avocado each."]], ["Instead of kale", ["spinach", "Spinach, for the last 2 minutes."]], ["For more bite", ["lentils", "A handful of red lentils, added with the tomatoes and an extra cup of water."]]] } };
+    swaps: [["On top", ["Plain yogurt", "A spoonful of plain yogurt."], ["v_avocados", "Half a mashed avocado each."]], ["Instead of kale", ["spinach", "Spinach, for the last 2 minutes."]], ["For more bite", ["lentils", "A handful of red lentils, added with the tomatoes and an extra cup of water."]]] },
+  coconutchicken: { hands: 25, total: 75, pans: "large deep pan with a lid, second large pan", spice: ["salt", "pepper", "cumin", "coriander", "turmeric", "flakes"], ahead: "If the chicken is frozen, thaw it in the fridge the day before, on a plate that catches the drips.", steps: [
+    "Get ready.|[v_onions:Peel and slice the onions {v_onions}. ][v_ginger:Scrape the skin off the ginger {v_ginger} with a spoon and grate it. ][v_garlic:Peel and finely chop the garlic {v_garlic}. ]Pat the chicken {chicken} dry with kitchen paper.",
+    "Brown the chicken.|Warm half the oil {oil:1/2} in the deep pan over medium-high heat. Cook the chicken skin side down for 6 to 8 minutes, until golden. It isn't cooked through yet. Lift it onto a plate. Wash your hands, and anything the raw chicken touched, with hot soapy water.",
+    "Build the base.|Turn the heat to medium and add the rest of the oil {oil:1/2}. [v_onions:Cook the onions for 8 minutes, until soft. ]Add <-v_ginger,-v_garlic,cumin,coriander,turmeric[!young:,flakes]>. Stir for 1 minute.",
+    "Simmer.|Shake the coconut milk {coconut}, because the thick part sits on top. Stir it in with {water:50} water. Put the chicken back with its juices. Cover and bubble gently for 30 to 35 minutes, or 20 to 25 if it has no bones.", RICE,
+    "Check the chicken.|{safe:chicken} If it isn't there yet, give it 5 more minutes and check again.",
+    "Add the spinach {spinach}.|[gb:Wash it and add a few handfuls at a time. ]Cook until it's hot all through, about [gb:2][!gb:5] minutes. Add <salt,pepper[young:,flakes]>[young:, after you've taken out the children's share]. Serve over the rice while both are hot."],
+    swaps: [["For someone who doesn't eat meat", ["chickpeas", "{Canned} chickpeas, warmed in their own pan with some of the sauce before the chicken goes in."], ["tofu", "Plain firm tofu, browned in its own pan."]], ["Instead of rice", ["quinoa", "The same weight of quinoa, boiled for 15 minutes."]], ["Instead of spinach", ["v_kale", "Kale, sliced thinly and cooked for 5 minutes longer."]]] },
+  chickensoup: { hands: 25, total: 70, pans: "large pan with a lid", spice: ["salt", "pepper", "oregano"], ahead: "If the chicken is frozen, thaw it in the fridge the day before, on a plate that catches the drips.", steps: [
+    "Chop.|[v_onions:Peel and chop the onions {v_onions}. ][v_carrots:Scrub the carrots {v_carrots} and cut them into thin coins. ][v_garlic:Peel and finely chop the garlic {v_garlic}. ][v_kale:Wash the kale {v_kale}, pull the leaves off the tough stems and slice them. ]Drain and rinse the white beans {whitebeans}.",
+    "Soften the vegetables.|Warm the oil {oil} in the large pan over medium heat. [v_onions:Cook the onions[v_carrots: and carrots] for 8 minutes, until soft. ][!v_onions:[v_carrots:Cook the carrots for 8 minutes, until soft. ]]Stir in <-v_garlic,oregano> for 1 minute.",
+    "Simmer the chicken {chicken}.|Add it to the pan with {water:400} water. Bring to a boil, then turn down to a gentle bubble. Cover and cook for 30 to 35 minutes, or 20 to 25 if it has no bones. Wash your hands, and anything the raw chicken touched, with hot soapy water.",
+    "Check the chicken.|{safe:chicken} If it isn't there yet, give it 5 more minutes and check again.",
+    "Pull it apart.|Lift the chicken onto a clean plate. Throw away the skin and every bone, then pull the meat into pieces with two forks.",
+    "Finish.|Add the beans[v_kale: and the kale] to the pan and cook for 5 minutes, until [v_kale:the kale is soft and ]the beans are hot. Put the chicken back. Add <salt,pepper>[baby:, after you've taken out the baby's share]. Taste it, because a pot this size often needs more salt."],
+    swaps: [["To sharpen it", ["v_lemons", "A good squeeze of lemon."]], ["Instead of kale", ["spinach", "Spinach, for the last 2 minutes."], ["v_cabbage", "Cabbage, sliced thinly."]], ["To make it go further", ["lentils", "A handful of red lentils, added with the water."]]] },
+  paneggs: { hands: 20, total: 45, pans: "large frying pan with a lid", spice: ["salt", "pepper", "cumin", "paprika", "flakes"], steps: [
+    "Chop.|[v_onions:Peel and thinly slice the onions {v_onions}. ][v_peppers:Cut the peppers {v_peppers} into thin strips and throw away the seeds. ][v_garlic:Peel and finely chop the garlic {v_garlic}. ]Drain and rinse the chickpeas {chickpeas}.",
+    "Soften the vegetables.|Warm the oil {oil} in the frying pan over medium heat. [v_onions:Cook the onions[v_peppers: and peppers] for 10 minutes, until soft. ][!v_onions:[v_peppers:Cook the peppers for 10 minutes, until soft. ]]Stir in <-v_garlic,cumin,paprika[!young:,flakes]> for 1 minute, until you can smell them.",
+    "Make the sauce.|Add the tomatoes {tomatoes} and the chickpeas. If the tomatoes are whole, crush them first. Bubble for 10 minutes, until thick enough that a spoon leaves a trail.",
+    "Add the eggs {eggs}.|Make a dip in the sauce for each egg and crack one into each. Turn the heat to low, cover, and cook for 10 to 12 minutes.",
+    "Check they're set.|{safe:eggs} If they aren't there yet, cover and give them 2 more minutes.",
+    "Serve.|Sprinkle over <salt,pepper[young:,flakes]>[young:, on the grown-ups' plates only]. Serve straight from the pan."],
+    swaps: [["Instead of chickpeas", ["whitebeans", "The same weight of {canned} white beans."]], ["For someone who doesn't eat eggs", ["tofu", "Cubes of plain firm tofu, warmed in the sauce for 5 minutes."], ["v_avocados", "Half a sliced avocado each."]], ["On top", ["Plain yogurt", "A spoonful of plain yogurt."], ["spinach", "A handful of spinach, stirred in until it's dark green and hot."]]] } };
 
 const UK70 = "70°C and stay there for 2 minutes";
 const SAFELY = { // each one read on the official page it links to
@@ -1141,18 +1181,24 @@ function askText(r, people) {
 }
 
 let drawn = "";
-function drawRecipes(meals, h, o) {
+// The list of dinners, in four groups. The box chooses it, and the button opens the recipe. Ticks are set by app.js.
+function drawRecipes(meals, h, o, choose) {
   const now = JSON.stringify([meals.map(m => m.id), h, o.people]); if (now === drawn) return; // moving the budget slider shouldn't close what someone is reading
-  const open = new Set([...document.querySelectorAll("#menu .dish[open]")].map(d => d.dataset.id)); drawn = now;
-  $("menu").replaceChildren(...meals.map(m => {
-    const li = el("li"), box = el("details", null, "dish"), top = el("summary"); box.dataset.id = m.id; li.append(box);
-    top.append(el("span", h.country === "GB" ? m.name.replace("chili", "chilli") : m.name, "dishname"), el("span", `${RECIPES[m.id].total} min`, "mins")); box.append(top);
-    const write = () => { // written when it's opened, so typing an allergy stays quick
-      if (box.childElementCount > 1) return;
-      const r = recipeFor(m, h, o.people, G);
-      box.append(...r.stop ? [el("p", `This dinner is built on ${r.stop.join(" and ")}, which the checker keeps out for your home. So there's no recipe here, and you can skip it.`, "ahead")] : recipeBody(r, h, o.people, li));
-    };
-    box.addEventListener("toggle", write); if (open.has(m.id)) { box.open = true; write(); } return li;
+  const open = new Set([...document.querySelectorAll("#menu .dish:not([hidden])")].map(d => d.dataset.id)); drawn = now;
+  $("menu").replaceChildren(...Object.entries(KINDS).flatMap(([kind, title]) => {
+    const some = meals.filter(m => m.kind === kind).map(m => {
+      const li = el("li"), row = el("div", null, "row"), pick = el("label", null, "pick"), box = el("input"), words = el("span"), see = el("button", "Recipe", "swap"), dish = el("div", null, "dish"), name = h.country === "GB" ? m.name.replace("chili", "chilli") : m.name;
+      box.type = "checkbox"; box.id = "dish-" + m.id; box.value = m.id; box.addEventListener("change", () => choose(m.id, box.checked));
+      const note = el("span", `${m.good}. ${RECIPES[m.id].total} minutes.`, "good"); note.id = "good-" + m.id; box.setAttribute("aria-describedby", note.id);
+      words.append(el("b", name, "dishname"), note); pick.append(box, words);
+      see.type = "button"; dish.id = "recipe-" + m.id; dish.dataset.id = m.id; see.setAttribute("aria-controls", dish.id); see.setAttribute("aria-label", "Recipe for " + name);
+      const show = yes => { // written when it's opened, so typing an allergy stays quick
+        if (yes && !dish.childElementCount) { const r = recipeFor(m, h, o.people, G); dish.append(...r.stop ? [el("p", `This dinner is built on ${r.stop.join(" and ")}, which the checker keeps out for your home. So there's no recipe here, and you can skip it.`, "ahead")] : recipeBody(r, h, o.people, li)); }
+        dish.hidden = !yes; see.textContent = yes ? "Close" : "Recipe"; see.setAttribute("aria-expanded", String(yes));
+      };
+      see.onclick = () => show(dish.hidden); show(open.has(m.id)); row.append(pick, see); li.append(row, dish); return li;
+    });
+    return some.length ? [el("li", null, "kind"), ...some].map((x, n) => { if (!n) x.append(el("h3", title)); return x; }) : [];
   }));
 }
 function recipeBody(r, h, people, li) {
@@ -1235,6 +1281,7 @@ NAMES.supps = Object.fromEntries(Object.entries(SUPPS).map(([k, s]) => [k, s.lab
 const SPANS = { 1: ["A week", "the week"], 2: ["Two weeks", "two weeks"], 4: ["A month", "the month"] };
 const opened = new Set(); // which carts have been opened on this visit
 let found = null, asked = null, changes = {};
+let picked = null; // the dinners someone chose, or null while the page picks for them
 
 function chips(id, type) {
   for (const [v, text] of Object.entries(NAMES[id])) {
@@ -1316,10 +1363,11 @@ async function fill() {
 }
 function photo(c) { const i = document.createElement("img"); i.alt = ""; i.loading = "lazy"; i.referrerPolicy = "no-referrer"; i.onload = () => { i.className = "in"; }; i.src = c.img; i.onerror = () => { i.remove(); }; return i; }
 function show() {
-  const { h, pillMode } = asked, o = { ...asked.o, budget: +$("slide").value, care: +on("care")[0], mix: on("mix")[0] === "1" }, p = (pillMode ? planSupps : plan)(found, h, o, changes, G), by = Object.entries(carts(p.lines)); p.shops = by.map(([s]) => s); p.mix = o.mix;
+  const { h, pillMode } = asked, o = { ...asked.o, budget: +$("slide").value, care: +on("care")[0], mix: on("mix")[0] === "1", picked }, p = (pillMode ? planSupps : plan)(found, h, o, changes, G), by = Object.entries(carts(p.lines)); p.shops = by.map(([s]) => s); p.mix = o.mix;
   const costs = h.country === "GB" ? "delivery" : "tax and delivery";
   $("result").hidden = false; $("slideout").textContent = cash(o.budget).replace(".00", "");
-  if (pillMode) preview(); else serve(p.meals.length ? p.meals : dinnersFor(G, h).slice(0, o.dinners), o.span);
+  if (pillMode) preview(); else serve(p);
+  $("dinnerline").hidden = pillMode || !by.length; if (!pillMode) { const n = new Set(p.meals).size; $("dinnersay").textContent = picked && n < picked.length ? `These shops have the food for ${n || "none"} of the ${picked.length} dinners you chose.` : n ? `It covers ${n === 1 ? "1 dinner" : `${n} dinners`}${n < o.dinners && n > 1 ? " that take turns" : ""}.` : "It covers no dinners."; }
   $("sum").textContent = pillMode ? `${cash(p.total)} in all` : p.nearby.length ? `${cash(p.total)} in your cart${by.length > 1 ? "s" : ""}` : `${cash(p.total)} for ${SPANS[o.span][1]}`;
   $("sumnote").textContent = (p.over ? `${p.total > o.budget ? `That's ${cash(p.total - o.budget)} over your budget` : `That leaves only ${cash(o.budget - p.total)} for fresh food and ${costs}`}, and nothing cheaper passes. Take something out or raise the budget.` : `${cash(o.budget - p.total)} is left for ${pillMode || !p.local.length ? "" : `the food on your “Buy nearby” list${h.country === "GB" ? " and " : ", "}`}${costs}.`) + ` It read ${p.checked} products${p.kept ? ` and kept out ${p.kept}` : ""}.`;
   $("trim").textContent = p.trimmed.length ? (p.trimmed.every(t => t.startsWith("A little extra")) ? "" : "To fit the budget: ") + p.trimmed.map(t => t.startsWith("A little extra") ? t : t.toLowerCase()).join(", ").replace(/^./, x => (p.trimmed[0].startsWith("A little extra") ? x.toUpperCase() : x)) + "." : ""; $("trim").hidden = !p.trimmed.length;
@@ -1331,9 +1379,8 @@ function show() {
     what.append(el("b", SHOPS[shop].name), el("span", `${n} ${n === 1 ? "item" : "items"}, ${cash(lines.reduce((t, l) => t + l.c.price * l.n, 0))} before ${costs}`)); if (by.length > 1) li.append(what); li.append(a); return li; }));
   $("carts").replaceChildren(...by.map(([shop, lines]) => cart(shop, lines, p)));
   if (!p.lines.length) $("carts").append(el("p", "There's nothing in your cart. Fill it again to start over, or try a bigger budget. Leave your allergies on."));
-  $("fresh").replaceChildren(...nearList(p).map(([f, extra]) => { const li = el("li"), name = f[0].toUpperCase() + f.slice(1); li.append(h.country === "CA" ? out(name, INSTACART + encodeURIComponent(f)) : el("span", name)); if (extra) li.append(el("b", extra)); return li; }));
+  $("fresh").replaceChildren(...nearList(p).map(([f, extra]) => { const li = el("li"), name = f[0].toUpperCase() + f.slice(1); li.append(el("span", name)); if (extra) li.append(el("b", extra)); return li; }));
   $("freshwhen").textContent = o.weeks <= 1 ? (p.freshInCart ? "The rest of your fresh vegetables are already in your cart." : "") : p.freshInCart ? "Amounts are for one week. Your cart holds the first week where the shop had them. Buy them again each week, as they won't keep." : "Amounts are for one week. Buy them again each week, as they won't keep.";
-  $("instacart").hidden = h.country !== "CA";
   const organic = p.local.filter(f => DIRTY_DOZEN.includes(f)); $("organic").textContent = organic.length ? `If you buy some of it organic, start with ${organic.join(", ").replace(/, ([^,]+)$/, " and $1")}.` : "";
   const count = p.lines.reduce((t, l) => t + l.n, 0); $("both").hidden = pillMode || !by.length || !p.local.length; $("inn").textContent = `${count} ${count === 1 ? "item" : "items"}`; $("innsub").textContent = by.length > 1 ? `in your ${by.length} carts` : "in your cart"; $("still").textContent = `${p.local.length} ${p.local.length === 1 ? "food" : "foods"}`;
   const later = p.lines.filter(l => l.later > 0), cost = later.reduce((t, l) => t + l.c.price * l.later, 0);
@@ -1374,14 +1421,12 @@ function cart(shop, lines, p) {
   return box;
 }
 
-// Checked on 1 January 2027: a plain search link opens local prices without signing in. It can't fill a cart.
-const INSTACART = "https://www.instacart.ca/store/s?k=";
 // Food no cart can bring: the filling things first, with amounts, then vegetables.
 const nearList = p => [...p.local].sort((a, b) => p.nearby.includes(b) - p.nearby.includes(a)).map(f => [f, p.much?.[f] || ""]);
 
 /* A plain list to share or take to a shop. It holds food only, never allergies or health answers. */
 function listText() {
-  const o = { ...asked.o, budget: +$("slide").value, care: +on("care")[0], mix: on("mix")[0] === "1" }, p = (asked.pillMode ? planSupps : plan)(found, asked.h, o, changes, G), rows = [];
+  const o = { ...asked.o, budget: +$("slide").value, care: +on("care")[0], mix: on("mix")[0] === "1", picked }, p = (asked.pillMode ? planSupps : plan)(found, asked.h, o, changes, G), rows = [];
   for (const [shop, lines] of Object.entries(carts(p.lines))) { rows.push(SHOPS[shop].name, ...lines.map(l => `- ${l.n} × ${l.c.name}`), `Open this cart: ${cartLink(shop, lines)}`, ""); const top = lines.filter(l => l.later > 0); if (top.length) rows.push("Two weeks later", ...top.map(l => `- ${l.later} × ${l.c.name}`), `Open this cart then: ${cartLink(shop, top, "later")}`, ""); }
   if (p.local.length) rows.push("Buy nearby", ...nearList(p).map(([f, extra]) => `- ${f}${extra ? ` (${extra})` : ""}`), "");
   return rows.join("\n").trim();
@@ -1398,23 +1443,44 @@ function guide() { // marks from the person's own part of the world come first
 $("feedback").href = LAUNCH.feedback;
 if (LAUNCH.pay) { $("pay").href = LAUNCH.pay; $("pay").textContent = LAUNCH.pay_button; $("paynote").textContent = LAUNCH.pay_note; $("pay").hidden = $("paynote").hidden = false; }
 
-/* What you'll cook */
-const COUNT = ["", "One dinner", "Two dinners", "Three dinners", "Four dinners", "Five dinners", "Six dinners", "Seven dinners", "Eight dinners", "Nine dinners", "Ten dinners"];
-function serve(meals, n) {
-  meals = meals.filter((m, i) => meals.indexOf(m) === i); $("title").textContent = `${SPANS[n][0]} of healthy food, sorted.`;
-  const also = on("also").map(k => NAMES.also[k].toLowerCase()).join(" and ");
-  $("cooknote").textContent = `${COUNT[meals.length]}${n > 1 ? " that take turns" : ""}${also ? `, plus ${also} for every day` : ""}.`;
-  drawRecipes(meals, household(), options());
+/* Choosing dinners. The cart is worked out again from what's ticked, with no need to ask the shops a second time. */
+const nights = o => o.weeks > 1 ? Infinity : o.dinners; // a longer shop can hold every dinner, and they take turns
+let shownDinners = []; // what is ticked now
+function serve(p) { // p: the filled plan, or null before filling
+  const h = household(), o = options(), all = dinnersFor(G, h); $("title").textContent = `${SPANS[o.span][0]} of healthy food, sorted.`;
+  const mine = picked ? (x => p ? x.filter(m => p.meals.includes(m) || !p.fits.includes(m.id)) : o.weeks > 1 ? x : x.slice(0, o.dinners))(all.filter(m => picked.includes(m.id))) : p ? [...new Set(p.meals)] : all.slice(0, Math.min(o.dinners, AUTO)), nightly = [];
+  shownDinners = mine.map(m => m.id); for (let i = 0; mine.length && i < o.dinners; i++) nightly.push(mine[i % mine.length]);
+  drawRecipes(all, h, o, choose);
+  for (const m of all) { $("dish-" + m.id).checked = mine.includes(m); const lost = p && !p.fits.includes(m.id); $("good-" + m.id).textContent = lost ? "These shops don't have all its food today." : `${m.good}. ${RECIPES[m.id].total} minutes.`; }
+  const n = mine.length, per = Math.round(o.dinners / o.weeks), also = on("also").map(k => NAMES.also[k].toLowerCase()).join(" and "), b = balance(G, h, nightly, o), unit = o.weeks > 1 ? " a week" : "";
+  $("cooknote").textContent = n ? `${n} ${n === 1 ? "dinner" : "dinners"} ${picked ? "chosen" : "picked for you"}${n < o.dinners ? `, taking turns over ${o.weeks > 1 ? SPANS[o.span][1] : `${per} nights`}` : ""}.${also ? ` Your cart covers ${also} too.` : ""}` : `No dinners chosen.${also ? ` Your cart still covers ${also}.` : ""}`;
+  const say = { fish: "fish", meat: "chicken or beef", eggs: "eggs or tofu", beans: "beans or lentils" }, hidden = MEALS.length - all.length;
+  $("weeknote").textContent = [n && `${Object.keys(KINDS).filter(k => b.kinds[k]).map(k => `${say[k]} ${b.kinds[k] === 1 ? "once" : b.kinds[k] === 2 ? "twice" : `${b.kinds[k]} times`}`).join(", ").replace(/^./, x => x.toUpperCase())}${unit}, and ${b.plants} different plants.`,
+    b.kinds.fish > 2 && "That's a lot of oily fish. The NHS says no more than two portions a week for girls, and for women who are pregnant, breastfeeding or may have a baby one day.", hidden > 0 && `${hidden} ${hidden === 1 ? "dinner is" : "dinners are"} hidden because of what you keep out.`].filter(Boolean).join(" ");
+  $("weekstop").textContent = ""; $("pickforme").hidden = !picked; $("picknone").hidden = !n; $("go2").hidden = !!p || !n && !on("also").length;
 }
+function choose(id, yes) {
+  const o = options();
+  if (yes && shownDinners.length >= nights(o)) { $("dish-" + id).checked = false; $("weekstop").textContent = `You have ${o.dinners === 1 ? "your 1 dinner" : `${o.dinners} dinners`} already. Take one off first, then add this one.`; $("week").scrollIntoView({ block: "nearest" }); return; }
+  setPicks(yes ? [...shownDinners, id] : shownDinners.filter(x => x !== id), [id]);
+}
+function setPicks(list, moved) {
+  picked = list; // amounts set by hand for these foods start again, so the cart really matches the dinners
+  for (const m of MEALS.filter(x => moved.includes(x.id))) for (const k of [...Object.keys(m.use), ...m.fresh.map(f => FRESH[f][0])]) if (changes.n) delete changes.n[k];
+  save(); if (!$("result").hidden) show(); else preview();
+}
+$("picknone").onclick = () => { setPicks([], shownDinners); $("pickforme").focus(); };
+$("pickforme").onclick = () => { setPicks(null, MEALS.map(m => m.id)); $("picknone").focus(); };
+$("go2").onclick = () => fill();
 function preview() {
   if (supps()) { $("title").textContent = "Supplements, checked and in your cart."; return; }
-  const h = household(), o = options(); serve(dinnersFor(G, h).slice(0, o.dinners), o.span);
+  serve(null);
 }
 
 /* Remembering, only if asked */
 const FIELDS = ["people", "span", "dinners", "budget", "other", "country", ], GROUPS = ["switches", "choices", "who", "about", "also", "home", "supps"];
-function save() { try { if (!$("keep").checked) return localStorage.removeItem("shopper"); localStorage.setItem("shopper", JSON.stringify({ f: Object.fromEntries(FIELDS.map(f => [f, $(f).value])), g: Object.fromEntries(GROUPS.map(g => [g, on(g)])) })); } catch (e) { /* storage is off, so nothing is kept */ } }
-try { const s = JSON.parse(localStorage.getItem("shopper")); if (s) { $("keep").checked = true; for (const f of FIELDS) if (typeof s.f?.[f] === "string") $(f).value = s.f[f]; for (const g of GROUPS) document.querySelectorAll(`input[name=${g}]`).forEach(i => { i.checked = (s.g?.[g] || []).includes(i.value); }); } } catch (e) { /* start fresh */ }
+function save() { try { if (!$("keep").checked) return localStorage.removeItem("shopper"); localStorage.setItem("shopper", JSON.stringify({ f: Object.fromEntries(FIELDS.map(f => [f, $(f).value])), g: Object.fromEntries(GROUPS.map(g => [g, on(g)])), d: picked })); } catch (e) { /* storage is off, so nothing is kept */ } }
+try { const s = JSON.parse(localStorage.getItem("shopper")); if (s) { $("keep").checked = true; for (const f of FIELDS) if (typeof s.f?.[f] === "string") $(f).value = s.f[f]; for (const g of GROUPS) document.querySelectorAll(`input[name=${g}]`).forEach(i => { i.checked = (s.g?.[g] || []).includes(i.value); }); if (Array.isArray(s.d)) picked = MEALS.map(m => m.id).filter(id => s.d.includes(id)); } } catch (e) { /* start fresh */ }
 
 const LEADS = { food: $("lead").textContent, supps: "Pick what you're after. It finds the products, checks the strength, the label and your allergies, then fills your carts." }, budgets = { food: 250, supps: 100 };
 let was = "food", span = 1, home = "CA";

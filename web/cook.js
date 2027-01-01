@@ -82,7 +82,31 @@ const RECIPES = {
     "Simmer.|Add the tomatoes {tomatoes}, all the beans and {water:100} water. If the tomatoes are whole, crush them first. Bubble gently with the lid half on for 20 minutes.",
     "Thicken it.|Mash a few spoonfuls of beans against the side of the pan and stir them in. That makes the sauce thick without adding anything.",
     "Finish.|[v_kale:Stir in the kale and cook for 5 minutes, until soft. ]Add <salt,pepper[young:,flakes]>[young:, after you've taken out the children's share]. Taste, and serve hot."],
-    swaps: [["On top", ["Plain yogurt", "A spoonful of plain yogurt."], ["v_avocados", "Half a mashed avocado each."]], ["Instead of kale", ["spinach", "Spinach, for the last 2 minutes."]], ["For more bite", ["lentils", "A handful of red lentils, added with the tomatoes and an extra cup of water."]]] } };
+    swaps: [["On top", ["Plain yogurt", "A spoonful of plain yogurt."], ["v_avocados", "Half a mashed avocado each."]], ["Instead of kale", ["spinach", "Spinach, for the last 2 minutes."]], ["For more bite", ["lentils", "A handful of red lentils, added with the tomatoes and an extra cup of water."]]] },
+  coconutchicken: { hands: 25, total: 75, pans: "large deep pan with a lid, second large pan", spice: ["salt", "pepper", "cumin", "coriander", "turmeric", "flakes"], ahead: "If the chicken is frozen, thaw it in the fridge the day before, on a plate that catches the drips.", steps: [
+    "Get ready.|[v_onions:Peel and slice the onions {v_onions}. ][v_ginger:Scrape the skin off the ginger {v_ginger} with a spoon and grate it. ][v_garlic:Peel and finely chop the garlic {v_garlic}. ]Pat the chicken {chicken} dry with kitchen paper.",
+    "Brown the chicken.|Warm half the oil {oil:1/2} in the deep pan over medium-high heat. Cook the chicken skin side down for 6 to 8 minutes, until golden. It isn't cooked through yet. Lift it onto a plate. Wash your hands, and anything the raw chicken touched, with hot soapy water.",
+    "Build the base.|Turn the heat to medium and add the rest of the oil {oil:1/2}. [v_onions:Cook the onions for 8 minutes, until soft. ]Add <-v_ginger,-v_garlic,cumin,coriander,turmeric[!young:,flakes]>. Stir for 1 minute.",
+    "Simmer.|Shake the coconut milk {coconut}, because the thick part sits on top. Stir it in with {water:50} water. Put the chicken back with its juices. Cover and bubble gently for 30 to 35 minutes, or 20 to 25 if it has no bones.", RICE,
+    "Check the chicken.|{safe:chicken} If it isn't there yet, give it 5 more minutes and check again.",
+    "Add the spinach {spinach}.|[gb:Wash it and add a few handfuls at a time. ]Cook until it's hot all through, about [gb:2][!gb:5] minutes. Add <salt,pepper[young:,flakes]>[young:, after you've taken out the children's share]. Serve over the rice while both are hot."],
+    swaps: [["For someone who doesn't eat meat", ["chickpeas", "{Canned} chickpeas, warmed in their own pan with some of the sauce before the chicken goes in."], ["tofu", "Plain firm tofu, browned in its own pan."]], ["Instead of rice", ["quinoa", "The same weight of quinoa, boiled for 15 minutes."]], ["Instead of spinach", ["v_kale", "Kale, sliced thinly and cooked for 5 minutes longer."]]] },
+  chickensoup: { hands: 25, total: 70, pans: "large pan with a lid", spice: ["salt", "pepper", "oregano"], ahead: "If the chicken is frozen, thaw it in the fridge the day before, on a plate that catches the drips.", steps: [
+    "Chop.|[v_onions:Peel and chop the onions {v_onions}. ][v_carrots:Scrub the carrots {v_carrots} and cut them into thin coins. ][v_garlic:Peel and finely chop the garlic {v_garlic}. ][v_kale:Wash the kale {v_kale}, pull the leaves off the tough stems and slice them. ]Drain and rinse the white beans {whitebeans}.",
+    "Soften the vegetables.|Warm the oil {oil} in the large pan over medium heat. [v_onions:Cook the onions[v_carrots: and carrots] for 8 minutes, until soft. ][!v_onions:[v_carrots:Cook the carrots for 8 minutes, until soft. ]]Stir in <-v_garlic,oregano> for 1 minute.",
+    "Simmer the chicken {chicken}.|Add it to the pan with {water:400} water. Bring to a boil, then turn down to a gentle bubble. Cover and cook for 30 to 35 minutes, or 20 to 25 if it has no bones. Wash your hands, and anything the raw chicken touched, with hot soapy water.",
+    "Check the chicken.|{safe:chicken} If it isn't there yet, give it 5 more minutes and check again.",
+    "Pull it apart.|Lift the chicken onto a clean plate. Throw away the skin and every bone, then pull the meat into pieces with two forks.",
+    "Finish.|Add the beans[v_kale: and the kale] to the pan and cook for 5 minutes, until [v_kale:the kale is soft and ]the beans are hot. Put the chicken back. Add <salt,pepper>[baby:, after you've taken out the baby's share]. Taste it, because a pot this size often needs more salt."],
+    swaps: [["To sharpen it", ["v_lemons", "A good squeeze of lemon."]], ["Instead of kale", ["spinach", "Spinach, for the last 2 minutes."], ["v_cabbage", "Cabbage, sliced thinly."]], ["To make it go further", ["lentils", "A handful of red lentils, added with the water."]]] },
+  paneggs: { hands: 20, total: 45, pans: "large frying pan with a lid", spice: ["salt", "pepper", "cumin", "paprika", "flakes"], steps: [
+    "Chop.|[v_onions:Peel and thinly slice the onions {v_onions}. ][v_peppers:Cut the peppers {v_peppers} into thin strips and throw away the seeds. ][v_garlic:Peel and finely chop the garlic {v_garlic}. ]Drain and rinse the chickpeas {chickpeas}.",
+    "Soften the vegetables.|Warm the oil {oil} in the frying pan over medium heat. [v_onions:Cook the onions[v_peppers: and peppers] for 10 minutes, until soft. ][!v_onions:[v_peppers:Cook the peppers for 10 minutes, until soft. ]]Stir in <-v_garlic,cumin,paprika[!young:,flakes]> for 1 minute, until you can smell them.",
+    "Make the sauce.|Add the tomatoes {tomatoes} and the chickpeas. If the tomatoes are whole, crush them first. Bubble for 10 minutes, until thick enough that a spoon leaves a trail.",
+    "Add the eggs {eggs}.|Make a dip in the sauce for each egg and crack one into each. Turn the heat to low, cover, and cook for 10 to 12 minutes.",
+    "Check they're set.|{safe:eggs} If they aren't there yet, cover and give them 2 more minutes.",
+    "Serve.|Sprinkle over <salt,pepper[young:,flakes]>[young:, on the grown-ups' plates only]. Serve straight from the pan."],
+    swaps: [["Instead of chickpeas", ["whitebeans", "The same weight of {canned} white beans."]], ["For someone who doesn't eat eggs", ["tofu", "Cubes of plain firm tofu, warmed in the sauce for 5 minutes."], ["v_avocados", "Half a sliced avocado each."]], ["On top", ["Plain yogurt", "A spoonful of plain yogurt."], ["spinach", "A handful of spinach, stirred in until it's dark green and hot."]]] } };
 
 const UK70 = "70°C and stay there for 2 minutes";
 const SAFELY = { // each one read on the official page it links to
@@ -160,18 +184,24 @@ function askText(r, people) {
 }
 
 let drawn = "";
-function drawRecipes(meals, h, o) {
+// The list of dinners, in four groups. The box chooses it, and the button opens the recipe. Ticks are set by app.js.
+function drawRecipes(meals, h, o, choose) {
   const now = JSON.stringify([meals.map(m => m.id), h, o.people]); if (now === drawn) return; // moving the budget slider shouldn't close what someone is reading
-  const open = new Set([...document.querySelectorAll("#menu .dish[open]")].map(d => d.dataset.id)); drawn = now;
-  $("menu").replaceChildren(...meals.map(m => {
-    const li = el("li"), box = el("details", null, "dish"), top = el("summary"); box.dataset.id = m.id; li.append(box);
-    top.append(el("span", h.country === "GB" ? m.name.replace("chili", "chilli") : m.name, "dishname"), el("span", `${RECIPES[m.id].total} min`, "mins")); box.append(top);
-    const write = () => { // written when it's opened, so typing an allergy stays quick
-      if (box.childElementCount > 1) return;
-      const r = recipeFor(m, h, o.people, G);
-      box.append(...r.stop ? [el("p", `This dinner is built on ${r.stop.join(" and ")}, which the checker keeps out for your home. So there's no recipe here, and you can skip it.`, "ahead")] : recipeBody(r, h, o.people, li));
-    };
-    box.addEventListener("toggle", write); if (open.has(m.id)) { box.open = true; write(); } return li;
+  const open = new Set([...document.querySelectorAll("#menu .dish:not([hidden])")].map(d => d.dataset.id)); drawn = now;
+  $("menu").replaceChildren(...Object.entries(KINDS).flatMap(([kind, title]) => {
+    const some = meals.filter(m => m.kind === kind).map(m => {
+      const li = el("li"), row = el("div", null, "row"), pick = el("label", null, "pick"), box = el("input"), words = el("span"), see = el("button", "Recipe", "swap"), dish = el("div", null, "dish"), name = h.country === "GB" ? m.name.replace("chili", "chilli") : m.name;
+      box.type = "checkbox"; box.id = "dish-" + m.id; box.value = m.id; box.addEventListener("change", () => choose(m.id, box.checked));
+      const note = el("span", `${m.good}. ${RECIPES[m.id].total} minutes.`, "good"); note.id = "good-" + m.id; box.setAttribute("aria-describedby", note.id);
+      words.append(el("b", name, "dishname"), note); pick.append(box, words);
+      see.type = "button"; dish.id = "recipe-" + m.id; dish.dataset.id = m.id; see.setAttribute("aria-controls", dish.id); see.setAttribute("aria-label", "Recipe for " + name);
+      const show = yes => { // written when it's opened, so typing an allergy stays quick
+        if (yes && !dish.childElementCount) { const r = recipeFor(m, h, o.people, G); dish.append(...r.stop ? [el("p", `This dinner is built on ${r.stop.join(" and ")}, which the checker keeps out for your home. So there's no recipe here, and you can skip it.`, "ahead")] : recipeBody(r, h, o.people, li)); }
+        dish.hidden = !yes; see.textContent = yes ? "Close" : "Recipe"; see.setAttribute("aria-expanded", String(yes));
+      };
+      see.onclick = () => show(dish.hidden); show(open.has(m.id)); row.append(pick, see); li.append(row, dish); return li;
+    });
+    return some.length ? [el("li", null, "kind"), ...some].map((x, n) => { if (!n) x.append(el("h3", title)); return x; }) : [];
   }));
 }
 function recipeBody(r, h, people, li) {

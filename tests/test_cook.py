@@ -31,7 +31,7 @@ def untidy(text):
 class Cook(unittest.TestCase):
     def test_every_dinner_has_a_recipe_and_every_food_is_used_up(self):
         got = js("""return S.MEALS.map(m=>({id:m.id,steps:S.RECIPES[m.id]?.steps,spice:S.RECIPES[m.id]?.spice,keys:[...Object.keys(m.use),...m.fresh.map(f=>S.FRESH[f][0]),'oil'],r:S.recipeFor(m,H('CA'),2,g)}))""")
-        self.assertEqual(len(got), 10)
+        self.assertEqual(len(got), 13)
         for m in got:
             self.assertTrue(m["steps"], m["id"])
             self.assertEqual({i["key"] for i in m["r"]["list"]} , set(m["keys"]), m["id"])
