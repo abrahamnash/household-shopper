@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hg3+4GU9ZP9ffh3xMKiNcSOQNsgi+5jsavAAOEob3kI='; style-src 'sha256-N8fMIWsAYuDA97eFIPWDloKzN/eGoKTaqi8lIiId6kM='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fqcDkgm2SXixHpz8cWb9/oVodBhTzLS09EvuB+jUbbo='; style-src 'sha256-zT71y654uiCf/1mIClQYBym/OdiAEoyQATuj53xNeO4='; connect-src https://goodnessme.ca https://lamoisson.com https://www.vitacost.com https://grasslandbeef.com https://wholefoodearth.com https://www.planetorganic.com https://www.eversfieldorganic.co.uk https://www.metabolics.com https://igennus.com; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Household Shopper</title>
 <meta name="description" content="A week, two weeks or a month of functional medicine groceries, checked for your allergies and budget, already in real shop carts. Canada, the USA and the UK.">
@@ -114,7 +114,7 @@ footer{padding:48px 0 120px;color:var(--soft);font-size:15.5px}footer p{max-widt
 #basics li>.pick b,#basics h3{font:400 22px/1.2 "Hedvig",Georgia,serif;margin:0}#basics h3{padding-left:36px}#basics .kinds{display:flex;flex-wrap:wrap;gap:0 32px;padding-left:36px}#basics .tell b{font-weight:600}
 #basics .open{display:flex;align-items:center;gap:8px;min-height:44px;border:0;background:none;padding:0 2px;color:var(--green);font:600 16px/1 "Hanken",sans-serif;cursor:pointer}#basics .open::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}#basics .open[aria-expanded=true]::after{transform:rotate(-135deg) translate(-2px,-2px)}
 #basics .hold,#basics .note{font-weight:600;color:#8a2b12}#basics .note{margin:12px 0 0}#basics .note:empty{display:none}#basics .hint{margin-top:10px}#basics details p{margin:0 0 12px;max-width:74ch}
-@media(max-width:900px){#basics{margin-left:-8px;margin-right:-8px;padding:20px 16px 6px}#basics li{grid-template-columns:minmax(0,1fr) auto;padding:3px 0 9px}#basics li .open{order:1}#basics li .line{order:2;grid-column:1/-1;margin-left:36px}#basics .kinds{gap:0}#basics .kinds .pick{width:100%}}
+@media(max-width:900px){#basics{margin-left:-8px;margin-right:-8px;padding:16px 16px 4px}#basics li{grid-template-columns:minmax(0,1fr) auto;padding:3px 0 9px}#basics li .open{order:1}#basics li .line{order:2;grid-column:1/-1;margin-left:36px}#basics .kinds{gap:0}#basics .kinds .pick{width:100%}}
 /* pickup */
 
 </style>
@@ -896,7 +896,7 @@ function buildBasics(box) {
   why.append("In most studies, multivitamins made little or no difference to people's risk of disease. The list starts from ", out("one by Dr Mark Hyman", HYMAN), ", a US doctor who also sells supplements. We changed two things. He counts a probiotic, with a prebiotic, among his five, and we mark it optional. The vitamin D he lists is 5,000 IU a day, and we stop at 4,000, the official limit for adults. He isn't connected with this site and hasn't endorsed it. What each one does comes from the US National Institutes of Health: ",
     ...BASICS.flatMap((b, i) => [i ? ", " : "", out(b.name.toLowerCase().replace("vitamin d", "vitamin D"), SUPPS[b.keys[0]].more)]), ".");
   from.append(el("summary", "Where this list comes from"), why);
-  const first = el("p", null, "food"), read = el("p", "For adults only. If you take medicine or have a health condition, show a pharmacist your picks first. ", "hint"), wait = el("p", "You told us about pregnancy, trying for a baby or breastfeeding, so ask your midwife or doctor before you add any of these.", "hold"), note = el("p", null, "note");
+  const first = el("p", null, "food"), read = el("p", "For adults only. On medicine, or have a health condition? Show a pharmacist first. ", "hint"), wait = el("p", "You told us about pregnancy, trying for a baby or breastfeeding, so ask your midwife or doctor before you add any of these.", "hold"), note = el("p", null, "note");
   first.id = "basicsfood"; wait.id = "basicswait"; wait.hidden = true; note.id = "basicsnote"; note.setAttribute("role", "status"); read.append(out("How to tell a good one from a bad one", NOT_EQUAL));
   box.append(el("h2", "Start with the basics"), first, wait, list, note, read, from);
 }

@@ -24,7 +24,7 @@ function buildBasics(box) {
   why.append("In most studies, multivitamins made little or no difference to people's risk of disease. The list starts from ", out("one by Dr Mark Hyman", HYMAN), ", a US doctor who also sells supplements. We changed two things. He counts a probiotic, with a prebiotic, among his five, and we mark it optional. The vitamin D he lists is 5,000 IU a day, and we stop at 4,000, the official limit for adults. He isn't connected with this site and hasn't endorsed it. What each one does comes from the US National Institutes of Health: ",
     ...BASICS.flatMap((b, i) => [i ? ", " : "", out(b.name.toLowerCase().replace("vitamin d", "vitamin D"), SUPPS[b.keys[0]].more)]), ".");
   from.append(el("summary", "Where this list comes from"), why);
-  const first = el("p", null, "food"), read = el("p", "For adults only. If you take medicine or have a health condition, show a pharmacist your picks first. ", "hint"), wait = el("p", "You told us about pregnancy, trying for a baby or breastfeeding, so ask your midwife or doctor before you add any of these.", "hold"), note = el("p", null, "note");
+  const first = el("p", null, "food"), read = el("p", "For adults only. On medicine, or have a health condition? Show a pharmacist first. ", "hint"), wait = el("p", "You told us about pregnancy, trying for a baby or breastfeeding, so ask your midwife or doctor before you add any of these.", "hold"), note = el("p", null, "note");
   first.id = "basicsfood"; wait.id = "basicswait"; wait.hidden = true; note.id = "basicsnote"; note.setAttribute("role", "status"); read.append(out("How to tell a good one from a bad one", NOT_EQUAL));
   box.append(el("h2", "Start with the basics"), first, wait, list, note, read, from);
 }
