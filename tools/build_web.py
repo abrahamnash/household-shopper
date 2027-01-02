@@ -4,7 +4,7 @@
   build_web.py                 write docs/index.html
   build_web.py --check         fail if docs/index.html is out of date
 """
-import base64, hashlib, html, json, re, sys
+import base64, datetime, hashlib, html, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,8 +20,16 @@ ORDER += ["how-matcha-is-made", "lucy-wills", "three-makers", "john-snow", "elsi
 BRAND = "LivLyfe"  # the name of the whole site. Household Shopper is the part that fills the cart.
 
 
+CERT = "A shop’s page can’t prove that meat is halal or kosher, so we leave all meat out and plan fish, beans and eggs. Other foods aren’t certified either, so look for the symbol on the pack."
+
+
 def load(name):
     return json.loads((ROOT / "web" / name).read_text(encoding="utf-8"))
+
+
+def day(iso):
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.day} {d:%B %Y}"
 
 
 def slug(text):
@@ -38,7 +46,7 @@ def menu():
         out += drop(x["name"], f'<a class="all" href="{{{{H}}}}#aisle/{a}">All {x["name"].lower()}</a>' + "".join(f'<a href="{{{{H}}}}#aisle/{a}/{slug(n)}">{n}</a>' for n, _ in x["cats"]), a)
     kinds = [("All recipes", ""), ("Fish", "/fish"), ("Chicken and beef", "/meat"), ("Eggs and tofu", "/eggs"), ("Beans and lentils", "/beans"), ("45 minutes or less", "/quick")]  # and the ways of eating, below
     out += drop("Recipes", "".join(f'<a{" class=" + chr(34) + "all" + chr(34) if not k else ""} href="{{{{H}}}}#recipes{k}">{n}</a>' for n, k in kinds) + '<a href="{{H}}#ways">Ways of eating</a>', "recipes")
-    return out + '<a href="{{G}}tested.html" data-nav="tested">Tested</a><a href="{{J}}index.html" data-nav="journal">Journal</a><a href="{{G}}clinic.html" data-nav="clinic">Clinic <small>Soon</small></a>'
+    return out + '<a href="{{G}}tested.html" data-nav="tested">Tested</a><a href="{{J}}index.html" data-nav="journal">Journal</a>' + drop("Clinic", '<a class="all" href="{{H}}#check">Health check</a><a href="{{H}}#practitioners">Find a practitioner</a><a href="{{H}}#research">Research library</a><a href="{{G}}clinic.html">Our clinic, coming soon</a>', "clinic")
 
 
 def articles():
@@ -64,13 +72,13 @@ def build():
         sys.exit("web/launch.json: use a GitHub or Google Forms link for feedback, and a Stripe payment link for pay.")
     data += f"const LAUNCH={js(launch)},BRAND={js(BRAND)};\n"
     reads = [{"title": a["title"], "slug": a["slug"], "words": " ".join([a["title"], a["dek"], a["topic"]]).lower()} for a in articles()]
-    data += f"const AISLES={js(load('aisles.json'))},MAKERS={js(load('makers.json')['makers'])},CHECK={js(load('check.json'))},HEALTH={js(load('health.json'))},TESTED={js(shelf_notes())},WAYS={js(load("ways.json")["ways"])},ALERTS={js(load('tested.json')['alerts'])},READS={js(reads)};\n"
-    script = "\n" + data + read("gate.js") + read("marks.js") + read("shop.js") + read("supps.js") + read("cook.js") + read("basics.js") + read("pickup.js") + read("app.js") + read("store.js") + read("check.js") + read("ways.js") + read("start.js")
+    data += f"const AISLES={js(load('aisles.json'))},MAKERS={js(load('makers.json')['makers'])},CHECK={js(load('check.json'))},HEALTH={js(load('health.json'))},TESTED={js(shelf_notes())},WAYS={js(load("ways.json")["ways"])},ALERTS={js(load('tested.json')['alerts'])},READS={js(reads)},SHELVES={js({k: v for k, v in load("shelves.json").items() if k != "about"})},CLINICS={js(load("clinics.json"))},PAPERS={js(load("research.json"))};\n"
+    script = "\n" + data + read("gate.js") + read("marks.js") + read("shop.js") + read("supps.js") + read("cook.js") + read("basics.js") + read("pickup.js") + read("app.js") + read("store.js") + read("check.js") + read("ways.js") + read("clinic.js") + read("start.js")
     page = read("page.html")
     shops = " ".join("https://" + h for h in re.findall(r'^  "([\w.-]+)": \{ name:', read("shop.js"), re.M))
     fonts = "".join(f'@font-face{{font-family:"{name}";src:url(data:font/woff2;base64,{base64.b64encode((ROOT / "web/fonts" / file).read_bytes()).decode()}) format("woff2");font-weight:{weight};font-display:swap}}\n'
                     for name, file, weight in [("Hedvig", "hedvig-letters-serif.woff2", "400"), ("Hanken", "hanken-grotesk.woff2", "100 900")])
-    page = page.replace("{{FONTS}}", fonts).replace("{{PIECES}}", read("base.css") + read("site.css") + read("home.css") + read("cook.css") + read("basics.css") + read("pickup.css") + read("store.css") + read("check.css"))
+    page = page.replace("{{FONTS}}", fonts).replace("{{PIECES}}", read("base.css") + read("site.css") + read("home.css") + read("cook.css") + read("basics.css") + read("pickup.css") + read("store.css") + read("check.css") + read("clinic.css"))
     style = re.search(r"<style>(.*?)</style>", page, re.S)[1]
     sha = lambda t: "'sha256-" + base64.b64encode(hashlib.sha256(t.encode()).digest()).decode() + "'"
     policy = (f"default-src 'none'; script-src {sha(script)}; style-src {sha(style)}; connect-src {shops}; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'")
@@ -87,7 +95,7 @@ def build():
     tales = "".join(f'<li><a href="journal/{a["slug"]}.html"><img src="photos/{a["photo"]}.webp" width="1200" height="900" loading="lazy" alt=""><h3>{a["title"]}</h3><p>{a["dek"]}</p></a></li>' for a in told[:3])
     page = re.sub(r"\{\{ALT:([\w-]+)\}\}", lambda m: credits[m[1]]["alt"], page).replace("{{TILES}}", tiles).replace("{{READS}}", news).replace("{{TALES}}", tales)
     page = page.replace("{{TOP}}", read("parts/icons.html").strip() + frame("top.html", "", "guides/", "journal/", search, privacy, place, '<b id="count"></b>')).replace("{{FOOT}}", frame("foot.html", "", "guides/", "journal/", "", privacy))
-    return page.replace("{{CSP}}", csp).replace("{{BRAND}}", BRAND).replace("{{SCRIPT}}", script)
+    return page.replace("{{CERT}}", CERT).replace("{{CLINDATE}}", day(load("clinics.json")["checked"])).replace("{{PAPERDATE}}", day(load("research.json")["checked"])).replace("{{CSP}}", csp).replace("{{BRAND}}", BRAND).replace("{{SCRIPT}}", script)
 
 
 

@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.14.0 (2 January 2027)
+
+**New**
+- **How you eat.** Choose no meat, vegetarian, vegan, halal or kosher, or leave out red meat, beef, pork or poultry. Dinners, shelves, ways of eating and the basket all follow. Halal and kosher homes get no meat, because a shop's page can't prove it.
+- **Clinic.** The page now shows the whole path: health check, pre-consult (later), and a consultation. **Find a practitioner** lists clinics from pages we opened, with links to their own sites.
+- **Research library.** 141 papers found through PubMed, each in one plain sentence, with its limits.
+- **64 more things to look for**, on eight new shelves, with more makers and better search words. Shelves now ask each shop for 18 results, not 8.
+- **More quality marks**, such as "says tested for heavy metals", Clean Label Project and OEKO-TEX. You can show one mark at a time.
+- Photos of people and animals, and six dinners have their own photo.
+
+**Changed**
+- The health check asks you to take it whole first. You can still choose a few areas, and finish the rest later.
+- A friendlier About page, with Abraham's photo.
+- "Good food, simpler home" sits under the name. There's no logo.
+
+**Fixed**
+- "No pork" also kept out beef. Now it keeps out pork, and gelatine unless the label says it isn't from pigs. A typed pork allergy is as strict as before.
+- Baby wash, wipes and nappies were turned away by their own shelf, and so were "unsweetened" foods and laundry powder.
+- Brazil nuts, hazelnuts, olives, dates and popping corn are held back when a small child is at home.
+
 ## 0.13.1
 
 - Bean shelves no longer show pasta, ready meals or dips, and cooked beans in jars aren't called dried.

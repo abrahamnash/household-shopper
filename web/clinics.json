@@ -1,0 +1,1532 @@
+{
+ "checked": "2027-01-02",
+ "list": [
+  {
+   "id": "grassroots-naturopathic-calgary",
+   "name": "Grassroots Naturopathic Medicine Clinic",
+   "country": "CA",
+   "region": "Alberta",
+   "city": "Calgary",
+   "online": true,
+   "where_online": "Alberta",
+   "who": [
+    {
+     "name": "Dr. Jodie Murdoch",
+     "role": "Naturopathic doctor (ND)"
+    },
+    {
+     "name": "Dr. Brandon Testa",
+     "role": "Naturopathic doctor (ND)"
+    }
+   ],
+   "training": "Both trained with the Institute for Functional Medicine; the site lists functional medicine certificates for both.",
+   "helps_with": [
+    "Digestion",
+    "Hormones",
+    "Children",
+    "Mood and stress",
+    "Heart and blood sugar"
+   ],
+   "about": "Two naturopathic doctors who see children and adults in Calgary, or by video across Alberta.",
+   "ages": "Children and adults",
+   "fees": "First visit $280 CAD (1 hour); follow-up $140 CAD (30 minutes)",
+   "new_patients": "Accepting new patients",
+   "url": "https://www.drjodiemurdoch.com/",
+   "proof_url": "https://www.drjodiemurdoch.com/"
+  },
+  {
+   "id": "lotus-functional-medicine-edmonton",
+   "name": "Lotus Functional Medicine",
+   "country": "CA",
+   "region": "Alberta",
+   "city": "Edmonton",
+   "online": true,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Stacey Dimock",
+     "role": "Pharmacist (RPh)"
+    }
+   ],
+   "training": "Lists the IFMCP credential from the Institute for Functional Medicine.",
+   "helps_with": [
+    "Hormones",
+    "Energy and sleep",
+    "Women’s health"
+   ],
+   "about": "A pharmacist-run practice in Edmonton and St. Albert, with a focus on women’s hormones and planning for pregnancy.",
+   "ages": "",
+   "fees": "",
+   "new_patients": "Free 15-minute introductory call",
+   "url": "https://www.lotusfunctionalmedicine.com/",
+   "proof_url": "https://www.lotusfunctionalmedicine.com/about"
+  },
+  {
+   "id": "red-leaf-wellness-edmonton",
+   "name": "Red Leaf Wellness",
+   "country": "CA",
+   "region": "Alberta",
+   "city": "Edmonton",
+   "online": true,
+   "where_online": "Alberta; some staff also see people in other provinces and territories",
+   "who": [
+    {
+     "name": "Allie Kusnierczyk",
+     "role": "Nurse practitioner (NP)"
+    },
+    {
+     "name": "Dr. Lorraine McCarthy",
+     "role": "Naturopathic doctor (ND)"
+    },
+    {
+     "name": "Dr. Riley Forbes",
+     "role": "Naturopathic doctor (ND)"
+    }
+   ],
+   "training": "Says its nurse practitioners and naturopathic doctors use functional medicine; no certificates are named.",
+   "helps_with": [
+    "Hormones",
+    "Digestion",
+    "Women’s health",
+    "Energy and sleep"
+   ],
+   "about": "An Edmonton team of nurse practitioners and naturopathic doctors, with in-person and video visits.",
+   "ages": "",
+   "fees": "Naturopathic first visit from $324 CAD; nurse practitioner first visit from $374 CAD",
+   "new_patients": "No referral needed",
+   "url": "https://redleafwellness.ca/",
+   "proof_url": "https://redleafwellness.ca/services/functional-medicine-edmonton/"
+  },
+  {
+   "id": "connect-health-vancouver",
+   "name": "Connect Health",
+   "country": "CA",
+   "region": "British Columbia",
+   "city": "Vancouver",
+   "online": true,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr. Lawrence Cheng",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr. Ashley Riskin",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr. Jessica Cheung",
+     "role": "Medical doctor (MD)"
+    }
+   ],
+   "training": "Says its doctors trained in integrative and functional medicine; one lists the IFMCP credential.",
+   "helps_with": [
+    "Healthy ageing",
+    "Long-term illness"
+   ],
+   "about": "A private Vancouver clinic where medical doctors, a nurse and health coaches plan long-term and preventive care.",
+   "ages": "",
+   "fees": "No prices shown; most of the programme is not covered by MSP",
+   "new_patients": "No referral needed; book an intake call",
+   "url": "https://www.connecthealthcare.ca/",
+   "proof_url": "https://www.connecthealthcare.ca/about-1"
+  },
+  {
+   "id": "dr-bryn-hyndman-vancouver",
+   "name": "Dr. Bryn Hyndman",
+   "country": "CA",
+   "region": "British Columbia",
+   "city": "Vancouver",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr. Bryn Hyndman",
+     "role": "Medical doctor (MD)"
+    }
+   ],
+   "training": "Completed the Kalish Method, a functional medicine course, in 2015; also worked as a naturopath before medical school.",
+   "helps_with": [
+    "Hormones",
+    "Mood and stress",
+    "Healthy ageing"
+   ],
+   "about": "A family doctor in Vancouver who also runs a private functional medicine practice focused on prevention.",
+   "ages": "",
+   "fees": "",
+   "new_patients": "",
+   "url": "https://www.drbryn.ca/",
+   "proof_url": "https://www.drbryn.ca/about/"
+  },
+  {
+   "id": "westcoast-integrative-health",
+   "name": "Westcoast Integrative Health",
+   "country": "CA",
+   "region": "British Columbia",
+   "city": "Roberts Creek",
+   "online": true,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr. Brian Davies",
+     "role": "Naturopathic doctor (ND)"
+    }
+   ],
+   "training": "Says he practises functional medicine; no certificate is named.",
+   "helps_with": [
+    "Heart and blood sugar",
+    "Immune and allergies",
+    "Mood and stress",
+    "Long-term illness"
+   ],
+   "about": "A naturopathic practice on the Sunshine Coast using functional medicine for people with complex or long-lasting conditions.",
+   "ages": "",
+   "fees": "",
+   "new_patients": "Free introductory call offered",
+   "url": "https://westcoastintegrativehealth.janeapp.com/",
+   "proof_url": "https://westcoastintegrativehealth.janeapp.com/"
+  },
+  {
+   "id": "nature-doctors-winnipeg",
+   "name": "The Nature Doctors",
+   "country": "CA",
+   "region": "Manitoba",
+   "city": "Winnipeg",
+   "online": true,
+   "where_online": "Manitoba",
+   "who": [
+    {
+     "name": "Dr. Aminder Singh",
+     "role": "Naturopathic doctor (ND)"
+    },
+    {
+     "name": "Dr. Miranda Ball",
+     "role": "Naturopathic doctor (ND)"
+    },
+    {
+     "name": "Dr. Jessica Flamand",
+     "role": "Naturopathic doctor (ND)"
+    },
+    {
+     "name": "Dr. Lori Mae Janzen",
+     "role": "Naturopathic doctor (ND)"
+    }
+   ],
+   "training": "Describes functional medicine as part of its work; no certificate is named.",
+   "helps_with": [
+    "Digestion",
+    "Hormones",
+    "Women’s health"
+   ],
+   "about": "A group of naturopathic doctors in Winnipeg who also offer video visits across Manitoba.",
+   "ages": "",
+   "fees": "",
+   "new_patients": "",
+   "url": "https://www.thenaturedoctors.ca/",
+   "proof_url": "https://www.thenaturedoctors.ca/blog/root-cause-healing-functional-medicine-winnipeg"
+  },
+  {
+   "id": "south-shore-naturopathic-halifax",
+   "name": "Dr. Tara Lantz, ND (South Shore Naturopathic)",
+   "country": "CA",
+   "region": "Nova Scotia",
+   "city": "Halifax",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr. Tara Lantz",
+     "role": "Naturopathic doctor (ND)"
+    }
+   ],
+   "training": "Says she takes a functional medicine approach; no functional medicine certificate is named.",
+   "helps_with": [
+    "Mood and stress",
+    "Digestion",
+    "Hormones",
+    "Energy and sleep",
+    "Healthy ageing"
+   ],
+   "about": "A naturopathic doctor serving Halifax and the South Shore, who also offers hands-on care for long-lasting pain.",
+   "ages": "",
+   "fees": "",
+   "new_patients": "",
+   "url": "https://southshorenaturopathic.com/",
+   "proof_url": "https://tara-lantz-7vqh.squarespace.com/dr-taralantz-naturopathicdoctor"
+  },
+  {
+   "id": "nutrichem-ottawa",
+   "name": "NutriChem",
+   "country": "CA",
+   "region": "Ontario",
+   "city": "Ottawa",
+   "online": true,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr. Emma Pollon-MacLeod",
+     "role": "Naturopathic doctor (ND)"
+    },
+    {
+     "name": "Dr. Sophie Pollon-MacLeod",
+     "role": "Naturopathic doctor (ND)"
+    },
+    {
+     "name": "Dr. Owen Wiseman",
+     "role": "Naturopathic doctor (ND)"
+    },
+    {
+     "name": "Dr. Adam Livingston",
+     "role": "Pharmacist (PharmD, RPh)"
+    }
+   ],
+   "training": "Offers functional medicine through its naturopathic doctors; no functional medicine certificate is named.",
+   "helps_with": [
+    "Digestion",
+    "Hormones",
+    "Mood and stress",
+    "Women’s health",
+    "Heart and blood sugar"
+   ],
+   "about": "An Ottawa clinic with naturopathic doctors and a compounding pharmacy in the same place.",
+   "ages": "",
+   "fees": "",
+   "new_patients": "No referral needed; free 15-minute call",
+   "url": "https://nutrichem.com/",
+   "proof_url": "https://nutrichem.com/clinic/functional-medicine/"
+  },
+  {
+   "id": "centre-for-health-innovation-ottawa",
+   "name": "The Centre for Health Innovation",
+   "country": "CA",
+   "region": "Ontario",
+   "city": "Ottawa",
+   "online": true,
+   "where_online": "Ontario and Quebec",
+   "who": [
+    {
+     "name": "Dr. Adrienne Junek",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr. Tare Matiza",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Carolyn McGillis",
+     "role": "Nurse practitioner (NP)"
+    },
+    {
+     "name": "Lisa Underhill",
+     "role": "Nurse practitioner (NP)"
+    }
+   ],
+   "training": "One doctor and two nurse practitioners list the IFMCP credential; Dr. Matiza is still completing his training.",
+   "helps_with": [
+    "Digestion",
+    "Hormones",
+    "Immune and allergies",
+    "Mood and stress",
+    "Long-term illness"
+   ],
+   "about": "Doctors and nurse practitioners offer functional medicine in Ottawa and Toronto, next to a separate cancer support programme.",
+   "ages": "",
+   "fees": "",
+   "new_patients": "New patients welcome",
+   "url": "https://thechi.ca/",
+   "proof_url": "https://thechi.ca/integrative-functional-medicine-general-services/"
+  },
+  {
+   "id": "cmie-quebec",
+   "name": "CMIE (Clinique de médecine fonctionnelle)",
+   "country": "CA",
+   "region": "Quebec",
+   "city": "Brossard",
+   "online": true,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dre Anne-Isabelle Dionne",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dre Julie Almasi",
+     "role": "Medical doctor (MD)"
+    }
+   ],
+   "training": "Dre Dionne is certified by the Institute for Functional Medicine; Dre Almasi has trained there.",
+   "helps_with": [
+    "Digestion",
+    "Hormones",
+    "Immune and allergies",
+    "Heart and blood sugar",
+    "Healthy ageing"
+   ],
+   "about": "A private medical group near Montreal with its own functional medicine clinic, run in French.",
+   "ages": "",
+   "fees": "",
+   "new_patients": "New registrations closed; waiting list open",
+   "url": "https://www.clinique-cmie.com/",
+   "proof_url": "https://www.clinique-cmie.com/fr/medecine-dexpertise/clinique-de-medecine-fonctionnelle/"
+  },
+  {
+   "id": "saskatoon-wellness-centre",
+   "name": "Saskatoon Wellness Centre",
+   "country": "CA",
+   "region": "Saskatchewan",
+   "city": "Saskatoon",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr. Joseph Schnurr",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr. Alana Barmby",
+     "role": "Naturopathic doctor (ND)"
+    },
+    {
+     "name": "Dr. Naomi Whelan",
+     "role": "Naturopathic doctor (ND)"
+    }
+   ],
+   "training": "Dr. Barmby did a fellowship in functional and integrative psychiatry; no other certificate is named.",
+   "helps_with": [
+    "Digestion",
+    "Hormones",
+    "Mood and stress",
+    "Long-term illness"
+   ],
+   "about": "A Saskatoon clinic where a medical doctor and naturopathic doctors work alongside other practitioners.",
+   "ages": "",
+   "fees": "",
+   "new_patients": "Dr. Schnurr only takes new patients aged 18+ with a current cancer diagnosis and a Saskatchewan health card",
+   "url": "https://saskwellness.com/",
+   "proof_url": "https://saskwellness.com/functional-medicine-in-saskatoon/"
+  },
+  {
+   "id": "maple-functional-medicine",
+   "name": "Maple: functional medicine practitioner",
+   "country": "CA",
+   "region": "Several provinces",
+   "city": "Online",
+   "online": true,
+   "where_online": "British Columbia, New Brunswick, Nova Scotia, Ontario, Prince Edward Island",
+   "who": [
+    {
+     "name": "Noelle David",
+     "role": "Pharmacist"
+    }
+   ],
+   "training": "Calls her a functional medicine pharmacist; her functional medicine course is not named on this page.",
+   "helps_with": [
+    "Heart and blood sugar",
+    "Digestion",
+    "Hormones",
+    "Long-term illness"
+   ],
+   "about": "An online service where a pharmacist reviews your health and medicines by chat, phone or video.",
+   "ages": "",
+   "fees": "",
+   "new_patients": "No referral needed",
+   "url": "https://www.getmaple.ca/",
+   "proof_url": "https://www.getmaple.ca/providers/functional-medicine-practitioner"
+  },
+  {
+   "id": "andrew-weil-center-clinic-tucson",
+   "name": "Integrative Medicine Clinic, Andrew Weil Center and Banner Health",
+   "country": "US",
+   "region": "Arizona",
+   "city": "Tucson",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Stephen Dahmer",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr George Schatz",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr Carli Ogle",
+     "role": "Osteopathic doctor (DO)"
+    }
+   ],
+   "training": "Its doctors teach at the University of Arizona; one is listed as an integrative and functional medicine doctor.",
+   "helps_with": [
+    "Long-term illness",
+    "Healthy ageing"
+   ],
+   "about": "A university clinic offering doctor consultations on long-term illness, pain, nutrition, weight and prevention.",
+   "ages": "",
+   "fees": "",
+   "new_patients": "Places are limited and waits can last several months.",
+   "url": "https://www.imhc.arizona.edu/tucson_clinic.html",
+   "proof_url": "https://www.imhc.arizona.edu/tucson_clinic.html"
+  },
+  {
+   "id": "uci-samueli-institute",
+   "name": "Susan Samueli Integrative Health Institute, UCI Health",
+   "country": "US",
+   "region": "California",
+   "city": "Irvine",
+   "online": true,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Kim Hecht",
+     "role": "Osteopathic doctor (DO)"
+    },
+    {
+     "name": "Dr Andrew Lee",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr Marcela Dominguez",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Sherry Schulman",
+     "role": "Registered dietitian"
+    }
+   ],
+   "training": "Runs its own integrative and functional medicine fellowship; several of its clinicians teach on it.",
+   "helps_with": [
+    "Children",
+    "Heart and blood sugar",
+    "Women’s health",
+    "Digestion",
+    "Long-term illness"
+   ],
+   "about": "A university institute with children’s, heart, women’s and digestive care, plus nutrition, acupuncture and a paid membership option.",
+   "ages": "Includes care for children and teenagers",
+   "fees": "Insurance or self-pay. Membership care has a yearly fee; the amount is not shown.",
+   "new_patients": "",
+   "url": "https://ssihi.uci.edu/patient-care",
+   "proof_url": "https://ssihi.uci.edu/patient-care/integrative-specialties/childrens-health/"
+  },
+  {
+   "id": "ucsf-osher-center",
+   "name": "UCSF Osher Center for Integrative Health",
+   "country": "US",
+   "region": "California",
+   "city": "San Francisco",
+   "online": true,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Carla Kuon",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr Aimee Rowe",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Linda Dulong",
+     "role": "Nurse practitioner"
+    }
+   ],
+   "training": "",
+   "helps_with": [
+    "Long-term illness"
+   ],
+   "about": "A university centre offering whole-person consultations that combine usual medical care with complementary therapies.",
+   "ages": "",
+   "fees": "Accepts insurance. Patients paying cash get 40% off.",
+   "new_patients": "Needs a referral from a clinician. Does not replace a primary care doctor.",
+   "url": "https://osher.ucsf.edu/patient-care",
+   "proof_url": "https://osher.ucsf.edu/patient-care/clinical-specialties/integrative-medicine-consultation"
+  },
+  {
+   "id": "naturamed-maitland",
+   "name": "NaturaMed",
+   "country": "US",
+   "region": "Florida",
+   "city": "Maitland",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Karolina Skrzypek",
+     "role": "Medical doctor (MD)"
+    }
+   ],
+   "training": "Holds a functional medicine credential (FMCP-M); board certified in internal and integrative medicine.",
+   "helps_with": [
+    "Women’s health",
+    "Hormones",
+    "Digestion",
+    "Energy and sleep"
+   ],
+   "about": "A doctor-led clinic near Orlando offering functional medicine for women, with hormone and gut testing.",
+   "ages": "",
+   "fees": "First two visits US$700, then membership US$380 a month. Does not bill insurance.",
+   "new_patients": "New patients send an online request.",
+   "url": "https://naturamed.org/",
+   "proof_url": "https://naturamed.org/"
+  },
+  {
+   "id": "whole-health-pediatrics-meridian",
+   "name": "Whole Health Pediatrics",
+   "country": "US",
+   "region": "Idaho",
+   "city": "Meridian",
+   "online": true,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Laura McDermott",
+     "role": "Medical doctor (MD)"
+    }
+   ],
+   "training": "Lists study with the Academy of Pediatric Integrative Medicine and the Institute for Functional Medicine.",
+   "helps_with": [
+    "Children",
+    "Digestion",
+    "Immune and allergies",
+    "Mood and stress",
+    "Energy and sleep"
+   ],
+   "about": "A children’s doctor offering both everyday children’s care and longer integrative visits, with some video follow-ups.",
+   "ages": "Birth to 18",
+   "fees": "Integrative first visit US$360; follow-ups US$90 per 15 minutes. Self-pay.",
+   "new_patients": "Welcomes new patients.",
+   "url": "https://wholehealthpediatrics.com/",
+   "proof_url": "https://wholehealthpediatrics.com/"
+  },
+  {
+   "id": "northwestern-osher-center",
+   "name": "Northwestern Medicine Osher Center for Integrative Health",
+   "country": "US",
+   "region": "Illinois",
+   "city": "Chicago",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Melinda Ring",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr Anna Shannahan",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr Mary Ella Wood",
+     "role": "Osteopathic doctor (DO)"
+    },
+    {
+     "name": "Carly Trueger",
+     "role": "Registered dietitian"
+    }
+   ],
+   "training": "Says its team includes doctors with specialist training in integrative medicine.",
+   "helps_with": [
+    "Digestion",
+    "Hormones",
+    "Energy and sleep",
+    "Mood and stress",
+    "Heart and blood sugar"
+   ],
+   "about": "A hospital centre offering integrative medicine consultations alongside dietitian, psychology, acupuncture and women’s health services.",
+   "ages": "",
+   "fees": "Publishes a list of accepted insurance plans.",
+   "new_patients": "Appointments can be requested online.",
+   "url": "https://nm.org/conditions-and-care-areas/integrative-medicine",
+   "proof_url": "https://nm.org/conditions-and-care-areas/integrative-medicine/integrative-medicine-consults"
+  },
+  {
+   "id": "new-england-center-functional-medicine",
+   "name": "New England Center for Functional Medicine",
+   "country": "US",
+   "region": "Massachusetts",
+   "city": "Springfield",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Christopher Keroack",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Brent Baskin",
+     "role": "Physician associate (PA-C)"
+    }
+   ],
+   "training": "The lead doctor is certified in functional medicine; the physician associate belongs to the Institute for Functional Medicine.",
+   "helps_with": [
+    "Hormones",
+    "Digestion",
+    "Immune and allergies",
+    "Women’s health",
+    "Healthy ageing"
+   ],
+   "about": "A doctor-led clinic offering functional medicine visits for hormones, thyroid, gut and weight concerns.",
+   "ages": "",
+   "fees": "No prices shown. The site said it would stop taking all insurance from late 2026.",
+   "new_patients": "New patients fill in an online form first.",
+   "url": "https://necfunctionalmedicine.com/",
+   "proof_url": "https://necfunctionalmedicine.com/"
+  },
+  {
+   "id": "brigham-osher-clinical-center",
+   "name": "Osher Clinical Center for Integrative Health, Brigham and Women’s Hospital",
+   "country": "US",
+   "region": "Massachusetts",
+   "city": "Chestnut Hill",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Jay Luthar",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr Darshan Mehta",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr Julia Loewenthal",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr Carolyn Bernstein",
+     "role": "Medical doctor (MD)"
+    }
+   ],
+   "training": "Two of the doctors are listed as board certified in integrative medicine.",
+   "helps_with": [
+    "Long-term illness",
+    "Healthy ageing",
+    "Mood and stress"
+   ],
+   "about": "A Boston hospital clinic where doctors add lifestyle advice and mind-body methods to a patient’s usual medical care.",
+   "ages": "",
+   "fees": "No prices shown. Says some services are not usually covered by insurance.",
+   "new_patients": "Appointments are made by phone.",
+   "url": "https://www.brighamandwomens.org/osher-center/for-patients-and-families",
+   "proof_url": "https://www.brighamandwomens.org/osher-center/our-practitioners"
+  },
+  {
+   "id": "michigan-integrative-family-medicine",
+   "name": "Integrative Family Medicine Program, University of Michigan Health",
+   "country": "US",
+   "region": "Michigan",
+   "city": "Ann Arbor",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Jill Schneiderhan",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr Anup Bhandiwad",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr Gregory Shumer",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr Tarannum Master-Hunter",
+     "role": "Medical doctor (MD)"
+    }
+   ],
+   "training": "Describes its family doctors as having advanced training in integrative medicine.",
+   "helps_with": [
+    "Children",
+    "Women’s health"
+   ],
+   "about": "University family doctors who offer integrative primary care, one-off consultations and support during cancer treatment.",
+   "ages": "All ages, newborn to older adults",
+   "fees": "Accepts insurance plans that work with University of Michigan Health.",
+   "new_patients": "",
+   "url": "https://www.uofmhealth.org/conditions-treatments/integrative-family-medicine",
+   "proof_url": "https://www.uofmhealth.org/conditions-treatments/integrative-family-medicine"
+  },
+  {
+   "id": "allina-penny-george-institute",
+   "name": "Penny George Institute for Health and Healing, Allina Health",
+   "country": "US",
+   "region": "Minnesota",
+   "city": "Minneapolis",
+   "online": true,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Eric Thompson",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Maureen Doran",
+     "role": "Registered dietitian"
+    }
+   ],
+   "training": "Says its clinicians have special training in integrative, lifestyle and functional medicine.",
+   "helps_with": [
+    "Digestion",
+    "Hormones",
+    "Heart and blood sugar",
+    "Mood and stress",
+    "Children"
+   ],
+   "about": "A hospital institute offering integrative and functional medicine that works alongside a patient’s usual care team.",
+   "ages": "Adults, and a separate service for children and teenagers",
+   "fees": "Insurance may not cover every service or test.",
+   "new_patients": "Needs a referral from an Allina Health primary care clinician.",
+   "url": "https://www.allinahealth.org/services/integrative-health",
+   "proof_url": "https://www.allinahealth.org/doctors/eric-thompson-5823900"
+  },
+  {
+   "id": "dr-bojana-weatherly",
+   "name": "Dr. Bojana",
+   "country": "US",
+   "region": "New York",
+   "city": "New York City",
+   "online": true,
+   "where_online": "New York, New Jersey, Connecticut, Florida, California",
+   "who": [
+    {
+     "name": "Dr Bojana Jankovic Weatherly",
+     "role": "Medical doctor (MD)"
+    }
+   ],
+   "training": "Trained with the Institute for Functional Medicine; board certified in internal and integrative medicine.",
+   "helps_with": [
+    "Digestion",
+    "Hormones",
+    "Heart and blood sugar",
+    "Mood and stress",
+    "Immune and allergies"
+   ],
+   "about": "A Manhattan doctor offering functional and integrative medicine through set packages of office and video visits.",
+   "ages": "",
+   "fees": "Packages from US$2,620 to US$7,025; single consult from US$925. Does not bill insurance.",
+   "new_patients": "Deposit and health questionnaires needed before the first visit.",
+   "url": "https://drbojana.com/",
+   "proof_url": "https://drbojana.com/areas-served/functional-medicine-doctor-in-manhattan-ny/"
+  },
+  {
+   "id": "weill-cornell-integrative-health",
+   "name": "Integrative Health and Wellbeing, NewYork-Presbyterian and Weill Cornell Medicine",
+   "country": "US",
+   "region": "New York",
+   "city": "New York City",
+   "online": true,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Zachary Mulvihill",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr Christine Elisabeth Reed",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr Michela Isono",
+     "role": "Osteopathic doctor (DO)"
+    },
+    {
+     "name": "Suzanne Black",
+     "role": "Nurse practitioner"
+    }
+   ],
+   "training": "Says its assessing doctors are certified in both integrative and internal medicine.",
+   "helps_with": [
+    "Digestion",
+    "Heart and blood sugar",
+    "Immune and allergies",
+    "Women’s health",
+    "Mood and stress"
+   ],
+   "about": "A hospital programme starting with a 45 to 60 minute doctor’s assessment, then referrals such as nutrition, acupuncture or mindfulness.",
+   "ages": "",
+   "fees": "",
+   "new_patients": "",
+   "url": "https://weillcornell.org/integrative-health-program",
+   "proof_url": "https://weillcornell.org/integrative-health-program"
+  },
+  {
+   "id": "parsley-health",
+   "name": "Parsley Health",
+   "country": "US",
+   "region": "New York",
+   "city": "Online",
+   "online": true,
+   "where_online": "Says it covers the whole USA; states are not listed",
+   "who": [
+    {
+     "name": "Dr Robin Berzin",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr Nisha Chellam",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Nicole Pesce",
+     "role": "Physician associate (PA-C)"
+    },
+    {
+     "name": "Elizabeth Greig",
+     "role": "Nurse practitioner"
+    }
+   ],
+   "training": "Clinicians complete its own functional medicine fellowship, plus courses from the Institute for Functional Medicine.",
+   "helps_with": [
+    "Digestion",
+    "Hormones",
+    "Immune and allergies",
+    "Mood and stress",
+    "Heart and blood sugar"
+   ],
+   "about": "A large online practice with yearly memberships covering medical visits and nutrition coaching, plus centres in New York and Los Angeles.",
+   "ages": "",
+   "fees": "US$150 a month with insurance, or US$275 self-pay; tests and visits billed separately. No Medicare or Medicaid.",
+   "new_patients": "Twelve-month commitment.",
+   "url": "https://www.parsleyhealth.com/",
+   "proof_url": "https://www.parsleyhealth.com/insurance"
+  },
+  {
+   "id": "duke-integrative-medicine-center",
+   "name": "Duke Integrative Medicine Center",
+   "country": "US",
+   "region": "North Carolina",
+   "city": "Durham",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Aneela Cox",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr Christie Ton",
+     "role": "Osteopathic doctor (DO)"
+    }
+   ],
+   "training": "",
+   "helps_with": [
+    "Long-term illness"
+   ],
+   "about": "A university health centre offering whole-person primary care by membership, with nutrition, therapy, acupuncture and yoga on site.",
+   "ages": "",
+   "fees": "Primary care membership US$165 a month, plus usual insurance charges.",
+   "new_patients": "",
+   "url": "https://www.dukehealth.org/treatments/integrative-medicine",
+   "proof_url": "https://www.dukehealth.org/locations/duke-integrative-medicine-center/integrative-primary-care-and-consultations"
+  },
+  {
+   "id": "cleveland-clinic-functional-medicine",
+   "name": "Cleveland Clinic Center for Functional Medicine",
+   "country": "US",
+   "region": "Ohio",
+   "city": "Cleveland",
+   "online": true,
+   "where_online": "Ohio for new patients; follow-ups elsewhere depend on state law",
+   "who": [
+    {
+     "name": "Dr Melissa Young",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr Jordan Harrison",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr Ramona Wallace",
+     "role": "Osteopathic doctor (DO)"
+    },
+    {
+     "name": "Nicole McFall",
+     "role": "Nurse practitioner"
+    }
+   ],
+   "training": "Dr Young is certified by the Institute for Functional Medicine; the page opened did not list others’ training.",
+   "helps_with": [
+    "Digestion",
+    "Heart and blood sugar",
+    "Immune and allergies",
+    "Hormones",
+    "Mood and stress"
+   ],
+   "about": "A hospital centre where patients may see a doctor, dietitian and health coach as part of functional medicine care.",
+   "ages": "Dr Young’s page says adults only",
+   "fees": "Most insurance plans cover doctor visits, but not Medicaid. Special tests may cost extra.",
+   "new_patients": "Must be seen in person at least once a year. Not a primary care clinic.",
+   "url": "https://my.clevelandclinic.org/departments/functional-medicine/about",
+   "proof_url": "https://providers.clevelandclinic.org/provider/melissa-young/4269997"
+  },
+  {
+   "id": "vanderbilt-osher-center",
+   "name": "Osher Center for Integrative Health at Vanderbilt",
+   "country": "US",
+   "region": "Tennessee",
+   "city": "Nashville",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Gurjeet Birdee",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Kathryn Hansen",
+     "role": "Nurse practitioner"
+    },
+    {
+     "name": "Mandi Inglsbee",
+     "role": "Nurse practitioner"
+    }
+   ],
+   "training": "Says its doctor and nurse practitioners have special training in integrative health.",
+   "helps_with": [
+    "Long-term illness",
+    "Mood and stress",
+    "Energy and sleep"
+   ],
+   "about": "A university hospital centre where a first consultation leads to a plan that may include acupuncture, psychology or movement.",
+   "ages": "",
+   "fees": "",
+   "new_patients": "Needs a referral from a primary care or specialist clinician.",
+   "url": "https://www.vumc.org/osher/integrative-health-consultations",
+   "proof_url": "https://www.vanderbilthealth.com/locations/osher-center-integrative-health-vanderbilt"
+  },
+  {
+   "id": "utah-madsen-integrative-medicine",
+   "name": "Integrative Medicine at Madsen Health Center, University of Utah Health",
+   "country": "US",
+   "region": "Utah",
+   "city": "Salt Lake City",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Amy Locke",
+     "role": "Medical doctor (MD)"
+    }
+   ],
+   "training": "",
+   "helps_with": [
+    "Children"
+   ],
+   "about": "A university clinic offering one-hour integrative medicine consultations that look at food, movement, sleep and emotional health.",
+   "ages": "All ages, including infants and children",
+   "fees": "",
+   "new_patients": "Consultations can be requested; not taking new primary care patients.",
+   "url": "https://healthcare.utah.edu/locations/madsen/integrative-medicine",
+   "proof_url": "https://healthcare.utah.edu/locations/madsen/integrative-medicine"
+  },
+  {
+   "id": "jennifer-chung-md",
+   "name": "Jennifer Chung, MD",
+   "country": "US",
+   "region": "Virginia",
+   "city": "Online",
+   "online": true,
+   "where_online": "Virginia, Florida",
+   "who": [
+    {
+     "name": "Dr Jennifer Chung",
+     "role": "Medical doctor (MD)"
+    }
+   ],
+   "training": "Certified by the Institute for Functional Medicine; board certified in internal medicine.",
+   "helps_with": [
+    "Heart and blood sugar",
+    "Hormones",
+    "Digestion",
+    "Immune and allergies",
+    "Energy and sleep"
+   ],
+   "about": "An internal medicine doctor based in Richmond offering functional medicine by video, with a focus on heart and blood sugar.",
+   "ages": "Adults",
+   "fees": "First assessment US$750; optional 15-minute call US$50. Does not bill insurance.",
+   "new_patients": "",
+   "url": "https://www.jenniferchungmd.com/",
+   "proof_url": "https://www.jenniferchungmd.com/functional-medicine-florida"
+  },
+  {
+   "id": "uw-osher-center-seattle",
+   "name": "UW Medicine Osher Center for Integrative Health",
+   "country": "US",
+   "region": "Washington",
+   "city": "Seattle",
+   "online": true,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Iman Majd",
+     "role": "Medical doctor (MD)"
+    },
+    {
+     "name": "Dr Debra Bell",
+     "role": "Medical doctor (MD)"
+    }
+   ],
+   "training": "",
+   "helps_with": [
+    "Digestion",
+    "Hormones",
+    "Immune and allergies",
+    "Heart and blood sugar",
+    "Mood and stress"
+   ],
+   "about": "University family doctors offering one-hour integrative consultations and primary care, in person or by video, plus virtual group visits.",
+   "ages": "",
+   "fees": "Billed through insurance; check cover first.",
+   "new_patients": "Taking new primary care patients at Northgate. Some services need a referral.",
+   "url": "https://familymedicine.uw.edu/osher/patients/",
+   "proof_url": "https://familymedicine.uw.edu/osher/patients/"
+  },
+  {
+   "id": "uw-health-integrative-health",
+   "name": "UW Health Integrative Health",
+   "country": "US",
+   "region": "Wisconsin",
+   "city": "Madison",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr David Kiefer",
+     "role": "Medical doctor (MD)"
+    }
+   ],
+   "training": "The medical director completed an integrative medicine fellowship at the University of Arizona.",
+   "helps_with": [
+    "Digestion",
+    "Immune and allergies",
+    "Heart and blood sugar",
+    "Long-term illness"
+   ],
+   "about": "A university health clinic offering one-hour integrative health consultations with a doctor, plus follow-up visits.",
+   "ages": "Dr Kiefer’s page says adults",
+   "fees": "Says doctor consultations are often covered by insurance.",
+   "new_patients": "Does not offer primary care.",
+   "url": "https://www.uwhealth.org/thestudio",
+   "proof_url": "https://www.uwhealth.org/news/providing-a-nudge-toward-healing-through-integrative-health"
+  },
+  {
+   "id": "dr-tatyana-london",
+   "name": "Dr Tatyana Lemeshevskaya",
+   "country": "GB",
+   "region": "England",
+   "city": "London",
+   "online": true,
+   "where_online": "Patients of its Enfield hospitals only",
+   "who": [
+    {
+     "name": "Dr Tatyana Lemeshevskaya",
+     "role": "Medical doctor (GP)"
+    }
+   ],
+   "training": "Says she adds functional medicine to her GP work; no certificate is named.",
+   "helps_with": [
+    "Energy and sleep",
+    "Digestion",
+    "Hormones",
+    "Women’s health",
+    "Immune and allergies"
+   ],
+   "about": "A private GP in central London and Enfield who uses functional medicine for symptoms that are hard to explain.",
+   "ages": "",
+   "fees": "In person £350 (60 minutes) or £250 (30 minutes); video £300 or £200",
+   "new_patients": "",
+   "url": "https://www.drtatyana.co.uk/",
+   "proof_url": "https://www.drtatyana.co.uk/"
+  },
+  {
+   "id": "eat-yourself-well",
+   "name": "Eat Yourself Well",
+   "country": "GB",
+   "region": "England",
+   "city": "Near Manchester",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Amanda Ellwood",
+     "role": "Registered nutritional therapist (BANT, CNHC); PhD, not a medical doctor"
+    }
+   ],
+   "training": "Took the Institute for Functional Medicine’s introductory course in 2018, and earlier short courses.",
+   "helps_with": [
+    "Digestion",
+    "Energy and sleep",
+    "Hormones",
+    "Immune and allergies",
+    "Heart and blood sugar"
+   ],
+   "about": "A nutritional therapist near Manchester with an earlier career in nursing and heart medicine research.",
+   "ages": "",
+   "fees": "",
+   "new_patients": "",
+   "url": "https://eatyourselfwell.co.uk/",
+   "proof_url": "https://eatyourselfwell.co.uk/about"
+  },
+  {
+   "id": "functional-nexus",
+   "name": "Functional Nexus",
+   "country": "GB",
+   "region": "England",
+   "city": "Online",
+   "online": true,
+   "where_online": "Across the UK",
+   "who": [
+    {
+     "name": "Dr Sarah Davies",
+     "role": "Medical doctor (GP)"
+    },
+    {
+     "name": "Dr Katharina Gruboeck",
+     "role": "Medical doctor (GP)"
+    },
+    {
+     "name": "Dr Rosie Walwyn",
+     "role": "Medical doctor (psychiatrist)"
+    },
+    {
+     "name": "Dr Anu Jayanti",
+     "role": "Medical doctor (consultant kidney specialist)"
+    }
+   ],
+   "training": "Dr Davies is certified by the Institute for Functional Medicine; three colleagues list its introductory course.",
+   "helps_with": [
+    "Digestion",
+    "Hormones",
+    "Energy and sleep",
+    "Mood and stress",
+    "Immune and allergies"
+   ],
+   "about": "An online team of doctors and nutritional therapists seeing people anywhere in the UK.",
+   "ages": "Has a separate price for under-12s",
+   "fees": "New patient package from £2,395 (under-12s £1,975); follow-up from £579",
+   "new_patients": "Takes new patients through a starter package",
+   "url": "https://functional-nexus.co.uk/",
+   "proof_url": "https://functional-nexus.co.uk/about/"
+  },
+  {
+   "id": "mosaic-medical",
+   "name": "Mosaic Medical",
+   "country": "GB",
+   "region": "England",
+   "city": "Online",
+   "online": true,
+   "where_online": "Nationwide (UK)",
+   "who": [
+    {
+     "name": "Dr Andie Siggers",
+     "role": "Medical doctor"
+    },
+    {
+     "name": "Dr Priya Bhana",
+     "role": "Medical doctor"
+    },
+    {
+     "name": "Dr Isobel Wilson",
+     "role": "Medical doctor"
+    },
+    {
+     "name": "Dr Emily Lacey",
+     "role": "Medical doctor"
+    }
+   ],
+   "training": "Says its three founding doctors did advanced functional medicine training; the course is not named.",
+   "helps_with": [
+    "Digestion",
+    "Hormones",
+    "Women’s health",
+    "Immune and allergies",
+    "Long-term illness"
+   ],
+   "about": "A group of UK doctors who hold long video appointments, with a nutritional therapist on the team.",
+   "ages": "16 and over",
+   "fees": "First visit £505 to £605 (90 minutes); follow-ups from £100",
+   "new_patients": "Starts with a free 10-minute call",
+   "url": "https://mosaic-medical.com/",
+   "proof_url": "https://mosaic-medical.com/about-us/"
+  },
+  {
+   "id": "naturedoc",
+   "name": "NatureDoc Clinic",
+   "country": "GB",
+   "region": "England",
+   "city": "London",
+   "online": true,
+   "where_online": "Worldwide except the US and Canada",
+   "who": [
+    {
+     "name": "Melissa Rea",
+     "role": "Registered nutritional therapist (BANT, CNHC)"
+    },
+    {
+     "name": "Sarah Gullan-Whur",
+     "role": "Registered nutritional therapist (BANT, CNHC) and children’s nurse"
+    },
+    {
+     "name": "Emelia Ward",
+     "role": "Registered nutritional therapist (BANT, CNHC)"
+    },
+    {
+     "name": "Mariana Sheppard",
+     "role": "Registered nutritional therapist (BANT, CNHC)"
+    }
+   ],
+   "training": "Melissa Rea lists the Institute for Functional Medicine’s introductory course; others trained at UK nutrition colleges.",
+   "helps_with": [
+    "Children",
+    "Hormones",
+    "Immune and allergies",
+    "Heart and blood sugar",
+    "Mood and stress"
+   ],
+   "about": "A UK nutritional therapy team for families, with rooms in several English towns and video visits.",
+   "ages": "From 6 weeks old to older adults",
+   "fees": "Fees vary by practitioner; ask reception",
+   "new_patients": "Book by email; some practitioners have waiting lists",
+   "url": "https://naturedoc.com/",
+   "proof_url": "https://naturedoc.com/consultations/adults/"
+  },
+  {
+   "id": "beechill-clinic-belfast",
+   "name": "Beechill Clinic",
+   "country": "GB",
+   "region": "Northern Ireland",
+   "city": "Belfast",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Kerry Aston",
+     "role": "Medical doctor (consultant rheumatologist)"
+    },
+    {
+     "name": "Dr Mairead Short",
+     "role": "Medical doctor (GP)"
+    }
+   ],
+   "training": "Dr Aston is described as a certified functional medicine doctor and lists the FMCP-M credential.",
+   "helps_with": [
+    "Immune and allergies",
+    "Long-term illness"
+   ],
+   "about": "A private Belfast clinic with a 12-week functional medicine programme led by a consultant rheumatologist.",
+   "ages": "",
+   "fees": "Self-funded; cost shared after you apply",
+   "new_patients": "Apply first; each application is reviewed",
+   "url": "https://beechillclinic.com/",
+   "proof_url": "https://beechillclinic.com/functional-medicine-programme/"
+  },
+  {
+   "id": "claire-clerkin-belfast",
+   "name": "Claire Clerkin Nutrition",
+   "country": "GB",
+   "region": "Northern Ireland",
+   "city": "Belfast",
+   "online": true,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Claire Clerkin",
+     "role": "Registered nutritional therapist (BANT, CNHC)"
+    }
+   ],
+   "training": "Calls herself a functional medicine practitioner; no certificate is named.",
+   "helps_with": [
+    "Digestion",
+    "Energy and sleep",
+    "Women’s health",
+    "Immune and allergies"
+   ],
+   "about": "A nutritional therapist seeing people online or at the Belfast Wellness Clinic.",
+   "ages": "",
+   "fees": "First month package £160; follow-up £65",
+   "new_patients": "Free 15-minute introductory call",
+   "url": "https://www.claireclerkin.com/",
+   "proof_url": "https://www.claireclerkin.com/"
+  },
+  {
+   "id": "sophie-mcgoldrick-nutrition",
+   "name": "Sophie McGoldrick Nutrition",
+   "country": "GB",
+   "region": "Scotland",
+   "city": "North Berwick",
+   "online": true,
+   "where_online": "Across the UK and beyond",
+   "who": [
+    {
+     "name": "Sophie McGoldrick",
+     "role": "Registered nutritional therapist (BANT, CNHC)"
+    }
+   ],
+   "training": "Says she takes a functional medicine approach; no functional medicine course is named.",
+   "helps_with": [
+    "Digestion",
+    "Mood and stress",
+    "Energy and sleep",
+    "Hormones",
+    "Women’s health"
+   ],
+   "about": "A nutritional therapist offering one-to-one sessions in North Berwick or by video.",
+   "ages": "",
+   "fees": "Packages £190 to £390; single follow-up £75",
+   "new_patients": "Free introductory call",
+   "url": "https://www.sophiemcgoldricknutrition.com/",
+   "proof_url": "https://www.sophiemcgoldricknutrition.com/"
+  },
+  {
+   "id": "wendy-urwin-nutrition",
+   "name": "Wendy Urwin Nutrition",
+   "country": "GB",
+   "region": "Scotland",
+   "city": "Inverness",
+   "online": true,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Wendy Urwin",
+     "role": "Registered nutritional therapist (BANT, CNHC)"
+    }
+   ],
+   "training": "Completed the Institute for Functional Medicine’s introductory course.",
+   "helps_with": [
+    "Digestion",
+    "Hormones",
+    "Women’s health"
+   ],
+   "about": "A nutritional therapist in the Highlands who mostly works online, often with women around menopause.",
+   "ages": "Mostly women; also men and children",
+   "fees": "Starter packages £499 or £699 (3 months); follow-on from £295",
+   "new_patients": "Introductory call offered",
+   "url": "https://wunutrition.co.uk/",
+   "proof_url": "https://wunutrition.co.uk/about"
+  },
+  {
+   "id": "bloom-nutritional-therapy-cardiff",
+   "name": "Bloom Nutritional Therapy",
+   "country": "GB",
+   "region": "Wales",
+   "city": "Cardiff",
+   "online": true,
+   "where_online": "Across the UK",
+   "who": [
+    {
+     "name": "Angharad Davies",
+     "role": "Registered nutritional therapist (BANT)"
+    }
+   ],
+   "training": "Says her training follows functional medicine principles; no certificate is named.",
+   "helps_with": [
+    "Women’s health",
+    "Hormones",
+    "Digestion",
+    "Energy and sleep",
+    "Mood and stress"
+   ],
+   "about": "A Cardiff nutritional therapist working mainly with women, mostly by video.",
+   "ages": "",
+   "fees": "Hormone package £550; one-off review £150; tests cost extra",
+   "new_patients": "Free 20-minute introductory call",
+   "url": "https://bloomnutritionaltherapy.com/",
+   "proof_url": "https://bloomnutritionaltherapy.com/"
+  }
+ ],
+ "licence": {
+  "US": [
+   {
+    "name": "Your state’s medical board",
+    "url": "https://www.fsmb.org/guide-to-medical-regulation-in-the-united-states/information-for-consumers/",
+    "say": "The Federation of State Medical Boards explains how to look up any doctor, free."
+   },
+   {
+    "name": "American Board of Medical Specialties",
+    "url": "https://www.abms.org/verify-certification/",
+    "say": "Shows which specialty a doctor is certified in."
+   },
+   {
+    "name": "Nursys",
+    "url": "https://www.nursys.com/LQC/LQCTerms.aspx",
+    "say": "For nurses and nurse practitioners."
+   },
+   {
+    "name": "Commission on Dietetic Registration",
+    "url": "https://www.cdrnet.org/",
+    "say": "For registered dietitians."
+   }
+  ],
+  "CA": [
+   {
+    "name": "Medical colleges, province by province",
+    "url": "https://mcc.ca/about/partner-organizations/medical-regulatory-authorities/",
+    "say": "Choose your province, then search its public register of doctors."
+   },
+   {
+    "name": "Ontario’s physician register",
+    "url": "https://register.cpso.on.ca",
+    "say": "For doctors in Ontario."
+   },
+   {
+    "name": "British Columbia’s directory",
+    "url": "https://www.cpsbc.ca/directory",
+    "say": "For doctors in BC."
+   }
+  ],
+  "GB": [
+   {
+    "name": "General Medical Council",
+    "url": "https://www.gmc-uk.org/registration-and-licensing/the-medical-register/",
+    "say": "Every doctor who works in the UK must be on it."
+   },
+   {
+    "name": "Health and Care Professions Council",
+    "url": "https://hcpc-uk.org/check-the-register/how-to-check",
+    "say": "For dietitians. “Dietitian” is protected by law, but “nutritionist” isn’t."
+   },
+   {
+    "name": "Professional Standards Authority",
+    "url": "https://www.professionalstandards.org.uk/find-registers/Check-registration",
+    "say": "Finds the right register for other kinds of practitioner."
+   }
+  ]
+ },
+ "more": {
+  "US": [
+   {
+    "name": "Institute for Functional Medicine",
+    "url": "https://ifm.org/practitioners",
+    "say": "People who have taken at least its first course. It doesn’t recommend anyone."
+   },
+   {
+    "name": "Academy of Pediatric Integrative Medicine",
+    "url": "https://apim.org/directory/",
+    "say": "Clinicians who work with children."
+   }
+  ],
+  "CA": [
+   {
+    "name": "Institute for Functional Medicine",
+    "url": "https://ifm.org/practitioners",
+    "say": "People who have taken at least its first course. It doesn’t recommend anyone."
+   }
+  ],
+  "GB": [
+   {
+    "name": "British Association for Nutrition and Lifestyle Medicine",
+    "url": "https://www.bant.org.uk/bant/jsp/practitionerSearch.faces",
+    "say": "Nutritional therapists. This title isn’t protected by law, so check their register too."
+   },
+   {
+    "name": "Institute for Functional Medicine",
+    "url": "https://ifm.org/practitioners",
+    "say": "People who have taken at least its first course. It doesn’t recommend anyone."
+   }
+  ]
+ }
+}

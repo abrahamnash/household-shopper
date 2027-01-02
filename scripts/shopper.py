@@ -290,9 +290,17 @@ SWITCHES = {"coeliac": ["coeliac disease"], "wheat_free": ["wheat"], "dairy_free
             "egg_free": ["egg"], "soy_free": ["soy"], "fish_free": ["fish"], "shellfish_free": ["shellfish"],
             "sesame_free": ["sesame"], "mustard_free": ["mustard"], "sulphite_free": ["sulphites"], "corn_free": ["corn"]}
 # Choices, not allergies: only what the product contains counts.
+# Halal and kosher meat can't be confirmed from a shop page, so for those homes all meat stays out.
 CHOICES = {"vegetarian": ["red meat", "fish", "shellfish", "chicken", "turkey", "duck"],
            "vegan": ["red meat", "fish", "shellfish", "chicken", "turkey", "duck", "milk", "egg", "honey", "beeswax", "cera alba", "lanolin", "carmine", "shellac"],
-           "no_pork": ["pork", "ham", "bacon", "lard"], "fragrance_free": ["fragrance"]}
+           "pescatarian": ["red meat", "chicken", "turkey", "duck"],
+           "halal": ["red meat", "chicken", "turkey", "duck", "wine", "beer", "rum", "brandy", "whisky", "whiskey", "bourbon", "liqueur", "sherry", "mirin", "sake", "marsala"],
+           "kosher": ["red meat", "chicken", "turkey", "duck", "shellfish", "carmine", "scaleless fish"],
+           "no_red_meat": ["red meat"],
+           "no_pork": ["pork only"],
+           "no_beef": ["beef only"],
+           "no_poultry": ["chicken", "turkey", "duck"],
+           "fragrance_free": ["fragrance"]}
 COUNTRIES = {"CA": "CAD", "US": "USD", "GB": "GBP"}
 MODES = {"basics", "pregnancy", "little_ones", "plant_based", "low_cost", "mediterranean",
          "functional", "less_plastic"}

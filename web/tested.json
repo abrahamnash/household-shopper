@@ -1070,7 +1070,8 @@
    "group": "metals",
    "name": "Vegetables, seeds and cassava",
    "shelves": [
-    "Nuts and seeds"
+    "Nuts and seeds",
+    "Chia, flax and sesame"
    ],
    "tips": [
     "Keep eating greens, and rotate spinach with cabbage, broccoli and beans.",
@@ -1666,7 +1667,9 @@
    "id": "water",
    "group": "plastics",
    "name": "Bottled and tap water",
-   "shelves": [],
+   "shelves": [
+    "Water"
+   ],
    "tips": [
     "Where tap water is safe, make it your everyday drink.",
     "Carry it in a steel or glass bottle.",
@@ -1856,7 +1859,8 @@
    "group": "plastics",
    "name": "Tins and jars",
    "shelves": [
-    "Beans and lentils"
+    "Beans and lentils",
+    "Tins and jars"
    ],
    "tips": [
     "Keep eating tinned beans and fish. They’re cheap, good food.",
@@ -2416,7 +2420,9 @@
    "id": "fruit-and-veg",
    "group": "pesticides",
    "name": "Fruit and vegetables",
-   "shelves": [],
+   "shelves": [
+    "Fruit and vegetables"
+   ],
    "tips": [
     "Eat plenty of fruit and vegetables, organic or not.",
     "Rinse and rub them under running water. Skip the soap.",

@@ -67,13 +67,12 @@ class Cook(unittest.TestCase):
 
     def test_nothing_kept_out_is_ever_named(self):
         """Checked twice: by the page's gate, and here by the Python word lists, for every one and two choices, and 250 bigger mixes."""
-        # The gate reads "no pork" as all red meat, so it holds beef back too. The recipe follows the gate.
         names = [*L.SWITCHES, *L.CHOICES]
         names.remove("fragrance_free")
         mixes = [list(c) for n in (0, 1, 2) for c in itertools.combinations(names, n)]
         rng = random.Random(3)
         mixes += [rng.sample(names, rng.randint(3, len(names))) for _ in range(250)] + [names]
-        got = js("const out={};for(const sw of %s)for(const m of S.mealsFor({switches:sw}))for(const c of sw.length>1?['CA']:['CA','US','GB']){const r=S.recipeFor(m,H(c,sw),2,g);if(r.stop){if(['chili','beeflentil'].includes(m.id)&&sw.includes('no_pork'))continue;throw new Error(m.id+' '+sw+' '+r.stop);}const t=text(r);(out[t]??=[new Set(),m.id]);sw.forEach(s=>out[t][0].add(s));}return Object.entries(out).map(([t,[s,id]])=>[t,[...s],id])" % json.dumps(mixes))
+        got = js("const out={};for(const sw of %s)for(const m of S.mealsFor({switches:sw}))for(const c of sw.length>1?['CA']:['CA','US','GB']){const r=S.recipeFor(m,H(c,sw),2,g);if(r.stop){throw new Error(m.id+' '+sw+' '+r.stop);}const t=text(r);(out[t]??=[new Set(),m.id]);sw.forEach(s=>out[t][0].add(s));}return Object.entries(out).map(([t,[s,id]])=>[t,[...s],id])" % json.dumps(mixes))
         want = {**L.SWITCHES, **L.CHOICES}
         for text, switches, meal in got:
             plain = L.norm(text)

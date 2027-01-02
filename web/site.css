@@ -22,3 +22,4 @@
 @media(max-width:600px){.strip span:first-child{display:none}.where{margin:0}.name{font-size:31px}.mybasket span{display:none}.foot{padding-top:48px}}
 @media print{.strip,.site,.foot,.skip{display:none!important}}
 @media(max-width:1000px){.site .tocheck,.site .mybasket{min-width:44px;justify-content:center}.strip a,.strip .wrap,.where select,.foot li a{min-height:44px}.where select{background-position:right 7px top 20px,right 2px top 20px}}@media(max-width:600px){.strip .where+.links{margin-left:auto}}
+.name{flex-direction:column;align-items:flex-start;justify-content:center;gap:5px}.name small{font:500 12.5px/1 "Hanken",sans-serif;letter-spacing:.005em;color:var(--soft);white-space:nowrap}@media(max-width:1000px){.head .name small{display:none}}

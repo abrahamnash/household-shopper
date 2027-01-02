@@ -171,11 +171,23 @@ class Switches(unittest.TestCase):
             L.check_profile({**home(), "switches": ["keto"]})
 
     def test_every_switch_does_something(self):
-        real = {"coeliac disease": "wheat", "tree nuts": "almonds", "shellfish": "shrimp", "red meat": "beef", "sulphites": "sulphites"}
+        real = {"coeliac disease": "wheat", "tree nuts": "almonds", "shellfish": "shrimp", "red meat": "beef", "pork only": "pork", "beef only": "beef", "scaleless fish": "catfish", "sulphites": "sulphites"}
         for s, foods in {**L.SWITCHES, **L.CHOICES}.items():
             for f in foods:
                 self.assertEqual(verdict(item(ingredients=f"Water, {real.get(f, f)}, salt"),
                                          {**home(), "switches": [s]}), "BLOCK", (s, f))
+
+    def test_ways_of_eating(self):
+        cases = {"no_pork": ("bacon", "pepperoni", "gelatin", "sausage"), "no_beef": ("veal", "beef tallow", "bone broth", "gelatin"),
+                 "halal": ("beef", "chicken", "gelatin", "white wine", "bacon"), "kosher": ("beef", "chicken", "shrimp", "squid", "catfish", "carmine"),
+                 "pescatarian": ("beef", "turkey", "gelatin"), "no_red_meat": ("lamb", "beef"), "no_poultry": ("chicken fat", "duck")}
+        for s, foods in cases.items():
+            for f in foods:
+                self.assertEqual(verdict(item(ingredients=f"Water, {f}, salt"), {**home(), "switches": [s]}), "BLOCK", (s, f))
+        for s, f in (("no_pork", "beef"), ("no_pork", "turkey bacon"), ("no_beef", "pork"), ("pescatarian", "salmon"), ("halal", "salmon"), ("kosher", "salmon"), ("no_poultry", "beef"), ("no_red_meat", "chicken")):
+            self.assertEqual(verdict(item(ingredients=f"Water, {f}, salt"), {**home(), "switches": [s]}), "OK", (s, f))
+        for typed in ("pork", "beef", "gelatin", "ham"):  # a typed allergy stays as strict as it was: all red meat
+            self.assertIn("red_meat", [k for k, _ in L.resolve_allergy(typed)[0]], typed)
 
     def test_us_labels_need_not_name_mustard_or_gluten(self):
         i = item(ingredients="Water, spices, salt", label_market="US")

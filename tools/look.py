@@ -53,7 +53,7 @@ def walk(browser, home, out, width, height):
     page.locator("#bagshops .big").first.click()
     need(page.inner_text("#bagstop") != "", f"{width} no cart opens before the notice is ticked")
     page.goto(home + "index.html#check"), page.reload(), picture("check")
-    page.click("#checkall"), page.click("#checkgo")
+    page.click("#checkwhole")
     for _ in range(12):
         for question in page.locator("#askqs fieldset").all():
             question.locator("label").nth(2).click()
@@ -82,6 +82,16 @@ def walk(browser, home, out, width, height):
     page.wait_for_timeout(300)
     need(page.inner_text("#sum") != before, f"{width} changing dinners changes the cart")
     page.goto(home + "index.html#supplements"), picture("supplements")
+    page.evaluate("sessionStorage.clear()"), page.goto(home + "guides/about.html")
+    page.goto(home + "index.html#practitioners"), page.select_option("#place", "US"), picture("practitioners")
+    need(page.locator("#clinics li.clin").count() > 0, f"{width} practitioners are listed")
+    page.goto(home + "index.html#research"), picture("research")
+    page.fill("#paperq", "sleep")
+    need("papers" in page.inner_text("#papersay"), f"{width} the research library can be searched")
+    page.goto(home + "index.html#recipes"), page.wait_for_timeout(200), page.locator("#cook [data-keeps]").click()
+    page.locator("#keepchips label", has_text="Halal").click(), page.wait_for_timeout(200), picture("eats")
+    page.click("#keepdone"), page.wait_for_timeout(300)
+    need(page.evaluate("can.every(m => m.kind !== 'meat')") and page.locator("#menu .card.meat").count() == 0, f"{width} choosing halal takes meat out of the dinners")
     for name in READING:
         page.goto(home + name + ".html"), picture(name.replace("/", "-"))
     page.close()

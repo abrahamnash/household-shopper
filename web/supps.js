@@ -92,7 +92,7 @@ function considerSupp(gate, h, key, shop, p, today) {
     verdict: r.verdict, why: r.reasons.filter(x => x.verdict === r.verdict && x.verdict !== "OK").map(x => x.why), note: note.join(" "), below, marks: marks.map(m => m.id), good: good.map(g => g[0]), score: good.reduce((t, g) => t + g[1], 0),
     fit: key === "multi" ? (group.some(([g]) => !about.includes(g)) ? 30 : .7 ** group.length) : key === "omega" && /vitamin d|\bd3\b/i.test(title) ? 1.4 : n.typed && /\+|&|\bwith\b|\bplus\b|complex/i.test(title) ? 1.6 : 1 };
 }
-function suppKeys(h, picked) { const swap = (h.switches || []).some(s => ["fish_free", "vegan", "vegetarian"].includes(s)); return [...new Set(picked.map(k => k === "omega" && swap ? "algae" : k))]; }
+function suppKeys(h, picked) { const swap = (h.switches || []).some(s => ["fish_free", "vegan", "vegetarian", "pescatarian", "halal", "kosher", "no_red_meat", "no_beef", "no_pork"].includes(s)); return [...new Set(picked.map(k => k === "omega" && swap ? "algae" : k))]; }
 // Price for about two months, so a big bottle isn't punished for being big.
 const suppWorth = (c, care) => c.price * c.fit * Math.sqrt(60 / Math.min(240, Math.max(30, c.count || 60))) * Math.max(.4, 1 - [0, .15, .3][care] * c.score);
 function planSupps(found, h, o, changes = {}) {

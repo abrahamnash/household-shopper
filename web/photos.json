@@ -295,11 +295,10 @@
   "sha256": "89f393d839a1fb1315b039272a9cabedf86751d5709ad9cbba897b9cb4c6938b"
  },
  "dish-greenstew": {
-  "alt": "Vegetable soup with tomato and mushrooms",
-  "by": "Victoria Shes",
-  "source": "https://images.unsplash.com/photo-1603105037880-880cd4edfb0d",
-  "cropped": true,
-  "sha256": "f337b1fa91c2246bc00989a1205c74512cbe40af90d056805c381371881c94e6"
+  "alt": "A spoonful of chickpeas in tomato sauce with rice, over a white bowl of the same stew",
+  "by": "Hermes Rivera",
+  "source": "https://unsplash.com/photos/orange-dish-on-plate-e8xPIrLL56E",
+  "sha256": "2e8b2c3bfd75e7239e961077b70a897766f4c171e51f4506e0cd24d7faf44a91"
  },
  "dish-turkeycabbage": {
   "alt": "Someone stirring chopped vegetables in a steel pan, face not shown",
@@ -309,11 +308,11 @@
   "sha256": "da8e073fd7546ce5d0d0162ebb6e87f93f5b4df794c44340ec89909867a7b11d"
  },
  "dish-tofutray": {
-  "alt": "Tofu cubes with sauce, broccoli, avocado, tomato and white rice",
-  "by": "Tansholpan Barney",
-  "source": "https://www.pexels.com/photo/colorful-vegan-buddha-bowl-with-tofu-and-avocado-37074445/",
-  "cropped": true,
-  "sha256": "9d30d2cf70db2bd9cae5aa2dd8c13e4c2b1696f6efe85873db8bb92d0df3bf09"
+  "alt": "Grilled tofu slices with quinoa, shredded carrot, mushrooms and green salad in a dark bowl",
+  "by": "Novkov Visuals",
+  "source": "https://www.pexels.com/photo/healthy-grilled-tofu-salad-bowl-with-quinoa-34227771/",
+  "licence": "Pexels License",
+  "sha256": "694cfa93bcc5010881c500ef0a56536d665c8d591651ba8ed6fa2d595e778899"
  },
  "dish-sardinerice": {
   "alt": "Grilled sardines with lemon, salad, tomato and boiled potatoes",
@@ -323,25 +322,22 @@
   "sha256": "bfa42aefd2186883e0bc782b85ef57375bbf1172df45b6714b02e023d1cd5324"
  },
  "dish-tofucurry": {
-  "alt": "Tofu cubes with sauce, broccoli, avocado, tomato and white rice",
-  "by": "Tansholpan Barney",
-  "source": "https://www.pexels.com/photo/colorful-vegan-buddha-bowl-with-tofu-and-avocado-37074445/",
-  "cropped": true,
-  "sha256": "9dc3270765b0a39c655f3785661edf6f4d83c239fbed8101a5a03c9ebe198082"
+  "alt": "Cubes of tofu in an orange curry sauce with green vegetables, aubergine and strips of red chilli in a white bowl",
+  "by": "iMattSmart",
+  "source": "https://unsplash.com/photos/vegetable-dish-on-white-ceramic-plate-wgvbmn4d0Wk",
+  "sha256": "14dbc509a42cf4d4e4c7ff0ca186abd94af2e5b5dcd35906b7454082150d8265"
  },
  "dish-dal": {
-  "alt": "Smooth orange soup with parsley, dry red lentils scattered beside the bowl",
-  "by": "Karyna Panchenko",
-  "source": "https://unsplash.com/photos/a-bowl-of-carrot-soup-with-parsley-on-top-2beCqCd8mAc",
-  "sha256": "740d9b3a208d6f18b084b0a68b61b0a6abfb88572eeca9ce14909f4bb00e4ce8",
-  "cropped": true
+  "alt": "A metal bowl of lentil dal beside white rice and a bowl of cooked greens",
+  "by": "Frederick Shaw",
+  "source": "https://unsplash.com/photos/dal-bhat-with-greens-and-lentil-curry-EvxE8j6lfyY",
+  "sha256": "83b243a0d7752fb74eb5bff9e002a1c76b5c078caaca15b58f7e8c42cbba8c54"
  },
  "dish-chickpeatray": {
-  "alt": "Chickpea curry with green leaves beside a mound of pale grain",
-  "by": "Daniela",
-  "source": "https://unsplash.com/photos/rice-with-green-leaf-vegetable-on-white-ceramic-plate-RELOvb0rrCE",
-  "cropped": true,
-  "sha256": "071e8ecd1a3673e1ada1d389514251adf372ab0d61d497dd790176dfe3382826"
+  "alt": "Roasted chickpeas scattered on a lined baking tray with a wooden spoon",
+  "by": "dimitri.photography",
+  "source": "https://unsplash.com/photos/a-pan-filled-with-chickpeas-and-a-wooden-spoon-LKKl3WFcwzQ",
+  "sha256": "114191d8aa67e4e10a07a1eb63c1a7aa059eb2938b7f253d8fe4c0b7b8f7b344"
  },
  "dish-salmonquinoa": {
   "alt": "Seared fish on white beans with tomatoes and greens",
@@ -358,11 +354,10 @@
   "cropped": true
  },
  "dish-frittata": {
-  "alt": "Folded omelette filled with green leaves and vegetables, with an orange spread",
-  "by": "Karolin Baitinger (Bakd&Raw)",
-  "source": "https://unsplash.com/photos/a-white-plate-topped-with-an-omelet-and-greens-SCZP5rvZINk",
-  "sha256": "0c976b423fb127041215a4e5a33a813dd6d37ab3b438698b1dac92ab57415859",
-  "cropped": true
+  "alt": "Thick slices of browned spinach omelette on a wooden board",
+  "by": "Carlos Perales",
+  "source": "https://unsplash.com/photos/sliced-pizza-with-red-sauce-on-white-ceramic-plate-aIfV9vtoHn4",
+  "sha256": "bfa7a0dd394a57ca80745282f89f52777ed0adcde309c2b01d251a56445cc21f"
  },
  "dish-beeflentil": {
   "alt": "Lentils and carrots with rice",
@@ -416,5 +411,60 @@
   "by": "Denis Gorbuleac",
   "source": "https://unsplash.com/photos/weathered-blue-fishing-boat-on-water-xwR6jLrqZbs",
   "sha256": "425cc981d75342c0ae44e7c9371114979e9ea10c534f577dfd2f112baa40cb5e"
+ },
+ "abraham": {
+  "alt": "Abraham Nash in a worn green cap, smiling",
+  "by": "Abraham Nash",
+  "source": "https://www.cs.ox.ac.uk/people/abraham.nash/",
+  "licence": "His own photo",
+  "sha256": "179d397c3f71f46edb27a29bf931d8d557c024bf26b45bec7f7f54b1c65009ea"
+ },
+ "face-family": {
+  "alt": "A smiling woman with a boy on her hip stirs a green mixing bowl in a wooden kitchen, with a man standing beside her",
+  "by": "Land O'Lakes, Inc.",
+  "source": "https://unsplash.com/photos/family-cooking-together-in-a-bright-kitchen-m9cBmbOQCmQ",
+  "sha256": "c0a7642ac9c48ec262b23c45754a1e7f2e3deec335a27a611cebcc15acbb1e60"
+ },
+ "face-farmer": {
+  "alt": "A smiling woman in a red sari stands in a field holding a big bunch of leafy greens",
+  "by": "EqualStock",
+  "source": "https://unsplash.com/photos/a-woman-standing-in-a-field-holding-a-plant-tjLMMSKxS4E",
+  "sha256": "39707214a58d9f923c67b6bdf501a5a29b3944dab76e3ca1de4652a53f4d8438"
+ },
+ "face-hens": {
+  "alt": "Brown hens in long green grass",
+  "by": "Thomas Iversen",
+  "source": "https://unsplash.com/photos/brown-hen-on-green-grass-during-daytime-4W8FgDVyUME",
+  "sha256": "e43cab7c6a819c8cd9f3c3f2a25cca6ebf0378669b07f73b90abee1a20bdfea9"
+ },
+ "face-cows": {
+  "alt": "Close-up of a brown and white cow's face in a grassy field",
+  "by": "Erwin Bosman",
+  "source": "https://unsplash.com/photos/brown-and-white-cow-portrait-DUTPqkpRF8Q",
+  "sha256": "4a8b6edf69d1b788ecb2946b91547cbfcb8ecc5b17f46446040b932d91dd7110"
+ },
+ "face-fisher": {
+  "alt": "Weathered hands hold a fishing net over the side of a blue boat",
+  "by": "Alan Emery",
+  "source": "https://unsplash.com/photos/man-in-blue-long-sleeve-shirt-and-blue-denim-jeans-sitting-on-blue-boat-during-daytime-WWJC-Lht7PY",
+  "sha256": "673b2c0524cab268b027f8bde50d8f16f95450fa989aeca70f5939f74ffe3507"
+ },
+ "face-bees": {
+  "alt": "A beekeeper in a white suit holds up a wooden frame covered in bees",
+  "by": "K F",
+  "source": "https://unsplash.com/photos/a-beekeeper-inspects-a-frame-full-of-bees--1Riolmaup4",
+  "sha256": "8bc090b18c655adb7c2a0a1537e68c019d65a625bf15c817701402248d466e68"
+ },
+ "face-table": {
+  "alt": "A man, a girl and a woman share a meal at a table with bowls of rice and vegetables; the girl is feeding the woman a bite",
+  "by": "National Cancer Institute",
+  "source": "https://unsplash.com/photos/family-eating-at-the-table-BQPi8F_UON0",
+  "sha256": "77775d3e1be44d708e2b99b2f870d61aa3465855a92deca930a60e5505c573b7"
+ },
+ "face-market": {
+  "alt": "A smiling woman in a checked apron among fresh lettuces at a market stall",
+  "by": "Mirtha Rodríguez Rojas",
+  "source": "https://unsplash.com/photos/smiling-woman-sells-fresh-lettuce-at-a-market-jl7TB9Go2QI",
+  "sha256": "20ea6d12416a3d8fd84132f7eb95ea39dcb4500559561261014a14430df8796b"
  }
 }

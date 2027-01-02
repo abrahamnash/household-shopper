@@ -194,6 +194,7 @@ function balance(gate, h, meals, o) {
   for (const d of [...week, o.breakfast && DAILY.breakfast, o.lunch && DAILY.lunch].filter(Boolean)) { for (const k of Object.keys(d.use)) if (PLANTS[k] && !avoidsFood(gate, h, k)) plants.add(k); for (const f of d.fresh) if (!avoidsFresh(gate, h, f)) plants.add(f); }
   return { kinds, plants: plants.size, oily: week.filter(m => m.use.salmon || m.use.sardines).length };
 }
+for (const m of MEALS) m.out.push(...m.kind === "meat" ? ["pescatarian", "halal", "kosher"] : [], ...m.use.beef ? ["no_red_meat", "no_beef"] : [], ...m.use.chicken || m.use.turkey ? ["no_poultry"] : []);
 function mealsFor(h) { const s = new Set(h.switches || []); return MEALS.filter(m => !m.out.some(x => s.has(x))); }
 // How much of each fresh food one week needs. Later weeks are bought when they come, because it won't keep.
 function freshFor(h, o, meals = mealsFor(h)) {
@@ -351,4 +352,4 @@ function carts(lines) { const by = {}; for (const l of lines) (by[l.c.shop] ??= 
 // Some shops keep their basket on another address, which only accepts a link straight to its checkout page.
 const cartLink = (shop, lines, count = "n") => `https://${SHOPS[shop].basket || shop}/cart/${lines.map(l => `${l.c.id}:${l[count]}`).join(",")}${SHOPS[shop].basket ? "" : "?storefront=true"}`;
 const pageLink = (shop, handle) => `https://${shop}${SHOPS[shop].page || "/products/"}${handle}`;
-const searchQuery = (keys, country) => `{${keys.flatMap(k => { const n = needFor(k, country); return [[k, n.q], ...(n.q2 ? [[k + "2", n.q2]] : [])]; }).map(([k, q]) => `${k}:search(query:${JSON.stringify(q)},first:8,types:PRODUCT,unavailableProducts:HIDE){nodes{... on Product{title vendor handle tags description requiresSellingPlan featuredImage{url(transform:{maxWidth:320,maxHeight:320})} variants(first:3){nodes{id title availableForSale price{amount}}}}}}`).join(" ")}}`;
+const searchQuery = (keys, country, many = 8) => `{${keys.flatMap(k => { const n = needFor(k, country); return [[k, n.q], ...(n.q2 ? [[k + "2", n.q2]] : [])]; }).map(([k, q]) => `${k}:search(query:${JSON.stringify(q)},first:${many},types:PRODUCT,unavailableProducts:HIDE){nodes{... on Product{title vendor handle tags description requiresSellingPlan featuredImage{url(transform:{maxWidth:320,maxHeight:320})} variants(first:3){nodes{id title availableForSale price{amount}}}}}}`).join(" ")}}`;

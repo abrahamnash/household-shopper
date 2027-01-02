@@ -292,7 +292,7 @@ const SAFELY = { // each one read on the official page it links to
   baby: ["NHS", "https://www.nhs.uk/conditions/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/"], choke: ["CDC", "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html"], left: ["GOV.UK", "https://www.gov.uk/government/publications/cooking-your-food/cooking-your-food"],
   pregnant: { CA: ["Health Canada", "https://www.canada.ca/en/health-canada/services/publications/food-nutrition/safe-food-handling-pregnant-people.html"], GB: ["NHS", "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"] } };
 SAFELY.pregnant.US = SAFELY.pregnant.CA;
-const KEEPS_OUT = { coeliac: "gluten (coeliac disease)", wheat_free: "wheat", dairy_free: "dairy", nut_free: "nuts and peanuts", egg_free: "eggs", soy_free: "soy", fish_free: "fish", shellfish_free: "shellfish", sesame_free: "sesame", mustard_free: "mustard", sulphite_free: "sulphites", corn_free: "corn", vegetarian: "meat and fish", vegan: "anything from animals", no_pork: "pork" };
+const KEEPS_OUT = { coeliac: "gluten (coeliac disease)", wheat_free: "wheat", dairy_free: "dairy", nut_free: "nuts and peanuts", egg_free: "eggs", soy_free: "soy", fish_free: "fish", shellfish_free: "shellfish", sesame_free: "sesame", mustard_free: "mustard", sulphite_free: "sulphites", corn_free: "corn", vegetarian: "meat and fish", vegan: "anything from animals", pescatarian: "meat", halal: "meat and alcohol (halal)", kosher: "meat and shellfish (kosher)", no_red_meat: "red meat", no_beef: "beef", no_pork: "pork", no_poultry: "chicken and turkey" };
 
 // Kitchen measures. 0.48 becomes ½.
 function part(x, steps = [0, .25, 1 / 3, .5, 2 / 3, .75, 1]) {

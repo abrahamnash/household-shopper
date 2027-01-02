@@ -19,6 +19,8 @@
     [
      "x_matcha",
      "x_greentea",
+     "x_blacktea",
+     "x_rooibos",
      "x_herbaltea"
     ]
    ],
@@ -26,6 +28,7 @@
     "Coffee and cacao",
     [
      "x_coffee",
+     "x_decaf",
      "x_cacao"
     ]
    ],
@@ -39,21 +42,45 @@
     ]
    ],
    [
+    "Salt, vinegar and sauces",
+    [
+     "x_seasalt",
+     "x_acv",
+     "x_tamari"
+    ]
+   ],
+   [
+    "Tins and jars",
+    [
+     "tomatoes",
+     "x_passata",
+     "x_tompaste",
+     "coconut",
+     "x_olives"
+    ]
+   ],
+   [
     "Beans and lentils",
     [
      "lentils",
+     "x_brownlentils",
+     "chickpeas",
      "blackbeans",
      "whitebeans",
-     "chickpeas"
+     "x_kidney",
+     "x_splitpeas"
     ]
    ],
    [
     "Whole grains",
     [
      "oats",
+     "x_steeloats",
      "quinoa",
      "rice",
-     "x_buckwheat"
+     "x_buckwheat",
+     "x_millet",
+     "x_gfpasta"
     ]
    ],
    [
@@ -61,7 +88,10 @@
     [
      "sardines",
      "x_mackerel",
+     "x_anchovies",
+     "x_tinsalmon",
      "salmon",
+     "x_tuna",
      "whitefish"
     ]
    ],
@@ -70,11 +100,29 @@
     [
      "x_walnuts",
      "x_almonds",
+     "x_cashews",
+     "x_hazelnuts",
+     "x_pecans",
+     "x_brazils",
      "seeds",
+     "x_sunflower"
+    ]
+   ],
+   [
+    "Chia, flax and sesame",
+    [
      "x_chia",
      "flax",
      "x_hemp",
-     "x_almondbutter"
+     "x_sesame"
+    ]
+   ],
+   [
+    "Nut butters",
+    [
+     "x_almondbutter",
+     "x_peanutbutter",
+     "x_tahini"
     ]
    ],
    [
@@ -87,17 +135,46 @@
     ]
    ],
    [
+    "Eggs, dairy and tofu",
+    [
+     "eggs",
+     "yogurt",
+     "x_kefir",
+     "tofu",
+     "x_tempeh"
+    ]
+   ],
+   [
+    "Fruit and vegetables",
+    [
+     "berries",
+     "x_mixedberry",
+     "spinach",
+     "broccoli",
+     "peas"
+    ]
+   ],
+   [
     "Herbs and spices",
     [
      "x_turmeric",
      "x_cinnamon",
-     "x_seasalt"
+     "x_ginger",
+     "x_cumin",
+     "x_paprika",
+     "x_pepper",
+     "x_oregano",
+     "x_mixedherbs"
     ]
    ],
    [
     "Snacks",
     [
      "x_darkchoc",
+     "x_dates",
+     "x_driedfruit",
+     "x_crackers",
+     "x_popcorn",
      "x_seaweed"
     ]
    ],
@@ -106,7 +183,9 @@
     [
      "beef",
      "chicken",
-     "turkey"
+     "turkey",
+     "x_lamb",
+     "x_bison"
     ]
    ]
   ]
@@ -128,7 +207,9 @@
     "Laundry",
     [
      "laundry",
-     "x_stain"
+     "x_stain",
+     "x_oxybleach",
+     "x_dryerballs"
     ]
    ],
    [
@@ -142,6 +223,12 @@
     "Cleaning",
     [
      "cleaner",
+     "x_bathcleaner",
+     "x_toiletcleaner",
+     "x_glasscleaner",
+     "x_castile",
+     "x_whitevinegar",
+     "x_bakingsoda",
      "x_cloths"
     ]
    ],
@@ -149,14 +236,25 @@
     "Kitchen",
     [
      "storage",
-     "x_wraps"
+     "x_castiron",
+     "x_wraps",
+     "x_parchment",
+     "x_binbags"
+    ]
+   ],
+   [
+    "Water",
+    [
+     "x_waterjug",
+     "x_bottle"
     ]
    ],
    [
     "Paper",
     [
      "tp",
-     "towels"
+     "towels",
+     "x_tissues"
     ]
    ]
   ]
@@ -190,9 +288,19 @@
     ]
    ],
    [
+    "Face and shaving",
+    [
+     "x_facewash",
+     "x_facecream",
+     "x_shave"
+    ]
+   ],
+   [
     "Skin and sun",
     [
      "x_lotion",
+     "x_handcream",
+     "x_lipbalm",
      "x_sunscreen"
     ]
    ],
@@ -200,6 +308,8 @@
     "Teeth",
     [
      "x_toothpaste",
+     "x_kidstoothpaste",
+     "x_toothbrush",
      "x_floss"
     ]
    ],
@@ -213,6 +323,7 @@
     "Baby",
     [
      "x_babywash",
+     "x_babybalm",
      "x_diapers",
      "x_wipes"
     ]
@@ -221,7 +332,9 @@
     "Period care",
     [
      "x_pads",
-     "x_tampons"
+     "x_tampons",
+     "x_periodpants",
+     "x_cup"
     ]
    ]
   ]

@@ -1,0 +1,911 @@
+{
+"x_blacktea": {
+"pass": [
+"Organic Black Tea, 20 Bags",
+"Assam Tea Loose Leaf 100g",
+"Organic English Breakfast Tea 40 bags",
+"Earl Grey Tea Organic 25 Bags"
+],
+"refuse": [
+"Organic Green Tea",
+"Vanilla Black Tea 20 Bags",
+"Black Tea Kombucha 330ml",
+"Peach Flavoured Black Tea",
+"Black Tea Extract Capsules"
+]
+},
+"x_rooibos": {
+"pass": [
+"Organic Rooibos Tea 20 Bags",
+"Redbush Tea, 40 bags",
+"Pure Red Bush Loose Leaf 100g"
+],
+"refuse": [
+"Vanilla Rooibos 20 Bags",
+"Rooibos Chai Latte Mix",
+"Rooibos Face Cream",
+"Rooibos Extract Capsules"
+]
+},
+"x_decaf": {
+"pass": [
+"Organic Decaf Coffee Whole Bean 340g",
+"Swiss Water Decaf Espresso Beans",
+"Ground Coffee, Decaffeinated, 227g"
+],
+"refuse": [
+"Organic Coffee Whole Bean",
+"Vanilla Decaf Coffee",
+"Decaf Green Tea",
+"Decaf Coffee Capsules 10 pack",
+"Half-Caf Coffee decaf blend"
+]
+},
+"x_passata": {
+"pass": [
+"Organic Strained Tomatoes 680g",
+"Passata Rustica 500g",
+"Crushed Tomatoes Organic 796 ml"
+],
+"refuse": [
+"Tomato Paste 156ml",
+"Tomato Soup 400g",
+"Passata with Garlic and Chilli",
+"Tomato Ketchup",
+"Diced Tomatoes 400g"
+]
+},
+"x_tompaste": {
+"pass": [
+"Organic Tomato Paste 156 ml",
+"Tomato Puree Organic 200g",
+"Double Concentrate Tomato Purée 130g"
+],
+"refuse": [
+"Sun-Dried Tomato Paste",
+"Tomato Soup",
+"Strained Tomatoes",
+"Tomato Paste with Garlic",
+"Baby Tomato Puree Pouch"
+]
+},
+"x_olives": {
+"pass": [
+"Organic Kalamata Olives Pitted 300g",
+"Green Olives in Brine 350g",
+"Nocellara Olives 280g"
+],
+"refuse": [
+"Extra Virgin Olive Oil",
+"Olive Tapenade 120g",
+"Olives Stuffed with Almonds",
+"Black Olive Crackers",
+"Olive Leaf Extract"
+]
+},
+"x_tahini": {
+"pass": [
+"Organic Tahini 250g",
+"Whole Sesame Tahini",
+"Black Sesame Paste 200g"
+],
+"refuse": [
+"Tahini Dressing 250ml",
+"Chocolate Tahini Spread",
+"Tahini Halva Bar",
+"Lemon Garlic Tahini Sauce",
+"Sesame Seeds"
+]
+},
+"x_peanutbutter": {
+"pass": [
+"Organic Peanut Butter Smooth 500g",
+"Crunchy Peanut Butter, Unsweetened",
+"Peanut Butter Unsalted 1kg"
+],
+"refuse": [
+"Peanut Butter Cups",
+"Powdered Peanut Butter",
+"Chocolate Peanut Butter",
+"Peanut Butter Protein Bar",
+"Honey Roasted Peanut Butter"
+]
+},
+"x_acv": {
+"pass": [
+"Organic Apple Cider Vinegar with the Mother 946ml",
+"Raw Apple Cider Vinegar 500ml",
+"Organic Cider Vinegar 750ml"
+],
+"refuse": [
+"Apple Cider Vinegar Gummies",
+"Apple Cider Vinegar Capsules",
+"Apple Cider Vinegar Shampoo",
+"Apple Cider Vinegar Drink with Ginger",
+"Balsamic Vinegar"
+]
+},
+"x_tamari": {
+"pass": [
+"Organic Tamari Gluten Free 296ml",
+"Tamari Soy Sauce 500ml",
+"Reduced Sodium Tamari 250ml"
+],
+"refuse": [
+"Tamari Almonds 100g",
+"Tamari Roasted Seeds",
+"Tamari Ginger Dressing",
+"Rice Crackers with Tamari",
+"Coconut Aminos"
+]
+},
+"x_brownlentils": {
+"pass": [
+"Organic Green Lentils 500g",
+"French Green Lentils 454g",
+"Lentils, Brown, Organic 750g",
+"Beluga Lentils 500g"
+],
+"refuse": [
+"Red Lentils 500g",
+"Green Lentil Pasta 250g",
+"Lentil Soup with Green Peas",
+"Brown Lentil Curry 400g",
+"Black Lentil Chips"
+]
+},
+"x_kidney": {
+"pass": [
+"Organic Red Kidney Beans 398ml",
+"Dark Red Kidney Beans 400g",
+"Kidney Beans No Salt Added 15 oz"
+],
+"refuse": [
+"White Kidney Beans",
+"Kidney Bean Curry",
+"Kidney Bean Chili 400g",
+"Kidney Support Capsules",
+"Cannellini Beans"
+]
+},
+"x_splitpeas": {
+"pass": [
+"Organic Green Split Peas 500g",
+"Yellow Split Peas 1kg",
+"Chana Dal 500g"
+],
+"refuse": [
+"Split Pea Soup 400ml",
+"Red Split Lentils 500g",
+"Yellow Split Pea Protein",
+"Garden Peas",
+"Split Pea Curry Ready Meal"
+]
+},
+"x_steeloats": {
+"pass": [
+"Organic Steel Cut Oats 1kg",
+"Gluten Free Steel-Cut Oats 680g",
+"Pinhead Oatmeal 500g"
+],
+"refuse": [
+"Organic Rolled Oats",
+"Steel Cut Oats Maple Brown Sugar",
+"Instant Steel Cut Oats Apple Cinnamon",
+"Stainless Steel Bowl",
+"Oat Milk"
+]
+},
+"x_millet": {
+"pass": [
+"Organic Hulled Millet 500g",
+"Millet Grain 1kg",
+"Whole Millet, Gluten Free 750g"
+],
+"refuse": [
+"Millet Flour 500g",
+"Puffed Millet 170g",
+"Millet & Rice Ramen",
+"Spray Millet for Birds",
+"Millet Flakes 500g"
+]
+},
+"x_gfpasta": {
+"pass": [
+"Organic Brown Rice Pasta Fusilli 340g",
+"Red Lentil Penne 250g",
+"Chickpea Rotini Gluten Free 227g",
+"Buckwheat Soba Noodles 200g"
+],
+"refuse": [
+"Durum Wheat Pasta 500g",
+"Brown Rice Mac & Cheese",
+"Lentil Bolognese Pasta Sauce",
+"Organic Brown Rice",
+"Chickpea Pasta Salad"
+]
+},
+"x_tuna": {
+"pass": [
+"Skipjack Tuna in Spring Water 142g",
+"Wild Skipjack Light Tuna No Salt Added",
+"Skipjack Tuna in Olive Oil 120g"
+],
+"refuse": [
+"Albacore Tuna 142g",
+"Yellowfin Tuna Steak",
+"Skipjack Tuna Salad Kit",
+"Skipjack Tuna Cat Food",
+"Tuna in Sunflower Oil, Skipjack"
+]
+},
+"x_tinsalmon": {
+"pass": [
+"Wild Sockeye Salmon 213g Can",
+"Wild Pink Salmon, No Salt Added 213g",
+"Canned Wild Salmon 160g"
+],
+"refuse": [
+"Smoked Sockeye Salmon",
+"Salmon Oil for Dogs",
+"Frozen Wild Salmon Portions",
+"Wild Salmon Burgers",
+"Salmon Jerky"
+]
+},
+"x_anchovies": {
+"pass": [
+"Anchovy Fillets in Olive Oil 50g",
+"Anchovies in Extra Virgin Olive Oil 85g",
+"Cantabrian Anchovies 48g"
+],
+"refuse": [
+"Anchovy Paste 60g",
+"Olives Stuffed with Anchovies",
+"Anchovy Fish Sauce",
+"Dried Anchovies",
+"Anchovies in Sunflower Oil"
+]
+},
+"x_cashews": {
+"pass": [
+"Organic Raw Cashews 250g",
+"Whole Cashews 500g",
+"Cashew Pieces Organic 1kg",
+"Cashew Nuts 250g"
+],
+"refuse": [
+"Cashew Butter 200g",
+"Salted Cashews",
+"Cashew Milk 1L",
+"Chocolate Cashews",
+"Chilli Lime Cashew Nuts"
+]
+},
+"x_brazils": {
+"pass": [
+"Organic Brazil Nuts 250g",
+"Raw Brazil Nuts 454g",
+"Whole Brazils Organic 500g"
+],
+"refuse": [
+"Chocolate Brazil Nuts",
+"Brazil Nut Butter",
+"Brazil Nut Oil Body Lotion",
+"Mixed Nuts with Brazil Nuts",
+"Brazil Nut Milk"
+]
+},
+"x_pecans": {
+"pass": [
+"Organic Pecan Halves 200g",
+"Raw Pecans 454g",
+"Pecan Nuts 250g"
+],
+"refuse": [
+"Maple Pecans 100g",
+"Pecan Pie 400g",
+"Candied Pecans",
+"Pecan Butter",
+"Butter Pecan Cookie"
+]
+},
+"x_hazelnuts": {
+"pass": [
+"Organic Raw Hazelnuts 250g",
+"Hazelnuts Whole 500g",
+"Blanched Hazelnuts 200g"
+],
+"refuse": [
+"Chocolate Hazelnut Spread",
+"Hazelnut Coffee Creamer",
+"Hazelnut Milk",
+"Hazelnut Oil 250ml",
+"Hazelnut Flavoured Coffee"
+]
+},
+"x_sunflower": {
+"pass": [
+"Organic Raw Sunflower Seeds 500g",
+"Sunflower Kernels 454g",
+"Sunflower Seeds Hulled 1kg"
+],
+"refuse": [
+"Sunflower Seed Butter 400g",
+"Sunflower Oil",
+"Roasted Salted Sunflower Seeds",
+"Sunflower Seeds for Birds",
+"Sunflower Seed Crackers"
+]
+},
+"x_sesame": {
+"pass": [
+"Organic Sesame Seeds Hulled 250g",
+"Black Sesame Seeds 200g",
+"Sesame Seeds, Unhulled 454g"
+],
+"refuse": [
+"Sesame Oil 250ml",
+"Sesame Seed Bar",
+"Sesame Snaps",
+"Sesame Tahini",
+"Sesame Seed Crackers"
+]
+},
+"x_cumin": {
+"pass": [
+"Organic Ground Cumin 50g",
+"Cumin Seeds Organic 40g",
+"Cumin Powder 100g"
+],
+"refuse": [
+"Black Cumin Seed Oil",
+"Cumin Gouda Cheese",
+"Cumin Crackers",
+"Black Cumin Seeds 100g",
+"Cumin Tea"
+]
+},
+"x_paprika": {
+"pass": [
+"Organic Smoked Paprika 50g",
+"Sweet Paprika Ground 45g",
+"Paprika Powder Organic 100g"
+],
+"refuse": [
+"Paprika Crisps 100g",
+"Paprika Almonds",
+"Chorizo with Paprika",
+"Paprika Hummus",
+"Smoked Paprika Sauce"
+]
+},
+"x_ginger": {
+"pass": [
+"Organic Ground Ginger 45g",
+"Ginger Powder Organic 100g",
+"Ginger Root, Ground 50g"
+],
+"refuse": [
+"Crystallized Ginger 100g",
+"Ginger Tea 20 bags",
+"Ginger Capsules",
+"Gingerbread Cookie ground ginger",
+"Ginger Turmeric Powder Drink"
+]
+},
+"x_pepper": {
+"pass": [
+"Organic Black Peppercorns 60g",
+"Ground Black Pepper 50g",
+"Whole Black Pepper Tellicherry 100g"
+],
+"refuse": [
+"Turmeric with Black Pepper Capsules",
+"Sea Salt & Black Pepper Crisps",
+"Lemon Pepper Seasoning",
+"Black Pepper Cashews",
+"Pink Peppercorns 30g"
+]
+},
+"x_oregano": {
+"pass": [
+"Organic Oregano 15g",
+"Dried Oregano Leaf 20g",
+"Oregano Cut & Sifted Organic 30g"
+],
+"refuse": [
+"Oil of Oregano 30ml",
+"Oregano Oil Capsules",
+"Wild Oregano Drops",
+"Tomato & Oregano Crackers",
+"Oregano Throat Spray"
+]
+},
+"x_mixedherbs": {
+"pass": [
+"Organic Italian Seasoning 20g",
+"Mixed Herbs Organic 25g",
+"Herbes de Provence 18g"
+],
+"refuse": [
+"Italian Herb Crackers",
+"Italian Salad Dressing",
+"Herbal Tea Mixed Herbs Tea",
+"Olives with Mixed Herbs",
+"Tofu with Italian Herbs"
+]
+},
+"x_popcorn": {
+"pass": [
+"Organic Popcorn Kernels 500g",
+"Popping Corn 1kg",
+"Yellow Corn Kernels for Popcorn 680g"
+],
+"refuse": [
+"Sea Salt Popcorn 80g",
+"Microwave Popcorn Kernels Butter",
+"Kettle Corn",
+"Popcorn Seasoning",
+"Corn Kernels Sweet Frozen"
+]
+},
+"x_crackers": {
+"pass": [
+"Seed Crackers Original Gluten Free 120g",
+"Organic Flax Crackers 90g",
+"Seeded Crispbread 200g",
+"Rough Oatcakes 250g"
+],
+"refuse": [
+"Cheddar Crackers",
+"Chocolate Chip Crackers with seeds",
+"Rice Cakes",
+"Fig & Seed Crackers",
+"Dog Biscuit with Flax Crackers"
+]
+},
+"x_dates": {
+"pass": [
+"Organic Medjool Dates 454g",
+"Pitted Deglet Noor Dates 250g",
+"Dates, Pitted, Organic 500g"
+],
+"refuse": [
+"Date Syrup 350g",
+"Date Sugar 300g",
+"Coconut Date Balls",
+"Dates Stuffed with Almond Butter",
+"Medjool Date Bar"
+]
+},
+"x_driedfruit": {
+"pass": [
+"Organic Dried Mango Unsweetened 100g",
+"Unsulphured Dried Apricots 250g",
+"Pitted Prunes Organic 340g",
+"Organic Raisins 375g",
+"Dried Mango No Added Sugar 100g"
+],
+"refuse": [
+"Sweetened Dried Cranberries",
+"Yogurt Coated Raisins",
+"Chocolate Raisins",
+"Dried Fruit Mix Trail Bar",
+"Prune Juice 946ml"
+]
+},
+"x_mixedberry": {
+"pass": [
+"Organic Frozen Mixed Berries 600g",
+"Frozen Raspberries Organic 300g",
+"Berry Blend Frozen 1kg"
+],
+"refuse": [
+"Mixed Berry Jam",
+"Mixed Berry Yogurt",
+"Dried Mixed Berries",
+"Wild Berry Kombucha",
+"Berry Smoothie Mix Drink"
+]
+},
+"x_kefir": {
+"pass": [
+"Organic Plain Kefir 1L",
+"Kefir Original Natural 500ml",
+"Goat Milk Kefir Plain 946ml"
+],
+"refuse": [
+"Strawberry Kefir 1L",
+"Coconut Kefir",
+"Kefir Grains Starter",
+"Water Kefir Ginger",
+"Kefir Soap Bar"
+]
+},
+"x_tempeh": {
+"pass": [
+"Organic Tempeh Original 240g",
+"Soy Tempeh 227g",
+"Chickpea Tempeh Natural 200g"
+],
+"refuse": [
+"Smoked Tempeh Strips",
+"Tempeh Bacon",
+"Marinated Tempeh Pieces",
+"Tempeh Starter Culture",
+"Tempeh Burger"
+]
+},
+"x_lamb": {
+"pass": [
+"Grass-Fed Ground Lamb 1 lb",
+"Organic Lamb Mince 450g",
+"Lamb Shoulder Diced 500g",
+"Leg of Lamb Boneless"
+],
+"refuse": [
+"Lamb Sausage",
+"Lamb Dog Food",
+"Lamb's Lettuce",
+"Minted Lamb Burger",
+"Lamb Bone Broth"
+]
+},
+"x_bison": {
+"pass": [
+"Ground Bison 1 lb",
+"Bison Ribeye Steak 10 oz",
+"Grass-Fed Bison Stew Meat"
+],
+"refuse": [
+"Bison Jerky",
+"Buffalo Wing Sauce",
+"Buffalo Mozzarella",
+"Bison Liver",
+"Bison Bar with Cranberry"
+]
+},
+"x_glasscleaner": {
+"pass": [
+"Glass Cleaner Fragrance Free 800ml",
+"Glass & Window Cleaner Unscented 946ml",
+"Unscented Window Spray 500ml"
+],
+"refuse": [
+"Glass Cleaner Lavender Fragrance Free",
+"Eyeglass Lens Cleaner Unscented",
+"Glass Cleaning Cloth unscented",
+"Glass Cleaner Fresh Mint 800ml",
+"Glass Cooktop Cleaner Unscented"
+]
+},
+"x_bathcleaner": {
+"pass": [
+"Bathroom Cleaner Fragrance Free 800ml",
+"Tub & Tile Cleaner Unscented 828ml",
+"Shower Cleaner, Unscented"
+],
+"refuse": [
+"Bathroom Cleaner Eucalyptus",
+"Body Scrub Bath Unscented",
+"Toilet and Bathroom Brush Cleaner unscented",
+"Bath Salts Unscented",
+"Bathroom Cleaning Cloth Unscented"
+]
+},
+"x_toiletcleaner": {
+"pass": [
+"Toilet Bowl Cleaner Unscented 710ml",
+"Toilet Cleaner Fragrance Free 750ml",
+"Toilet Cleaner Tablets Fragrance Free"
+],
+"refuse": [
+"Toilet Brush Cleaner Unscented",
+"Toilet Cleaner Pine 750ml",
+"Toilet Cleaner Lemon Fragrance Free",
+"Toilet Paper Unscented",
+"Toilet Rim Block Fragrance Free cleaner"
+]
+},
+"x_castile": {
+"pass": [
+"Pure-Castile Liquid Soap Baby Unscented 946ml",
+"Liquid Castile Soap Unscented 500ml",
+"Castile Soap, Fragrance Free, 1L"
+],
+"refuse": [
+"Pure-Castile Soap Peppermint 946ml",
+"Castile Bar Soap Unscented",
+"Castile Soap Lavender unscented label",
+"Castile Soap 500ml",
+"Castile Shampoo Unscented"
+]
+},
+"x_whitevinegar": {
+"pass": [
+"Organic Distilled White Vinegar 946ml",
+"Cleaning Vinegar 1L",
+"White Vinegar 4L",
+"White Spirit Vinegar 5L"
+],
+"refuse": [
+"White Wine Vinegar 500ml",
+"White Balsamic Vinegar",
+"Apple Cider Vinegar",
+"Lavender Cleaning Vinegar",
+"Rice Vinegar White 300ml"
+]
+},
+"x_bakingsoda": {
+"pass": [
+"Baking Soda Aluminum Free 454g",
+"Pure Baking Soda 1kg",
+"Bicarbonate of Soda 200g",
+"Sodium Bicarbonate Powder 1kg"
+],
+"refuse": [
+"Baking Powder 200g",
+"Toothpaste with Baking Soda",
+"Deodorant Baking Soda Free",
+"Irish Soda Bread",
+"Baking Soda Laundry Detergent"
+]
+},
+"x_oxybleach": {
+"pass": [
+"Oxygen Bleach Fragrance Free 1kg",
+"Oxygen Brightener Powder Unscented",
+"Oxygen Boost Fragrance Free",
+"Chlorine-Free Bleach Free & Clear 1.9L"
+],
+"refuse": [
+"Chlorine Bleach",
+"Oxygen Bleach 1kg",
+"Hair Bleach Oxygen Booster Unscented",
+"Lavender Oxygen Brightener unscented",
+"Teeth Whitening Oxygen Bleach Unscented"
+]
+},
+"x_dryerballs": {
+"pass": [
+"Wool Dryer Balls Set of 3",
+"Organic Wool Dryer Balls, Unscented, 6 pack",
+"Tumble Dryer Balls Wool 4 pack"
+],
+"refuse": [
+"Lavender Dryer Balls",
+"Plastic Dryer Balls",
+"Dryer Sheets Unscented",
+"Dryer Balls with Essential Oil",
+"Cat Toy Wool Balls"
+]
+},
+"x_parchment": {
+"pass": [
+"Unbleached Parchment Paper 70 sq ft",
+"Parchment Baking Paper Roll",
+"If You Care Baking Paper Sheets 24"
+],
+"refuse": [
+"Parchment Writing Paper",
+"Aluminium Foil",
+"Silicone Mat replaces parchment: Silicone Mat",
+"Wax Paper",
+"Foil-backed Baking Paper"
+]
+},
+"x_castiron": {
+"pass": [
+"Cast Iron Skillet 10 inch",
+"Pre-Seasoned Cast Iron Frying Pan 26cm",
+"Enamelled Cast Iron Casserole Pot 4L"
+],
+"refuse": [
+"Cast Iron Pan Seasoning Oil",
+"Chainmail Scrubber for Cast Iron Pan",
+"Non-stick Coated Aluminium Pan",
+"Cast Iron Teapot",
+"Cast Iron Handle Cover for skillet pan"
+]
+},
+"x_binbags": {
+"pass": [
+"Compostable Garbage Bags 13 gal 12 count",
+"Recycled Trash Bags Unscented 45L",
+"Compostable Bin Liners 30L",
+"Caddy Liners 6L 52 bags"
+],
+"refuse": [
+"Lavender Scented Trash Bags",
+"Compostable Sandwich Bags",
+"Compostable Dog Waste Bags",
+"Nappy Bags compostable bin",
+"Compostable Zip Bags kitchen"
+]
+},
+"x_waterjug": {
+"pass": [
+"Water Filter Pitcher 10 Cup",
+"Glass Water Filter Jug 2.4L",
+"Replacement Filter Cartridge Water Jug 3 pack"
+],
+"refuse": [
+"Alkaline Water Pitcher Filter",
+"Shower Water Filter",
+"Aquarium Water Filter",
+"Coffee Filter Papers",
+"Water Bottle with Filter"
+]
+},
+"x_bottle": {
+"pass": [
+"Stainless Steel Water Bottle 750ml",
+"Insulated Steel Flask 500ml",
+"Borosilicate Glass Water Bottle 650ml"
+],
+"refuse": [
+"Glass Spray Bottle 500ml",
+"Plastic Water Bottle",
+"Glass Baby Bottle 240ml",
+"Amber Glass Dropper Bottle",
+"Bottle Brush for Glass bottle"
+]
+},
+"x_tissues": {
+"pass": [
+"Bamboo Facial Tissue 3 boxes",
+"Recycled Facial Tissues 100 count",
+"Pocket Tissues Bamboo 8 pack"
+],
+"refuse": [
+"Bamboo Toilet Tissue 9 roll",
+"Gift Tissue Paper recycled",
+"Balm Tissues Box",
+"Deep Tissue Massage Oil soft",
+"Facial Tissue with Lotion"
+]
+},
+"x_facewash": {
+"pass": [
+"Face Wash Fragrance Free 200ml",
+"Gentle Facial Cleanser Unscented 235ml",
+"Cream Cleanser Fragrance Free 150ml"
+],
+"refuse": [
+"Face Wash Lavender Fragrance Free",
+"Acne Face Wash Fragrance Free",
+"Face Cleansing Brush Unscented",
+"Gentle Facial Cleanser 200ml",
+"Colon Cleanser Unscented"
+]
+},
+"x_facecream": {
+"pass": [
+"Face Moisturizer Fragrance Free 50ml",
+"Unscented Face Cream 60g",
+"Daily Facial Lotion Unscented 118ml"
+],
+"refuse": [
+"Retinol Face Cream Fragrance Free",
+"Face Cream SPF 30 Unscented",
+"Anti-Aging Face Moisturizer Unscented",
+"Face Cream 50ml",
+"Baby Face Cream Unscented"
+]
+},
+"x_shave": {
+"pass": [
+"Shaving Cream Fragrance Free 175ml",
+"Unscented Shave Soap 100g",
+"Shaving Gel Unscented 150ml"
+],
+"refuse": [
+"Shaving Brush Unscented",
+"Aftershave Balm Shaving unscented After Shave",
+"Shaving Cream Sandalwood",
+"Razor and Shaving Cream Kit Unscented",
+"Lavender Shave Cream unscented"
+]
+},
+"x_lipbalm": {
+"pass": [
+"Unscented Lip Balm 4.25g",
+"Lip Balm Fragrance Free 10ml",
+"Organic Lip Balm, Naked, Unscented"
+],
+"refuse": [
+"Peppermint Lip Balm",
+"Tinted Lip Balm Unscented",
+"Cherry Lip Balm Fragrance Free",
+"Lip Balm Original 4g",
+"Lip Scrub Balm Unscented"
+]
+},
+"x_handcream": {
+"pass": [
+"Hand Cream Fragrance Free 75ml",
+"Unscented Hand & Body Lotion 237ml",
+"Hand Salve Unscented 60g"
+],
+"refuse": [
+"Hand Cream Rose Fragrance Free",
+"Hand Soap Cream Unscented Wash",
+"Hand Cream 75ml",
+"Hand Sanitizer Lotion Unscented",
+"Hand Cream Gift Set Unscented"
+]
+},
+"x_toothbrush": {
+"pass": [
+"Bamboo Toothbrush Soft",
+"Kids Bamboo Toothbrush Extra Soft",
+"Adult Toothbrush Medium 4 pack"
+],
+"refuse": [
+"Toothbrush Holder Bamboo",
+"Electric Toothbrush Head",
+"Charcoal Toothbrush Bamboo",
+"Dog Toothbrush",
+"Toothbrush and Toothpaste Travel Case"
+]
+},
+"x_kidstoothpaste": {
+"pass": [
+"Kids Toothpaste Strawberry 75ml",
+"Children's Toothpaste Mild Fruit 50ml",
+"Toothpaste for Kids with Fluoride 119g",
+"Baby Tooth Gel 50ml"
+],
+"refuse": [
+"Adult Toothpaste Mint",
+"Kids Toothbrush and Toothpaste Kit",
+"Kids Whitening Toothpaste",
+"Dog Toothpaste for baby teeth",
+"Kids Charcoal Toothpaste"
+]
+},
+"x_babybalm": {
+"pass": [
+"Baby Balm Fragrance Free 60ml",
+"Unscented Diaper Cream Zinc 113g",
+"Nappy Balm Fragrance Free 100g",
+"Baby Ointment Fragrance Free 99g"
+],
+"refuse": [
+"Baby Chest Rub Vapour Balm Unscented",
+"Baby Balm Lavender Fragrance Free",
+"Baby Wash Unscented",
+"Nappy Cream 100g",
+"Nipple Balm Baby Unscented"
+]
+},
+"x_periodpants": {
+"pass": [
+"Period Underwear High Waist Black M",
+"Organic Cotton Period Pants Size 12",
+"Leakproof Briefs Heavy Flow"
+],
+"refuse": [
+"Period Pain Patch",
+"Period Stain Wash for Underwear",
+"Cotton Underwear",
+"Menstrual Cup",
+"Incontinence Period Pants"
+]
+},
+"x_cup": {
+"pass": [
+"Menstrual Cup Size 1",
+"Period Cup Small Medical Silicone",
+"Mooncup Size B"
+],
+"refuse": [
+"Menstrual Cup Wash 177ml",
+"Menstrual Cup Steriliser",
+"Moon Tea Cup",
+"Period Pads",
+"Menstrual Cup Cleaner wipes"
+]
+}
+}

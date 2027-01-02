@@ -2,7 +2,8 @@ const G = makeGate(ALLERGENS, LIFE, PLAIN, LABEL_WORDS), $ = id => document.getE
 const NAMES = {
   switches: { coeliac: "Gluten (coeliac)", dairy_free: "Dairy", egg_free: "Eggs", nut_free: "Nuts and peanuts", shellfish_free: "Shellfish", soy_free: "Soy" },
   switches2: { fish_free: "Fish", sesame_free: "Sesame", mustard_free: "Mustard", wheat_free: "Wheat only", sulphite_free: "Sulphites", corn_free: "Corn" },
-  choices: { vegetarian: "Meat and fish", vegan: "Anything from animals", no_pork: "Pork" },
+  eats: { pescatarian: "No meat, fish is fine", vegetarian: "Vegetarian", vegan: "Vegan", halal: "Halal", kosher: "Kosher" },
+  choices: { no_red_meat: "Red meat", no_beef: "Beef", no_pork: "Pork", no_poultry: "Chicken and turkey" },
   who: { pregnant: "Pregnant", trying_to_conceive: "Trying for a baby", breastfeeding: "Breastfeeding", baby: "Baby under 1", child: "Child 1 to 4", medicine: "Takes regular medicine" },
   about: { woman: "Woman", man: "Man", older: "Over 50", pregnant: "Pregnant", trying_to_conceive: "Trying for a baby", breastfeeding: "Breastfeeding", medicine: "Takes regular medicine" },
   also: { breakfast: "Breakfasts", lunch: "Lunches" },
@@ -19,10 +20,10 @@ let picked = null; // the dinners someone chose, or null while the page picks fo
 function chips(id, type) {
   for (const [v, text] of Object.entries(NAMES[id])) {
     const l = document.createElement("label"), i = document.createElement("input"), s = document.createElement("span");
-    i.type = type; i.name = id === "switches2" ? "switches" : id; i.value = v; i.id = id + "-" + v; s.textContent = text; l.append(i, s); $(id).append(l);
+    i.type = type; i.name = { switches2: "switches", eats: "choices" }[id] || id; i.value = v; i.id = id + "-" + v; s.textContent = text; l.append(i, s); $(id).append(l);
   }
 }
-["switches", "switches2", "choices", "easy", "who", "about", "also", "home", "supps"].forEach(id => chips(id, "checkbox")); chips("care", "radio"); chips("mix", "radio"); $("mix-0").checked = true;
+["switches", "switches2", "eats", "choices", "easy", "who", "about", "also", "home", "supps"].forEach(id => chips(id, "checkbox")); chips("care", "radio"); chips("mix", "radio"); $("mix-0").checked = true;
 ["also-breakfast", "also-lunch", "care-1"].forEach(id => { $(id).checked = true; });
 const on = id => [...document.querySelectorAll(`input[name=${id}]:checked`)].map(i => i.value);
 const mode = () => on("mode")[0], supps = () => mode() === "supps";
@@ -50,12 +51,13 @@ const weeks = () => (w => w === 4 ? 30 / 7 : w)(+$("span").value); // a month is
 const options = () => ({ people: num("people", 1, 10), span: +$("span").value, weeks: weeks(), dinners: Math.round(num("dinners", 1, 7) * weeks()), budget: num("budget", 30, 6000), care: +on("care")[0], breakfast: on("also").includes("breakfast"), lunch: on("also").includes("lunch"), home: on("home") });
 
 /* Filling the carts */
-async function ask(shop, keys, country) {
+async function ask(shop, keys, country, many = 8) {
   const stop = new AbortController(), t = setTimeout(() => stop.abort(), 15000);
   try { // Only search words go to the shop. Allergies, names, health answers and budget stay here.
-    const r = await fetch(`https://${shop}/api/2026-04/graphql.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: searchQuery(keys, country) }), signal: stop.signal, credentials: "omit", referrerPolicy: "no-referrer" });
-    return (await r.json()).data || {};
+    const r = await fetch(`https://${shop}/api/2026-04/graphql.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: searchQuery(keys, country, many) }), signal: stop.signal, credentials: "omit", referrerPolicy: "no-referrer" });
+    const got = (await r.json()).data; if (got || many === 8) return got || {}; // a shop can refuse a big question, so ask a smaller one
   } finally { clearTimeout(t); }
+  return ask(shop, keys, country);
 }
 // Says what's in the way, in plain sight, and takes the person to it.
 function stopAt(text, box, field) {
@@ -247,7 +249,7 @@ const inPounds = c => c === "GB";
 function setMode() {
   const m = mode(); if (m !== was) { budgets[was] = $("budget").value; $("budget").value = budgets[m]; was = m; }
   document.querySelectorAll("[data-mode]").forEach(e => { e.hidden = e.dataset.mode !== m; });
-  $("lead").textContent = LEADS[m]; $("sidephoto").src = `photos/cat-${m === "supps" ? "supplements" : "weekly"}.webp`;
+  $("lead").textContent = LEADS[m]; $("sidephoto").src = `photos/${m === "supps" ? "cat-supplements" : "face-family"}.webp`;
   $("extralabel").textContent = m === "supps" ? "Other allergies and choices" : "Children, pregnancy, other allergies, extras"; $("slidelabel").textContent = m === "supps" ? "Budget" : `Budget for ${SPANS[$("span").value][1]}`; $("fields").classList.toggle("few", m === "supps");
 }
 // Buttons that correct a spelling, or confirm that an unusual allergy is right.
@@ -257,7 +259,7 @@ function drawFixes(box, then) {
 function changed() {
   const s = +$("span").value; if (s !== span) { if (!supps()) $("budget").value = Math.round(num("budget", 30, 6000) * s / span / 10) * 10; span = s; } // a longer shop needs a bigger budget
   if (inPounds(place()) !== inPounds(home)) { const by = inPounds(place()) ? .64 : 1 / .64, to = v => Math.max(30, Math.round(v * by / 5) * 5); $("budget").value = to(num("budget", 30, 6000)); for (const m of ["food", "supps"]) if (m !== mode()) budgets[m] = to(+budgets[m]); } // pounds go further than dollars
-  home = place(); $("place").value = home; $("sign").textContent = sign(); setMode(); guide(); drawBasics();
+  home = place(); document.querySelectorAll(".certnote").forEach(e => { e.hidden = !on("choices").some(c => ["halal", "kosher"].includes(c)); }); document.querySelectorAll("[data-not]").forEach(e => { e.hidden = on("choices").some(c => e.dataset.not.split(" ").includes(c)); }); $("place").value = home; $("sign").textContent = sign(); setMode(); guide(); drawBasics();
   for (const k of Object.keys(NAMES.home)) $("home-" + k).nextElementSibling.textContent = place() === "GB" && UK[k]?.label || NAMES.home[k];
   const o = others(); $("otherNote").textContent = o.unsure.length ? o.unsure.join(" ") : "Separate foods with commas."; $("otherNote").classList.toggle("alert", o.stop);
   drawFixes($("otherFix"), () => $("other").focus());

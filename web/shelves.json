@@ -1,0 +1,1324 @@
+{
+ "about": "More things to ask the shops for, and better search words for some we already had. Names are checked with these patterns first, then every product goes through the same label check.",
+ "items": {
+  "x_blacktea": {
+   "label": "Black tea",
+   "q": "organic black tea",
+   "q2": "organic english breakfast tea",
+   "must": "\\b(black|assam|darjeeling|ceylon|keemun|english breakfast|breakfast) tea\\b|earl gr[ea]y",
+   "not": "green tea|white tea|rooibos|herbal|matcha|kombucha|iced|latte|\\bchai\\b|concentrate|instant|powder|cookie|candle|soap|lotion|biscuit|infuser|teapot|mug\\b|fruit|berry|peach|mango|cherry|detox|slim|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse"
+  },
+  "x_rooibos": {
+   "label": "Rooibos tea",
+   "q": "organic rooibos tea",
+   "must": "rooibos|red ?bush|honeybush",
+   "not": "latte|\\bchai\\b|kombucha|iced|lotion|cream|soap|instant|powder|matcha|detox|slim|baby|biscuit|green tea|black tea|sleep|support|immun|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey(?!bush)|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "rooibos tea",
+    "q2": "redbush tea"
+   }
+  },
+  "x_decaf": {
+   "label": "Decaf coffee",
+   "q": "organic decaf coffee",
+   "q2": "swiss water decaf",
+   "must": "\\bdecaf(feinated)?\\b.*(coffee|espresso|beans?|roast|ground)|(coffee|espresso|roast).*\\bdecaf",
+   "not": "creamer|instant mix|latte|pods? |capsules?|\\btea\\b|half.?caf|filter papers?|substitute|mushroom|scrub|k.?cups?|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "decaf coffee",
+    "q2": "decaffeinated coffee beans"
+   }
+  },
+  "x_passata": {
+   "label": "Passata",
+   "q": "organic strained tomatoes",
+   "q2": "organic crushed tomatoes",
+   "must": "passata|strained tomato|crushed tomato|tomato(es)?,? (strained|crushed)|sieved tomato",
+   "not": "soup|ketchup|pasta sauce|pizza|paste|sun.?dried|salsa|chilli|chili|garlic|onion|arrabb?iata|juice|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "passata"
+   }
+  },
+  "x_tompaste": {
+   "label": "Tomato paste",
+   "q": "organic tomato paste",
+   "must": "tomato (paste|pur[eé]e|concentrate)|concentrated tomato",
+   "not": "soup|ketchup|sun.?dried|harissa|pesto|curry|garlic|chilli|chili|pizza|powder|baby|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "any": true,
+   "GB": {
+    "label": "Tomato purée",
+    "q": "tomato puree",
+    "q2": "tomato paste"
+   }
+  },
+  "x_olives": {
+   "label": "Olives",
+   "q": "organic olives jar",
+   "q2": "kalamata olives",
+   "must": "\\bolives\\b|kalamata",
+   "not": "\\boil\\b|tapenade|spread|bread|cracker|crisps|chips|pizza|pasta|salad|hummus|houmous|pesto|sauce|soap|leaf|stuffed|salami|feta|snack mix|tuna|anchov|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "olives",
+    "q2": "kalamata olives"
+   }
+  },
+  "x_tahini": {
+   "label": "Tahini",
+   "q": "organic tahini",
+   "must": "tahini|sesame (butter|paste)",
+   "not": "hummus|houmous|dressing|sauce|halva|halwa|bar\\b|cookie|cracker|granola|garlic|date\\b|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "tahini"
+   }
+  },
+  "x_peanutbutter": {
+   "label": "Peanut butter",
+   "q": "organic peanut butter unsweetened",
+   "q2": "organic peanut butter smooth",
+   "must": "peanut butter",
+   "not": "powder|cup|bar\\b|cookie|biscuit|cracker|pretzel|protein|granola|cereal|puff|jelly|\\bjam\\b|ball|filled|almond|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "peanut butter smooth",
+    "q2": "peanut butter crunchy"
+   }
+  },
+  "x_acv": {
+   "label": "Apple cider vinegar",
+   "q": "organic apple cider vinegar",
+   "must": "(apple )?cider vinegar|apple vinegar",
+   "not": "drink|tonic|shot|sparkling|soda|dressing|shampoo|hair|rinse|skin|toner|face|deodorant|clean(er|ing)|chips|crisps|fire cider|mother's milk|juice|ginger|turmeric|cayenne|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "apple cider vinegar"
+   }
+  },
+  "x_tamari": {
+   "label": "Tamari",
+   "q": "organic tamari gluten free",
+   "q2": "tamari soy sauce",
+   "must": "\\btamari\\b",
+   "not": "almonds?|nuts|seeds?|cashew|cracker|crisps|chips|teriyaki|marinade|dressing|ginger|chilli|chili|tofu|noodle|mix|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "tamari",
+    "q2": "tamari soy sauce"
+   }
+  },
+  "x_brownlentils": {
+   "label": "Green and brown lentils",
+   "q": "organic green lentils",
+   "q2": "organic brown lentils",
+   "must": "(green|brown|french|puy|beluga|black|du puy).*lentil|lentil.*(green|brown|french|puy|beluga|black|verte)|dark speckled lentil",
+   "not": "soup|pasta|fusilli|penne|spaghetti|macaroni|noodle|ready meal|tagine|curry|stew|dal\\b|dahl|burger|falafel|hummus|houmous|salad|dip\\b|crisps|chips|snack|puffs|sprout|seasoned|bowl|chilli|chili\\b|flour|protein|red lentil|topper|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "green lentils",
+    "q2": "puy lentils"
+   }
+  },
+  "x_kidney": {
+   "label": "Kidney beans",
+   "q": "organic kidney beans canned",
+   "q2": "red kidney beans",
+   "must": "(?<!white )kidney beans?",
+   "not": "soup|pasta|fusilli|penne|spaghetti|macaroni|noodle|ready meal|tagine|curry|stew|dal\\b|dahl|burger|falafel|hummus|houmous|salad|dip\\b|crisps|chips|snack|puffs|sprout|seasoned|bowl|chilli|chili\\b|flour|protein|white kidney|cannellini|mixed beans|refried|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "red kidney beans"
+   }
+  },
+  "x_splitpeas": {
+   "label": "Split peas",
+   "q": "organic split peas",
+   "must": "split (green |yellow )?peas?|\\bchana dal\\b|toor dal",
+   "not": "soup|pasta|fusilli|penne|spaghetti|macaroni|noodle|ready meal|tagine|curry|stew|burger|falafel|hummus|houmous|salad|dip\\b|crisps|chips|snack|puffs|sprout|seasoned|bowl|chilli|chili\\b|flour|protein|red split|wasabi|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "split peas",
+    "q2": "yellow split peas"
+   }
+  },
+  "x_steeloats": {
+   "label": "Steel-cut oats",
+   "q": "organic steel cut oats",
+   "q2": "gluten free steel cut oats",
+   "must": "steel.?cut|pinhead|irish oat",
+   "not": "apple|cinnamon|instant|cookie|bar\\b|berry|granola|muesli|drink|milk|brown sugar|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "label": "Pinhead oatmeal",
+    "q": "pinhead oatmeal",
+    "q2": "steel cut oats"
+   }
+  },
+  "x_millet": {
+   "label": "Millet",
+   "q": "organic hulled millet",
+   "must": "\\bmillet\\b",
+   "not": "flour|puff|pasta|noodle|bread|cracker|crisps|chips|porridge|cereal|granola|flakes|drink|milk|bird|spray|popped|ramen|beer|bar\\b|cookie|pillow|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "millet grain",
+    "q2": "millet"
+   }
+  },
+  "x_gfpasta": {
+   "label": "Bean and brown rice pasta",
+   "q": "organic brown rice pasta gluten free",
+   "q2": "red lentil pasta",
+   "must": "(lentil|chick ?pea|brown rice|buckwheat|black bean|edamame|pea|quinoa)s?\\b.*\\b(pasta|penne|fusilli|spaghetti|macaroni|rotini|rigatoni|linguin[ei]|fettuccin[ei]|lasagn[ae]|spirals?|elbows?|shells|conchiglie|tagliatelle|soba|noodles?)\\b|\\b(pasta|penne|fusilli|spaghetti|macaroni|rotini|noodles?)\\b.*(lentil|chick ?pea|brown rice|black bean|edamame|buckwheat)",
+   "not": "\\bsauce\\b|cheese|cheddar|mac\\b.*(and|&|n)|ready meal|salad|soup|ramen kit|instant|cup\\b|cooked|bolognese|pesto|with tomato|(?<!gluten[- ])(?<!wheat[- ])\\bwheat\\b|semolina|spelt|flour|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "brown rice pasta",
+    "q2": "lentil pasta"
+   }
+  },
+  "x_tuna": {
+   "label": "Skipjack tuna",
+   "q": "skipjack tuna",
+   "q2": "wild tuna",
+   "must": "skipjack",
+   "not": "albacore|white tuna|yellowfin|bluefin|bigeye|steak|loin|ahi|salad|pasta|p[aâ]t[eé]|spread|lunch kit|snack kit|crackers?|jerky|sushi|mayo|sweetcorn|sweet corn|soup|pizza|\\boil\\b(?<!olive oil)(?<!sunflower oil)|smoked|frozen|fresh|fillet knife|sunflower|soy broth|chilli|chili|lemon|herb|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "skipjack tuna",
+    "q2": "tuna tin"
+   }
+  },
+  "x_tinsalmon": {
+   "label": "Salmon in a tin",
+   "q": "canned wild salmon",
+   "q2": "canned sockeye salmon",
+   "must": "(wild|sockeye|pink|red|keta|coho|pacific|alaska[n]?|canned|tinned).*salmon|salmon.*(canned|tinned|\\b(can|tin)\\b|sockeye|pink)",
+   "not": "burger|candied|jerky|king\\b|whole|portion|fillets?\\b(?! in)|side\\b|roe|caviar|cakes?|fishcake|salad|pasta|p[aâ]t[eé]|spread|lunch kit|snack kit|crackers?|jerky|sushi|mayo|sweetcorn|sweet corn|soup|pizza|\\boil\\b(?<!olive oil)(?<!sunflower oil)|smoked|frozen|fresh|fillet knife|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "label": "Tinned salmon",
+    "q": "red salmon tin",
+    "q2": "wild salmon tin"
+   }
+  },
+  "x_anchovies": {
+   "label": "Anchovies",
+   "q": "anchovies olive oil",
+   "must": "anchov(y|ies)",
+   "not": "paste|sauce|stuffed|olives|pizza|dressing|pasta|broth|stock|powder|sunflower|dried|cream|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "anchovies",
+    "q2": "anchovy fillets"
+   }
+  },
+  "x_cashews": {
+   "label": "Cashews",
+   "q": "organic raw cashews",
+   "must": "cashews?\\b",
+   "not": "\\boil\\b|butter|milk|flour|meal\\b|cream|cheese|chocolate|bar\\b|\\bmix|mixed|cookie|brittle|granola|(?<!un)salted|smoked|glazed|spic(y|ed)|chilli|chili|tamari|coated|drink|powder|soap|lotion|pesto|crackers?|roasted (?:&|and) salted|cluster|bites?\\b|stuffing|coffee|\\bspread\\b|praline|\\bpie\\b|husk|apple|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "cashew nuts"
+   }
+  },
+  "x_brazils": {
+   "label": "Brazil nuts",
+   "q": "organic brazil nuts",
+   "must": "brazil ?nuts?|\\bbrazils\\b",
+   "not": "\\boil\\b|butter|milk|flour|meal\\b|cream|cheese|chocolate|bar\\b|\\bmix|mixed|cookie|brittle|granola|(?<!un)salted|smoked|glazed|spic(y|ed)|chilli|chili|tamari|coated|drink|powder|soap|lotion|pesto|crackers?|roasted (?:&|and) salted|cluster|bites?\\b|stuffing|coffee|\\bspread\\b|praline|\\bpie\\b|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "brazil nuts"
+   }
+  },
+  "x_pecans": {
+   "label": "Pecans",
+   "q": "organic raw pecans",
+   "must": "pecans?\\b",
+   "not": "\\boil\\b|butter|milk|flour|meal\\b|cream|cheese|chocolate|bar\\b|\\bmix|mixed|cookie|brittle|granola|(?<!un)salted|smoked|glazed|spic(y|ed)|chilli|chili|tamari|coated|drink|powder|soap|lotion|pesto|crackers?|roasted (?:&|and) salted|cluster|bites?\\b|stuffing|coffee|\\bspread\\b|praline|\\bpie\\b|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "pecan nuts"
+   }
+  },
+  "x_hazelnuts": {
+   "label": "Hazelnuts",
+   "q": "organic raw hazelnuts",
+   "must": "hazelnuts?\\b|filberts?\\b",
+   "not": "\\boil\\b|butter|milk|flour|meal\\b|cream|cheese|chocolate|bar\\b|\\bmix|mixed|cookie|brittle|granola|(?<!un)salted|smoked|glazed|spic(y|ed)|chilli|chili|tamari|coated|drink|powder|soap|lotion|pesto|crackers?|roasted (?:&|and) salted|cluster|bites?\\b|stuffing|coffee|\\bspread\\b|praline|\\bpie\\b|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "hazelnuts"
+   }
+  },
+  "x_sunflower": {
+   "label": "Sunflower seeds",
+   "q": "organic raw sunflower seeds",
+   "must": "sunflower.*(seeds?|kernels?|hearts?)",
+   "not": "\\boil\\b|butter|milk|flour|meal\\b|cream|cheese|chocolate|bar\\b|\\bmix|mixed|cookie|brittle|granola|(?<!un)salted|smoked|glazed|spic(y|ed)|chilli|chili|tamari|coated|drink|powder|soap|lotion|pesto|crackers?|roasted (?:&|and) salted|cluster|bites?\\b|stuffing|sprout|bird|bread|lecithin|in.?shell|microgreen|seeds? packet|planting|garden|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "sunflower seeds"
+   }
+  },
+  "x_sesame": {
+   "label": "Sesame seeds",
+   "q": "organic sesame seeds",
+   "must": "sesame.*seeds?|seeds?.*sesame|gomasio",
+   "not": "\\boil\\b|butter|paste|tahini|bar\\b|snap|cracker|bread|stick|halva|\\bmix|mixed|seaweed|nori|dressing|bagel|(?<!un)salted|noodle|tofu|bun|brittle|breadstick|granola|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "sesame seeds"
+   }
+  },
+  "x_cumin": {
+   "label": "Cumin",
+   "q": "organic ground cumin",
+   "q2": "organic cumin seeds",
+   "must": "\\bcumin\\b",
+   "not": "capsule|\\btea\\b|\\boil\\b|soap|drink|shot|cracker|crisps|chips|sauce|dressing|rub\\b|seasoning mix|salt\\b|cheese|hummus|houmous|almonds?|nuts|cashew|seeds? packet|popcorn|toothpaste|grinder set|mill set|black cumin|nigella|black seed|curry|blend|gouda|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "any": true,
+   "GB": {
+    "q": "ground cumin",
+    "q2": "cumin seeds"
+   }
+  },
+  "x_paprika": {
+   "label": "Paprika",
+   "q": "organic paprika",
+   "q2": "smoked paprika",
+   "must": "paprika|piment[oó]n",
+   "not": "capsule|\\btea\\b|\\boil\\b|soap|drink|shot|cracker|crisps|chips|sauce|dressing|rub\\b|seasoning mix|salt\\b|cheese|hummus|houmous|almonds?|nuts|cashew|seeds? packet|popcorn|toothpaste|grinder set|mill set|chorizo|almond|lentil|olives|blend|pepper paste|peanut|tofu|sausage|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "any": true
+  },
+  "x_ginger": {
+   "label": "Ground ginger",
+   "q": "organic ground ginger",
+   "must": "ginger.*(ground|powder)|(ground|powdered) ginger",
+   "not": "capsule|\\btea\\b|\\boil\\b|soap|drink|shot|cracker|crisps|chips|sauce|dressing|rub\\b|seasoning mix|salt\\b|cheese|hummus|houmous|almonds?|nuts|cashew|seeds? packet|popcorn|toothpaste|grinder set|mill set|bread|crystalli[sz]ed|stem|biscuit|cookie|snaps?|beer|ale\\b|chews?|lemon|turmeric|latte|juice|protein|matcha|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "any": true,
+   "GB": {
+    "q": "ground ginger"
+   }
+  },
+  "x_pepper": {
+   "label": "Black pepper",
+   "q": "organic black pepper",
+   "q2": "organic black peppercorns",
+   "must": "black pepper(corns?)?|peppercorns?",
+   "not": "capsule|\\btea\\b|\\boil\\b|soap|drink|shot|cracker|crisps|chips|sauce|dressing|rub\\b|seasoning mix|salt\\b|cheese|hummus|houmous|almonds?|nuts|cashew|seeds? packet|popcorn|toothpaste|grinder set|mill set|cashew|turmeric|curcumin|pink|sichuan|szechuan|cayenne|lemon pepper|jerky|salami|pasta|mill\\b(?! refill)|tofu|feta|blend|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "any": true,
+   "GB": {
+    "q": "black pepper ground",
+    "q2": "black peppercorns"
+   }
+  },
+  "x_oregano": {
+   "label": "Oregano",
+   "q": "organic oregano",
+   "q2": "dried oregano",
+   "must": "oregano|origan\\b",
+   "not": "capsule|\\btea\\b|\\boil\\b|soap|drink|shot|cracker|crisps|chips|sauce|dressing|rub\\b|seasoning mix|salt\\b|cheese|hummus|houmous|almonds?|nuts|cashew|seeds? packet|popcorn|toothpaste|grinder set|mill set|oregano oil|oil of oregano|drops|spray|\\bml\\b|plant\\b|tomato|feta|olives|throat|immun|wild oregano p73|water|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "dried oregano",
+    "q2": "oregano"
+   }
+  },
+  "x_mixedherbs": {
+   "label": "Mixed herbs",
+   "q": "organic italian seasoning",
+   "q2": "herbes de provence",
+   "must": "italian (seasoning|herbs?)|mixed herbs?|herbes de provence|herbs de provence",
+   "not": "capsule|\\btea\\b|\\boil\\b|soap|drink|shot|cracker|crisps|chips|sauce|dressing|rub\\b|salt\\b|cheese|hummus|houmous|almonds?|nuts|cashew|seeds? packet|popcorn|toothpaste|grinder set|mill set|stuffing|dip\\b|bread|sausage|tomato|olives|tofu|garlic salt|burger|pasta|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "label": "Mixed herbs",
+    "q": "mixed herbs",
+    "q2": "italian herbs"
+   }
+  },
+  "x_popcorn": {
+   "label": "Popcorn kernels",
+   "q": "organic popcorn kernels",
+   "q2": "popping corn",
+   "must": "(popcorn|popping|corn).*kernels?|kernels?.*popcorn|popping corn",
+   "not": "(?<!un)salted|butter|cheese|cheddar|kettle|microwave|sweet\\b|popped|\\boil\\b|seasoning|sea salt|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "popping corn",
+    "q2": "popcorn kernels"
+   }
+  },
+  "x_crackers": {
+   "label": "Seed crackers",
+   "q": "organic seed crackers gluten free",
+   "q2": "organic flax crackers",
+   "must": "(seed|flax|linseed|chia|sesame|sunflower|pumpkin|buckwheat).*(crackers?|crisp ?breads?|flatbreads?|knekk)|(crackers?|crisp ?breads?).*(seed|flax|linseed|chia)|oat ?cakes?",
+   "not": "cheese|cheddar|fig\\b|cranberry|raisin|rice cakes?|bbq|barbecue|cookie|cinnamon|animal|protein|\\bmix\\b|kit\\b|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "any": true,
+   "GB": {
+    "label": "Seed crackers and oatcakes",
+    "q": "seed crackers",
+    "q2": "oatcakes"
+   }
+  },
+  "x_dates": {
+   "label": "Dates",
+   "q": "organic medjool dates",
+   "q2": "pitted dates",
+   "must": "\\b(medjool|deglet( noor| nour)?|pitted|organic|whole|halawi|mazafati) dates?\\b|\\bdates?\\b.*(medjool|pitted|deglet)|^dates\\b",
+   "not": "(?<!no )(?<!no added )sugar|paste|syrup|bar\\b|balls?|bites?\\b|spread|stuffed|coated|powder|coconut|almond|walnut|\\bmix|vinegar|expir|best before|planner|book|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "medjool dates",
+    "q2": "pitted dates"
+   }
+  },
+  "x_driedfruit": {
+   "label": "Dried fruit, nothing added",
+   "q": "organic dried mango unsweetened",
+   "q2": "organic dried apricots unsulphured",
+   "must": "(dried|sun.?dried|unsulph?ured|unsweetened).*(mangoe?s?|apricots?|figs?|prunes?|plums|apples?|cranberr|cherr|blueberr|raisins|bananas?|pineapple)|(mangoe?s?|apricots?|figs?|apples?|cherries|blueberries).*\\b(dried|unsulph?ured)|\\bprunes\\b|\\braisins\\b|sultanas",
+   "not": "juice|powder|bar\\b|yogh?urt|coated|granola|muesli|\\bmix|tea\\b|chips|crisps|cereal|bread|cake|cookie|infused|(?<!no )(?<!no added )sugar|freeze.?dried|cinnamon|tomato|bites?\\b|snack balls?|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "GB": {
+    "q": "dried mango",
+    "q2": "dried apricots"
+   }
+  },
+  "x_mixedberry": {
+   "label": "Frozen mixed berries",
+   "q": "organic frozen mixed berries",
+   "q2": "frozen raspberries",
+   "must": "(mixed|three|triple|antioxidant|wild|summer) (berr(y|ies)|fruits?)|berry (blend|mix|medley)|frozen.*(raspberr|strawberr|blackberr|cherr|blackcurrant)|(raspberr|strawberr|blackberr|cherries|blackcurrant).*frozen",
+   "not": "jam|spread|juice|sauce|pie\\b|muffin|yogh?urt|sorbet|ice cream|\\bpops?\\b|bar\\b|tea\\b|granola|dried|powder|smoothie|drink|kombucha|cereal|snack|coulis|cheesecake|pur[eé]e|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "cold": true,
+   "GB": {
+    "q": "frozen berries",
+    "q2": "frozen raspberries"
+   }
+  },
+  "x_kefir": {
+   "label": "Plain kefir",
+   "q": "organic plain kefir",
+   "must": "\\bkefir\\b",
+   "not": "coconut|water kefir|grains?|starter|culture(s)? (packet|sachet)|strawberry|raspberry|blueberry|mango|peach|cherry|berry|fruit|lime|ginger|cheese|ice cream|soap|cream\\b|face|skin|powder|shot|\\boat|almond|lemon|bar\\b|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "cold": true,
+   "GB": {
+    "label": "Natural kefir",
+    "q": "kefir natural",
+    "q2": "kefir milk"
+   }
+  },
+  "x_tempeh": {
+   "label": "Tempeh",
+   "q": "organic tempeh",
+   "must": "\\btempeh\\b",
+   "not": "smoked|bacon|marinated|bbq|barbecue|burger|sausage|starter|culture|chips|crisps|teriyaki|curry|ready meal|sweet|chilli|chili|buffalo|nugget|salad|bowl|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "cold": true,
+   "GB": {
+    "q": "tempeh"
+   }
+  },
+  "x_lamb": {
+   "label": "Lamb",
+   "q": "ground lamb",
+   "q2": "lamb chops",
+   "must": "\\blamb\\b.*(ground|mince|leg|shoulder|chops?|cutlets?|diced|stew|neck|loin|rack|steaks?|shank)|(ground|minced?|diced|leg of|shoulder of|stewing) lamb|lamb mince",
+   "not": "sausage|jerky|stick|bar\\b|broth|stock|pie\\b|burger|patt(y|ies)|meatball|kebab|kofta|gr[ae]vy|liver|\\borgans?\\b|heart|kidney|tallow|\\bfat\\b|bones?\\b|chew|hot dog|salami|bacon|smoked|cured|marinated|season|seasoned|mint\\b|curry|soup|ready meal|tripe|pemmican|bites?\\b|snack|blend|box\\b|plant|vegan|vegetarian|stuffed|breaded|haggis|glaze|lamb'?s (lettuce|wool)|\\bwool\\b|sheepskin|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "cold": true,
+   "GB": {
+    "label": "Lamb",
+    "q": "lamb mince",
+    "q2": "diced lamb"
+   }
+  },
+  "x_bison": {
+   "label": "Bison",
+   "q": "ground bison",
+   "q2": "bison steak",
+   "must": "\\b(bison|buffalo)\\b.*(ground|steak|roast|stew|sirloin|ribeye|strip|mince|loin|brisket|chuck)|ground (bison|buffalo)",
+   "not": "sausage|jerky|stick|bar\\b|broth|stock|pie\\b|burger|patt(y|ies)|meatball|kebab|kofta|gr[ae]vy|liver|\\borgans?\\b|heart|kidney|tallow|\\bfat\\b|bones?\\b|chew|hot dog|salami|bacon|smoked|cured|marinated|season|seasoned|mint\\b|curry|soup|ready meal|tripe|pemmican|bites?\\b|snack|blend|box\\b|plant|vegan|vegetarian|stuffed|breaded|haggis|glaze|buffalo (sauce|wing|style|cauliflower|mozzarella)|mozzarella|ranch\\b.*dress|wool|leather|(?<!un)sweetened|(?<!un)flavou?red|vanilla|syrup|cand(y|ied)|caramel|honey|maple|chocolate|capsule|softgel|tablet|supplement|gumm(y|ies)|extract|tincture|essential oil|\\bcbd\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(y|ies)|kitten|\\bhorse",
+   "cold": true
+  },
+  "x_glasscleaner": {
+   "label": "Glass cleaner",
+   "q": "glass cleaner unscented",
+   "q2": "glass cleaner fragrance free",
+   "must": "(glass|window|mirror).*(clean|spray)|clean.*(glass|window)",
+   "not": "cloth|wipe|squeegee|vinegar scent|eyeglass|lens|stove|cook ?top|hob|oven|car\\b|windscreen|contact|container|bottle brush|(?<!un)scented|lavender|lemon|citrus|eucalyptus|peppermint|tea ?tree|orange|rose\\b",
+   "home": true,
+   "mild": true,
+   "GB": {
+    "label": "Glass cleaner",
+    "q": "glass cleaner fragrance free",
+    "q2": "window cleaner unscented"
+   }
+  },
+  "x_bathcleaner": {
+   "label": "Bathroom cleaner",
+   "q": "bathroom cleaner unscented",
+   "q2": "tub tile cleaner fragrance free",
+   "must": "(bath(room)?|shower|tub|tile|limescale).*(clean|spray|scrub|remover)",
+   "not": "body|toilet|drain|cloth|brush|wipe|mat\\b|curtain|filter|salts?\\b|bubble|skin|baby|gel\\b|bomb|(?<!un)scented|lavender|lemon|citrus|eucalyptus|peppermint|tea ?tree|orange|rose\\b",
+   "home": true,
+   "mild": true,
+   "GB": {
+    "q": "bathroom cleaner fragrance free",
+    "q2": "limescale remover fragrance free"
+   }
+  },
+  "x_toiletcleaner": {
+   "label": "Toilet cleaner",
+   "q": "toilet cleaner unscented",
+   "q2": "toilet bowl cleaner fragrance free",
+   "must": "toilet.*(clean|bowl|tablet|descal)|clean.*toilet",
+   "not": "brush|paper|roll\\b|wipe|seat|spray for|poo|freshener|holder|cloth|block|\\brim\\b|(?<!un)scented|lavender|lemon|citrus|eucalyptus|peppermint|tea ?tree|orange|rose\\b",
+   "any": true,
+   "home": true,
+   "mild": true,
+   "GB": {
+    "q": "toilet cleaner fragrance free",
+    "q2": "toilet cleaner unscented"
+   }
+  },
+  "x_castile": {
+   "label": "Castile soap, unscented",
+   "q": "castile soap unscented",
+   "q2": "baby unscented castile",
+   "must": "castile|castille",
+   "not": "\\bbar\\b|shampoo|toothpaste|shav|wipe|\\bset\\b|pump|dispenser|(?<!un)scented|almond|hemp (lavender|rose|citrus)|lavender|citrus|eucalyptus|peppermint|tea ?tree|rose\\b|sandalwood|cherry",
+   "any": true,
+   "home": true,
+   "mild": true,
+   "GB": {
+    "q": "castile soap unscented",
+    "q2": "castile liquid soap baby"
+   }
+  },
+  "x_whitevinegar": {
+   "label": "White vinegar",
+   "q": "white vinegar",
+   "q2": "cleaning vinegar",
+   "must": "(white|cleaning|distilled|spirit).*vinegar|vinegar.*(white|cleaning|distilled|spirit)",
+   "not": "wine|balsamic|cider|apple|rice|malt|onion|pickl|dressing|cleaner spray|scent|lavender|lemon|orange|eucalyptus|gherkin|chips|crisps|condiment set",
+   "home": true,
+   "GB": {
+    "q": "white vinegar",
+    "q2": "cleaning vinegar"
+   }
+  },
+  "x_bakingsoda": {
+   "label": "Baking soda",
+   "q": "baking soda",
+   "q2": "sodium bicarbonate",
+   "must": "baking soda|bicarbonate of soda|sodium bicarbonate|bicarb\\b",
+   "not": "baking powder|toothpaste|tooth|deodorant|soda bread|cracker|detergent|litter|(soda|bicarb\\w*)[- ]free|capsule|tablet|bath|cookie|scent|lemon|lavender|mouthwash|gum\\b|scrub paste",
+   "any": true,
+   "home": true,
+   "GB": {
+    "label": "Bicarbonate of soda",
+    "q": "bicarbonate of soda",
+    "q2": "bicarbonate soda"
+   }
+  },
+  "x_oxybleach": {
+   "label": "Oxygen bleach",
+   "q": "oxygen bleach fragrance free",
+   "q2": "oxygen brightener unscented",
+   "must": "oxygen (bleach|brightener|whitener|boost|stain)|oxy.?(boost|bleach|brightener|clean)|(non.?chlorine|chlorine.?free|percarbonate).*(bleach)?|sodium percarbonate|laundry (bleach|whitener|brightener|booster)",
+   "not": "hair|tooth|teeth|skin|face|carpet|pool|denture|(?<!un)scented|lavender|lemon|citrus|eucalyptus|peppermint|tea ?tree|orange|rose\\b",
+   "any": true,
+   "home": true,
+   "mild": true,
+   "GB": {
+    "label": "Oxygen bleach",
+    "q": "oxygen bleach fragrance free",
+    "q2": "laundry bleach fragrance free"
+   }
+  },
+  "x_dryerballs": {
+   "label": "Dryer balls",
+   "q": "wool dryer balls",
+   "must": "(dryer|laundry|tumble).*balls?\\b|balls?\\b.*dryer",
+   "not": "(?<!un)scented|lavender|essential oil|plastic|egg\\b|oil set|\\bpvc\\b|refresh|cat\\b|dog\\b|magnetic",
+   "home": true,
+   "GB": {
+    "label": "Tumble dryer balls",
+    "q": "wool dryer balls",
+    "q2": "tumble dryer balls"
+   },
+   "g": 1
+  },
+  "x_parchment": {
+   "label": "Parchment paper",
+   "q": "unbleached parchment paper",
+   "must": "parchment|baking paper|greaseproof",
+   "not": "scroll|writing|certificate|silicone mat|lamp|plastic|card\\b|foil",
+   "home": true,
+   "GB": {
+    "label": "Baking paper",
+    "q": "baking paper",
+    "q2": "baking parchment"
+   },
+   "g": 1
+  },
+  "x_castiron": {
+   "label": "Cast iron pan",
+   "q": "cast iron skillet",
+   "must": "cast.?iron.*(pan|skillet|dutch oven|griddle|casserole|wok|pot)\\b|(pan|skillet|dutch oven|griddle)\\b.*cast.?iron|carbon steel (pan|skillet|wok)",
+   "not": "non.?stick coat|teflon|seasoning\\b|oil\\b|scrubber|cleaner|chainmail|handle (cover|holder)|cookbook|lid only|teapot|trivet|\\bspray|soap|alumin",
+   "home": true,
+   "GB": {
+    "q": "cast iron pan",
+    "q2": "cast iron frying pan"
+   },
+   "g": 1
+  },
+  "x_binbags": {
+   "label": "Garbage bags",
+   "q": "compostable garbage bags",
+   "q2": "compost bags kitchen",
+   "must": "(garbage|trash|bin|waste|refuse|compost(able|ing)?|food scrap|caddy|kitchen).*(bags?|liners?|sacks?)\\b",
+   "not": "sandwich|freezer|snack bag|zip|lunch|tote|dog|poo|nappy|diaper|produce|(?<!un)scented|lavender|lemon|storage bag|tea bags?|sleeping|cat litter|shopping|holder",
+   "home": true,
+   "GB": {
+    "label": "Bin bags",
+    "q": "bin liners compostable",
+    "q2": "bin bags recycled"
+   },
+   "g": 1
+  },
+  "x_waterjug": {
+   "label": "Water filter",
+   "q": "water filter pitcher",
+   "q2": "replacement water filter",
+   "must": "(water|filter|filtration).*(pitcher|jug|dispenser|cartridge|filter system|replacement filter|carafe)|(pitcher|jug|carafe).*filter|(under.?sink|countertop|counter top|tap|faucet|gravity).*water filter|water filter",
+   "not": "shower|bath|garden|aquarium|fish tank|pond|coffee|pet\\b|dog|cat\\b|fridge|refrigerator|humidifier|alkaline|ioni[sz]er|hydrogen|kefir|bottle|charcoal sticks? gift",
+   "home": true,
+   "GB": {
+    "label": "Water filter jug",
+    "q": "water filter jug",
+    "q2": "water filter cartridge"
+   },
+   "g": 1
+  },
+  "x_bottle": {
+   "label": "Steel or glass bottle",
+   "q": "stainless steel water bottle",
+   "q2": "glass water bottle",
+   "must": "(stainless|steel|glass|insulated).*(water )?(bottle|flask|thermos|canteen)|(bottle|flask).*(stainless|steel|glass)",
+   "not": "spray|baby|feeding|milk bottle|brush|lid\\b(?! )|sleeve|replacement|cap\\b|tincture|dropper|perfume|amber|essential oil|plastic|\\bml syrup|vinegar|\\boil\\b|wine|protein shaker|hot water bottle|dog|pet\\b|hydrogen|set of \\d+ empty|kombucha|juice",
+   "home": true,
+   "GB": {
+    "q": "stainless steel water bottle",
+    "q2": "glass water bottle"
+   },
+   "g": 1
+  },
+  "x_tissues": {
+   "label": "Tissues",
+   "q": "bamboo facial tissue",
+   "q2": "facial tissue recycled",
+   "must": "(facial|face|bamboo|recycled|pocket|cube|box|soft).*tissues?|tissues?.*(facial|box|pocket|cube)",
+   "not": "toilet|bath|wrapping|gift|tissue oil|deep tissue|connective|menthol|balm|lotion|aloe|eucalyptus|(?<!un)scented|holder|massage|muscle|paper plates",
+   "home": true,
+   "GB": {
+    "q": "bamboo tissues",
+    "q2": "recycled tissues"
+   },
+   "g": 1
+  },
+  "x_facewash": {
+   "label": "Face wash",
+   "q": "face wash fragrance free",
+   "q2": "facial cleanser unscented",
+   "must": "(face|facial|cleansing).*(wash|cleanser|milk|cream|gel|foam|balm|bar)|cleanser",
+   "not": "brush|cloth|wipe|toner|mask|scrub|exfoliat|acne|salicylic|benzoyl|retin|charcoal|anti.?ag|baby|kids?|hand\\b|body|dish|toilet|intimate|feminine|colon|moisturi[sz]|sunscreen|\\bset\\b|sample|travel kit|gift|(?<!un)scented|lavender|lemon|citrus|eucalyptus|peppermint|tea ?tree|orange|rose\\b",
+   "home": true,
+   "mild": true
+  },
+  "x_facecream": {
+   "label": "Face moisturiser",
+   "q": "face moisturizer fragrance free",
+   "q2": "face cream unscented",
+   "must": "(face|facial|day|night).*(moisturi[sz]|cream|lotion|serum|oil)|moisturi[sz].*(face|facial)",
+   "not": "wash|clean|mask|scrub|sunscreen|spf|retin|acne|tinted|whiten|brighten|lighten|hydroquinone|anti.?ag|acid\\b(?<!hyaluronic acid)|baby|kids?|shav|self.?tan|eye\\b|\\bset\\b|sample|travel kit|gift|(?<!un)scented|lavender|lemon|citrus|eucalyptus|peppermint|tea ?tree|orange|rose\\b",
+   "notIn": "retin(ol|yl|al)|tretinoin|hydroquinone|oxybenzone",
+   "home": true,
+   "mild": true,
+   "GB": {
+    "label": "Face moisturiser",
+    "q": "face cream fragrance free",
+    "q2": "face moisturiser unscented"
+   }
+  },
+  "x_shave": {
+   "label": "Shaving soap or cream",
+   "q": "shaving cream unscented",
+   "q2": "shaving soap fragrance free",
+   "must": "shav(e|ing).*(soap|cream|gel|foam|bar|oil|balm|lotion)",
+   "not": "brush|razor|blade|bowl|stand|after.?shave|post.?shave|kit\\b|dog|\\bset\\b|sample|travel kit|gift|(?<!un)scented|lavender|lemon|citrus|eucalyptus|peppermint|tea ?tree|orange|rose\\b",
+   "home": true,
+   "mild": true,
+   "GB": {
+    "q": "shaving cream fragrance free",
+    "q2": "shaving soap unscented"
+   }
+  },
+  "x_lipbalm": {
+   "label": "Lip balm",
+   "q": "lip balm unscented",
+   "q2": "lip balm fragrance free",
+   "must": "lip.*(balm|butter|salve|conditioner|care)|chapstick",
+   "not": "tint|colou?r|gloss|stain|lipstick|plump|menthol|camphor|medicated|cherry|mint|berry|coconut flavou?r|honey|cocoa|grapefruit|scrub|cold sore|spf|baby|dog|\\bset\\b|sample|travel kit|gift|(?<!un)scented|lavender|lemon|citrus|eucalyptus|peppermint|tea ?tree|orange|rose\\b|vanilla",
+   "home": true,
+   "mild": true,
+   "GB": {
+    "q": "lip balm unscented",
+    "q2": "lip balm fragrance free"
+   }
+  },
+  "x_handcream": {
+   "label": "Hand cream",
+   "q": "hand cream unscented",
+   "q2": "hand lotion fragrance free",
+   "must": "hand.*(cream|lotion|balm|salve|butter)",
+   "not": "wash|soap|saniti[sz]|barrier glove|dish|baby|spf|anti.?ag|mask|tattoo|\\bset\\b|sample|travel kit|gift|(?<!un)scented|lavender|lemon|citrus|eucalyptus|peppermint|tea ?tree|orange|rose\\b",
+   "home": true,
+   "mild": true,
+   "GB": {
+    "q": "hand cream fragrance free",
+    "q2": "hand cream unscented"
+   }
+  },
+  "x_toothbrush": {
+   "label": "Toothbrushes",
+   "q": "bamboo toothbrush",
+   "q2": "toothbrush soft",
+   "must": "tooth ?brush",
+   "not": "holder|stand|case|cover|electric|sonic|replacement head|charg|charcoal|saniti|dog|pet\\b|cleaner|toothpaste|finger|travel cap|silver|nano",
+   "home": true,
+   "GB": {
+    "q": "bamboo toothbrush"
+   },
+   "g": 1
+  },
+  "x_kidstoothpaste": {
+   "label": "Children's toothpaste",
+   "q": "kids toothpaste",
+   "q2": "children toothpaste fluoride",
+   "must": "(kid|child|toddler|baby|junior|little).*tooth ?(paste|gel)|tooth ?(paste|gel).*(kid|child|toddler|baby|junior|years?)",
+   "not": "charcoal|whiten|holder|squeezer|dog|cat\\b|\\bset\\b|\\bkit\\b|brush|tablet|adult",
+   "any": true,
+   "home": true,
+   "GB": {
+    "q": "childrens toothpaste",
+    "q2": "kids toothpaste"
+   }
+  },
+  "x_babybalm": {
+   "label": "Baby balm",
+   "q": "baby balm fragrance free",
+   "q2": "diaper cream unscented",
+   "must": "(baby|diaper|nappy|bottom|bum|calendula).*(balm|ointment|salve|cream|butter|jelly)|(balm|ointment|salve|cream).*(baby|diaper|nappy)",
+   "not": "wash|shampoo|wipe|sunscreen|spf|chest rub|vapou?r|teeth|gum\\b|nipple|bag\\b|cloth|food|cereal|rice|dog|lip\\b|tattoo|stretch|eczema cream.*hydrocortisone|powder|\\bset\\b|sample|travel kit|gift|(?<!un)scented|lavender|lemon|citrus|eucalyptus|peppermint|tea ?tree|orange|rose\\b",
+   "any": true,
+   "home": true,
+   "mild": true,
+   "GB": {
+    "label": "Baby balm and nappy cream",
+    "q": "baby balm fragrance free",
+    "q2": "nappy cream fragrance free"
+   }
+  },
+  "x_periodpants": {
+   "label": "Period underwear",
+   "q": "period underwear",
+   "must": "(period|menstrual|leak.?proof).*(underwear|pants?|briefs?|knickers|panties|boxers?|bikini|shorts)",
+   "not": "pain|patch|heat|tea\\b|detergent|stain|wash|calendar|book|bag\\b|incontinence|baby|dog",
+   "home": true,
+   "GB": {
+    "label": "Period pants",
+    "q": "period pants",
+    "q2": "period underwear"
+   },
+   "g": 1
+  },
+  "x_cup": {
+   "label": "Period cups",
+   "q": "menstrual cup",
+   "q2": "menstrual disc",
+   "must": "(menstrual|period|moon|diva).*(cup|disc)s?\\b|divacup|mooncup",
+   "not": "wash|clean|steril|wipe|case only|pouch|tea\\b|coffee|mug|lubricant|applicator only",
+   "home": true,
+   "GB": {
+    "q": "menstrual cup",
+    "q2": "period cup"
+   },
+   "g": 1
+  }
+ },
+ "words": [
+  {
+   "key": "laundry",
+   "country": "GB",
+   "q": "laundry fragrance free",
+   "q2": "laundry liquid"
+  },
+  {
+   "key": "dish",
+   "country": "GB",
+   "q": "washing up liquid fragrance free",
+   "q2": "washing up liquid"
+  },
+  {
+   "key": "hand",
+   "country": "GB",
+   "q": "hand wash fragrance free",
+   "q2": "hand wash"
+  },
+  {
+   "key": "cleaner",
+   "country": "GB",
+   "q": "multi surface fragrance free",
+   "q2": "multi surface cleaner"
+  },
+  {
+   "key": "dishwasher",
+   "country": "GB",
+   "q": "dishwasher tablets",
+   "q2": "dishwasher powder"
+  },
+  {
+   "key": "body",
+   "country": "GB",
+   "q": "body wash fragrance free",
+   "q2": "body wash unscented"
+  },
+  {
+   "key": "x_stain",
+   "country": "GB",
+   "q": "stain remover",
+   "q2": "stain remover bar"
+  },
+  {
+   "key": "x_conditioner",
+   "country": "GB",
+   "q": "hair conditioner fragrance free",
+   "q2": "conditioner unscented"
+  },
+  {
+   "key": "x_lotion",
+   "country": "GB",
+   "q": "body lotion fragrance free",
+   "q2": "moisturiser fragrance free"
+  },
+  {
+   "key": "x_deodorant",
+   "country": "GB",
+   "q": "deodorant unscented",
+   "q2": "deodorant fragrance free"
+  },
+  {
+   "key": "x_barsoap",
+   "country": "GB",
+   "q": "soap bar unscented",
+   "q2": "soap fragrance free"
+  },
+  {
+   "key": "x_babywash",
+   "country": "GB",
+   "q": "baby wash",
+   "q2": "baby shampoo"
+  },
+  {
+   "key": "x_wipes",
+   "country": "GB",
+   "q": "baby wipes",
+   "q2": "water wipes"
+  },
+  {
+   "key": "x_diapers",
+   "country": "GB",
+   "q": "nappies",
+   "q2": "eco nappies size"
+  },
+  {
+   "key": "x_sunscreen",
+   "country": "GB",
+   "q": "mineral sun cream",
+   "q2": "sun cream fragrance free"
+  },
+  {
+   "key": "x_pads",
+   "country": "GB",
+   "q": "sanitary pads organic cotton",
+   "q2": "period pads"
+  },
+  {
+   "key": "x_cloths",
+   "country": "GB",
+   "q": "cleaning cloth",
+   "q2": "cellulose sponge cloth"
+  },
+  {
+   "key": "x_wraps",
+   "country": "GB",
+   "q": "beeswax wrap",
+   "q2": "food wrap"
+  },
+  {
+   "key": "storage",
+   "country": "GB",
+   "q": "glass food container",
+   "q2": "glass storage jar"
+  },
+  {
+   "key": "dish",
+   "country": "CA",
+   "q": "dish soap fragrance free",
+   "q2": "dish soap unscented"
+  },
+  {
+   "key": "dish",
+   "country": "US",
+   "q": "dish soap fragrance free",
+   "q2": "dish liquid free clear"
+  },
+  {
+   "key": "laundry",
+   "country": "CA",
+   "q": "laundry detergent fragrance free",
+   "q2": "laundry detergent unscented"
+  },
+  {
+   "key": "laundry",
+   "country": "US",
+   "q": "laundry detergent fragrance free",
+   "q2": "laundry detergent free clear"
+  },
+  {
+   "key": "hand",
+   "country": "CA",
+   "q": "hand soap fragrance free",
+   "q2": "hand soap unscented"
+  },
+  {
+   "key": "hand",
+   "country": "US",
+   "q": "hand soap fragrance free",
+   "q2": "hand soap unscented"
+  },
+  {
+   "key": "cleaner",
+   "country": "CA",
+   "q": "all purpose cleaner fragrance free",
+   "q2": "all purpose cleaner unscented"
+  },
+  {
+   "key": "cleaner",
+   "country": "US",
+   "q": "all purpose cleaner fragrance free",
+   "q2": "all purpose cleaner free clear"
+  },
+  {
+   "key": "dishwasher",
+   "country": "CA",
+   "q": "dishwasher fragrance free",
+   "q2": "dishwasher unscented"
+  },
+  {
+   "key": "dishwasher",
+   "country": "US",
+   "q": "dishwasher fragrance free",
+   "q2": "dishwasher free clear"
+  },
+  {
+   "key": "body",
+   "country": "CA",
+   "q": "body wash fragrance free",
+   "q2": "body wash unscented"
+  },
+  {
+   "key": "body",
+   "country": "US",
+   "q": "body wash fragrance free",
+   "q2": "body wash unscented"
+  },
+  {
+   "key": "shampoo",
+   "country": "CA",
+   "q": "shampoo fragrance free",
+   "q2": "shampoo unscented"
+  },
+  {
+   "key": "shampoo",
+   "country": "US",
+   "q": "shampoo fragrance free",
+   "q2": "shampoo unscented"
+  },
+  {
+   "key": "x_stain",
+   "country": "CA",
+   "q": "stain remover unscented",
+   "q2": "stain remover"
+  },
+  {
+   "key": "x_stain",
+   "country": "US",
+   "q": "stain remover fragrance free",
+   "q2": "stain remover free clear"
+  },
+  {
+   "key": "x_conditioner",
+   "country": "CA",
+   "q": "hair conditioner unscented",
+   "q2": "conditioner fragrance free"
+  },
+  {
+   "key": "x_conditioner",
+   "country": "US",
+   "q": "conditioner fragrance free",
+   "q2": "conditioner unscented"
+  },
+  {
+   "key": "x_lotion",
+   "country": "CA",
+   "q": "body lotion unscented",
+   "q2": "body lotion fragrance free"
+  },
+  {
+   "key": "x_lotion",
+   "country": "US",
+   "q": "body lotion fragrance free",
+   "q2": "hand body lotion unscented"
+  },
+  {
+   "key": "x_barsoap",
+   "country": "CA",
+   "q": "bar soap unscented",
+   "q2": "soap fragrance free"
+  },
+  {
+   "key": "x_barsoap",
+   "country": "US",
+   "q": "bar soap unscented",
+   "q2": "bar soap fragrance free"
+  },
+  {
+   "key": "x_sunscreen",
+   "country": "CA",
+   "q": "mineral sunscreen unscented",
+   "q2": "mineral sunscreen fragrance free"
+  },
+  {
+   "key": "x_sunscreen",
+   "country": "US",
+   "q": "mineral sunscreen fragrance free",
+   "q2": "mineral sunscreen unscented"
+  },
+  {
+   "key": "x_cloths",
+   "country": "ALL",
+   "q": "swedish dish cloth",
+   "q2": "cellulose sponge"
+  },
+  {
+   "key": "x_wraps",
+   "country": "ALL",
+   "q": "beeswax wrap",
+   "q2": "reusable food wrap"
+  },
+  {
+   "key": "x_wipes",
+   "country": "ALL",
+   "q": "baby wipes unscented",
+   "q2": "baby wipes fragrance free"
+  },
+  {
+   "key": "x_diapers",
+   "country": "CA",
+   "q": "diapers",
+   "q2": "baby diapers size"
+  },
+  {
+   "key": "x_diapers",
+   "country": "US",
+   "q": "diapers",
+   "q2": "baby diapers size"
+  },
+  {
+   "key": "x_pads",
+   "country": "CA",
+   "q": "organic cotton pads",
+   "q2": "period pads"
+  },
+  {
+   "key": "x_pads",
+   "country": "US",
+   "q": "organic cotton pads",
+   "q2": "menstrual pads"
+  },
+  {
+   "key": "storage",
+   "country": "ALL",
+   "q": "glass food container",
+   "q2": "glass storage"
+  },
+  {
+   "key": "tp",
+   "country": "ALL",
+   "q": "bamboo toilet paper",
+   "q2": "recycled toilet paper"
+  },
+  {
+   "key": "towels",
+   "country": "ALL",
+   "q": "bamboo paper towels",
+   "q2": "recycled paper towels"
+  },
+  {
+   "key": "x_herbaltea",
+   "country": "ALL",
+   "q": "organic peppermint tea",
+   "q2": "organic chamomile tea"
+  },
+  {
+   "key": "x_mackerel",
+   "country": "CA",
+   "q": "mackerel",
+   "q2": "mackerel olive oil"
+  },
+  {
+   "key": "x_mackerel",
+   "country": "US",
+   "q": "mackerel",
+   "q2": "mackerel olive oil"
+  },
+  {
+   "key": "x_mackerel",
+   "country": "GB",
+   "q": "mackerel tin",
+   "q2": "mackerel fillets olive oil"
+  },
+  {
+   "key": "salmon",
+   "country": "CA",
+   "q": "wild salmon",
+   "q2": "wild salmon no salt added"
+  },
+  {
+   "key": "salmon",
+   "country": "US",
+   "q": "wild salmon",
+   "q2": "wild salmon no salt added"
+  },
+  {
+   "key": "x_cacao",
+   "country": "ALL",
+   "q": "organic cacao powder",
+   "q2": "organic cocoa powder unsweetened"
+  },
+  {
+   "key": "x_avooil",
+   "country": "ALL",
+   "q": "avocado oil",
+   "q2": "cold pressed avocado oil"
+  },
+  {
+   "key": "x_coconutoil",
+   "country": "ALL",
+   "q": "virgin coconut oil",
+   "q2": "organic coconut oil"
+  },
+  {
+   "key": "x_ghee",
+   "country": "ALL",
+   "q": "grass fed ghee",
+   "q2": "organic ghee"
+  },
+  {
+   "key": "x_hemp",
+   "country": "ALL",
+   "q": "hemp hearts",
+   "q2": "hemp seeds"
+  },
+  {
+   "key": "x_hemp",
+   "country": "GB",
+   "q": "shelled hemp seeds",
+   "q2": "hemp seeds hulled"
+  },
+  {
+   "key": "x_walnuts",
+   "country": "ALL",
+   "q": "organic walnuts",
+   "q2": "raw walnuts"
+  },
+  {
+   "key": "x_almonds",
+   "country": "ALL",
+   "q": "organic almonds",
+   "q2": "raw almonds"
+  },
+  {
+   "key": "x_almondbutter",
+   "country": "ALL",
+   "q": "almond butter",
+   "q2": "organic almond butter"
+  },
+  {
+   "key": "x_sauerkraut",
+   "country": "ALL",
+   "q": "sauerkraut",
+   "q2": "raw sauerkraut"
+  },
+  {
+   "key": "x_kimchi",
+   "country": "ALL",
+   "q": "kimchi",
+   "q2": "organic kimchi"
+  },
+  {
+   "key": "x_miso",
+   "country": "ALL",
+   "q": "miso paste",
+   "q2": "organic miso"
+  },
+  {
+   "key": "x_turmeric",
+   "country": "ALL",
+   "q": "ground turmeric",
+   "q2": "turmeric powder"
+  },
+  {
+   "key": "x_cinnamon",
+   "country": "ALL",
+   "q": "ceylon cinnamon",
+   "q2": "organic ground cinnamon"
+  },
+  {
+   "key": "x_darkchoc",
+   "country": "ALL",
+   "q": "90% dark chocolate",
+   "q2": "85% dark chocolate"
+  },
+  {
+   "key": "x_seaweed",
+   "country": "ALL",
+   "q": "roasted seaweed",
+   "q2": "nori"
+  },
+  {
+   "key": "x_buckwheat",
+   "country": "ALL",
+   "q": "buckwheat groats",
+   "q2": "buckwheat"
+  },
+  {
+   "key": "x_broth",
+   "country": "ALL",
+   "q": "bone broth",
+   "q2": "organic broth"
+  },
+  {
+   "key": "x_coffee",
+   "country": "ALL",
+   "q": "organic coffee beans",
+   "q2": "whole bean coffee"
+  },
+  {
+   "key": "x_coffee",
+   "country": "GB",
+   "q": "organic coffee beans",
+   "q2": "ground coffee organic"
+  },
+  {
+   "key": "x_matcha",
+   "country": "ALL",
+   "q": "matcha powder",
+   "q2": "organic matcha"
+  },
+  {
+   "key": "x_greentea",
+   "country": "ALL",
+   "q": "green tea",
+   "q2": "organic sencha"
+  },
+  {
+   "key": "blackbeans",
+   "country": "ALL",
+   "q": "black beans canned",
+   "q2": "black beans"
+  },
+  {
+   "key": "blackbeans",
+   "country": "GB",
+   "q": "black beans tinned",
+   "q2": "black beans"
+  },
+  {
+   "key": "chickpeas",
+   "country": "ALL",
+   "q": "chickpeas canned",
+   "q2": "garbanzo beans"
+  },
+  {
+   "key": "chickpeas",
+   "country": "GB",
+   "q": "chickpeas tin",
+   "q2": "chickpeas"
+  },
+  {
+   "key": "whitebeans",
+   "country": "ALL",
+   "q": "cannellini beans",
+   "q2": "great northern beans"
+  },
+  {
+   "key": "whitebeans",
+   "country": "GB",
+   "q": "cannellini beans",
+   "q2": "haricot beans"
+  },
+  {
+   "key": "lentils",
+   "country": "ALL",
+   "q": "red lentils",
+   "q2": "red split lentils"
+  },
+  {
+   "key": "coconut",
+   "country": "ALL",
+   "q": "coconut milk",
+   "q2": "organic coconut milk"
+  },
+  {
+   "key": "tomatoes",
+   "country": "ALL",
+   "q": "diced tomatoes",
+   "q2": "canned tomatoes"
+  },
+  {
+   "key": "oats",
+   "country": "ALL",
+   "q": "gluten free rolled oats",
+   "q2": "rolled oats"
+  },
+  {
+   "key": "whitefish",
+   "country": "ALL",
+   "q": "frozen cod",
+   "q2": "haddock"
+  },
+  {
+   "key": "beef",
+   "country": "US",
+   "q": "grass fed ground beef",
+   "q2": "ground beef"
+  },
+  {
+   "key": "yogurt",
+   "country": "ALL",
+   "q": "plain yogurt",
+   "q2": "organic plain yogurt"
+  },
+  {
+   "key": "spinach",
+   "country": "ALL",
+   "q": "frozen spinach",
+   "q2": "organic spinach frozen"
+  },
+  {
+   "key": "flax",
+   "country": "GB",
+   "q": "ground linseed",
+   "q2": "milled flaxseed"
+  },
+  {
+   "key": "eggs",
+   "country": "ALL",
+   "q": "pasture raised eggs",
+   "q2": "organic eggs"
+  }
+ ]
+}

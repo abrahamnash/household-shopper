@@ -14,7 +14,7 @@ RUN = """
 const fs=require('fs'),d=JSON.parse(fs.readFileSync(0,'utf8')),dir=process.argv[1],r=f=>fs.readFileSync(dir+'/'+f,'utf8');
 let form={place:'CA',switches:[],choices:[],who:[],about:[],other:[],stop:false};
 const on=k=>form[k]||[],place=()=>form.place,others=()=>({entries:form.other,stop:form.stop,unsure:[],fix:[]}),today=()=>'2027-01-02';
-const S=new Function('on','place','others','today','AISLES','ALERTS','TESTED','ALLERGENS','LIFE','PLAIN','LABEL_WORDS',['gate.js','marks.js','shop.js','supps.js'].map(r).join('')+'const G=makeGate(ALLERGENS,LIFE,PLAIN,LABEL_WORDS);'+r('store.js').split('// Asks each shop')[0]+';return {NEEDS,MORE,SUPPS,CATS,judge,passes,homeFor}')(on,place,others,today,d.aisles,d.alerts,{},d.a,d.l,d.p,d.w);
+const S=new Function('on','place','others','today','AISLES','ALERTS','TESTED','SHELVES','ALLERGENS','LIFE','PLAIN','LABEL_WORDS',['gate.js','marks.js','shop.js','supps.js'].map(r).join('')+'const G=makeGate(ALLERGENS,LIFE,PLAIN,LABEL_WORDS);'+r('store.js').split('// Asks each shop')[0]+';return {NEEDS,MORE,SUPPS,CATS,judge,passes,homeFor}')(on,place,others,today,d.aisles,d.alerts,{},d.shelves,d.a,d.l,d.p,d.w);
 const shop={CA:'goodnessme.ca',US:'www.vitacost.com',GB:'www.planetorganic.com'};
 const node=(title,description)=>({title,vendor:'Maker',handle:'x',tags:[],description,requiresSellingPlan:false,variants:{nodes:[{id:'gid://shopify/ProductVariant/1',title:'Default Title',availableForSale:true,price:{amount:'9.99'}}]}});
 const ask=(key,title,description,f={})=>{form={place:'CA',switches:[],choices:[],who:[],about:[],other:[],stop:false,...f};const c=S.judge(key,shop[form.place],node(title,description));return c?(S.passes(c)?'yes':'held'):'not this'};
@@ -23,7 +23,7 @@ console.log(JSON.stringify(new Function('S','ask','form',d.code)(S,ask,form)));
 
 
 def js(code):
-    data = {"a": L.ALLERGENS, "l": L.LIFE, "p": L.PLAIN, "w": sorted(L.LABEL_WORDS), "aisles": AISLES, "alerts": load("tested.json")["alerts"], "code": code}
+    data = {"a": L.ALLERGENS, "l": L.LIFE, "p": L.PLAIN, "w": sorted(L.LABEL_WORDS), "aisles": AISLES, "shelves": load("shelves.json"), "alerts": load("tested.json")["alerts"], "code": code}
     r = subprocess.run(["node", "-e", RUN, str(ROOT / "web")], input=json.dumps(data), capture_output=True, text=True)
     assert r.returncode == 0, r.stderr[-2000:]
     return json.loads(r.stdout)
@@ -51,6 +51,30 @@ class Aisles(unittest.TestCase):
           return [ask('chickpeas','Profusion Chickpea Fusilli 250g','Organic.',uk),ask('chickpeas','Chickpea & Bean Tagine Ready meal 400g','Organic.',uk),ask('chickpeas','Biona Chickpeas 400g','Organic.',uk),ask('whitebeans','White Bean Hummus','x'),
           say('chickpeas','Bold Bean Queen Chickpeas 570g'),say('chickpeas','Planet Organic Chickpeas 500g')]""")
         self.assertEqual(got, ["not this", "not this", "yes", "not this", False, True])
+
+    def test_every_new_shelf_item_is_what_it_says(self):
+        """Names that should and shouldn't get in, for each thing in web/shelves.json."""
+        names = json.loads((ROOT / "tests/shelf_names.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(names), set(load("shelves.json")["items"]))
+        got = js("const t=%s;return Object.entries(t).flatMap(([k,v])=>['CA','GB'].flatMap(c=>[...v.pass.map(n=>[k,n,1,ask(k,n,'',{place:c})]),...v.refuse.map(n=>[k,n,0,ask(k,n,'',{place:c})])]))" % json.dumps(names))
+        ok = {(k, n) for k, n, want, said in got if said != "not this"}
+        for k, n, want, said in got:
+            if want: self.assertIn((k, n), ok)  # in Canada, in Britain or both, as the words differ
+            else: self.assertEqual(said, "not this", (k, n))
+
+    def test_baby_and_unsweetened_things_are_not_turned_away(self):
+        got = js("""return [ask('x_babywash','Baby Wash Fragrance Free, 400 ml','Ingredients: water, glycerin.'),ask('x_wipes','Baby Wipes Fragrance Free, 60','Ingredients: water.'),ask('x_almondbutter','Almond Butter Unsweetened, 250 g','Ingredients: almonds.'),
+          ask('laundry','Laundry Powder Fragrance Free, 1 kg','Ingredients: sodium carbonate.'),ask('x_almondbutter','Sweetened Almond Butter, 250 g','Ingredients: almonds.'),ask('x_babywash','Baby Wash Lavender, 400 ml','Ingredients: water.')]""")
+        self.assertEqual(got, ["yes"] * 4 + ["not this"] * 2)
+
+    def test_what_people_eat_is_kept_on_every_shelf(self):
+        got = js("""return [ask('x_lamb','Lamb Mince, 400 g','Ingredients: lamb.',{choices:['halal'],place:'GB'}),ask('x_broth','Beef Bone Broth, 500 ml','Ingredients: water, beef bones.',{choices:['no_beef']}),ask('sardines','Sardines in Olive Oil, 120 g','Ingredients: sardines, olive oil, salt.',{choices:['kosher']}),
+          ask('sardines','Sardines in Olive Oil, 120 g','Ingredients: sardines, olive oil, salt.',{choices:['vegetarian']}),ask('x_barsoap','Unscented Bar Soap','Ingredients: sodium tallowate, water.',{choices:['vegan']}),ask('omega','Fish Oil Omega-3 1000 mg, 60 softgels','Ingredients: fish oil, gelatin.',{choices:['halal']})]""")
+        self.assertEqual(got[2], "yes"); self.assertNotIn("yes", got[:2] + got[3:])
+
+    def test_young_children_and_choking(self):
+        got = js("return [['x_brazils','Organic Brazil Nuts, 200 g'],['x_hazelnuts','Organic Hazelnuts, 200 g'],['x_olives','Kalamata Olives, 300 g'],['x_popcorn','Organic Popping Corn, 500 g'],['x_dates','Medjool Dates, 200 g']].map(([k,n])=>ask(k,n,'',{who:['child']}))")
+        self.assertEqual(set(got), {"held"})
 
     def test_allergies_hold_things_back_in_every_aisle(self):
         got = js("""return [ask('x_almonds','Organic Raw Almonds, 200 g','Ingredients: organic almonds.',{switches:['nut_free']}),ask('x_almondbutter','Almond Butter, 250 g','Ingredients: almonds.',{switches:['nut_free']}),
@@ -100,6 +124,34 @@ class Tested(unittest.TestCase):
         got = js("""return [ask('x_cinnamon','SWAD Organic Ground Cinnamon, 200 g','Ingredients: cinnamon.'),ask('x_cinnamon','Organic Ceylon Cinnamon, 50 g','Ingredients: cinnamon.'),
           ask('x_herbaltea','Organic Peppermint Tea, 20 bags','Ingredients: peppermint, senna leaf.'),ask('x_seaweed','Hijiki Seaweed, 50 g','Ingredients: seaweed.')]""")
         self.assertEqual(got, ["held", "yes", "not this", "not this"])
+
+
+class Clinic(unittest.TestCase):
+    def test_practitioners_are_real_checked_pages_with_no_praise(self):
+        c = load("clinics.json"); areas = {"Digestion", "Hormones", "Energy and sleep", "Mood and stress", "Immune and allergies", "Heart and blood sugar", "Women’s health", "Men’s health", "Children", "Long-term illness", "Healthy ageing"}
+        self.assertEqual(len({x["id"] for x in c["list"]}), len(c["list"]))
+        for x in c["list"]:
+            self.assertIn(x["country"], ("CA", "US", "GB")); self.assertTrue(x["who"] and x["region"] and x["about"], x["name"])
+            self.assertLessEqual(set(x["helps_with"]), areas, x["name"])
+            for u in ("url", "proof_url"): self.assertTrue(x[u].startswith("https://"), x[u])
+            self.assertNotRegex(json.dumps(x), r"(?i)\bbest\b|leading|world.class|\bcures?\b|star rating|\d{3}[- .]\d{3}[- .]\d{4}", x["name"])
+        for part in ("licence", "more"):
+            for where in ("CA", "US", "GB"): self.assertTrue(c[part][where], (part, where))
+        page = re.sub(r"<[^>]+>", "", text("page.html"))
+        self.assertIn("Being listed isn’t a recommendation", page); self.assertIn("Nobody pays to be here", page)
+
+    def test_research_is_sourced_plain_and_makes_no_promises(self):
+        papers = load("research.json")["list"]; self.assertGreater(len(papers), 120)
+        for key in ("url", "pmid"): self.assertEqual(len({p[key].lower() for p in papers}), len(papers))
+        for p in papers:
+            self.assertRegex(p["url"], r"^https:/" r"/doi\.org/10\."); self.assertRegex(p["pmid"], r"^\d+$")
+            self.assertIn(p["sure"], ("good", "some", "early")); self.assertTrue(p["limits"], p["title"])
+            self.assertLessEqual(len(p["found"].split()), 36, p["found"])
+            self.assertNotRegex(p["found"], r"(?i)\byou should\b|\bcures?\b|miracle|proven to")
+        self.assertIn("don’t replace treatment", text("clinic.js")); self.assertNotRegex(text("clinic.js"), r"fetch\(|localStorage|sessionStorage")
+
+    def test_the_whole_check_comes_first(self):
+        page = text("page.html"); self.assertLess(page.index('id="checkwhole"'), page.index('id="areas"')); self.assertIn("works best taken whole", page)
 
 
 class HealthCheck(unittest.TestCase):

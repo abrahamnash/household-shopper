@@ -2,13 +2,14 @@
 const SCALE = ["Hardly ever", "Now and then, and it’s mild", "Now and then, and it bothers me", "Often, but I get by", "Often, and it gets in my way"];
 let areas = [], step = 0, answers = {}, outcome = null;
 const WHO = [["nhs.uk", "NHS"], ["ods.od.nih.gov", "US National Institutes of Health"], ["cdc.gov", "CDC"], ["canada.ca", "Health Canada"]];
-const TWIN = { sardinerice: "sardine", chickencauli: "chicken", eggrice: "paneggs", tofutray: "tofu", tofucurry: "tofu", frittata: "eggs", chickpeatray: "curry", dal: "lentil", greenstew: "beansoup", beeflentil: "ragu" }, face = id => TWIN[id] || id; // dinners that share a photo
+const TWIN = { sardinerice: "sardine", chickencauli: "chicken", eggrice: "paneggs", beeflentil: "ragu" }, face = id => TWIN[id] || id; // dinners that share a photo
 const areaOf = id => CHECK.find(a => a.id === id);
 function startCheck() {
   $("check-expect").checked = expecting(homeFor(true)); $("check-med").checked = homeFor(true).people[0].takes_medicine;
   $("areas").replaceChildren(...CHECK.map(a => { const l = el("label", null, "areapick"), i = el("input"); i.type = "checkbox"; i.value = a.id; i.name = "area"; i.addEventListener("change", sayAreas); l.append(i, el("span", a.name)); return l; })); sayAreas();
 }
-function sayAreas() { const ids = on("area"), n = ids.reduce((t, id) => t + areaOf(id).q.length + (areaOf(id).life ? 1 : 0), 0); $("checkgo").disabled = !ids.length; $("checkgo").textContent = ids.length ? `Start, ${n} short questions` : "Choose at least one"; $("checkall").textContent = ids.length === CHECK.length ? "Clear all" : "Choose all 12"; }
+function sayAreas() { const ids = on("area"), n = asksIn(ids); $("wholesay").textContent = `All 12 areas, ${asksIn(CHECK.map(a => a.id))} quick taps. About 10 minutes, and you can skip any.`; $("checkgo").disabled = !ids.length; $("checkgo").textContent = ids.length ? `Start, ${n} short questions` : "Choose at least one"; }
+const asksIn = ids => ids.reduce((t, id) => t + areaOf(id).q.length + (areaOf(id).life ? 1 : 0), 0);
 function showCheck(part) { if (view !== "check") return; for (const p of ["checkpick", "checkask", "checkend"]) $(p).hidden = p !== part; scrollTo({ top: 0, behavior: "instant" }); $({ checkpick: "checkhead", checkask: "askhead", checkend: "endhead" }[part]).focus({ preventScroll: true }); }
 function question(name, text, options, cls) {
   const f = el("fieldset", null, "ask " + cls), row = el("div", null, "opts"); f.append(el("legend", text));
@@ -44,6 +45,7 @@ function endCheck() {
   $("planhead").textContent = help.length ? "Your week, ready to fill" : "Your normal healthy week"; $("plansay").textContent = help.length ? "Your normal healthy shop stays the base. This adds what may help." : "Nothing extra is needed. Your usual dinners are picked for you."; $("planfill").textContent = help.length ? "Put this in my week" : "Plan my weekly shop";
   outcome = { help, dinners: dinners.slice(0, 7), words: words.slice(0, 6), pills };
   $("endhead").textContent = !full ? "You skipped every question" : help.length ? `${help.length === 1 ? "One area" : `${help.length} areas`} could use some care` : "You’re doing well"; $("endsay").textContent = !full ? "That’s fine. Go back any time, or start with a normal healthy week." : help.length ? "Here’s what may help, and a week of food to match." : "The parts you answered look good. A normal healthy week is ready for you.";
+  $("endrest").hidden = areas.length === CHECK.length; $("endrest").firstElementChild.textContent = `You checked ${areas.length} of 12 areas. The gap may be in one you haven’t looked at.`;
   const warn = [chest() && "New, sudden or severe chest tightness or trouble breathing is an emergency. Call 911, or 999 in the UK. If you’ve had it for a while, see a doctor soon.", expectingNow && "You told us about pregnancy, trying for a baby or breastfeeding. If you’re pregnant, sudden swelling of the face, hands or feet, a bad headache, or changes to your sight need urgent help from your maternity unit. We don’t suggest supplements here, so ask your midwife or doctor.", homeFor(true).people[0].takes_medicine && "You take regular medicine or have a health condition. If you’ve been told to limit drinks, salt, iron or any food, follow that first, and show a pharmacist or doctor before you change your diet.", lowMood() && "Some of what you told us sounds hard. Please talk to someone. In Canada and the USA, call or text 988. In the UK, call Samaritans on 116 123. Both are free, day and night. A doctor can help too."].filter(Boolean); $("endwarn").hidden = !warn.length; $("endwarn").replaceChildren(...warn.map(t => el("p", t)));
   $("endlist").replaceChildren(...list.map(({ a, s, see }) => {
     const li = el("li", null, "area " + wordFor(s)[1]), head = el("header"), t = HEALTH[a.id]; head.append(el("h3", a.name), el("b", wordFor(s)[0])); li.append(head); if (s == null) return li;
@@ -67,6 +69,7 @@ $("planfill").onclick = () => {
 };
 for (const [k, real] of [["expect", "pregnant"], ["med", "medicine"]]) $("check-" + k).addEventListener("change", () => { $("who-" + real).checked = $("check-" + k).checked; changed(); });
 function checkAt(part) { const n = parseInt(part, 10); if (n >= 1 && n <= areas.length) { step = n - 1; drawStep(); } else if (part === "done" && outcome) { endCheck(); drawPlan(); showCheck("checkend"); } else showCheck("checkpick"); }
-$("checkgo").onclick = () => { areas = on("area"); if (areas.length) go("check/1"); }; $("checkall").onclick = () => { const all = on("area").length !== CHECK.length; document.querySelectorAll("input[name=area]").forEach(i => { i.checked = all; }); sayAreas(); };
+$("checkgo").onclick = () => { areas = on("area"); if (areas.length) go("check/1"); }; $("checkwhole").onclick = () => { areas = CHECK.map(a => a.id); go("check/1"); };
+$("checkrest").onclick = () => { const n = areas.length; areas = [...areas, ...CHECK.map(a => a.id).filter(id => !areas.includes(id))]; go(`check/${n + 1}`); };
 $("asknext").onclick = () => { if (step + 1 < areas.length) go(`check/${step + 2}`); else { outcome = {}; go("check/done"); } }; $("askback").onclick = () => go(step ? `check/${step}` : "check");
 $("checkagain").onclick = () => { answers = {}; outcome = null; startCheck(); go("check"); }; startCheck();

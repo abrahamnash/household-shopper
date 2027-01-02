@@ -1506,6 +1506,652 @@
     }
    ],
    "from": []
+  },
+  {
+   "aisle": "food",
+   "cat": "Matcha and tea",
+   "name": "Tease",
+   "makes": "Teas in plant-fibre bags, from Ontario.",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/tease/",
+   "marks": [
+    {
+     "name": "Certified B Corp since 2021",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/tease/"
+    },
+    {
+     "name": "Says its tea bags and packs are fully biodegradable",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/tease/"
+    }
+   ],
+   "from": [],
+   "ask_first": "Some blends have caffeine or herbs. If you're pregnant, check each one with your midwife."
+  },
+  {
+   "aisle": "food",
+   "cat": "Matcha and tea",
+   "name": "Numi",
+   "makes": "Organic teas and herbal blends, from California.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/numi-organic-tea/",
+   "marks": [
+    {
+     "name": "Certified B Corp since 2007",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/numi-organic-tea/"
+    },
+    {
+     "name": "Says its tea bags are filter paper, not plastic",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/numi-organic-tea/"
+    }
+   ],
+   "from": [],
+   "ask_first": "Some blends have caffeine or herbs. If you're pregnant, check each one with your midwife."
+  },
+  {
+   "aisle": "food",
+   "cat": "Matcha and tea",
+   "name": "Tea Rebellion",
+   "makes": "Teas bought from small farms and co-operatives, from London.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/tea-rebellion-rebellion-food-brands-ltd/",
+   "marks": [
+    {
+     "name": "Certified B Corp since 2022",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/tea-rebellion-rebellion-food-brands-ltd/"
+    }
+   ],
+   "from": [],
+   "ask_first": "Pregnant or breastfeeding, or caffeine affects your heart, sleep or anxiety: ask your doctor how much is right."
+  },
+  {
+   "aisle": "food",
+   "cat": "Coffee and cacao",
+   "name": "Equator Coffee Roasters",
+   "makes": "Coffee from an Ontario roaster.",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/equator-coffee-roasters-inc/",
+   "marks": [
+    {
+     "name": "Certified B Corp since 2019",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/equator-coffee-roasters-inc/"
+    }
+   ],
+   "from": [],
+   "ask_first": "Pregnant or breastfeeding, or caffeine affects your heart, sleep or anxiety: ask your doctor how much is right."
+  },
+  {
+   "aisle": "food",
+   "cat": "Coffee and cacao",
+   "name": "Dean’s Beans",
+   "makes": "Organic coffee roasted in Massachusetts.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/deans-beans-organic-coffee-company/",
+   "marks": [
+    {
+     "name": "Certified B Corp since 2018",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/deans-beans-organic-coffee-company/"
+    },
+    {
+     "name": "Says all its coffee is certified organic",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/deans-beans-organic-coffee-company/"
+    }
+   ],
+   "from": [],
+   "ask_first": "Pregnant or breastfeeding, or caffeine affects your heart, sleep or anxiety: ask your doctor how much is right."
+  },
+  {
+   "aisle": "food",
+   "cat": "Coffee and cacao",
+   "name": "Forecast Coffee",
+   "makes": "Single-origin and blended coffee, with a decaf.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://regenorganic.org/product-directory/",
+   "marks": [
+    {
+     "name": "Regenerative Organic Certified: Clouds Rest Decaf and five more",
+     "url": "https://regenorganic.org/product-directory/"
+    }
+   ],
+   "from": [],
+   "ask_first": "Pregnant or breastfeeding, or caffeine affects your heart, sleep or anxiety: ask your doctor how much is right."
+  },
+  {
+   "aisle": "food",
+   "cat": "Coffee and cacao",
+   "name": "Cafédirect",
+   "makes": "Coffee bought directly from farmers, by a Yorkshire-based roaster.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/cafedirect-plc/",
+   "marks": [
+    {
+     "name": "Certified B Corp since 2018",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/cafedirect-plc/"
+    }
+   ],
+   "from": [],
+   "ask_first": "Pregnant or breastfeeding, or caffeine affects your heart, sleep or anxiety: ask your doctor how much is right."
+  },
+  {
+   "aisle": "food",
+   "cat": "Olive oil and good fats",
+   "name": "Abandoned Grove",
+   "makes": "Extra virgin olive oil from rescued groves in Italy, from an Ontario company.",
+   "countries": [
+    "CA",
+    "US"
+   ],
+   "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/abandoned-grove/",
+   "marks": [
+    {
+     "name": "Certified B Corp since 2024",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/abandoned-grove/"
+    }
+   ],
+   "from": [],
+   "ask_first": ""
+  },
+  {
+   "aisle": "food",
+   "cat": "Olive oil and good fats",
+   "name": "The Olive Oil Guy",
+   "makes": "Extra virgin olive oils from a London olive oil judge.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/the-olive-oil-guy/",
+   "marks": [
+    {
+     "name": "Certified B Corp since 2025",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/the-olive-oil-guy/"
+    }
+   ],
+   "from": [],
+   "ask_first": ""
+  },
+  {
+   "aisle": "food",
+   "cat": "Olive oil and good fats",
+   "name": "Frantoio Grove",
+   "makes": "Extra virgin olive oil.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://regenorganic.org/product-directory/",
+   "marks": [
+    {
+     "name": "Regenerative Organic Certified: extra virgin olive oil",
+     "url": "https://regenorganic.org/product-directory/"
+    }
+   ],
+   "from": [],
+   "ask_first": ""
+  },
+  {
+   "aisle": "food",
+   "cat": "Whole grains",
+   "name": "Lundberg Family Farms",
+   "makes": "Rice grown in California.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.lundberg.com/pages/heavy-metals-in-food",
+   "marks": [
+    {
+     "name": "Publishes arsenic results from an outside lab",
+     "url": "https://www.lundberg.com/pages/heavy-metals-in-food"
+    }
+   ],
+   "from": [],
+   "ask_first": "Babies, young children and pregnant women: vary your grains, as all rice holds some arsenic."
+  },
+  {
+   "aisle": "food",
+   "cat": "Fish",
+   "name": "Organic Ocean",
+   "makes": "Seafood from West Coast fishermen in British Columbia.",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/organic-ocean-seafoods-inc/",
+   "marks": [
+    {
+     "name": "Certified B Corp since 2018",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/organic-ocean-seafoods-inc/"
+    }
+   ],
+   "from": [],
+   "ask_first": "Fish or shellfish allergy. Pregnant women and young children: follow your country's weekly fish advice."
+  },
+  {
+   "aisle": "food",
+   "cat": "Fish",
+   "name": "Fish4Ever and Organico",
+   "makes": "Tinned fish, pasta, sauces and oils.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/organico-realfoods-ltd/",
+   "marks": [
+    {
+     "name": "Certified B Corp since 2023",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/organico-realfoods-ltd/"
+    }
+   ],
+   "from": [],
+   "ask_first": "Fish or shellfish allergy. Pregnant women and young children: follow your country's weekly fish advice. Choose tins in olive oil or water."
+  },
+  {
+   "aisle": "food",
+   "cat": "Herbs and spices",
+   "name": "Frontier Co-op",
+   "makes": "Spices and dried herbs.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://regenorganic.org/product-directory/",
+   "marks": [
+    {
+     "name": "Regenerative Organic Certified: black pepper, cinnamon, ginger, turmeric and more",
+     "url": "https://regenorganic.org/product-directory/"
+    }
+   ],
+   "from": [],
+   "ask_first": "Food allergies: check blends. Large turmeric doses can affect blood thinners."
+  },
+  {
+   "aisle": "food",
+   "cat": "Snacks",
+   "name": "Alter Eco",
+   "makes": "Dark chocolate bars.",
+   "countries": [
+    "CA",
+    "US"
+   ],
+   "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/alter-eco/",
+   "marks": [
+    {
+     "name": "Certified B Corp since 2009",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/alter-eco/"
+    },
+    {
+     "name": "Says its chocolate is USDA Organic and Fair Trade Certified",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/alter-eco/"
+    }
+   ],
+   "from": [],
+   "ask_first": "Most bars have sugar, so choose 85% or darker. All chocolate holds some lead and cadmium, so keep it small for children and in pregnancy."
+  },
+  {
+   "aisle": "food",
+   "cat": "Snacks",
+   "name": "Divine Chocolate",
+   "makes": "Chocolate from a company part-owned by cocoa farmers.",
+   "countries": [
+    "GB",
+    "US"
+   ],
+   "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/divine-chocolate-ltd/",
+   "marks": [
+    {
+     "name": "Certified B Corp since 2016",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/divine-chocolate-ltd/"
+    },
+    {
+     "name": "Says it is Fairtrade certified",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/divine-chocolate-ltd/"
+    }
+   ],
+   "from": [],
+   "ask_first": "Most bars have sugar, so choose 85% or darker. All chocolate holds some lead and cadmium, so keep it small for children and in pregnancy."
+  },
+  {
+   "aisle": "household",
+   "cat": "Laundry",
+   "name": "Bio-D",
+   "makes": "Fragrance-free laundry liquid, washing powder and fabric conditioner.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://www.allergyuk.org/our-services/allergyuk-products/bio-d-products/",
+   "marks": [
+    {
+     "name": "Allergy UK Allergy Friendly Product Award",
+     "url": "https://www.allergyuk.org/our-services/allergyuk-products/bio-d-products/"
+    }
+   ],
+   "from": [],
+   "ask_first": "An Allergy UK award isn't a promise for your own allergy. Check the label."
+  },
+  {
+   "aisle": "household",
+   "cat": "Cleaning",
+   "name": "Bio-D",
+   "makes": "Fragrance-free toilet cleaner, limescale remover and washing up liquid.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://www.allergyuk.org/our-services/allergyuk-products/bio-d-products/",
+   "marks": [
+    {
+     "name": "Allergy UK Allergy Friendly Product Award",
+     "url": "https://www.allergyuk.org/our-services/allergyuk-products/bio-d-products/"
+    }
+   ],
+   "from": [],
+   "ask_first": "An Allergy UK award isn't a promise for your own allergy. Check the label."
+  },
+  {
+   "aisle": "body",
+   "cat": "Hair",
+   "name": "Bio-D",
+   "makes": "Fragrance-free shampoo, conditioner and body wash.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://www.allergyuk.org/our-services/allergyuk-products/bio-d-products/",
+   "marks": [
+    {
+     "name": "Allergy UK Allergy Friendly Product Award",
+     "url": "https://www.allergyuk.org/our-services/allergyuk-products/bio-d-products/"
+    }
+   ],
+   "from": [],
+   "ask_first": "An Allergy UK award isn't a promise for your own allergy. Check the label."
+  },
+  {
+   "aisle": "household",
+   "cat": "Laundry",
+   "name": "Greenscents",
+   "makes": "Laundry and cleaning products. The plain range is called Nonscents.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://www.soilassociation.org/take-action/organic-living/beauty-wellbeing/our-certified-brands/pregnancy-and-baby/",
+   "marks": [
+    {
+     "name": "On the Soil Association’s list of certified brands",
+     "url": "https://www.soilassociation.org/take-action/organic-living/beauty-wellbeing/our-certified-brands/pregnancy-and-baby/"
+    }
+   ],
+   "from": [],
+   "ask_first": "Other ranges are scented, so pick Nonscents."
+  },
+  {
+   "aisle": "household",
+   "cat": "Laundry",
+   "name": "ECOS",
+   "makes": "Laundry and home cleaners.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.epa.gov/saferchoice/2021-safer-choice-partner-year-award-winners-profiles",
+   "marks": [
+    {
+     "name": "Over 150 products certified EPA Safer Choice (EPA, 2021)",
+     "url": "https://www.epa.gov/saferchoice/2021-safer-choice-partner-year-award-winners-profiles"
+    }
+   ],
+   "from": [],
+   "ask_first": "Safer Choice products can be scented, so look for “fragrance-free” on the label."
+  },
+  {
+   "aisle": "household",
+   "cat": "Cleaning",
+   "name": "The Unscented Company",
+   "makes": "Unscented home and body care, from Quebec.",
+   "countries": [
+    "CA",
+    "US"
+   ],
+   "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/baleco/",
+   "marks": [
+    {
+     "name": "Certified B Corp since 2015",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/baleco/"
+    }
+   ],
+   "from": [],
+   "ask_first": ""
+  },
+  {
+   "aisle": "household",
+   "cat": "Kitchen",
+   "name": "Lodge",
+   "makes": "Cast iron pans, seasoned with soybean oil.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.lodgecastiron.com/blogs/story/non-toxic-cookware-cast-iron-made-without-pfas",
+   "marks": [
+    {
+     "name": "Says its cast iron is made without PFAS",
+     "url": "https://www.lodgecastiron.com/blogs/story/non-toxic-cookware-cast-iron-made-without-pfas"
+    },
+    {
+     "name": "Says outside labs check for lead and cadmium",
+     "url": "https://www.lodgecastiron.com/blogs/story/non-toxic-cookware-cast-iron-made-without-pfas"
+    },
+    {
+     "name": "Lists its materials",
+     "url": "https://www.lodgecastiron.com/pages/california-disclosure"
+    }
+   ],
+   "from": [],
+   "ask_first": "the seasoning is soybean oil, and the enamelled pots list more metals than the plain ones. If you have high iron, ask your doctor about cooking in iron."
+  },
+  {
+   "aisle": "household",
+   "cat": "Kitchen",
+   "name": "Netherton Foundry",
+   "makes": "Iron pans made in Shropshire.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://netherton-foundry.co.uk/PFOA",
+   "marks": [
+    {
+     "name": "Says its iron pans are seasoned with organic flax oil",
+     "url": "https://netherton-foundry.co.uk/PFOA"
+    }
+   ],
+   "from": [],
+   "ask_first": "if you have high iron, ask your doctor about cooking in iron."
+  },
+  {
+   "aisle": "household",
+   "cat": "Water",
+   "name": "Doulton",
+   "makes": "Ceramic under-sink filters made in Staffordshire.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://doulton.com/pages/kingfisher-water-filter",
+   "marks": [
+    {
+     "name": "NSF certified to reduce lead (Standard 53): Ultracarb and Biotect Ultra inline models",
+     "url": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=Doulton"
+    },
+    {
+     "name": "Says the Kingfisher with Biotect Ultra is WRAS certified",
+     "url": "https://doulton.com/pages/kingfisher-water-filter"
+    }
+   ],
+   "from": [],
+   "ask_first": "not every Doulton filter is listed for lead, so match the exact model."
+  },
+  {
+   "aisle": "household",
+   "cat": "Water",
+   "name": "Rainfresh",
+   "makes": "Under-sink ceramic filter system (UCS3), made in Ontario.",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://rainfresh.ca/drinking_water_system_3.php",
+   "marks": [
+    {
+     "name": "Says it is CSA certified to reduce lead (Standard 53)",
+     "url": "https://rainfresh.ca/drinking_water_system_3.php"
+    }
+   ],
+   "from": [],
+   "ask_first": "match the exact model, and change the filters on time."
+  },
+  {
+   "aisle": "body",
+   "cat": "Face and shaving",
+   "name": "Vanicream",
+   "makes": "Plain face moisturiser and cleansing bar.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://nationaleczema.org/eczema-products/vanicream-daily-facial-moisturizer/",
+   "marks": [
+    {
+     "name": "In the National Eczema Association Seal of Acceptance directory: moisturiser",
+     "url": "https://nationaleczema.org/eczema-products/vanicream-daily-facial-moisturizer/"
+    },
+    {
+     "name": "In the same directory: cleansing bar, free of fragrance",
+     "url": "https://nationaleczema.org/eczema-products/vanicream-cleansing-bar/"
+    }
+   ],
+   "from": [],
+   "ask_first": ""
+  },
+  {
+   "aisle": "body",
+   "cat": "Hair",
+   "name": "The Honest Company",
+   "makes": "Purely Sensitive shampoo and body wash, fragrance-free.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.ewg.org/skindeep/products/970935-The_Honest_Company_Honest_Purely_Sensitive_Shampoo__Body_Wash_Fragrance_Free/",
+   "marks": [
+    {
+     "name": "EWG Verified",
+     "url": "https://www.ewg.org/skindeep/products/970935-The_Honest_Company_Honest_Purely_Sensitive_Shampoo__Body_Wash_Fragrance_Free/"
+    }
+   ],
+   "from": [],
+   "ask_first": ""
+  },
+  {
+   "aisle": "body",
+   "cat": "Baby",
+   "name": "NOW Solutions",
+   "makes": "Gentle baby shampoo and wash, fragrance-free.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.ewg.org/skindeep/products/244463-NOW_Baby_Gentle_Shampoo_&_Wash_Fragrance_Free/",
+   "marks": [
+    {
+     "name": "EWG Verified",
+     "url": "https://www.ewg.org/skindeep/products/244463-NOW_Baby_Gentle_Shampoo_&_Wash_Fragrance_Free/"
+    }
+   ],
+   "from": [],
+   "ask_first": ""
+  },
+  {
+   "aisle": "body",
+   "cat": "Baby",
+   "name": "Mama Bamboo",
+   "makes": "Bamboo nappies and wipes.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://www.allergyuk.org/our-services/allergyuk-products/mama-bamboo-sustainable-range/",
+   "marks": [
+    {
+     "name": "Allergy UK Seal of Approval",
+     "url": "https://www.allergyuk.org/our-services/allergyuk-products/mama-bamboo-sustainable-range/"
+    },
+    {
+     "name": "Certified B Corp since 2020",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/mama-bamboo-ltd/"
+    }
+   ],
+   "from": [],
+   "ask_first": "the Allergy UK page doesn't say if they are fragrance-free, so check the pack."
+  },
+  {
+   "aisle": "body",
+   "cat": "Period care",
+   "name": "DIVA",
+   "makes": "Reusable menstrual cup and disc, from Ontario.",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/diva-international-inc/",
+   "marks": [
+    {
+     "name": "Certified B Corp since 2018",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/diva-international-inc/"
+    }
+   ],
+   "from": [],
+   "ask_first": ""
+  },
+  {
+   "aisle": "body",
+   "cat": "Period care",
+   "name": "Aisle",
+   "makes": "Washable pads and period underwear, from British Columbia.",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/aisle/",
+   "marks": [
+    {
+     "name": "Certified B Corp since 2012",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/aisle/"
+    },
+    {
+     "name": "Says repeated tests found no detectable PFAS",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/aisle/"
+    }
+   ],
+   "from": [],
+   "ask_first": ""
+  },
+  {
+   "aisle": "body",
+   "cat": "Period care",
+   "name": "Natracare",
+   "makes": "Organic cotton tampons and pads.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://www.natracare.com/why-natracare/awards-certifications",
+   "marks": [
+    {
+     "name": "Says its tampons are Soil Association Organic (licence HB00303)",
+     "url": "https://www.natracare.com/why-natracare/awards-certifications"
+    },
+    {
+     "name": "Says its pads carry the Nordic Swan (3023 0025)",
+     "url": "https://www.natracare.com/why-natracare/awards-certifications"
+    }
+   ],
+   "from": [],
+   "ask_first": ""
   }
  ]
 }

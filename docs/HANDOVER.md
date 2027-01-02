@@ -1,6 +1,6 @@
 # Handover
 
-Everything needed to carry on from another computer or another Claude account. Last updated on 2 January 2027, at version 0.13.1.
+Everything needed to carry on from another computer or another Claude account. Last updated on 2 January 2027, at version 0.14.0.
 
 ## What this is
 
@@ -57,6 +57,8 @@ To undo a bad release, run `git revert` on the commit, then publish again. Don't
 | `web/check.js`, `check.json`, `health.json` | The health check: how it works, its questions, and what it suggests, with sources |
 | `web/tested.json` | The Tested page and the notes on shelves: findings, named results, the FDA cinnamon list and open data. Recheck the FDA list often |
 | `web/ways.json`, `ways.js` | Ways of eating: what each person has published, the evidence, what we leave out and our matching dinners. Never use a person's photo or say they endorse us |
+| `web/shelves.json` | More products to look for, and better search words. `tests/shelf_names.json` holds names that should and shouldn't get in |
+| `web/clinics.json`, `web/research.json`, `clinic.js` | Find a practitioner and the research library. Open each clinic's page again every few months, and check papers for retractions |
 | `web/makers.json` | Makers we looked up, with the page where each mark was seen |
 | `web/journal/` | The articles. Their order is `ORDER` in `tools/build_web.py`. Ones with the topic `True story` get a picture credit and sit in their own part. Use only facts with a source, and say plainly that we aren't connected with anyone named |
 | `web/photos.json` | Who took each photo, and its fingerprint. Update it when a photo changes |
@@ -100,6 +102,10 @@ The tests check that every ingredient is used, and that no recipe names a food t
 - We work from Abraham's requests, one at a time. The old repeating "loop" has stopped. Don't book more rounds.
 - Instacart is out, because it needs a developer account, a secret key and a server.
 - The health check is on the site, at Abraham's request on 2 January 2027. No clinician has signed off what it suggests. The list for a doctor to check is in the private pack.
+- No logo for now: the name on its own, with one plain line under it. Abraham was happy either way.
+- Practitioners are listed from pages we opened. We leave out clinics that push drips, peptides or "detox" cures. Nobody pays to be listed.
+- Halal and kosher homes get no meat, as a shop page can't prove it.
+- Honey stays out of the carts, as we leave out added sugar. Venison stays out too, as wild game can hold lead from shot.
 - The basket lives in the browser tab. The tick on the notice is never remembered.
 - Supplements are never added by the health check, only offered.
 - Supplements can't be typed in freely, because those had no strength limits.

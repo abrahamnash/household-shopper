@@ -239,6 +239,14 @@
   },
   "choking": {
    "terms": [
+    "brazil nut",
+    "brazil nuts",
+    "hazelnuts",
+    "popping corn",
+    "olives",
+    "medjool dates",
+    "pitted dates",
+    "macadamia nuts",
     "whole almond",
     "whole nut",
     "mixed nut",
@@ -260,6 +268,8 @@
     "olive with pit"
    ],
    "safe": [
+    "olives extra virgin oil",
+    "ground hazelnuts",
     "grape seed oil",
     "grapeseed oil",
     "olive oil",
