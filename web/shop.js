@@ -141,6 +141,8 @@ const STANDARDS = [
 const GOOD = [["organic", /\borganic\b/i, 1], ["grass-fed", /grass.?(fed|finished)/i, 1], ["pasture-raised", /pastured?.?raised|pastured/i, 1], ["wild", /\bwild\b/i, 1], ["fragrance-free", /fragrance.?free|unscented|free (&|and) clear/i, 1], ["no salt added", /no.?salt/i, .4], ["bamboo or recycled", /bamboo|recycled/i, .5], ["glass", /\bglass\b/i, .4]];
 const HOME_GOOD = ["fragrance-free", "bamboo or recycled", "glass"], FOOD_GOOD = ["organic", "grass-fed", "pasture-raised", "wild", "no salt added"];
 
+// "Go easy on metals": kinds that independent tests found lower. Sources are in web/tested.json.
+const EASY = { rice: /basmati|jasmine|california/i, x_seaweed: /\bnori\b|dulse/i, sardines: /./, salmon: /./ };
 const photoUrl = p => /^https:\/\/cdn\.shopify\.com\//.test(p.featuredImage?.url || "") ? p.featuredImage.url : "";
 function sizeOf(text, unit) {
   const t = text.replace(/,(?=\d{3})/g, "");
@@ -222,6 +224,7 @@ function consider(gate, h, key, shop, p, today) {
   const whole = n.veg ? n.veg.replace(/^bell /, "") : SHOPS[shop].fresh && n.bare?.[0].test(title) ? n.bare[1] : "", ingredients = whole ? "" : labelFrom(p.description), item = { name: whole || full, ingredients, contains: whole ? "" : containsLine(p.description), page_text: whole ? title : pageText(p.description) || title, kind: n.home ? "household" : ingredients ? null : "plain_food",
     label_market: SHOPS[shop].country, label_source: pageLink(shop, p.handle), label_checked: today };
   if (n.notIn && n.notIn.test(ingredients) || n.mild && !(MILD.test(`${title} ${p.vendor}`) && !/parfum|\bfragrance\b(?!.?free)|essential oil/i.test(ingredients))) return null;
+  if (n.nowhere && n.nowhere.test(`${full} ${p.description} ${ingredients}`)) return null;
   let r = gate.checkItem(item, h, today);
   if (n.home && ingredients && r.verdict === "OK" && h.people.some(x => (x.allergies || []).some(a => { try { return gate.resolve(a)[0].some(([k]) => !k); } catch (e) { return true; } }))) r = { verdict: "ASK", reasons: [{ verdict: "ASK", why: "Soaps often list plants by their Latin names, so we can’t match your typed allergy. Check the pack." }] };
   // With no allergy in the house, a missing ingredient list is shown to the person instead of stopping the item.
@@ -233,6 +236,7 @@ function consider(gate, h, key, shop, p, today) {
   const below = STANDARDS.filter(([, re]) => re.test(ingredients) && !n.home).map(([w]) => w), marks = marksOn(`${full} . ${p.description}`, n.home ? "home" : "food");
   let good = GOOD.filter(([w, re]) => (n.home ? HOME_GOOD : FOOD_GOOD).includes(w) && !(w === "wild" && !["salmon", "sardines", "berries"].includes(key)) && !(w === "glass" && key !== "storage") && re.test(full + " " + (n.home ? p.description : p.description.slice(0, 600)))).map(([w, , s]) => [w, s]);
   if (marks.some(m => m.id === "organic" || m.id === "roc")) good = good.filter(([w]) => w !== "organic");
+  if (h.easy && EASY[key]?.test(`${full} ${p.description}`)) good.push(["a kind that tested lower", 1.5]);
   good = [...marks.map(m => [m.label, m.score]), ...good].sort((a, b) => b[1] - a[1]);
   return { key, shop, collect: mustCollect(key, shop, p, full), id: v.id.split("/").pop(), name: full, brand: p.vendor || "", price: +v.price.amount, img: photoUrl(p), size: size && dried ? size * 2.4 : size, dried: !!dried, known: !!known, url: item.label_source,
     verdict: r.verdict, why: r.reasons.filter(x => x.verdict === r.verdict && x.verdict !== "OK").map(x => x.why), note, below, marks: marks.map(m => m.id), good: good.map(g => g[0]), score: good.reduce((t, g) => t + g[1], 0) };

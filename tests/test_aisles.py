@@ -13,8 +13,8 @@ JOURNAL = [load(f"journal/{p.name}") for p in (ROOT / "web/journal").glob("*.jso
 RUN = """
 const fs=require('fs'),d=JSON.parse(fs.readFileSync(0,'utf8')),dir=process.argv[1],r=f=>fs.readFileSync(dir+'/'+f,'utf8');
 let form={place:'CA',switches:[],choices:[],who:[],about:[],other:[],stop:false};
-const on=k=>form[k],place=()=>form.place,others=()=>({entries:form.other,stop:form.stop,unsure:[],fix:[]}),today=()=>'2027-01-02';
-const S=new Function('on','place','others','today','AISLES','ALLERGENS','LIFE','PLAIN','LABEL_WORDS',['gate.js','marks.js','shop.js','supps.js'].map(r).join('')+'const G=makeGate(ALLERGENS,LIFE,PLAIN,LABEL_WORDS);'+r('store.js').split('// Asks each shop')[0]+';return {NEEDS,MORE,SUPPS,CATS,judge,passes,homeFor}')(on,place,others,today,d.aisles,d.a,d.l,d.p,d.w);
+const on=k=>form[k]||[],place=()=>form.place,others=()=>({entries:form.other,stop:form.stop,unsure:[],fix:[]}),today=()=>'2027-01-02';
+const S=new Function('on','place','others','today','AISLES','ALERTS','TESTED','ALLERGENS','LIFE','PLAIN','LABEL_WORDS',['gate.js','marks.js','shop.js','supps.js'].map(r).join('')+'const G=makeGate(ALLERGENS,LIFE,PLAIN,LABEL_WORDS);'+r('store.js').split('// Asks each shop')[0]+';return {NEEDS,MORE,SUPPS,CATS,judge,passes,homeFor}')(on,place,others,today,d.aisles,d.alerts,{},d.a,d.l,d.p,d.w);
 const shop={CA:'goodnessme.ca',US:'www.vitacost.com',GB:'www.planetorganic.com'};
 const node=(title,description)=>({title,vendor:'Maker',handle:'x',tags:[],description,requiresSellingPlan:false,variants:{nodes:[{id:'gid://shopify/ProductVariant/1',title:'Default Title',availableForSale:true,price:{amount:'9.99'}}]}});
 const ask=(key,title,description,f={})=>{form={place:'CA',switches:[],choices:[],who:[],about:[],other:[],stop:false,...f};const c=S.judge(key,shop[form.place],node(title,description));return c?(S.passes(c)?'yes':'held'):'not this'};
@@ -23,7 +23,7 @@ console.log(JSON.stringify(new Function('S','ask','form',d.code)(S,ask,form)));
 
 
 def js(code):
-    data = {"a": L.ALLERGENS, "l": L.LIFE, "p": L.PLAIN, "w": sorted(L.LABEL_WORDS), "aisles": AISLES, "code": code}
+    data = {"a": L.ALLERGENS, "l": L.LIFE, "p": L.PLAIN, "w": sorted(L.LABEL_WORDS), "aisles": AISLES, "alerts": load("tested.json")["alerts"], "code": code}
     r = subprocess.run(["node", "-e", RUN, str(ROOT / "web")], input=json.dumps(data), capture_output=True, text=True)
     assert r.returncode == 0, r.stderr[-2000:]
     return json.loads(r.stdout)
@@ -76,6 +76,26 @@ class Aisles(unittest.TestCase):
                 self.assertTrue(m["marks"], m["name"])
 
 
+class Tested(unittest.TestCase):
+    def test_every_finding_names_its_yardstick_and_source(self):
+        data, shelves = load("tested.json"), {n for a in AISLES.values() for n, _ in a["cats"]}
+        for t in data["topics"]:
+            self.assertLessEqual(set(t["shelves"]), shelves, t["id"])
+            self.assertTrue(t["tips"] and t["findings"], t["id"])
+            for f in t["findings"]:
+                self.assertTrue(f["limit"] and f["caveat"] and f["when"] and f["sources"], f["id"])
+                self.assertIn(f["sure"], ("good", "some", "early"))
+                self.assertNotRegex(f["what"] + " ".join(f["choose"] + t["tips"]), r"(?i)toxin|poison|dangerous|safe to eat|unsafe")
+        for b in data["low"] + data["listed"]:
+            self.assertTrue(b["url"].startswith("https://") and b["who"] and b["when"], b["brand"])
+
+    @unittest.skipUnless(shutil.which("node"), "needs Node.js")
+    def test_cinnamon_on_the_fda_list_is_held_back(self):
+        got = js("""return [ask('x_cinnamon','SWAD Organic Ground Cinnamon, 200 g','Ingredients: cinnamon.'),ask('x_cinnamon','Organic Ceylon Cinnamon, 50 g','Ingredients: cinnamon.'),
+          ask('x_herbaltea','Organic Peppermint Tea, 20 bags','Ingredients: peppermint, senna leaf.'),ask('x_seaweed','Hijiki Seaweed, 50 g','Ingredients: seaweed.')]""")
+        self.assertEqual(got, ["held", "yes", "not this", "not this"])
+
+
 class HealthCheck(unittest.TestCase):
     def test_all_twelve_areas_and_71_questions_are_there(self):
         self.assertEqual([a["id"] for a in CHECK], list(HEALTH))
@@ -85,7 +105,7 @@ class HealthCheck(unittest.TestCase):
     def test_answers_never_leave_or_stay(self):
         code = text("check.js")
         self.assertNotRegex(code, r"Storage|fetch\(|ask\(s|location|history|cookie")
-        self.assertIn('GROUPS = ["switches", "choices", "who", "about", "also", "home", "supps"];', text("app.js"))
+        self.assertIn('GROUPS = ["switches", "choices", "who", "about", "also", "home", "supps", "easy"];', text("app.js"))
 
     def test_supplements_are_offered_and_never_added(self):
         offered = {s["key"] for a in HEALTH.values() for s in a["supplements"]}

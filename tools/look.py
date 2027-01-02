@@ -8,7 +8,7 @@ import functools, http.server, json, re, sys, threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-READING = ("guides/about", "guides/questions", "guides/eating-well", "guides/not-all-supplements-are-equal", "guides/how-we-choose", "guides/makers", "guides/clinic", "guides/credits", "journal/index", "journal/sleep")
+READING = ("guides/about", "guides/questions", "guides/eating-well", "guides/not-all-supplements-are-equal", "guides/how-we-choose", "guides/makers", "guides/clinic", "guides/tested", "guides/credits", "journal/index", "journal/sleep")
 LISTINGS = json.loads((ROOT / "evals/shop_listings.json").read_text(encoding="utf-8"))["items"]
 bad = []
 
@@ -66,7 +66,7 @@ def walk(browser, home, out, width, height):
     page.fill("#rq", "salmon")
     need("dinner" in page.inner_text("#found"), f"{width} search finds dinners")
     page.fill("#rq", ""), picture("recipes")
-    page.click("#menu .card h3 button"), picture("recipe"), page.keyboard.press("Escape")
+    page.click("#menu .card h3 button"), picture("recipe"), page.keyboard.press("Escape"), page.wait_for_timeout(400)
     page.goto(home + "guides/about.html")  # so the next address loads fresh
     page.evaluate("sessionStorage.clear()")  # start afresh, without the health check's dinners
     for country in ("CA", "US", "GB"):

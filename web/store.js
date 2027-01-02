@@ -2,16 +2,16 @@
 // any: the word "powder" is fine here. GB: what British shops call it.
 const SWEET = "flavou?red|vanilla|sweetened|syrup|candy|candied";
 const MORE = {
-  x_matcha: { label: "Matcha", q: "organic matcha powder", must: /matcha/i, not: re("latte|collagen|protein|cookie|bar\\b|whisk|bowl|set\\b|kit\\b|chocolate|capsule", SWEET), any: true },
+  x_matcha: { label: "Matcha", q: "organic matcha powder", must: /matcha/i, not: re("latte|collagen|protein|cookie|bar\\b|whisk|bowl|set\\b|kit\\b|chocolate|capsule|blend|mix\\b|chai|bags?\\b|genmai", SWEET), any: true },
   x_greentea: { label: "Green tea", q: "organic green tea", must: /green tea|sencha/i, not: re("extract|capsule|matcha latte|lotion|cream|soap|kombucha|iced", SWEET), any: true },
-  x_herbaltea: { label: "Herbal tea", q: "organic herbal tea caffeine free", must: /\btea\b|infusion|rooibos|chamomile|camomile|peppermint|ginger/i, not: re("extract|capsule|oil\\b|detox|slim|laxative|senna|lotion|soap|candle|kombucha|iced|st\\.? john", SWEET), any: true },
+  x_herbaltea: { label: "Herbal tea", q: "organic peppermint tea", q2: "organic chamomile rooibos ginger tea", must: /chamomile|camomile|pepper ?mint|spearmint|rooibos|ginger|lemon ?balm|lemongrass|fennel/i, nowhere: /\bsenna\b|laxative|cascara|st\.? john|\bkava\b|comfrey|pennyroyal|licorice|liquorice/i, not: re("extract|capsule|oil\\b|detox|slim|lotion|soap|candle|kombucha|iced|green tea|black tea|matcha|support|immun|reishi|moringa|cleanse|mother|ground|root\\b|crystal|chews|toothpaste|latte|shampoo|balm stick", SWEET), any: true },
   x_coffee: { label: "Coffee", q: "organic whole bean coffee", must: /coffee/i, not: re("creamer|instant mix|pods? |filter|substitute|scrub|capsule|mushroom", SWEET), any: true },
   x_cacao: { label: "Cacao powder", q: "organic cacao powder unsweetened", must: /cacao|cocoa/i, not: re("butter|bar\\b|hot chocolate|drinking|nib|protein|spread|cookie|chips", "flavou?red|vanilla|syrup"), any: true },
   x_avooil: { label: "Avocado oil", q: "avocado oil cold pressed", must: /avocado oil/i, not: re("spray|mayo|chips|dressing|soap|lotion|skin|hair|sardine|tuna", "garlic|chili|chilli|lime") },
   x_coconutoil: { label: "Coconut oil", q: "organic virgin coconut oil", must: /coconut oil/i, not: re("spray|mct|soap|lotion|skin|hair|lip|capsule", "butter flavou?r") },
   x_ghee: { label: "Ghee", q: "organic grass fed ghee", must: /ghee/i, not: re("vegan|garlic|truffle", SWEET) },
   x_buckwheat: { label: "Buckwheat", q: "organic buckwheat groats", must: /buckwheat/i, not: re("flour|pancake|noodle|soba|pasta|pillow|crisp|cracker|granola", SWEET) },
-  x_mackerel: { label: "Mackerel", q: "mackerel olive oil tinned", must: /mackerel/i, not: re("smoked|cat\\b|dog|pate|pâté", SWEET) },
+  x_mackerel: { label: "Mackerel", q: "mackerel olive oil tinned", must: /mackerel/i, not: re("king mackerel|smoked|cat\\b|dog|pate|pâté", SWEET) },
   x_walnuts: { label: "Walnuts", q: "organic raw walnuts", must: /walnut/i, not: re("oil|butter|cookie|bread|salted|chocolate|bar\\b|mix|hull|scrub", SWEET) },
   x_almonds: { label: "Almonds", q: "organic raw almonds", must: /almonds?/i, not: re("butter|milk|flour|oil|extract|salted|smoked|chocolate|bar\\b|mix|soap|drink|meal", SWEET) },
   x_chia: { label: "Chia seeds", q: "organic chia seeds", must: /chia/i, not: re("pudding|bar\\b|cracker|oil|mix|drink|granola", SWEET) },
@@ -25,7 +25,7 @@ const MORE = {
   x_cinnamon: { label: "Cinnamon", q: "organic ceylon cinnamon ground", must: /cinnamon/i, not: re("capsule|extract|cereal|granola|toothpaste|tea\\b|gum|oil\\b|cookie|supplement", SWEET), any: true },
   x_seasalt: { label: "Sea salt", q: "sea salt", must: /sea salt/i, not: re("chocolate|chips|crisps|popcorn|caramel|scrub|bath|nuts|almond|cashew|seaweed|cracker|spray|butter", SWEET), any: true },
   x_darkchoc: { label: "Very dark chocolate", q: "organic 90% dark chocolate", must: /(8[5-9]|9\d|100)\s?%/i, not: re("powder|drink|protein|chips|baking", SWEET) },
-  x_seaweed: { label: "Seaweed snacks", q: "organic roasted seaweed", must: /seaweed|nori/i, not: re("capsule|salad dressing|teriyaki|wasabi|barbecue|bbq|soap|shampoo|supplement", SWEET) },
+  x_seaweed: { label: "Seaweed snacks", q: "organic roasted seaweed", must: /seaweed|nori/i, not: re("hijiki|hiziki|capsule|salad dressing|teriyaki|wasabi|barbecue|bbq|soap|shampoo|supplement", SWEET) },
   x_stain: { label: "Stain remover", q: "stain remover fragrance free", must: /stain/i, not: /carpet|pet\b|wine/i, home: true, mild: true },
   x_cloths: { label: "Cleaning cloths", q: "swedish dish cloth cellulose sponge", must: /cloth|sponge/i, not: /makeup|face|bath|wipe|baby|body/i, home: true, g: 1 },
   x_wraps: { label: "Food wraps", q: "beeswax food wrap reusable", must: /wrap/i, not: /tortilla|coconut|gift|hair|heat|body/i, home: true, g: 1 },
@@ -54,17 +54,20 @@ const isPill = key => !!SUPPS[key];
 // Everyone at home, as the weekly form has it. Supplements are for adults, so children there don't change them.
 function homeFor(pill) {
   const all = [...new Set([...on("who"), ...on("about")])], h = { country: place(), about: on("about"), switches: [...on("switches"), ...on("choices")], people: [{ name: "Your house", age: 30, allergies: others().entries,
-    life_stage: all.filter(w => ["pregnant", "trying_to_conceive", "breastfeeding"].includes(w)), takes_medicine: all.includes("medicine") }] };
+    life_stage: all.filter(w => ["pregnant", "trying_to_conceive", "breastfeeding"].includes(w)), takes_medicine: all.includes("medicine") }], easy: on("easy").length > 0 };
   if (!pill && all.includes("baby")) h.people.push({ name: "Baby", age: .5 });
   if (!pill && all.includes("child")) h.people.push({ name: "Child", age: 1 }, { name: "Child", age: 4 });
   return h;
 }
 const homeKey = () => JSON.stringify([homeFor(false), homeFor(true), $("other").value, others().stop]);
 // The one judge for the aisles and the basket: the same two functions the weekly shop uses. Anything it can't read is held back.
-function judge(key, shop, node) {
+function judge(key, shop, node, at) { // at: the day the label was read
   const h = homeFor(isPill(key)); let c = null;
   try { c = (isPill(key) ? considerSupp : consider)(G, h, key, shop, node, today()); } catch (e) { return null; }
   if (c && others().stop) c = { ...c, verdict: "ASK", why: ["One of your allergies needs its spelling checked first."] };
+  if (c && at && at !== today()) c = { ...c, verdict: "ASK", why: ["We read this label on another day. Take it out and add it again, so we can check it afresh."] };
+  if (c && key === "x_herbaltea" && expecting(h)) c = { ...c, verdict: "ASK", why: ["Some herbal teas aren’t advised in pregnancy or breastfeeding. Ask your midwife which are safe."] };
+  if (c && key === "x_cinnamon" && ALERTS.some(b => ` ${c.name} ${c.brand} `.toLowerCase().includes(` ${b.toLowerCase().split(" / ")[0].replace(/ \(.*\)/, "")} `))) c = { ...c, verdict: "ASK", why: ["The FDA has listed batches of this brand’s ground cinnamon for lead."] };
   if (c && c.collect) return null;
   return c;
 }
@@ -72,7 +75,9 @@ const passes = c => c && c.verdict === "OK" && !c.below.length;
 const shopsFor = key => Object.keys(SHOPS).filter(s => SHOPS[s].country === place() && (isPill(key) ? SHOPS[s].supps : !SHOPS[s].only));
 
 // Asks each shop for a few kinds of product at once, and remembers the answer for this visit.
+let shelfDay = today();
 async function stock(keys) {
+  if (shelfDay !== today()) { shelf.clear(); shelfDay = today(); }
   const c = place(), jobs = {}; let failed = 0;
   for (const k of keys) for (const s of shopsFor(k)) if (!shelf.has(`${s}|${k}`)) (jobs[s] ??= []).push(k);
   const calls = Object.entries(jobs).flatMap(([s, ks]) => { const out = []; for (let i = 0; i < ks.length; i += 5) out.push([s, ks.slice(i, i + 5)]); return out; });
@@ -96,7 +101,7 @@ function goodsCard(r, say) {
   pic.href = c.url; pic.target = "_blank"; pic.rel = "noopener noreferrer"; pic.tabIndex = -1; pic.setAttribute("aria-hidden", "true"); pic.append(el("span", label)); if (c.img) pic.append(photo(c));
   name.append(link); li.append(pic); if (c.brand && !c.name.toLowerCase().startsWith(c.brand.toLowerCase())) li.append(el("p", c.brand, "brand")); li.append(name);
   const seal = ["ewg", "safer", "madesafe"].find(m => c.marks?.includes(m)), marks = el("p", null, "proof"); if (seal) marks.append(out(seal === "ewg" ? "Says EWG Verified: check it" : seal === "safer" ? "Says Safer Choice: check it" : "Says MADE SAFE: check it", checkLink(seal, key, c.name))); else if (c.good.length) marks.textContent = c.good.slice(0, 2).join(", ").replace(/^./, x => x.toUpperCase()); if (marks.textContent) li.append(marks);
-  if (say || c.note) li.append(el("p", say || c.note, "aside"));
+  const note = (say || c.note).replace("No ingredient list could be read here, so check the shop's page.", "Ingredients not shown here.").replace("The shop doesn't show an ingredient list.", "Ingredients not shown here.").replace(/ ?Pack size not shown, so check the amount\./, ""); if (note) li.append(el("p", note, "aside"));
   li.append(el("p", cash(c.price), "price"), el("p", `From ${SHOPS[c.shop].name}`, "from"));
   const draw = focus => {
     const n = inBag(r)?.n || 0; foot.replaceChildren(); li.classList.toggle("held", !ok);
@@ -127,7 +132,7 @@ async function drawAisle(a, slugged) {
   $("aislecats").replaceChildren(...[{ name: "All", to: "aisle/" + a, slug: "" }, ...CATS.filter(c => c.aisle === a)].map(c => { const x = el("a", c.name); x.href = "#" + c.to; if (c.slug === aisleAt[1]) x.setAttribute("aria-current", "page"); return x; })); const tab = $("aislecats").querySelector("[aria-current]"); $("aislecats").scrollLeft = tab.offsetLeft - $("aislecats").offsetLeft - 20;
   $("aislesupp").hidden = a !== "supplements"; $("aislemed").hidden = a !== "supplements"; drawKeeps();
   const list = MAKERS.filter(m => m.aisle === a && (!cat || m.cat === cat.name) && m.countries.includes(place())); $("makersbox").hidden = !list.length; $("notendorsed").hidden = !list.some(m => /Hyman|Johnson/.test(JSON.stringify(m.from || []))); $("makers").replaceChildren(...list.map(makerCard));
-  $("goodshead").textContent = cat ? "" : "Good places to start"; $("goodshead").hidden = !!cat;
+  drawTested(cat); $("goodshead").textContent = cat ? "" : "Good places to start"; $("goodshead").hidden = !!cat;
   const shelfless = !keys.length; document.querySelector(".filters").hidden = $("goods").hidden = $("aislesays").hidden = shelfless; if (shelfless) { $("goodshead").hidden = $("heldbox").hidden = true; return; }
   const waiting = keys.some(k => shopsFor(k).some(s => !shelf.has(`${s}|${k}`)));
   if (waiting) { $("goods").replaceChildren(...Array.from({ length: 8 }, () => { const s = el("li", null, "item wait"); s.append(el("div", null, "shot"), el("p"), el("p")); return s; })); $("aislesays").textContent = "Asking the shops and reading the labels."; }
@@ -139,6 +144,14 @@ async function drawAisle(a, slugged) {
   $("goods").replaceChildren(...rows.map(r => goodsCard(r)));
   $("aislesays").textContent = how === "none" ? "The shops didn't answer. Check your connection, or try Chrome or Safari if an ad blocker is on." : !rows.length ? (proofOnly && ok.length ? "Nothing here shows an independent mark. Untick that to see the rest." : "The shops we search have nothing here today that passes our checks.") : `${rows.length} ${rows.length === 1 ? "product" : "products"}, with today's prices.${how === "some" ? " One shop didn't answer, so some may be missing." : ""}`;
   $("heldbox").hidden = !held.length || !cat; $("heldsum").textContent = `${held.length} held back, and why`; $("held").replaceChildren(...held.slice(0, 24).map(r => { const li = el("li"); li.append(el("b", r.c.name), ` ${r.c.why[0] || `It has ${r.c.below.join(" and ")}.`}`); return li; }));
+}
+// What independent tests have found for this shelf: how to take in less, and two findings, from the person's own country if there are any.
+function drawTested(cat) {
+  const t = cat && TESTED[cat.name], box = $("testedbox"); box.hidden = !t; $("easyrow").hidden = !t || !cat.keys.some(k => EASY[k]); if (!t) return;
+  const near = t.found.filter(f => f.where[0] === place()), two = [...near, ...t.found.filter(f => !near.includes(f))].slice(0, 2), more = $("testedmore");
+  $("testedtips").replaceChildren(...t.tips.slice(0, 4).map(x => el("li", x)));
+  $("testedfound").replaceChildren(...two.map(f => { const li = el("li", f.what + " "); li.append(out(`${f.who}, ${f.when}`, f.url)); return li; }));
+  more.replaceChildren(...t.topics.map(([name, id]) => { const a = el("a", `All the tests on ${name[0].toLowerCase()}${name.slice(1)}`); a.href = `guides/tested.html#${id}`; return a; }));
 }
 // What the home keeps out, in every aisle, and one tap from being changed.
 function drawKeeps() {
@@ -156,6 +169,7 @@ $("keepother").addEventListener("change", () => { $("other").value = $("keepothe
 document.querySelectorAll("[data-keeps]").forEach(b => { b.onclick = openKeeps; });
 $("keepdone").onclick = () => { homeLost = false; $("other").value = $("keepother").value; changed(); sayKeeps(); if (!others().stop) $("keepbox").close(); else { $("keepfix").scrollIntoView({ block: "center" }); $("keepfix").firstChild?.focus(); } };
 $("keepbox").addEventListener("close", () => { if ($("other").value !== $("keepother").value) { $("other").value = $("keepother").value; changed(); } refresh(); });
+$("easyaisle").addEventListener("change", () => { $("easy-metals").checked = $("easyaisle").checked; changed(); drawAisle(...aisleAt); });
 $("sortby").addEventListener("change", () => { sorted = $("sortby").value; drawAisle(...aisleAt); }); $("proofonly").addEventListener("change", () => { proofOnly = $("proofonly").checked; drawAisle(...aisleAt); });
 
 /* The basket. It lives in this tab only, so it's still here after reading an article, and gone when the tab closes. */
@@ -166,8 +180,8 @@ function keepHome() { try { sessionStorage.setItem("home", homeText()); } catch 
 // Kept products are from today only, as labels and prices change, and they are dropped if the home's allergies couldn't be read back.
 try { const b = homeLost ? null : JSON.parse(sessionStorage.getItem("basket")); if (Array.isArray(b)) bag = b.filter(x => x && x.at === today() && SHOPS[x.shop] && NEEDS[x.key] && x.node?.handle && Number.isInteger(x.n) && x.n > 0 && x.n <= 40); } catch (e) { /* start empty */ }
 keepBag(); // so the saved basket always matches the one on the page
-const linesIn = part => { const t = trolley[part]; return t && t.home === homeKey() ? t.lines : []; };
-function bagRows() { return bag.map(b => ({ ...b, c: judge(b.key, b.shop, b.node) })); }
+const linesIn = part => { const t = trolley[part]; return t && t.home === homeKey() && t.at === today() ? t.lines : []; };
+function bagRows() { return bag.map(b => ({ ...b, c: judge(b.key, b.shop, b.node, b.at) })); }
 function countBag() {
   const n = [...linesIn("food"), ...linesIn("supps")].reduce((t, l) => t + l.n, 0) + bagRows().filter(b => passes(b.c) && SHOPS[b.shop].country === place()).reduce((t, b) => t + b.n, 0);
   $("count").textContent = n || ""; $("count").setAttribute("aria-label", `${n} ${n === 1 ? "item" : "items"}`); return n;
@@ -182,7 +196,7 @@ function drawBag() {
   $("bagsum").textContent = cash(total); $("bagcount").textContent = `${count} ${count === 1 ? "item" : "items"} from ${groups.length} ${groups.length === 1 ? "shop" : "shops"}, before ${costs}`;
   $("bagmany").textContent = groups.length > 1 ? `Each shop has its own checkout and delivery, so you'll open ${groups.length} carts. Fewer shops usually means less to pay for delivery.` : "One checkout and one delivery.";
   const taken = [...pills.map(l => [l.key, l.c.id]), ...ok.filter(r => isPill(r.key)).map(r => [r.key, r.c.id])], kinds = [...new Set(taken.map(t => t[0]))], same = kinds.find(k => new Set(taken.filter(t => t[0] === k).map(t => t[1])).size > 1);
-  clash = twice(kinds)?.text || (same ? `You have two different products for ${SUPPS[same].label}. Keep one, so you don't take too much.` : ""); $("bagclash").hidden = !clash; $("bagclash").textContent = clash;
+  clash = twice(kinds)?.text || (same ? `You have two different products for ${SUPPS[same].label}. Keep one, so you don't take too much.` : kinds.some(k => k === "multi" || k === "prenatal") && [...pills.map(l => l.c), ...ok.map(r => r.c)].some(c => ["d3", "d3k2"].includes(c.key) && !(c.dose <= 2000)) ? "Your multivitamin probably holds vitamin D too. Choose a separate vitamin D of 2,000 IU (50 micrograms) or less, or take one out." : ""); $("bagclash").hidden = !clash; $("bagclash").textContent = clash;
   $("bagshops").replaceChildren(...groups.map(([shop, g]) => {
     const box = el("section", null, "bagshop"), head = el("header"), list = el("ul", null, "baglist"), all = sum(g.food) + sum(g.pills) + sum(g.extra), merged = new Map(); for (const l of [...g.food, ...g.pills, ...g.extra]) merged.set(l.c.id, { c: l.c, n: (merged.get(l.c.id)?.n || 0) + l.n });
     head.append(el("h2", SHOPS[shop].name), el("b", cash(all))); box.append(head, el("p", SHOPS[shop].about, "hint"));

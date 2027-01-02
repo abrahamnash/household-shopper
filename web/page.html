@@ -38,6 +38,7 @@
 <div id="homemark"></div>
 <section class="wrap shelf" id="homegoods" hidden><div class="top"><h2>Good basics, in stock today</h2><a href="#aisle/food">Shop food and drink</a></div><ul class="goods5" id="homegoodslist"></ul></section>
 <section class="wrap shelf"><div class="band"><img src="photos/hero-market.webp" width="1920" height="992" loading="lazy" alt=""><div><h2>Start with how you feel</h2><p>Choose the areas that matter to you, from sleep to digestion, and answer a few short questions. We’ll suggest everyday habits, pick dinners that suit, and add helpful foods to your normal shop.</p><p>It isn’t a diagnosis, and nothing you answer leaves your device.</p><p><a class="big light" href="#check">Take the health check</a></p></div></div></section>
+<section class="wrap shelf"><div class="top"><h2>Tested: what’s really in it</h2><a href="guides/tested.html">See every test</a></div><p class="under">Metals and more in everyday food: who tested it, what they found, and how to take in less.</p><ul class="asks"><li><a href="guides/tested.html#chocolate">Is there lead in dark chocolate?</a></li><li><a href="guides/tested.html#rice">Which rice has less arsenic?</a></li><li><a href="guides/tested.html#fish">Which fish are low in mercury?</a></li><li><a href="guides/tested.html#spices">Is my cinnamon on the list?</a></li><li><a href="guides/tested.html#protein">What’s in protein powder?</a></li><li><a href="guides/tested.html#baby">What about baby food?</a></li></ul></section>
 <section class="wrap shelf"><div class="top"><h2>From the journal</h2><a href="journal/index.html">Read them all</a></div><ul class="reads">{{READS}}</ul></section>
 <section class="wrap shelf"><div class="soon"><div><h2>A clinic is on its way</h2><p>We’re planning appointments that start with food, sleep and everyday habits. They aren’t open yet.</p></div><a class="big plain" href="guides/clinic.html">See what’s planned</a></div></section>
 </div>
@@ -47,8 +48,10 @@
 <p class="warnbox" id="aislemed" hidden>Do you take any medicine, have a health condition, or are you pregnant or breastfeeding? Show a pharmacist, doctor or midwife first. Some supplements clash with medicines such as blood thinners.</p>
 <nav class="cats" id="aislecats" aria-label="In this aisle"></nav>
 <div class="filters"><p class="keepline"><span class="keeps"></span> <button type="button" class="swap" data-keeps>Change</button></p><label class="tick"><input type="checkbox" id="proofonly"> <span>With a quality mark</span></label><label class="sort"><span>Sort by</span> <select id="sortby"><option value="best">Best match</option><option value="low">Lowest price</option></select></label></div>
+<label class="tick" id="easyrow" hidden><input type="checkbox" id="easyaisle"> <span>Put kinds that tested lower for heavy metals first</span></label>
 <h2 id="goodshead"></h2><p class="hint" id="aislesays" role="status"></p><ul class="goods4" id="goods"></ul>
 <details id="heldbox" hidden><summary id="heldsum"></summary><ul class="heldlist" id="held"></ul></details>
+<section id="testedbox" class="testedbox" hidden><h2>What tests have found</h2><div><div><h3>To take in less</h3><ul id="testedtips"></ul></div><div><h3>Two of the tests</h3><ul id="testedfound"></ul></div></div><p class="hint">Finding something isn’t the same as harm, and each tester has its own yardstick.</p><p id="testedmore"></p></section>
 <section id="makersbox" hidden><h2>Makers we looked up</h2><p class="hint">These aren’t in our carts yet, so each link goes to the maker. We checked the proof shown, not every product, and we earn nothing from them. <span id="notendorsed" hidden>Mark Hyman and Bryan Johnson aren’t connected with this site and haven’t endorsed it.</span></p><ul class="makers" id="makers"></ul></section>
 </div></section>
 <section data-view="check" class="check"><div class="wrap narrow">
@@ -95,6 +98,7 @@
       <label class="lab" for="other">Any other allergy</label><input type="text" id="other" placeholder="kiwi, celery"><p class="hint" id="otherNote" role="status"></p><div class="fixes" id="otherFix"></div></div>
     <div><fieldset data-mode="food"><legend>Who's at home</legend><div class="chips" id="who"></div></fieldset>
       <fieldset><legend>Would rather not eat</legend><div class="chips" id="choices"></div></fieldset>
+      <fieldset data-mode="food"><legend>Cut down on</legend><div class="chips" id="easy"></div><p class="hint">Picks rice from places that tested lower, and has it twice a week at most. <a href="guides/tested.html">What tests found</a></p></fieldset>
       <fieldset data-mode="food"><legend>Meals to cover</legend><div class="chips" id="also"></div><p class="weekly"><label for="dinners">Dinners at home each week</label> <span class="box small"><button type="button" data-for="dinners" data-by="-1" aria-label="One dinner fewer">−</button><input type="number" id="dinners" min="1" max="7" value="7" inputmode="numeric"><button type="button" data-for="dinners" data-by="1" aria-label="One dinner more">+</button></span></p></fieldset></div>
   </div><label class="tick"><input type="checkbox" id="keep"> <span>Remember my choices on this device</span></label></details>
   <div class="go"><button type="submit" class="big" id="go">Fill my basket</button></div>

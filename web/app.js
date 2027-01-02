@@ -6,6 +6,7 @@ const NAMES = {
   who: { pregnant: "Pregnant", trying_to_conceive: "Trying for a baby", breastfeeding: "Breastfeeding", baby: "Baby under 1", child: "Child 1 to 4", medicine: "Takes regular medicine" },
   about: { woman: "Woman", man: "Man", older: "Over 50", pregnant: "Pregnant", trying_to_conceive: "Trying for a baby", breastfeeding: "Breastfeeding", medicine: "Takes regular medicine" },
   also: { breakfast: "Breakfasts", lunch: "Lunches" },
+  easy: { metals: "Go easy on heavy metals" },
   home: { dish: "Dish soap", laundry: "Laundry detergent", hand: "Hand soap", cleaner: "Cleaner", dishwasher: "Dishwasher detergent", body: "Body wash", shampoo: "Shampoo", tp: "Toilet paper", towels: "Paper towels", storage: "Glass containers" },
   mix: { 0: "Fewest deliveries", 1: "Best from every shop" },
   care: { 0: "Lowest cost", 1: "Balanced", 2: "Best quality" } };
@@ -21,7 +22,7 @@ function chips(id, type) {
     i.type = type; i.name = id === "switches2" ? "switches" : id; i.value = v; i.id = id + "-" + v; s.textContent = text; l.append(i, s); $(id).append(l);
   }
 }
-["switches", "switches2", "choices", "who", "about", "also", "home", "supps"].forEach(id => chips(id, "checkbox")); chips("care", "radio"); chips("mix", "radio"); $("mix-0").checked = true;
+["switches", "switches2", "choices", "easy", "who", "about", "also", "home", "supps"].forEach(id => chips(id, "checkbox")); chips("care", "radio"); chips("mix", "radio"); $("mix-0").checked = true;
 ["also-breakfast", "also-lunch", "care-1"].forEach(id => { $(id).checked = true; });
 const on = id => [...document.querySelectorAll(`input[name=${id}]:checked`)].map(i => i.value);
 const mode = () => on("mode")[0], supps = () => mode() === "supps";
@@ -103,7 +104,7 @@ function show() {
   $("trim").textContent = p.trimmed.length ? (p.trimmed.every(t => t.startsWith("A little extra")) ? "" : "To fit the budget: ") + p.trimmed.map(t => t.startsWith("A little extra") ? t : t.toLowerCase()).join(", ").replace(/^./, x => (p.trimmed[0].startsWith("A little extra") ? x.toUpperCase() : x)) + "." : ""; $("trim").hidden = !p.trimmed.length;
   $("yours").hidden = !by.length; $("yourshead").textContent = "It’s in your basket";
   $("shopnote").textContent = by.length > 1 ? `These come from ${by.length} shops, each with its own checkout and delivery.` : "One shop, one checkout and one delivery.";
-  trolley[pillMode ? "supps" : "food"] = { lines: p.lines, home: homeKey() }; countBag();
+  trolley[pillMode ? "supps" : "food"] = { lines: p.lines, home: homeKey(), at: today() }; countBag();
   $("carts").replaceChildren(...by.map(([shop, lines]) => cart(shop, lines, p)));
   if (!p.lines.length) $("carts").append(el("p", "There's nothing in your basket. Fill it again to start over, or try a bigger budget. Leave your allergies on."));
   $("fresh").replaceChildren(...nearList(p).map(([f, extra]) => { const li = el("li"), name = f[0].toUpperCase() + f.slice(1); li.append(el("span", name)); if (extra) li.append(el("b", extra)); return li; }));
@@ -235,7 +236,7 @@ function preview() {
 }
 
 /* Remembering, only if asked */
-const FIELDS = ["people", "span", "dinners", "budget", "other", "country", ], GROUPS = ["switches", "choices", "who", "about", "also", "home", "supps"];
+const FIELDS = ["people", "span", "dinners", "budget", "other", "country", ], GROUPS = ["switches", "choices", "who", "about", "also", "home", "supps", "easy"];
 function save() { keepHome(); try { if (!$("keep").checked) return localStorage.removeItem("shopper"); localStorage.setItem("shopper", JSON.stringify({ f: Object.fromEntries(FIELDS.map(f => [f, $(f).value])), g: Object.fromEntries(GROUPS.map(g => [g, on(g)])), d: picked })); } catch (e) { /* storage is off, so nothing is kept */ } }
 let homeLost = false; // saved choices that can't be read take the basket with them, as its allergies are gone
 try { const kept = JSON.parse(localStorage.getItem("shopper")), s = JSON.parse(sessionStorage.getItem("home")) || kept; if (!s) homeLost = !!sessionStorage.getItem("basket"); else if (!Array.isArray(s.g?.switches) || !Array.isArray(s.g?.choices) || typeof s.f?.other !== "string") throw new Error("damaged"); if (s) { $("keep").checked = !!kept; for (const f of FIELDS) if (typeof s.f?.[f] === "string") $(f).value = s.f[f]; for (const g of GROUPS) document.querySelectorAll(`input[name=${g}]`).forEach(i => { i.checked = (s.g?.[g] || []).includes(i.value); }); if (Array.isArray(s.d)) picked = MEALS.map(m => m.id).filter(id => s.d.includes(id)); } } catch (e) { homeLost = true; /* start fresh, and say so */ }
@@ -263,6 +264,8 @@ function changed() {
   if (!$("result").hidden) { $("status").textContent = "You changed something. Fill your basket again to update it."; $("result").hidden = $("bar").hidden = $("cartnow").hidden = true; }
   save(); countBag(); drawKeeps(); preview();
 }
+// Rice holds more arsenic than most grains, so going easy means it comes up twice in the week at most.
+$("easy-metals").addEventListener("change", () => { $("easyaisle").checked = $("easy-metals").checked; if (!$("easy-metals").checked || picked) return; const list = [], o = options(); for (const m of dinnersFor(G, household())) if (list.length < Math.min(7, o.dinners) && !("rice" in m.use && list.filter(x => "rice" in x.use).length > 1)) list.push(m); setPicks(list.map(m => m.id), []); });
 document.querySelectorAll("[data-by]").forEach(b => { b.onclick = () => { const i = $(b.dataset.for); i.value = Math.min(+i.max, Math.max(+i.min, (+i.value || 0) + +b.dataset.by)); changed(); }; });
 $("house").addEventListener("input", changed); $("keep").addEventListener("change", save); $("house").addEventListener("input", () => { document.querySelectorAll(".askhere").forEach(e => e.classList.remove("askhere")); $("status").classList.remove("alert"); }, true);
 $("house").addEventListener("submit", e => { e.preventDefault(); fill(); }); $("agree").addEventListener("change", () => { if (waiting && $("agree").checked) fill(); });

@@ -22,7 +22,7 @@ class Look(unittest.TestCase):
     def test_every_id_the_script_uses_is_on_the_page(self):
         ids = re.findall(r'\bid="([^"]+)"', PAGE)
         self.assertEqual(len(ids), len(set(ids)), "an id is used twice")
-        made = {"supps-d3", "mix-0", "dishhead", "nav"}  # the script makes these itself
+        made = {"supps-d3", "mix-0", "dishhead", "nav", "easy-metals"}  # the script makes these itself
         ids += re.findall(r'\bid="([^"]+)"', (ROOT / "web/parts/top.html").read_text(encoding="utf-8") + (ROOT / "tools/build_web.py").read_text(encoding="utf-8"))
         self.assertEqual(set(re.findall(r'\$\("([\w-]+)"\)', APP)) - set(ids) - made, set())
 

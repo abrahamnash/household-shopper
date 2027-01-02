@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.0
+
+- Tested: a new page on what independent tests found in everyday food, starting with heavy metals. Ten topics from chocolate to baby food, each with who tested it, the yardstick they used, and how to take in less. It lists products that tested low, products officials have named, and open data anyone can search.
+- The same notes sit on the matching shelves, with a choice to put kinds that tested lower first. "Go easy on heavy metals" in the weekly shop has rice twice a week at most.
+- Ground cinnamon from brands on the FDA's list is held back.
+- Herbal tea is now gentle, single kinds only. Laxative and medicinal blends are left out.
+- The "get medical help today" lines in the health check are always in view.
+
 ## 0.10.0
 
 - A new look: real photos, a cleaner header with menus for every aisle, and one basket that everything goes into.

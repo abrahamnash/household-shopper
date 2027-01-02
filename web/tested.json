@@ -1,0 +1,2241 @@
+{
+ "checked": "2027-01-02",
+ "topics": [
+  {
+   "id": "chocolate",
+   "group": "metals",
+   "name": "Chocolate and cacao",
+   "shelves": [
+    "Snacks",
+    "Coffee and cacao"
+   ],
+   "tips": [
+    "Have dark chocolate a few days a week, not every day.",
+    "Pick about 70% cocoa over 80% or more.",
+    "Keep dark chocolate to a small, occasional piece for young children."
+   ],
+   "findings": [
+    {
+     "id": "choc-cr-2022",
+     "topic": "Dark chocolate",
+     "what": "All 28 dark bars contained lead and cadmium. In 23, a daily ounce passed the yardstick for at least one. Five bars were fairly low in both.",
+     "who": "Consumer Reports",
+     "when": "2022",
+     "where": [
+      "US"
+     ],
+     "how_many": "28 dark chocolate bars",
+     "limit": "California Prop 65 daily amounts: lead 0.5 mcg, cadmium 4.1 mcg. Not an FDA limit.",
+     "choose": [
+      "Have dark chocolate a few days a week, not every day.",
+      "Pick about 70% cocoa over 80% or more; cadmium tends to rise with cocoa.",
+      "Give children milk chocolate more often than dark."
+     ],
+     "caveat": "The yardstick is very cautious and has a wide safety margin. The makers' trade group says it is not a food safety standard.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "Lead and Cadmium Could Be in Your Dark Chocolate",
+       "url": "https://www.consumerreports.org/health/food-safety/lead-and-cadmium-in-dark-chocolate-a8480295550/",
+       "full": true
+      },
+      {
+       "title": "Washington Times report naming the bars and the yardstick",
+       "url": "https://www.washingtontimes.com/news/2022/dec/16/dangerous-amounts-heavy-metals-found-many-dark-cho/",
+       "full": true
+      },
+      {
+       "title": "OEHHA: Proposition 65 lead",
+       "url": "https://oehha.ca.gov/proposition-65/chemicals/lead",
+       "full": true
+      },
+      {
+       "title": "OEHHA: Proposition 65 cadmium",
+       "url": "https://oehha.ca.gov/proposition-65/chemicals/cadmium",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "choc-cr-2023",
+     "topic": "Chocolate and cocoa products",
+     "what": "In a wider test, 16 of 48 chocolate products passed the yardstick for lead or cadmium. Dark chocolate did worst and milk chocolate did better.",
+     "who": "Consumer Reports",
+     "when": "2023",
+     "where": [
+      "US"
+     ],
+     "how_many": "48 products: bars, cocoa, chips and mixes",
+     "limit": "California Prop 65 daily amounts: lead 0.5 mcg, cadmium 4.1 mcg. Not an FDA limit.",
+     "choose": [
+      "Swap some dark chocolate for milk chocolate.",
+      "Check the tester's own results before buying a large tub of cocoa."
+     ],
+     "caveat": "The tester's page would not open for us. Totals come from a news report.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "A Third of Chocolate Products Are High in Heavy Metals",
+       "url": "https://www.consumerreports.org/health/food-contaminants/a-third-of-chocolate-products-are-high-in-heavy-metals-a4844566398/",
+       "full": false
+      },
+      {
+       "title": "Yahoo report giving the 2023 totals",
+       "url": "https://ca.style.yahoo.com/heavy-metals-in-dark-chocolate-pose-minimal-risk-to-kids-none-for-adults-new-study-finds-175212643.html",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "choc-72-2024",
+     "topic": "Dark chocolate",
+     "what": "Over eight years, 43% of products passed the lead yardstick and 35% the cadmium one. The typical (median) product was under both. Organic products tended to be higher.",
+     "who": "George Washington University and ConsumerLab.com",
+     "when": "Bought 2014 to 2022, published 2024",
+     "where": [
+      "US"
+     ],
+     "how_many": "72 cocoa products; cadmium per serving known for 37",
+     "limit": "California Prop 65 daily amounts: lead 0.5 mcg, cadmium 4.1 mcg. Not an FDA limit.",
+     "choose": [
+      "Don't pay extra for organic chocolate to avoid metals; it wasn't lower.",
+      "Stick to one serving and swap brands now and then."
+     ],
+     "caveat": "Some earlier high scorers were left out of later rounds. 70 of 72 were under FDA's own daily lead level.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "A multi-year heavy metal analysis of 72 dark chocolate and cocoa products in the USA (DOI 10.3389/fnut.2024.1366231)",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11321977/",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "choc-155-2024",
+     "topic": "Dark chocolate",
+     "what": "An ounce a day raised no concern for adults. For a 15 kg child, four dark bars were too high for cadmium, and 33 for metals added together.",
+     "who": "Tulane University",
+     "when": "2024",
+     "where": [
+      "US"
+     ],
+     "how_many": "155 dark and milk chocolates",
+     "limit": "Health risk sums for an ounce a day, plus the international cadmium limit of 800 mcg/kg.",
+     "choose": [
+      "For small children, keep dark chocolate to an occasional small piece.",
+      "West African cocoa was lower in cadmium than Central or South American."
+     ],
+     "caveat": "The press release mentions four bars. The 33 figure is only in the paper's summary.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "Occurrence of heavy metals coupled with elevated levels of essential elements in chocolates (DOI 10.1016/j.foodres.2024.114360)",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/38763644/",
+       "full": false
+      },
+      {
+       "title": "Tulane press release",
+       "url": "https://www.eurekalert.org/news-releases/1046734",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "choc-models-2026",
+     "topic": "Dark chocolate",
+     "what": "Two newer studies found chocolate adds little lead: under 1% of blood lead at usual amounts, and about 3% to 7% in big eaters.",
+     "who": "Stantec Consulting (a private consultancy)",
+     "when": "2026",
+     "where": [
+      "US"
+     ],
+     "how_many": "36 samples from six brands, plus computer modelling",
+     "limit": "Health screening values and the US EPA lead model. Not a legal limit.",
+     "choose": [
+      "Dust and soil matter more for children's lead; wet-dust and wash hands.",
+      "Eating dark chocolate daily? That's when brand choice matters most."
+     ],
+     "caveat": "We read only the summaries. We couldn't see who paid for the work, so check that before relying on it.",
+     "sure": "early",
+     "sources": [
+      {
+       "title": "Analytical measurement and human health risk assessment of selected metals from commercial chocolate bars (DOI 10.1016/j.fct.2026.116011)",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/41692062/",
+       "full": false
+      },
+      {
+       "title": "Probabilistic biokinetic lead modeling of chocolate bar intake (DOI 10.1016/j.fct.2026.115979)",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/41592635/",
+       "full": false
+      }
+     ]
+    },
+    {
+     "id": "choc-uk-2025",
+     "topic": "Chocolate in the UK",
+     "what": "All 40 plain chocolate bars tested, 29 of them dark, were passed as satisfactory for lead and cadmium.",
+     "who": "UK Food Standards Agency",
+     "when": "July to October 2025",
+     "where": [
+      "GB"
+     ],
+     "how_many": "40 bars: 29 dark, 11 milk",
+     "limit": "UK legal limit for cadmium. No UK lead limit for chocolate, so a European benchmark was used.",
+     "choose": [
+      "Choose a plain bar you enjoy and keep the portion small.",
+      "Keep portions small for children; the survey assumed 20 g."
+     ],
+     "caveat": "Small survey. Brands aren't named, and the yardstick is looser than California's.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "FSA Retail Surveillance Survey 2025/26",
+       "url": "https://science.food.gov.uk/article/162217-retail-surveillance-survey-sampling-programme-2025-26",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "choc-canada-2014",
+     "topic": "Chocolate in Canada",
+     "what": "Low levels of lead turned up in 60% of sweets, chocolate and cocoa samples. Health Canada did not expect a safety concern.",
+     "who": "Canadian Food Inspection Agency",
+     "when": "Published 2014",
+     "where": [
+      "CA"
+     ],
+     "how_many": "297 samples: 149 sweets, 124 chocolate, 24 cocoa",
+     "limit": "Health Canada's case-by-case review. The page gives no number.",
+     "choose": [
+      "Choose plain bars over big daily scoops of cocoa powder."
+     ],
+     "caveat": "Old, lead only, and no brands named. We found no newer Canadian chocolate survey.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "No health concerns found in candy, chocolate and cocoa powder tested for lead",
+       "url": "https://www.canada.ca/en/news/archive/2014/07/no-health-concerns-found-candy-chocolate-cocoa-powder-tested-lead.html",
+       "full": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rice",
+   "group": "metals",
+   "name": "Rice",
+   "shelves": [
+    "Whole grains"
+   ],
+   "tips": [
+    "Choose Californian, Thai jasmine or Indian basmati rice.",
+    "Cook it in plenty of water, then drain.",
+    "Swap rice for quinoa, barley or potatoes some nights."
+   ],
+   "findings": [
+    {
+     "id": "rice-types-2025",
+     "topic": "Rice",
+     "what": "Every rice had arsenic. Californian, Thai jasmine and Indian basmati were lower; brown, US Southeast white and arborio were higher. Other grains had about 69% less metal.",
+     "who": "Healthy Babies Bright Futures (a charity)",
+     "when": "2025",
+     "where": [
+      "US"
+     ],
+     "how_many": "145 rice samples and 66 of other grains",
+     "limit": "FDA's 100 ppb level for baby rice cereal. The US has no limit for ordinary rice.",
+     "choose": [
+      "Choose Californian, Thai jasmine or Indian basmati rice.",
+      "Swap rice for quinoa, barley or couscous some nights.",
+      "Go by type and where it grew, not by brand."
+     ],
+     "caveat": "From a campaigning charity. It compares family rice with a limit written for baby cereal.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "What's in Your Family's Rice? Executive summary",
+       "url": "https://www.hbbf.org/sites/default/files/2025-05/Arsenic-in-Rice-Report_EXEC-SUM_May2025_R5_SECURED.pdf",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "rice-brown-white-fda",
+     "topic": "Rice",
+     "what": "Brown rice averaged 154 parts per billion of the more harmful kind of arsenic. White rice averaged 92.",
+     "who": "US Food and Drug Administration",
+     "when": "Tested to 2013, report 2016",
+     "where": [
+      "US"
+     ],
+     "how_many": "About 1,300 rice and rice product samples",
+     "limit": "None for ordinary rice in the US.",
+     "choose": [
+      "Eat rice daily? Make some of it white, or swap the grain.",
+      "Get wholegrains from oats, barley or wheat as well as brown rice."
+     ],
+     "caveat": "Older data. Brown rice has more fibre, so this isn't a reason to drop wholegrains.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "FDA: Arsenic in Rice and Rice Products Risk Assessment (first part read)",
+       "url": "https://www.fda.gov/media/96071/download",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "rice-cooking",
+     "topic": "Cooking rice",
+     "what": "Cooking rice in plenty of water and draining it cut the more harmful arsenic by 40% to 60%. A UK method removed 54% from brown and 73% from white.",
+     "who": "FDA; University of Sheffield",
+     "when": "FDA advice read 2027; UK study 2021",
+     "where": [
+      "US",
+      "GB",
+      "CA"
+     ],
+     "how_many": "UK study: three brown and three white rices",
+     "limit": "No limit used. It measures how much arsenic is removed.",
+     "choose": [
+      "Boil rice in 6 to 10 parts water, then drain.",
+      "Or boil 5 minutes, drain, then finish cooking in fresh water.",
+      "Rinsing alone does little."
+     ],
+     "caveat": "Draining also washes out added vitamins and iron, by 50% to 70% in enriched rice.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "FDA: What You Can Do to Limit Exposure to Arsenic",
+       "url": "https://www.fda.gov/food/environmental-contaminants-food/what-you-can-do-limit-exposure-arsenic",
+       "full": true
+      },
+      {
+       "title": "Improved rice cooking approach to maximise arsenic removal (DOI 10.1016/j.scitotenv.2020.143341)",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/33153748/",
+       "full": false
+      },
+      {
+       "title": "Which? explains the 5-minute boil and drain method",
+       "url": "https://www.which.co.uk/news/article/do-you-really-need-to-worry-about-arsenic-in-rice-aVOZy5C9Uu8X",
+       "full": false
+      }
+     ]
+    },
+    {
+     "id": "rice-milk-uk",
+     "topic": "Rice drinks",
+     "what": "UK advice: don't give under-fives rice milk in place of breast milk, formula or cow's milk, because of arsenic.",
+     "who": "UK government (Food Standards Agency guidance)",
+     "when": "Current, updated 2026",
+     "where": [
+      "GB"
+     ],
+     "how_many": "Advice, not a single test",
+     "limit": "UK law limits arsenic in rice products, with stricter levels for young children's food.",
+     "choose": [
+      "Under five? Use another milk; ask a health visitor or dietitian.",
+      "Over five, rice milk is fine as part of a mixed diet."
+     ],
+     "caveat": "Formal UK advice. We didn't find the same wording from the US or Canada.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "GOV.UK: Arsenic in rice",
+       "url": "https://www.gov.uk/government/publications/arsenic-in-rice/arsenic-in-rice",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "rice-canada",
+     "topic": "Rice in Canada",
+     "what": "Canada has legal arsenic limits for rice. An earlier survey found arsenic in 95% of rice products, and Health Canada saw no health concern.",
+     "who": "Health Canada; Canadian Food Inspection Agency",
+     "when": "Limits listed 2026; survey 2018 to 2019",
+     "where": [
+      "CA"
+     ],
+     "how_many": "98 rice products",
+     "limit": "Health Canada legal limits: white rice 0.2 ppm, brown 0.35, baby rice foods 0.1.",
+     "choose": [
+      "Swap the grain a few times a week; the limits don't mean zero.",
+      "For babies, use oat or mixed-grain cereal as well as rice."
+     ],
+     "caveat": "The survey measured all arsenic, not just the harmful kind, and came before the limits.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "Health Canada: List of Contaminants and Other Adulterating Substances in Foods",
+       "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/chemical-contaminants/contaminants-adulterating-substances-foods.html",
+       "full": true
+      },
+      {
+       "title": "CFIA: Toxic Metals in Selected Foods 2018 to 2019",
+       "url": "https://inspection.canada.ca/food-safety-for-industry/food-chemistry-and-microbiology/food-safety-testing-bulletin-and-reports/toxic-metals-in-selected-foods-april-1-2018-to-mar/eng/1598636159688/1598636160141",
+       "full": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fish",
+   "group": "metals",
+   "name": "Fish and tinned tuna",
+   "shelves": [
+    "Fish"
+   ],
+   "tips": [
+    "Choose salmon, sardines, anchovies, trout or prawns most often.",
+    "Buy light (skipjack) tuna more often than albacore (white).",
+    "Pregnant? Follow your own country’s fish advice below."
+   ],
+   "findings": [
+    {
+     "id": "fish-mercury-fda",
+     "topic": "Fish and tinned tuna",
+     "what": "Average mercury: tinned salmon 0.014 ppm, sardines 0.013, light tuna 0.126, albacore tuna 0.350, swordfish 0.995. Small fish are lowest.",
+     "who": "US Food and Drug Administration",
+     "when": "1990 to 2012",
+     "where": [
+      "US"
+     ],
+     "how_many": "For example 545 light tuna and 451 albacore samples",
+     "limit": "FDA and EPA weekly serving advice, based on mercury per serving.",
+     "choose": [
+      "Choose salmon, sardines, anchovies, trout or prawns most often.",
+      "Buy light (skipjack) tuna more often than albacore (white).",
+      "In pregnancy and childhood, skip swordfish, shark, marlin and bigeye tuna."
+     ],
+     "caveat": "Older averages, and single tins vary. Keep eating fish: it's good for babies' and children's development.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "FDA: Mercury Levels in Commercial Fish and Shellfish",
+       "url": "https://www.fda.gov/food/metals/mercury-levels-commercial-fish-and-shellfish-1990-2012",
+       "full": true
+      },
+      {
+       "title": "FDA and EPA: Advice about Eating Fish",
+       "url": "https://www.fda.gov/food/consumers/advice-about-eating-fish",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "fish-advice-3-countries",
+     "topic": "How much fish is fine",
+     "what": "Weekly tuna advice in pregnancy differs. US: one 4 oz serving of albacore. Canada: up to 300 g of tinned albacore. UK: up to four cans.",
+     "who": "FDA and EPA; Health Canada; NHS",
+     "when": "US 2021; NHS reviewed 2026; Canada current",
+     "where": [
+      "US",
+      "CA",
+      "GB"
+     ],
+     "how_many": "Official advice, not a test",
+     "limit": "Each country's own advice. Canada's legal mercury limit is 0.5 ppm, or 1 ppm for large fish.",
+     "choose": [
+      "Follow the advice for your own country.",
+      "Canada, ages 1 to 4: no more than 75 g tinned albacore weekly.",
+      "UK, under 16s: no shark, swordfish or marlin."
+     ],
+     "caveat": "US advice: that albacore serving replaces the week's other fish. Canada and the UK count differently.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "FDA and EPA: Advice about Eating Fish",
+       "url": "https://www.fda.gov/food/consumers/advice-about-eating-fish",
+       "full": true
+      },
+      {
+       "title": "Health Canada: Mercury in Fish",
+       "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/chemical-contaminants/environmental-contaminants/mercury/mercury-fish.html",
+       "full": true
+      },
+      {
+       "title": "NHS: Fish and shellfish",
+       "url": "https://www.nhs.uk/live-well/eat-well/food-types/fish-and-shellfish-nutrition/",
+       "full": true
+      },
+      {
+       "title": "Health Canada: Maximum levels (mercury)",
+       "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/chemical-contaminants/maximum-levels-chemical-contaminants-foods.html",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "tuna-nc-2025",
+     "topic": "Tinned tuna",
+     "what": "Albacore had the most mercury, about 0.40 ppm on average. Packaged yellowfin had the least, about 0.07. One albacore tin passed the US limit. Brands differed.",
+     "who": "North Carolina State University",
+     "when": "2025",
+     "where": [
+      "US"
+     ],
+     "how_many": "148 packaged seafood products",
+     "limit": "FDA action level: 1 part per million of mercury.",
+     "choose": [
+      "Rotate tuna with salmon or sardines.",
+      "Vary your tuna brand; levels differed between brands."
+     ],
+     "caveat": "One US city. The paper gives brands only as numbers.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "Variability of Mercury Concentrations in Processed Commercial Seafood Products (DOI 10.3390/toxics13060426)",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196803/",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "tuna-uk-2025",
+     "topic": "Tuna in the UK",
+     "what": "All 40 ready-to-eat tuna products passed for mercury. Two of 50 raw tuna samples were over the legal limit.",
+     "who": "UK Food Standards Agency",
+     "when": "July to October 2025",
+     "where": [
+      "GB"
+     ],
+     "how_many": "90 tuna samples",
+     "limit": "UK legal limit for mercury in tuna: 1.0 mg/kg.",
+     "choose": [
+      "Have tinned tuna more often than fresh tuna steaks.",
+      "Pregnant? No more than 4 cans or 2 steaks a week."
+     ],
+     "caveat": "Small survey and no brands named.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "FSA Retail Surveillance Survey 2025/26",
+       "url": "https://science.food.gov.uk/article/162217-retail-surveillance-survey-sampling-programme-2025-26",
+       "full": true
+      },
+      {
+       "title": "NHS: Fish and shellfish",
+       "url": "https://www.nhs.uk/live-well/eat-well/food-types/fish-and-shellfish-nutrition/",
+       "full": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spices",
+   "group": "metals",
+   "name": "Spices",
+   "shelves": [
+    "Herbs and spices"
+   ],
+   "tips": [
+    "Buy sealed, labelled spices, not loose powder from a market.",
+    "Check your cinnamon against the FDA’s list.",
+    "Use fresh herbs and ginger some of the time."
+   ],
+   "findings": [
+    {
+     "id": "cinnamon-fda",
+     "topic": "Cinnamon",
+     "what": "FDA tells people to throw away 23 listed ground cinnamon products. Their lead ran from about 2 to 10.7 parts per million.",
+     "who": "FDA with US state food labs",
+     "when": "July 2024 to 14 December 2026",
+     "where": [
+      "US"
+     ],
+     "how_many": "23 products on the list",
+     "limit": "No FDA limit for lead in spices. FDA calls these levels elevated.",
+     "choose": [
+      "Check your jar against FDA's list and bin any match.",
+      "Use less cinnamon in food that children eat daily."
+     ],
+     "caveat": "The list keeps growing. Not being on it doesn't mean a product was tested.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "FDA: ground cinnamon public health alert",
+       "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "cinnamon-cr-2024",
+     "topic": "Cinnamon",
+     "what": "A third of the cinnamon and mixed spices tested, 12 of 36, had over 1 part per million of lead. Six had very little.",
+     "who": "Consumer Reports",
+     "when": "2024",
+     "where": [
+      "US"
+     ],
+     "how_many": "36 products",
+     "limit": "New York State's 1 ppm recall level for spices. Not a federal limit.",
+     "choose": [
+      "Use cinnamon daily? Pick one that tested low.",
+      "Measure it: a serving is a quarter teaspoon."
+     ],
+     "caveat": "One set of batches. The price or an organic label doesn't tell you the lead level.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "Consumer Reports: lead in cinnamon",
+       "url": "https://www.consumerreports.org/leadincinnamon",
+       "full": true
+      },
+      {
+       "title": "FOX 5 Atlanta report with the figures",
+       "url": "https://www.fox5atlanta.com/news/lead-cinnamon-brands-spice-blends-consumer-reports-september-2024",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "herbs-spices-cr-2021",
+     "topic": "Dried herbs and spices",
+     "what": "About a third, 40 of 126, had enough arsenic, lead and cadmium combined to worry the testers for children. All the thyme and oregano did.",
+     "who": "Consumer Reports",
+     "when": "2021",
+     "where": [
+      "US"
+     ],
+     "how_many": "126 products from 38 brands",
+     "limit": "Consumer Reports' own levels of concern. Not a legal limit.",
+     "choose": [
+      "Lower in tests: black pepper, garlic powder, coriander, curry powder, saffron.",
+      "Grow or buy fresh basil, oregano and thyme."
+     ],
+     "caveat": "The concern was for three-quarters of a teaspoon or more a day. Organic wasn't better.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "Consumer Reports: The Trouble With Spices",
+       "url": "https://advocacy.consumerreports.org/wp-content/uploads/2021/11/Spices_-One-Pager.pdf",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "turmeric-south-asia",
+     "topic": "Turmeric",
+     "what": "In market turmeric from India, Pakistan, Sri Lanka and Nepal, 14% had detectable lead. The very high ones looked like a yellow lead dye had been added.",
+     "who": "Stanford University and Pure Earth",
+     "when": "Bought 2020 to 2021, published 2024",
+     "where": [
+      "US",
+      "CA",
+      "GB"
+     ],
+     "how_many": "356 samples from 23 South Asian cities",
+     "limit": "Detection level of 2 micrograms per gram. It compared child blood lead estimates with the CDC level.",
+     "choose": [
+      "Buy sealed, labelled turmeric, not loose powder from a market.",
+      "Be careful with turmeric brought home from abroad."
+     ],
+     "caveat": "These were South Asian markets, not our shops. 86% had no detectable lead.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "Evidence of turmeric adulteration with lead chromate across South Asia (DOI 10.1016/j.scitotenv.2024.175003)",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/39053552/",
+       "full": false
+      }
+     ]
+    },
+    {
+     "id": "spices-canada",
+     "topic": "Spices in Canada",
+     "what": "Yellow and brown spices averaged 0.31 ppm of lead. Two ground gingers of 132 samples showed signs of added lead dye. Health Canada saw no unacceptable concern.",
+     "who": "Canadian Food Inspection Agency",
+     "when": "2019 to 2021",
+     "where": [
+      "CA"
+     ],
+     "how_many": "132 samples, including 22 turmeric",
+     "limit": "Canada has no lead limit for spices.",
+     "choose": [
+      "Use whole or fresh ginger some of the time.",
+      "Buy small jars and rotate brands."
+     ],
+     "caveat": "No brands named. Health Canada reviewed the results and nothing was recalled.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "CFIA: Lead Chromates in Spices",
+       "url": "https://inspection.canada.ca/en/food-safety-industry/food-chemistry-and-microbiology/food-safety-testing-reports-and-journal-articles/lead-chromates-spices",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "spices-ny-limit",
+     "topic": "Spice limits in the US",
+     "what": "New York is cutting its lead action level to 0.6 ppm for curry, turmeric, nutmeg, dried basil, chilli, dill seed and sesame from 2028.",
+     "who": "New York State Department of Agriculture",
+     "when": "June 2026",
+     "where": [
+      "US"
+     ],
+     "how_many": "Over 1,000 spices tested by the state",
+     "limit": "New York action level, now 1 ppm for lead. There is no federal standard.",
+     "choose": [
+      "Check New York's alerts as well as FDA's."
+     ],
+     "caveat": "A state rule about recalls, not a statement of what is safe.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "New York State: Heavy metals in spices",
+       "url": "https://agriculture.ny.gov/heavy-metals-spices",
+       "full": true
+      },
+      {
+       "title": "New York consumer alert, June 2024 (shows the 1 ppm level)",
+       "url": "https://agriculture.ny.gov/news/consumer-alert-elevated-lead-levels-found-badia-spices-inc-brand-ground-ginger-and-ground",
+       "full": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tea",
+   "group": "metals",
+   "name": "Tea and matcha",
+   "shelves": [
+    "Matcha and tea"
+   ],
+   "tips": [
+    "Steep for about 3 minutes, not 15.",
+    "Keep matcha to one small serving a day.",
+    "Ask a matcha maker for a lab report on your batch."
+   ],
+   "findings": [
+    {
+     "id": "tea-canada",
+     "topic": "Tea",
+     "what": "All 362 dried teas had some lead, averaging 0.95 ppm in the leaf. Health Canada saw no health concern from the metals.",
+     "who": "Canadian Food Inspection Agency",
+     "when": "2015 to 2016",
+     "where": [
+      "CA"
+     ],
+     "how_many": "362 teas",
+     "limit": "Canada has no metal limit for tea.",
+     "choose": [
+      "Take the leaves or bag out after about 3 minutes.",
+      "Mix tea with other drinks through the day."
+     ],
+     "caveat": "This is the dry leaf, not the cup. Only part of the metal moves into the drink.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "CFIA: Pesticides and Metals in Beverages",
+       "url": "https://inspection.canada.ca/en/food-safety-industry/food-chemistry-and-microbiology/testing-reports-and-journal-articles/pesticides-and-metals-beverages",
+       "full": true
+      },
+      {
+       "title": "How much metal moves from oolong leaf to cup, 10% to 70% (DOI 10.3390/foods11111593)",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/35681341/",
+       "full": false
+      }
+     ]
+    },
+    {
+     "id": "tea-brewed-2013",
+     "topic": "Brewed tea",
+     "what": "All 30 brewed teas had some lead. Steeping for 15 minutes instead of 3 pushed more teas over the authors' yardstick.",
+     "who": "Canadian researchers",
+     "when": "2013",
+     "where": [
+      "CA"
+     ],
+     "how_many": "30 teas in bags",
+     "limit": "The authors' own: 0.5 mcg of lead a litre. Not a legal limit.",
+     "choose": [
+      "Steep for 3 minutes, not 15."
+     ],
+     "caveat": "Small and old, and the authors judged it very strictly.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "The benefits and risks of consuming brewed tea (DOI 10.1155/2013/370460)",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3821942/",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "matcha-gap",
+     "topic": "Matcha",
+     "what": "We found no independent, peer-reviewed survey of matcha from US, Canadian or UK shops. Official tea surveys don't report it separately.",
+     "who": "Our search",
+     "when": "January 2027",
+     "where": [
+      "US",
+      "CA",
+      "GB"
+     ],
+     "how_many": "None found",
+     "limit": "There's no matcha limit in Canada. We found no US figure either.",
+     "choose": [
+      "Keep to one small serving a day.",
+      "Ask the maker for a lab report on your batch.",
+      "Offer children other drinks."
+     ],
+     "caveat": "You drink the whole leaf, so more of its metal may reach you. That's reasoning, not a test.",
+     "sure": "early",
+     "sources": [
+      {
+       "title": "CFIA: Pesticides and Metals in Beverages (dried tea leaf)",
+       "url": "https://inspection.canada.ca/en/food-safety-industry/food-chemistry-and-microbiology/testing-reports-and-journal-articles/pesticides-and-metals-beverages",
+       "full": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "protein",
+   "group": "metals",
+   "name": "Protein powders",
+   "shelves": [
+    "Creatine and collagen"
+   ],
+   "tips": [
+    "Get protein from food first.",
+    "Whey or collagen that isn’t chocolate had the least lead.",
+    "Have it some days, not every day."
+   ],
+   "findings": [
+    {
+     "id": "protein-cr-2025",
+     "topic": "Protein powders",
+     "what": "More than two-thirds had over 0.5 mcg of lead a serving. Plant-based ones averaged nine times more than dairy ones.",
+     "who": "Consumer Reports",
+     "when": "October 2025",
+     "where": [
+      "US"
+     ],
+     "how_many": "23 powders and shakes",
+     "limit": "Consumer Reports' level, from California Prop 65: 0.5 mcg lead a day. No federal limit for supplements.",
+     "choose": [
+      "Choose unflavoured or vanilla whey over chocolate plant powders.",
+      "Have it some days, not every day.",
+      "Most people can get protein from food instead."
+     ],
+     "caveat": "FDA's own daily lead levels are higher: 2.2 mcg for children, 8.8 for women who could become pregnant.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "Consumer Reports press release",
+       "url": "https://advocacy.consumerreports.org/press_release/consumer-reports-investigation-finds-two-thirds-of-protein-powders-and-shakes-tested-contained-high-levels-of-lead-in-a-single-serving/",
+       "full": true
+      },
+      {
+       "title": "FDA: Lead in Food and Foodwares",
+       "url": "https://www.fda.gov/food/environmental-contaminants-food/lead-food-and-foodwares",
+       "full": true
+      },
+      {
+       "title": "Clean Label Project: protein study (flavour and type)",
+       "url": "https://cleanlabelproject.org/protein-study/",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "protein-cr-2026",
+     "topic": "Protein powders",
+     "what": "A follow-up found low lead in five chocolate powders readers asked about. Four were under the yardstick and one was just over.",
+     "who": "Consumer Reports",
+     "when": "January 2026",
+     "where": [
+      "US"
+     ],
+     "how_many": "5 powders, two or three batches each",
+     "limit": "Consumer Reports' level, from California Prop 65: 0.5 mcg lead a day.",
+     "choose": [
+      "Look for makers who post test results for each batch.",
+      "Plant powders can be low too; check the figures."
+     ],
+     "caveat": "Assumes one serving a day. Two servings doubles the amount.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "Readers Asked Us to Test These 5 Protein Powders",
+       "url": "https://www.consumerreports.org/health/food-safety/these-five-protein-powders-had-low-lead-levels-a1151050701",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "protein-clp-2025",
+     "topic": "Protein powders",
+     "what": "47% passed at least one US or state limit. Share over the lead yardstick: organic 79%, plant 77%, chocolate 65%, whey 28%, collagen 26%.",
+     "who": "Clean Label Project (a non-profit that also certifies products)",
+     "when": "January 2025",
+     "where": [
+      "US"
+     ],
+     "how_many": "160 products from 70 brands",
+     "limit": "Mostly California Prop 65 daily amounts. Not an FDA limit.",
+     "choose": [
+      "Whey or collagen that isn't chocolate had the least lead.",
+      "Organic isn't a sign of less metal here."
+     ],
+     "caveat": "It certifies some brands, isn't peer-reviewed, and doesn't publish a figure for each product.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "Clean Label Project: protein study",
+       "url": "https://cleanlabelproject.org/protein-study/",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "protein-canada",
+     "topic": "Protein powders in Canada",
+     "what": "Lead turned up in 71% of protein powders, averaging 0.035 ppm. Health Canada saw no health concern.",
+     "who": "Canadian Food Inspection Agency",
+     "when": "2018 to 2019",
+     "where": [
+      "CA"
+     ],
+     "how_many": "195 protein powders",
+     "limit": "Canada has no metal limit for protein powder. Health Canada judged the results.",
+     "choose": [
+      "Use the smallest scoop that meets your need."
+     ],
+     "caveat": "An older survey. Brands and serving sizes aren't given.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "CFIA: Toxic Metals in Selected Foods 2018 to 2019",
+       "url": "https://inspection.canada.ca/food-safety-for-industry/food-chemistry-and-microbiology/food-safety-testing-bulletin-and-reports/toxic-metals-in-selected-foods-april-1-2018-to-mar/eng/1598636159688/1598636160141",
+       "full": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "baby",
+   "group": "metals",
+   "name": "Baby food and formula",
+   "shelves": [
+    "Baby"
+   ],
+   "tips": [
+    "Rotate vegetables, fruits and grains through the week.",
+    "Choose oat or mixed-grain cereal over rice cereal.",
+    "Keep using the formula that suits your baby, and never water it down."
+   ],
+   "findings": [
+    {
+     "id": "baby-fda-levels",
+     "topic": "Baby food",
+     "what": "FDA set lead levels for makers in 2025: 10 ppb for most baby foods, and 20 ppb for plain root vegetables and dry cereals.",
+     "who": "US Food and Drug Administration",
+     "when": "January 2025",
+     "where": [
+      "US"
+     ],
+     "how_many": "A limit, not a test",
+     "limit": "FDA action levels for under-twos' packaged food. Guidance, not binding law.",
+     "choose": [
+      "Rotate vegetables, fruits and grains through the week.",
+      "Swap some rice cereal for oat or multigrain.",
+      "Keep puffs and teething biscuits for now and then."
+     ],
+     "caveat": "FDA says these levels are for makers, not for choosing foods. Doesn't cover formula or toddler drinks.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "FDA: Action Levels for Lead in Processed Food for Babies and Young Children",
+       "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-action-levels-lead-processed-food-intended-babies-and-young-children",
+       "full": true
+      },
+      {
+       "title": "FDA Total Diet Study report 2018 to 2020",
+       "url": "https://www.fda.gov/media/159745/download",
+       "full": true
+      },
+      {
+       "title": "FDA guidance PDF (formula and toddler drinks excluded)",
+       "url": "https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/FDA/FDA-Guidance-Jan2025-LeadProcessedFoodBabyChildren-12312024.pdf",
+       "full": false
+      }
+     ]
+    },
+    {
+     "id": "baby-ab899",
+     "topic": "Baby food: look up your jar",
+     "what": "Baby food makers selling in California must test monthly for four metals and post the results online, with a QR code on many packs.",
+     "who": "California Department of Public Health",
+     "when": "From January 2025",
+     "where": [
+      "US"
+     ],
+     "how_many": "39 brands rated by Consumer Reports for easy access",
+     "limit": "California law AB 899: results must be shown. It sets no new limit.",
+     "choose": [
+      "Scan the QR code, or look on the maker's website.",
+      "Compare the same food across brands before you stock up."
+     ],
+     "caveat": "Only US products sold in California. Formula isn't covered, and some brands make results hard to find.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "California Department of Public Health: AB 899 questions",
+       "url": "https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/AB899FAQ.aspx",
+       "full": true
+      },
+      {
+       "title": "Consumer Reports: baby food brands rated on access",
+       "url": "https://inventory.consumerreports.org/babies-kids/baby-food/baby-food-labels-heavy-metals-california-ab899-a5779555429/",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "baby-homemade",
+     "topic": "Homemade or bought baby food",
+     "what": "94% of homemade and 94% of bought baby foods had some metal. Rice cakes and crisped rice cereal were highest. Bananas, squash, eggs and apples were among the lowest.",
+     "who": "Healthy Babies Bright Futures (a charity)",
+     "when": "2022",
+     "where": [
+      "US"
+     ],
+     "how_many": "288 foods, plus about 7,000 older results",
+     "limit": "Any detectable amount, which isn't a safety limit.",
+     "choose": [
+      "Give a frozen banana instead of a rice teething biscuit.",
+      "Peel carrots and sweet potatoes, and don't serve them daily.",
+      "Choose oatmeal over rice cereal."
+     ],
+     "caveat": "From a campaigning charity. 'Detected' doesn't mean harmful. Carrots and sweet potatoes are still good food.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "Is Homemade Baby Food Better? Executive summary",
+       "url": "https://www.hbbf.org/sites/default/files/2022-12/ExecSummary_ENG.pdf",
+       "full": true
+      },
+      {
+       "title": "Baby food tip sheet",
+       "url": "https://blog.hbbf.org/sites/default/files/2023-03/English_BabyFoodTipSheet.pdf",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "formula-fda-2026",
+     "topic": "Baby formula",
+     "what": "Most formula had very low or undetectable metals. Typical lead was 0.2 ppb and mercury was undetected in 95%.",
+     "who": "US Food and Drug Administration",
+     "when": "Tested 2023 to 2025, published April 2026",
+     "where": [
+      "US"
+     ],
+     "how_many": "312 samples from 16 brands",
+     "limit": "No FDA action level for formula yet. All were below US drinking water limits.",
+     "choose": [
+      "Keep using the formula that suits your baby.",
+      "Make it with safe, lead-tested water."
+     ],
+     "caveat": "FDA doesn't name brands. Never water formula down or make your own.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "FDA: Infant Formula Product Testing Results",
+       "url": "https://www.fda.gov/food/infant-formula-homepage/fdas-infant-formula-product-testing-results",
+       "full": true
+      },
+      {
+       "title": "FDA one-page summary",
+       "url": "https://www.fda.gov/media/192087/download",
+       "full": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vegetables",
+   "group": "metals",
+   "name": "Vegetables, seeds and cassava",
+   "shelves": [
+    "Nuts and seeds"
+   ],
+   "tips": [
+    "Keep eating greens, and rotate spinach with cabbage, broccoli and beans.",
+    "Wash and peel root vegetables.",
+    "Use cassava flour and crisps now and then, not daily."
+   ],
+   "findings": [
+    {
+     "id": "veg-fda-tds",
+     "topic": "Leafy greens, roots and seeds",
+     "what": "Cadmium was highest in sunflower seeds, spinach, crisps, leaf lettuce and fries. No food passed an FDA action level.",
+     "who": "US Food and Drug Administration",
+     "when": "2018 to 2020",
+     "where": [
+      "US"
+     ],
+     "how_many": "307 foods in over 3,200 samples",
+     "limit": "FDA action levels where they exist. There's none for cadmium in vegetables.",
+     "choose": [
+      "Keep eating greens, and rotate spinach with cabbage, broccoli and beans.",
+      "Wash and peel root vegetables.",
+      "Keep crisps and fries for now and then."
+     ],
+     "caveat": "Vegetables do far more good than harm. This is about variety, not cutting down.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "FDA Total Diet Study report 2018 to 2020",
+       "url": "https://www.fda.gov/media/159745/download",
+       "full": true
+      },
+      {
+       "title": "FDA: new Total Diet Study report (307 foods)",
+       "url": "https://www.fda.gov/food/hfp-constituent-updates/fda-releases-new-total-diet-study-report",
+       "full": false
+      },
+      {
+       "title": "Consumer Reports: washing and peeling root vegetables",
+       "url": "https://www.consumerreports.org/babies-kids/baby-food/homemade-baby-food-arsenic-heavy-metals-a8595246304/",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "cassava-cr-2025",
+     "topic": "Cassava",
+     "what": "19 of 27 cassava foods passed the lead yardstick in one serving. Some flours were over 20 times higher. Eight foods were under it.",
+     "who": "Consumer Reports",
+     "when": "May 2025",
+     "where": [
+      "US"
+     ],
+     "how_many": "27 products",
+     "limit": "Consumer Reports' level, from California Prop 65: 0.5 mcg lead a day. Not an FDA limit.",
+     "choose": [
+      "Use buckwheat, corn, millet or sorghum flour instead.",
+      "Keep cassava crisps and puffs for now and then.",
+      "Cooking whole cassava? Peel it fully."
+     ],
+     "caveat": "Serving size matters a lot. A quarter cup of flour counts as one serving.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "Consumer Reports: Cassava Flour, Chips, Bread, and More",
+       "url": "https://www.consumerreports.org/health/food-contaminants/cassava-flour-chips-bread-more-contain-high-levels-of-lead-a7817220954/",
+       "full": true
+      },
+      {
+       "title": "Consumer Reports: method and results",
+       "url": "https://article.images.consumerreports.org/image/upload/v1746643197/prod/content/dam/CRO-Images-2025/Special%20Projects/Consumer-Reports-Cassava-Test-Methodology-and-Results-2.pdf",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "cassava-salt-canada",
+     "topic": "Cassava and salt in Canada",
+     "what": "Nearly all cassava flours and starches, and 76% of salts, had at least one metal. Health Canada saw no health concern.",
+     "who": "Canadian Food Inspection Agency",
+     "when": "2023 to 2024",
+     "where": [
+      "CA"
+     ],
+     "how_many": "957 samples of cassava, salt, vinegar and bottled water",
+     "limit": "Canada has no metal limit for cassava or salt.",
+     "choose": [
+      "Use less salt of any kind.",
+      "Rotate cassava with other gluten-free flours."
+     ],
+     "caveat": "We saw only the official summary. The full report wouldn't open, so we have no amounts.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "CFIA: Toxic metals in selected foods 2023 to 2024",
+       "url": "https://open-science.canada.ca/items/58939906-f2c6-4cec-ad9b-e3f1249fe4c3",
+       "full": false
+      }
+     ]
+    },
+    {
+     "id": "salt-pink-au",
+     "topic": "Pink salt",
+     "what": "One of 31 pink salts passed Australia's lead limit. Pink salt's minerals were too small to matter at normal amounts.",
+     "who": "Australian researchers",
+     "when": "2020",
+     "where": [
+      "US",
+      "CA",
+      "GB"
+     ],
+     "how_many": "31 pink salts bought in Australia",
+     "limit": "Australia and New Zealand limit for lead in salt: 2 mg/kg.",
+     "choose": [
+      "Don't buy pink salt for its minerals.",
+      "Pick iodised table salt if you eat little fish or dairy."
+     ],
+     "caveat": "Bought in Australia. We found no good US, UK or Canadian comparison of salt types.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "An Analysis of the Mineral Composition of Pink Salt Available in Australia (DOI 10.3390/foods9101490)",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/33086585/",
+       "full": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "broth-seaweed",
+   "group": "metals",
+   "name": "Broth and seaweed",
+   "shelves": [
+    "Broth and fermented food"
+   ],
+   "tips": [
+    "A cup of broth now and then is a low concern.",
+    "Don’t buy hijiki seaweed, also sold as hiziki.",
+    "Skip kelp tablets unless a doctor suggests them."
+   ],
+   "findings": [
+    {
+     "id": "bone-broth",
+     "topic": "Bone broth",
+     "what": "None of 10 popular bone broths had a worrying amount of lead or other metals. A lab study also found only a few micrograms a serving.",
+     "who": "ConsumerLab.com; Taiwanese universities",
+     "when": "2025 and 2017",
+     "where": [
+      "US"
+     ],
+     "how_many": "10 products in the 2025 test",
+     "limit": "ConsumerLab's own pass mark. There's no US lead limit for broth.",
+     "choose": [
+      "A cup now and then is a low concern for metals.",
+      "Check the salt, which varied a lot."
+     ],
+     "caveat": "An often-quoted 2013 study found more lead, but it was small: three types of organic chicken broth.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "ConsumerLab.com: Best Bone Broths, April 2025",
+       "url": "https://www.consumerlab.com/news/best-bone-broths-collagen-protein-sodium/04-16-2025/",
+       "full": true
+      },
+      {
+       "title": "ConsumerLab.com: bone broth review summary (salt and limits)",
+       "url": "https://www.consumerlab.com/reviews/Bone-Broth-Review/bone-broth",
+       "full": false
+      },
+      {
+       "title": "Essential and toxic metals in animal bone broths (DOI 10.1080/16546628.2017.1347478)",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5533136/",
+       "full": true
+      },
+      {
+       "title": "The risk of lead contamination in bone broth diets (DOI 10.1016/j.mehy.2012.12.026)",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/23375414/",
+       "full": false
+      }
+     ]
+    },
+    {
+     "id": "seaweed-canada",
+     "topic": "Seaweed",
+     "what": "Nearly all seaweed had arsenic and cadmium, and 97% had some lead. Health Canada saw no health concern.",
+     "who": "Canadian Food Inspection Agency",
+     "when": "2019 to 2020",
+     "where": [
+      "CA"
+     ],
+     "how_many": "250 seaweed samples",
+     "limit": "Canada has no metal limit for seaweed.",
+     "choose": [
+      "Use nori or dulse, which tested low for the harmful arsenic.",
+      "Treat seaweed as a topping, not a daily snack."
+     ],
+     "caveat": "Most arsenic in seaweed is the less harmful kind, and this survey didn't separate them.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "CFIA: Toxic Metals in Ready-to-Eat Meals and Seaweed",
+       "url": "https://inspection.canada.ca/en/food-safety-industry/food-chemistry-and-microbiology/food-safety-testing-reports-and-journal-articles/toxic-metals-ready-eat-meals-and-seaweed-pro",
+       "full": true
+      },
+      {
+       "title": "CFIA: Inorganic arsenic and hijiki",
+       "url": "https://inspection.canada.ca/en/food-safety-consumers/fact-sheets/specific-products-and-risks/chemical-hazards/inorganic-arsenic",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "hijiki",
+     "topic": "Hijiki seaweed",
+     "what": "Hijiki, a black stringy seaweed, has far more of the harmful arsenic than other kinds. Canada and the UK advise people not to eat it.",
+     "who": "Canadian Food Inspection Agency; UK Food Standards Agency",
+     "when": "Canada: 2012, page updated 2019",
+     "where": [
+      "CA",
+      "GB"
+     ],
+     "how_many": "Official advice",
+     "limit": "Tolerable daily amount of inorganic arsenic. A small portion could pass it.",
+     "choose": [
+      "Don't buy hijiki, also sold as hiziki.",
+      "Check mixed seaweed salads for it."
+     ],
+     "caveat": "We couldn't open the UK page itself after it moved, so the UK part comes from a search summary.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "CFIA: Inorganic arsenic and hijiki seaweed consumption",
+       "url": "https://inspection.canada.ca/en/food-safety-consumers/fact-sheets/specific-products-and-risks/chemical-hazards/inorganic-arsenic",
+       "full": true
+      },
+      {
+       "title": "FSA: hijiki advice",
+       "url": "https://www.food.gov.uk/business-guidance/importing-fruit-and-vegetables",
+       "full": false
+      }
+     ]
+    },
+    {
+     "id": "kelp-uk",
+     "topic": "Kelp and seaweed supplements",
+     "what": "Two kelp products had high levels of the harmful arsenic. Over half the seaweed products were flagged for a lot of iodine.",
+     "who": "UK Food Standards Agency",
+     "when": "2022 to 2023",
+     "where": [
+      "GB"
+     ],
+     "how_many": "45 seaweed products bought online",
+     "limit": "No UK limit for these in seaweed.",
+     "choose": [
+      "Skip kelp tablets unless a doctor suggests them.",
+      "Get iodine from milk, fish or eggs."
+     ],
+     "caveat": "Small online sample. Some products may have been meant for animals.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "FSA Surveillance Sampling Programme 2022-23",
+       "url": "https://science.food.gov.uk/article/127614-surveillance-sampling-programme-2022-23",
+       "full": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "supplements",
+   "group": "metals",
+   "name": "Supplements",
+   "shelves": [
+    "Multivitamin",
+    "Gut and fibre"
+   ],
+   "tips": [
+    "Pregnant? Keep taking your folic acid, and ask your midwife about brands.",
+    "Look for an NSF, USP or Informed Sport mark.",
+    "Avoid remedies bought abroad or online with no licence."
+   ],
+   "findings": [
+    {
+     "id": "prenatals-2025",
+     "topic": "Prenatal vitamins",
+     "what": "Most prenatal vitamins had traces of lead, and 15% had over 0.5 mcg a serving. Folic acid had less. A second study found none over US pharmacy standards.",
+     "who": "Two US research teams",
+     "when": "2025",
+     "where": [
+      "US"
+     ],
+     "how_many": "184 products, and 47 in the second study",
+     "limit": "California's 0.5 mcg a day in one study. US Pharmacopeia limits in the other.",
+     "choose": [
+      "Keep taking folic acid; its benefit is well proven.",
+      "Look for a USP or NSF mark on the pack.",
+      "Ask your midwife or doctor before switching."
+     ],
+     "caveat": "Don't stop prenatals over this. The amounts were mostly small. No brands are named in the summaries.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "Heavy metals and phthalate contamination in prenatal vitamins and folic acid supplements (DOI 10.1016/j.envres.2025.121255)",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/40020868/",
+       "full": false
+      },
+      {
+       "title": "Content of selected nutrients and heavy metals in prenatal multivitamins (DOI 10.1016/j.ajcnut.2025.04.013)",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/40252729/",
+       "full": false
+      },
+      {
+       "title": "NSF: Selecting Dietary and Nutritional Supplements",
+       "url": "https://www.nsf.org/knowledge-library/selecting-dietary-nutritional-supplements",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "psyllium-2024",
+     "topic": "Psyllium fibre",
+     "what": "Lead was in every psyllium product. The lowest had 1 mcg or less a serving. Four ranged from 2.4 to 38.7 mcg at the top daily dose.",
+     "who": "ConsumerLab.com",
+     "when": "February 2024",
+     "where": [
+      "US"
+     ],
+     "how_many": "8 psyllium products",
+     "limit": "California Prop 65: a warning is needed above 0.5 mcg of lead a day.",
+     "choose": [
+      "Use the smallest dose that works.",
+      "Get more fibre from beans, oats, fruit and vegetables.",
+      "Ask the maker for a lead result on your batch."
+     ],
+     "caveat": "Results by brand are for paying members. Don't stop psyllium a doctor prescribed without asking.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "ConsumerLab.com: Lead Found in Psyllium Fiber Supplements",
+       "url": "https://www.consumerlab.com/news/best-psyllium-fiber-supplements-2024/02-29-2024/",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "ayurvedic-fda",
+     "topic": "Ayurvedic remedies",
+     "what": "FDA found high lead and mercury in one Ayurvedic product after a user had very high blood lead. It warns that others can contain metals too.",
+     "who": "US Food and Drug Administration",
+     "when": "December 2025",
+     "where": [
+      "US"
+     ],
+     "how_many": "One product tested in this notice",
+     "limit": "FDA calls the levels high. The page gives no number.",
+     "choose": [
+      "Talk to your doctor before using any Ayurvedic product.",
+      "Already used some and worried? Ask about a blood lead test."
+     ],
+     "caveat": "About certain remedies, not turmeric or ginger used in cooking.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "FDA: heavy metal poisoning and certain unapproved ayurvedic drug products",
+       "url": "https://www.fda.gov/drugs/fraudulent-products/fda-warns-about-heavy-metal-poisoning-associated-certain-unapproved-ayurvedic-drug-products",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "supplements-uk-2025",
+     "topic": "Ashwagandha and green powders in the UK",
+     "what": "All 40 green powders passed for heavy metals. Two of 40 ashwagandha supplements had cadmium over the legal limit.",
+     "who": "UK Food Standards Agency",
+     "when": "July to October 2025",
+     "where": [
+      "GB"
+     ],
+     "how_many": "80 supplements",
+     "limit": "UK legal limit for cadmium in supplements: 1 mg/kg.",
+     "choose": [
+      "Buy ashwagandha only from a known shop, if at all.",
+      "Ask a pharmacist first if you take other medicines."
+     ],
+     "caveat": "Small survey. Brands aren't named, and the two failures came from small sellers.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "FSA Retail Surveillance Survey 2025/26",
+       "url": "https://science.food.gov.uk/article/162217-retail-surveillance-survey-sampling-programme-2025-26",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "botanical-canada",
+     "topic": "Herbal powders in Canada",
+     "what": "Plant powders had lead in 92% of samples, averaging 0.35 ppm. The three highest were all bhringaraj powder. Health Canada saw no health concern.",
+     "who": "Canadian Food Inspection Agency",
+     "when": "2020 to 2021",
+     "where": [
+      "CA"
+     ],
+     "how_many": "297 plant powders",
+     "limit": "Canada has no metal limit for these powders.",
+     "choose": [
+      "Skip daily scoops of herbal powders; eat vegetables instead.",
+      "Ask for a batch test before buying a big tub."
+     ],
+     "caveat": "The page doesn't list which powders were included, apart from two.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "CFIA: Toxic Metals in Botanical Powders, Frozen Fruits and Vegetables",
+       "url": "https://inspection.canada.ca/en/food-safety-industry/food-chemistry-and-microbiology/food-safety-testing-reports-and-journal-articles/toxic-metals-botanical-powders-frozen-fruits",
+       "full": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "low": [
+  {
+   "brand": "Ghirardelli",
+   "product": "Intense Dark Chocolate (86% cocoa)",
+   "topic": "Dark chocolate",
+   "result": "No figure on the page we opened",
+   "who": "Consumer Reports (bar names as reported by the Washington Times)",
+   "when": "2022",
+   "url": "https://www.washingtontimes.com/news/2022/dec/16/dangerous-amounts-heavy-metals-found-many-dark-cho/",
+   "said": "Relatively low in both metals"
+  },
+  {
+   "brand": "Ghirardelli",
+   "product": "Intense Dark Chocolate Twilight Delight (72% cacao)",
+   "topic": "Dark chocolate",
+   "result": "No figure on the page we opened",
+   "who": "Consumer Reports (bar names as reported by the Washington Times)",
+   "when": "2022",
+   "url": "https://www.washingtontimes.com/news/2022/dec/16/dangerous-amounts-heavy-metals-found-many-dark-cho/",
+   "said": "Relatively low in both metals"
+  },
+  {
+   "brand": "Mast",
+   "product": "Organic Dark Chocolate (80% cocoa)",
+   "topic": "Dark chocolate",
+   "result": "No figure on the page we opened",
+   "who": "Consumer Reports (bar names as reported by the Washington Times)",
+   "when": "2022",
+   "url": "https://www.washingtontimes.com/news/2022/dec/16/dangerous-amounts-heavy-metals-found-many-dark-cho/",
+   "said": "Relatively low in both metals"
+  },
+  {
+   "brand": "Taza Chocolate",
+   "product": "Organic Deliciously Dark Chocolate (70% cacao)",
+   "topic": "Dark chocolate",
+   "result": "No figure on the page we opened",
+   "who": "Consumer Reports (bar names as reported by the Washington Times)",
+   "when": "2022",
+   "url": "https://www.washingtontimes.com/news/2022/dec/16/dangerous-amounts-heavy-metals-found-many-dark-cho/",
+   "said": "Relatively low in both metals"
+  },
+  {
+   "brand": "Valrhona",
+   "product": "Abinao Dark Chocolate (85% cacao)",
+   "topic": "Dark chocolate",
+   "result": "No figure on the page we opened",
+   "who": "Consumer Reports (bar names as reported by the Washington Times)",
+   "when": "2022",
+   "url": "https://www.washingtontimes.com/news/2022/dec/16/dangerous-amounts-heavy-metals-found-many-dark-cho/",
+   "said": "Relatively low in both metals"
+  },
+  {
+   "brand": "Clean Simple Eats",
+   "product": "Protein Powder, Chocolate Brownie Batter",
+   "topic": "Protein powders",
+   "result": "0.21 mcg per serving; 42% of CR's level",
+   "who": "Consumer Reports",
+   "when": "January 2026",
+   "url": "https://www.consumerreports.org/health/food-safety/these-five-protein-powders-had-low-lead-levels-a1151050701",
+   "said": "Up to 2 servings a day"
+  },
+  {
+   "brand": "Equate (Walmart)",
+   "product": "Whey Protein Powder, Rich Chocolate",
+   "topic": "Protein powders",
+   "result": "0.27 mcg per serving; 55% of CR's level",
+   "who": "Consumer Reports",
+   "when": "January 2026",
+   "url": "https://www.consumerreports.org/health/food-safety/these-five-protein-powders-had-low-lead-levels-a1151050701",
+   "said": "Up to 1 3/4 servings a day"
+  },
+  {
+   "brand": "Premier Protein",
+   "product": "Protein Powder, Chocolate Milkshake",
+   "topic": "Protein powders",
+   "result": "0.38 mcg per serving; 77% of CR's level",
+   "who": "Consumer Reports",
+   "when": "January 2026",
+   "url": "https://www.consumerreports.org/health/food-safety/these-five-protein-powders-had-low-lead-levels-a1151050701",
+   "said": "1 serving a day"
+  },
+  {
+   "brand": "Truvani",
+   "product": "Plant-Based Protein, Chocolate",
+   "topic": "Protein powders",
+   "result": "0.46 mcg per serving; 93% of CR's level",
+   "who": "Consumer Reports",
+   "when": "January 2026",
+   "url": "https://www.consumerreports.org/health/food-safety/these-five-protein-powders-had-low-lead-levels-a1151050701",
+   "said": "1 serving a day"
+  },
+  {
+   "brand": "Ritual",
+   "product": "Essential Protein Daily Shake, Chocolate",
+   "topic": "Protein powders",
+   "result": "0.53 mcg per serving; 107% of CR's level",
+   "who": "Consumer Reports",
+   "when": "January 2026",
+   "url": "https://www.consumerreports.org/health/food-safety/these-five-protein-powders-had-low-lead-levels-a1151050701",
+   "said": "Up to 6 1/2 servings a week"
+  },
+  {
+   "brand": "Isopure",
+   "product": "Zero Carb Protein, Unflavored",
+   "topic": "Protein powders",
+   "result": "Non-detect (ND)",
+   "who": "Clean Label Project (also certifies some brands)",
+   "when": "2025",
+   "url": "https://cleanlabelproject.org/wp-content/uploads/CLPSweet-16OneSheeter_061125.pdf",
+   "said": "Clean Sixteen"
+  },
+  {
+   "brand": "Vital Proteins",
+   "product": "Collagen Peptides, Unflavored",
+   "topic": "Protein powders",
+   "result": "Non-detect (ND)",
+   "who": "Clean Label Project (also certifies some brands)",
+   "when": "2025",
+   "url": "https://cleanlabelproject.org/wp-content/uploads/CLPSweet-16OneSheeter_061125.pdf",
+   "said": "Clean Sixteen"
+  },
+  {
+   "brand": "Optimum Nutrition",
+   "product": "Gold Standard 100% Whey, Vanilla Ice Cream",
+   "topic": "Protein powders",
+   "result": "Non-detect (ND)",
+   "who": "Clean Label Project (also certifies some brands)",
+   "when": "2025",
+   "url": "https://cleanlabelproject.org/wp-content/uploads/CLPSweet-16OneSheeter_061125.pdf",
+   "said": "Clean Sixteen"
+  },
+  {
+   "brand": "Garden of Life",
+   "product": "Certified Grass Fed Whey, Vanilla",
+   "topic": "Protein powders",
+   "result": "Non-detect (ND)",
+   "who": "Clean Label Project (also certifies some brands)",
+   "when": "2025",
+   "url": "https://cleanlabelproject.org/wp-content/uploads/CLPSweet-16OneSheeter_061125.pdf",
+   "said": "Clean Sixteen"
+  },
+  {
+   "brand": "Puori",
+   "product": "PW1 Protein",
+   "topic": "Protein powders",
+   "result": "Non-detect (ND)",
+   "who": "Clean Label Project (also certifies some brands)",
+   "when": "2025",
+   "url": "https://cleanlabelproject.org/wp-content/uploads/CLPSweet-16OneSheeter_061125.pdf",
+   "said": "Clean Sixteen"
+  },
+  {
+   "brand": "365 Whole Foods Market",
+   "product": "Organic Ground Cinnamon",
+   "topic": "Cinnamon",
+   "result": "0.02 ppm",
+   "who": "Consumer Reports (figures as reported by FOX 5 Atlanta)",
+   "when": "2024",
+   "url": "https://www.fox5atlanta.com/news/lead-cinnamon-brands-spice-blends-consumer-reports-september-2024",
+   "said": "Best to use (lowest lead in this test)"
+  },
+  {
+   "brand": "Loisa",
+   "product": "Organic Cinnamon",
+   "topic": "Cinnamon",
+   "result": "0.04 ppm",
+   "who": "Consumer Reports (figures as reported by FOX 5 Atlanta)",
+   "when": "2024",
+   "url": "https://www.fox5atlanta.com/news/lead-cinnamon-brands-spice-blends-consumer-reports-september-2024",
+   "said": "Best to use (lowest lead in this test)"
+  },
+  {
+   "brand": "Morton & Bassett San Francisco",
+   "product": "100% Organic Ground Cinnamon",
+   "topic": "Cinnamon",
+   "result": "0.04 ppm",
+   "who": "Consumer Reports (figures as reported by FOX 5 Atlanta)",
+   "when": "2024",
+   "url": "https://www.fox5atlanta.com/news/lead-cinnamon-brands-spice-blends-consumer-reports-september-2024",
+   "said": "Best to use (lowest lead in this test)"
+  },
+  {
+   "brand": "Sadaf",
+   "product": "Cinnamon Powder",
+   "topic": "Cinnamon",
+   "result": "0.04 ppm",
+   "who": "Consumer Reports (figures as reported by FOX 5 Atlanta)",
+   "when": "2024",
+   "url": "https://www.fox5atlanta.com/news/lead-cinnamon-brands-spice-blends-consumer-reports-september-2024",
+   "said": "Best to use (lowest lead in this test)"
+  },
+  {
+   "brand": "365 Whole Foods Market",
+   "product": "Ground Cinnamon",
+   "topic": "Cinnamon",
+   "result": "0.12 ppm",
+   "who": "Consumer Reports (figures as reported by FOX 5 Atlanta)",
+   "when": "2024",
+   "url": "https://www.fox5atlanta.com/news/lead-cinnamon-brands-spice-blends-consumer-reports-september-2024",
+   "said": "Best to use (lowest lead in this test)"
+  },
+  {
+   "brand": "Olipop",
+   "product": "Vintage Cola",
+   "topic": "Cassava",
+   "result": "Not detected",
+   "who": "Consumer Reports",
+   "when": "May 2025",
+   "url": "https://www.consumerreports.org/health/food-contaminants/cassava-flour-chips-bread-more-contain-high-levels-of-lead-a7817220954/",
+   "said": "Better choices"
+  },
+  {
+   "brand": "Goya",
+   "product": "Yuca Cassava Chips",
+   "topic": "Cassava",
+   "result": "10% of CR's level per serving",
+   "who": "Consumer Reports",
+   "when": "May 2025",
+   "url": "https://www.consumerreports.org/health/food-contaminants/cassava-flour-chips-bread-more-contain-high-levels-of-lead-a7817220954/",
+   "said": "Better choices: up to 10 servings a day"
+  },
+  {
+   "brand": "Simple Mills",
+   "product": "Fine Ground Sea Salt Almond Flour Crackers",
+   "topic": "Cassava",
+   "result": "23% of CR's level per serving",
+   "who": "Consumer Reports",
+   "when": "May 2025",
+   "url": "https://www.consumerreports.org/health/food-contaminants/cassava-flour-chips-bread-more-contain-high-levels-of-lead-a7817220954/",
+   "said": "Better choices"
+  },
+  {
+   "brand": "Lovebird",
+   "product": "Organic Grain Free Cereal, Honey",
+   "topic": "Cassava",
+   "result": "30% of CR's level per serving",
+   "who": "Consumer Reports",
+   "when": "May 2025",
+   "url": "https://www.consumerreports.org/health/food-contaminants/cassava-flour-chips-bread-more-contain-high-levels-of-lead-a7817220954/",
+   "said": "Better choices: up to 3 servings a day"
+  },
+  {
+   "brand": "Unreal",
+   "product": "Dark Chocolate Coconut Bars",
+   "topic": "Cassava",
+   "result": "32% of CR's level per serving",
+   "who": "Consumer Reports",
+   "when": "May 2025",
+   "url": "https://www.consumerreports.org/health/food-contaminants/cassava-flour-chips-bread-more-contain-high-levels-of-lead-a7817220954/",
+   "said": "Better choices: up to 3 servings a day"
+  }
+ ],
+ "listed": [
+  {
+   "brand": "Rio Grande",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "2.82 and 2.12 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "December 2026",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "Wise Wife",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "2.118 ppm (2026 entry); 2.49 ppm (2025 entry)",
+   "who": "US Food and Drug Administration",
+   "when": "October 2025 and November 2026",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "Lior Gourmet Spices / Galil",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "2.18 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "September 2026",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "Lucky Foods",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "3.00 and 4.17 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "December 2025",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "Venzu Traders",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "3.00 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "November 2025",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "DEVI",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "2.92 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "October 2025",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "BaiLiFeng",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "10.7 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "October 2025",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "Roshni",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "2.268 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "October 2025",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "HAETAE (HT)",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "4.60 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "October 2025",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "Durra",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "2.44 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "October 2025",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "Jiva Organics",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "2.29 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "September 2025",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "Super Brand",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "7.68 and 6.60 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "November 2024",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "Asli",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "2.32 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "August 2024",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "El Chilar",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "3.75 and 7.01 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "2024 to 2026 list, entry not dated",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "Marcum",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "2.22 and 2.14 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "2024 to 2026 list, entry not dated",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "SWAD",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "2.89 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "2024 to 2026 list, entry not dated",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "Supreme Tradition",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "2.37 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "2024 to 2026 list, entry not dated",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "Compania Indillor Orientale",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "2.23 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "2024 to 2026 list, entry not dated",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "ALB Flavor",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "3.93 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "2024 to 2026 list, entry not dated",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "Shahzada",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "2.03 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "2024 to 2026 list, entry not dated",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "Spice Class",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "2.04 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "2024 to 2026 list, entry not dated",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "La Frontera",
+   "product": "Ground cinnamon (listed lots; see FDA page)",
+   "topic": "Cinnamon",
+   "result": "2.66 ppm",
+   "who": "US Food and Drug Administration",
+   "when": "2024 to 2026 list, entry not dated",
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "said": "Elevated levels of lead; FDA advises throwing it away"
+  },
+  {
+   "brand": "Badia",
+   "product": "Ground Cinnamon, 2 oz, lots 305481 and 309528",
+   "topic": "Cinnamon",
+   "result": "Above 1 ppm (no exact figure given)",
+   "who": "New York State Department of Agriculture",
+   "when": "June 2024",
+   "url": "https://agriculture.ny.gov/news/consumer-alert-elevated-lead-levels-found-badia-spices-inc-brand-ground-ginger-and-ground",
+   "said": "Above New York's action level; discard"
+  },
+  {
+   "brand": "Badia",
+   "product": "Ground Ginger, 1.5 oz, lot 307922",
+   "topic": "Dried herbs and spices",
+   "result": "Above 1 ppm (no exact figure given)",
+   "who": "New York State Department of Agriculture",
+   "when": "June 2024",
+   "url": "https://agriculture.ny.gov/news/consumer-alert-elevated-lead-levels-found-badia-spices-inc-brand-ground-ginger-and-ground",
+   "said": "Above New York's action level; discard"
+  },
+  {
+   "brand": "Rheumacare",
+   "product": "Ayurvedic Proprietary Medicine (bought from NavaFresh.com)",
+   "topic": "Ayurvedic remedies",
+   "result": "High levels of lead and mercury; arsenic present (no figure given)",
+   "who": "US Food and Drug Administration",
+   "when": "December 2025",
+   "url": "https://www.fda.gov/drugs/fraudulent-products/fda-warns-about-heavy-metal-poisoning-associated-certain-unapproved-ayurvedic-drug-products",
+   "said": "Do not use; discard"
+  }
+ ],
+ "alerts": [
+  "ALB Flavor",
+  "Asli",
+  "BaiLiFeng",
+  "Compania Indillor Orientale",
+  "DEVI",
+  "Durra",
+  "El Chilar",
+  "HAETAE (HT)",
+  "Jiva Organics",
+  "La Frontera",
+  "Lior Gourmet Spices / Galil",
+  "Lucky Foods",
+  "Marcum",
+  "Rio Grande",
+  "Roshni",
+  "SWAD",
+  "Shahzada",
+  "Spice Class",
+  "Super Brand",
+  "Supreme Tradition",
+  "Venzu Traders",
+  "Wise Wife"
+ ],
+ "data": [
+  {
+   "name": "FDA Total Diet Study Interface (TDSi)",
+   "what": "Look up metals and nutrients measured in everyday US foods, prepared as eaten, 2018 to 2022.",
+   "covers": [
+    "US"
+   ],
+   "url": "https://tdsi.fda.gov/",
+   "format": "searchable page",
+   "terms": "Shows a US government system notice and an 'I Agree' button before use; we did not click it. FDA takes no responsibility for how others read the data. US public domain. FDA says free to reuse; credit and a link back with the date are appreciated. https://www.fda.gov/about-fda/about-website/website-policies"
+  },
+  {
+   "name": "FDA Total Diet Study results files",
+   "what": "Downloads for 1991 to 2020: report, summary tables and raw results.",
+   "covers": [
+    "US"
+   ],
+   "url": "https://www.fda.gov/Food/FoodScienceResearch/TotalDietStudy/ucm184293.htm",
+   "format": "txt, Excel and pdf",
+   "terms": "US public domain. FDA says free to reuse; credit and a link back with the date are appreciated. https://www.fda.gov/about-fda/about-website/website-policies"
+  },
+  {
+   "name": "FDA testing results for arsenic, lead, cadmium and mercury",
+   "what": "Baby and toddler foods tested 2009 to 2024, by food type. Brands not shown.",
+   "covers": [
+    "US"
+   ],
+   "url": "https://www.fda.gov/food/environmental-contaminants-food/testing-results-arsenic-lead-cadmium-and-mercury",
+   "format": "Excel and pdf",
+   "terms": "US public domain. FDA says free to reuse; credit and a link back with the date are appreciated. https://www.fda.gov/about-fda/about-website/website-policies"
+  },
+  {
+   "name": "FDA infant formula testing results",
+   "what": "Metals, PFAS, pesticides and phthalates in 312 formula samples, 2023 to 2025. Brands not named.",
+   "covers": [
+    "US"
+   ],
+   "url": "https://www.fda.gov/food/infant-formula-homepage/fdas-infant-formula-product-testing-results",
+   "format": "Excel and pdf",
+   "terms": "US public domain. FDA says free to reuse; credit and a link back with the date are appreciated. https://www.fda.gov/about-fda/about-website/website-policies"
+  },
+  {
+   "name": "FDA mercury in fish table",
+   "what": "Average mercury by kind of fish, 1990 to 2012.",
+   "covers": [
+    "US"
+   ],
+   "url": "https://www.fda.gov/food/metals/mercury-levels-commercial-fish-and-shellfish-1990-2012",
+   "format": "web table",
+   "terms": "US public domain. FDA says free to reuse; credit and a link back with the date are appreciated. https://www.fda.gov/about-fda/about-website/website-policies"
+  },
+  {
+   "name": "FDA Chemical Contaminants Transparency Tool",
+   "what": "All FDA limits and action levels for contaminants in one list.",
+   "covers": [
+    "US"
+   ],
+   "url": "https://www.hfpappexternal.fda.gov/scripts/fdcc/index.cfm?set=contaminant-levels",
+   "format": "searchable page, Excel download",
+   "terms": "US public domain. FDA says free to reuse; credit and a link back with the date are appreciated. https://www.fda.gov/about-fda/about-website/website-policies"
+  },
+  {
+   "name": "FDA ground cinnamon alert list",
+   "what": "Cinnamon products with raised lead, with lots and figures. Updated often.",
+   "covers": [
+    "US"
+   ],
+   "url": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead",
+   "format": "web table",
+   "terms": "US public domain. FDA says free to reuse; credit and a link back with the date are appreciated. https://www.fda.gov/about-fda/about-website/website-policies"
+  },
+  {
+   "name": "California AB 899 baby food results",
+   "what": "Each maker's own metal results by batch, on its website or through the pack's QR code.",
+   "covers": [
+    "US"
+   ],
+   "url": "https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/AB899FAQ.aspx",
+   "format": "maker websites, no single database",
+   "terms": "Explained by the state. Results belong to each maker, so link rather than copy."
+  },
+  {
+   "name": "New York State heavy metals in spices",
+   "what": "State action levels and alerts for spices.",
+   "covers": [
+    "US"
+   ],
+   "url": "https://agriculture.ny.gov/heavy-metals-spices",
+   "format": "web page and pdf",
+   "terms": "No reuse terms seen on the page. Link to it, and check before copying."
+  },
+  {
+   "name": "Health Canada CANLINE",
+   "what": "Search Canadian lab results for metals and other contaminants by food, place and date.",
+   "covers": [
+    "CA"
+   ],
+   "url": "https://open.canada.ca/data/en/dataset/01c12f93-d14c-4005-b671-e40030a3aa2c",
+   "format": "searchable page with exports",
+   "terms": "Open Government Licence - Canada"
+  },
+  {
+   "name": "Canadian Total Diet Study, trace elements",
+   "what": "34 elements in everyday Canadian foods, 1993 to 2012 and 2016 to 2018.",
+   "covers": [
+    "CA"
+   ],
+   "url": "https://open.canada.ca/data/en/dataset/83934503-cfae-4773-b258-e336896c2c53",
+   "format": "csv",
+   "terms": "Open Government Licence - Canada"
+  },
+  {
+   "name": "CFIA food testing reports",
+   "what": "Canadian shop surveys of metals in rice, tea, spices, seaweed, protein powder and more. Brands not named.",
+   "covers": [
+    "CA"
+   ],
+   "url": "https://inspection.canada.ca/en/food-safety-industry/food-chemistry-and-microbiology/testing-reports-and-journal-articles",
+   "format": "web pages and pdf",
+   "terms": "Crown copyright. Unchanged copies are fine for non-commercial use with the title, a link and a no-endorsement note. Commercial or adapted use needs permission. https://inspection.canada.ca/en/about-cfia/applying-crown-copyright"
+  },
+  {
+   "name": "CFIA reports on Canada's open science site",
+   "what": "Newer CFIA reports, such as metals in cassava and salt 2023 to 2024.",
+   "covers": [
+    "CA"
+   ],
+   "url": "https://open-science.canada.ca/items/58939906-f2c6-4cec-ad9b-e3f1249fe4c3",
+   "format": "pdf",
+   "terms": "Open Government Licence - Canada (seen in search results; the page would not open)"
+  },
+  {
+   "name": "Health Canada contaminant limits",
+   "what": "Legal limits for arsenic, lead and others in food, including rice.",
+   "covers": [
+    "CA"
+   ],
+   "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/chemical-contaminants/contaminants-adulterating-substances-foods.html",
+   "format": "web table",
+   "terms": "Government of Canada page. We didn't see reuse terms on it, so link and quote figures with credit."
+  },
+  {
+   "name": "UK FSA retail surveillance 2025/26",
+   "what": "Results for 845 UK foods, including metals in chocolate, tuna, green powders and ashwagandha.",
+   "covers": [
+    "GB"
+   ],
+   "url": "https://science.food.gov.uk/article/162217-retail-surveillance-survey-sampling-programme-2025-26",
+   "format": "web page with a Word appendix",
+   "terms": "Creative Commons Attribution 4.0"
+  },
+  {
+   "name": "UK FSA wild-caught fish contaminants",
+   "what": "Mercury, lead, cadmium and arsenic in 152 samples from English and Welsh fish markets, 2022 to 2023.",
+   "covers": [
+    "GB"
+   ],
+   "url": "https://data.food.gov.uk/catalog/datasets/63fde0a1-a44f-41d6-822a-79d59cd786d9",
+   "format": "csv",
+   "terms": "Open Government Licence v3.0"
+  },
+  {
+   "name": "UK Total Diet Study: metals",
+   "what": "26 metals and elements across 28 UK food groups, 2014.",
+   "covers": [
+    "GB"
+   ],
+   "url": "https://www.food.gov.uk/research/chemical-hazards-in-food-and-feed/total-diet-study-metals-and-other-elements",
+   "format": "pdf and Excel",
+   "terms": "Not confirmed: the page would not open. Check before reuse."
+  },
+  {
+   "name": "EFSA lead results",
+   "what": "Raw lead results in food sent in by European countries, taken from EFSA's database in 2024.",
+   "covers": [
+    "EU",
+    "GB"
+   ],
+   "url": "https://zenodo.org/records/15790860",
+   "format": "csv, 462 MB",
+   "terms": "Creative Commons Attribution 4.0"
+  },
+  {
+   "name": "EFSA arsenic results",
+   "what": "Raw arsenic results in food, taken from EFSA's database in 2020, with summary tables.",
+   "covers": [
+    "EU",
+    "GB"
+   ],
+   "url": "https://zenodo.org/records/4322963",
+   "format": "csv and Excel",
+   "terms": "Creative Commons Attribution 4.0"
+  },
+  {
+   "name": "EFSA seaweed metals and iodine",
+   "what": "Arsenic, cadmium, lead, mercury and iodine in seaweeds, 2011 to 2021.",
+   "covers": [
+    "EU",
+    "GB"
+   ],
+   "url": "https://zenodo.org/records/7576613",
+   "format": "Excel and pdf",
+   "terms": "Creative Commons Attribution 4.0"
+  },
+  {
+   "name": "NSF certified supplements",
+   "what": "Search supplements checked to an NSF standard that includes heavy metals.",
+   "covers": [
+    "US",
+    "CA"
+   ],
+   "url": "https://www.nsf.org/knowledge-library/selecting-dietary-nutritional-supplements",
+   "format": "searchable page (linked from here)",
+   "terms": "NSF's own site. No reuse terms seen; link to it."
+  }
+ ]
+}

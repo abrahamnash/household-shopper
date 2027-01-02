@@ -36,7 +36,7 @@ def menu():
         out += drop(x["name"], f'<a class="all" href="{{{{H}}}}#aisle/{a}">All {x["name"].lower()}</a>' + "".join(f'<a href="{{{{H}}}}#aisle/{a}/{slug(n)}">{n}</a>' for n, _ in x["cats"]), a)
     kinds = [("All recipes", ""), ("Fish", "/fish"), ("Chicken and beef", "/meat"), ("Eggs and tofu", "/eggs"), ("Beans and lentils", "/beans"), ("45 minutes or less", "/quick")]
     out += drop("Recipes", "".join(f'<a{" class=" + chr(34) + "all" + chr(34) if not k else ""} href="{{{{H}}}}#recipes{k}">{n}</a>' for n, k in kinds), "recipes")
-    return out + '<a href="{{J}}index.html" data-nav="journal">Journal</a><a href="{{G}}clinic.html" data-nav="clinic">Clinic <small>Soon</small></a>'
+    return out + '<a href="{{G}}tested.html" data-nav="tested">Tested</a><a href="{{J}}index.html" data-nav="journal">Journal</a><a href="{{G}}clinic.html" data-nav="clinic">Clinic <small>Soon</small></a>'
 
 
 def articles():
@@ -62,7 +62,7 @@ def build():
         sys.exit("web/launch.json: use a GitHub or Google Forms link for feedback, and a Stripe payment link for pay.")
     data += f"const LAUNCH={js(launch)},BRAND={js(BRAND)};\n"
     reads = [{"title": a["title"], "slug": a["slug"], "words": " ".join([a["title"], a["dek"], a["topic"]]).lower()} for a in articles()]
-    data += f"const AISLES={js(load('aisles.json'))},MAKERS={js(load('makers.json')['makers'])},CHECK={js(load('check.json'))},HEALTH={js(load('health.json'))},READS={js(reads)};\n"
+    data += f"const AISLES={js(load('aisles.json'))},MAKERS={js(load('makers.json')['makers'])},CHECK={js(load('check.json'))},HEALTH={js(load('health.json'))},TESTED={js(shelf_notes())},ALERTS={js(load('tested.json')['alerts'])},READS={js(reads)};\n"
     script = "\n" + data + read("gate.js") + read("marks.js") + read("shop.js") + read("supps.js") + read("cook.js") + read("basics.js") + read("pickup.js") + read("app.js") + read("store.js") + read("check.js") + read("start.js")
     page = read("page.html")
     shops = " ".join("https://" + h for h in re.findall(r'^  "([\w.-]+)": \{ name:', read("shop.js"), re.M))
@@ -74,7 +74,7 @@ def build():
     policy = (f"default-src 'none'; script-src {sha(script)}; style-src {sha(style)}; connect-src {shops}; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'")
     csp = f'<meta http-equiv="Content-Security-Policy" content="{policy}">\n<meta name="referrer" content="no-referrer">'
     privacy = ("No account, no tracking and no cookies. This page contacts only its own site, the shops it lists and the service that holds their photos, and it asks for "
-               "products by name, such as “red lentils”. Your allergies, health check answers and budget are never sent. Your basket and choices stay in this browser tab until you close it. When you open a cart, the shop's own rules apply.")
+               "products by name, such as “red lentils”. Your allergies, health check answers and budget are never sent. Your basket and choices stay in this browser tab until you close it, unless you tick “Remember my choices”, which keeps your choices on this device until you untick it. When you open a cart, the shop's own rules apply.")
     search = ('<form class="find" id="find" role="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><label class="vh" for="q">Search</label>'
               '<input type="search" id="q" placeholder="Search food, home, recipes and articles" autocomplete="off"><div id="hits" hidden></div></form>')
     place = '<label class="where"><span>Shops in</span> <select id="place"><option value="CA">Canada</option><option value="US">USA</option><option value="GB">UK</option></select></label>'
@@ -105,9 +105,9 @@ def reading():
     def finish(text, folder):
         g, j = ("", "../journal/") if folder == "guides" else ("../guides/", "")
         top, foot = icons + frame("top.html", "../index.html", g, j, search, privacy), frame("foot.html", "../index.html", g, j, "", privacy)
-        here = "journal" if folder == "journal" else "clinic" if "<title>Clinic" in text else ""
+        here = "journal" if folder == "journal" else "clinic" if "<title>Clinic" in text else "tested" if "<title>Tested" in text else ""
         top = top.replace(f'data-nav="{here}"', f'data-nav="{here}" aria-current="page"') if here else top
-        for a, b in [("HEAD", head), ("STYLE", f"<style>{style}</style>"), ("TOP", top), ("FOOT", foot), ("CREDITS", credits(photos)), ("MAKERS", makers()), ("SHOPS", shops()), ("PRIVACY", privacy), ("FEEDBACK", feedback), ("BRAND", BRAND)]:
+        for a, b in [("HEAD", head), ("STYLE", f"<style>{style}</style>"), ("TOP", top), ("FOOT", foot), ("CREDITS", credits(photos)), ("TESTED", tested()), ("MAKERS", makers()), ("SHOPS", shops()), ("PRIVACY", privacy), ("FEEDBACK", feedback), ("BRAND", BRAND)]:
             text = text.replace("{{" + a + "}}", b)
         return text
 
@@ -151,6 +151,52 @@ def credits(photos):
 def shops():
     found = re.findall(r'^  "([\w.-]+)": \{ name: "([^"]+)", country: "(\w+)".*?about: "([^"]+)"', (ROOT / "web/shop.js").read_text(encoding="utf-8"), re.M)
     return "".join(f'<h3>{place}</h3><ul class="rows">' + "".join(f'<li><h4><a href="https://{h}">{n}</a></h4><p>{a}</p></li>' for h, n, c, a in found if c == code) + "</ul>" for code, place in [("CA", "Canada"), ("US", "USA"), ("GB", "UK")])
+
+
+def shelf_notes():
+    """A short note for each shelf: how to take in less, and two findings for each country."""
+    out = {}
+    for t in load("tested.json")["topics"]:
+        for shelf in t["shelves"]:
+            note = out.setdefault(shelf, {"topics": [], "tips": [], "found": []})
+            note["topics"].append([t["name"], t["id"]])
+            note["tips"] += t["tips"][:3]
+            note["found"] += [{"what": f["what"], "who": f["who"], "when": f["when"], "where": f["where"], "url": f["sources"][0]["url"]} for f in t["findings"]]
+    return out
+
+
+SURE = {"good": "Good evidence", "some": "Some evidence", "early": "Early or thin evidence"}
+PLACE = {"CA": "Canada", "US": "USA", "GB": "UK", "EU": "Europe"}
+
+
+def tested():
+    """The Tested page: what independent tests found, how to take in less, named results, and open data."""
+    data, e = load("tested.json"), lambda s: html.escape(str(s), quote=False)
+    link = lambda url, text: f'<a href="{html.escape(url)}">{e(text)}</a>'
+    where = lambda codes: ", ".join(PLACE[c] for c in codes)
+    out = ""
+    for group, title, say in [("metals", "Heavy metals", "Lead, cadmium, arsenic and mercury are in soil and water, so small amounts reach many foods. The aim is less over the years, not none."),
+                              ("plastics", "Plastics and packaging chemicals", "This is a young science. Tests find these in many foods, and what they do to people isn’t settled yet.")]:
+        topics = [t for t in data["topics"] if t["group"] == group]
+        if not topics:
+            continue
+        out += f'<h2 id="{group}">{title}</h2><p>{say}</p><nav class="jump" aria-label="{title}">' + "".join(f'<a href="#{t["id"]}">{e(t["name"])}</a>' for t in topics) + "</nav>"
+        for t in topics:
+            out += f'<section class="topic" id="{t["id"]}"><h3>{e(t["name"])}</h3><div class="tips"><b>To take in less</b><ul>' + "".join(f"<li>{e(x)}</li>" for x in t["tips"]) + "</ul></div>"
+            for f in t["findings"]:
+                sources = ", ".join(link(s["url"], s["title"]) + ("" if s["full"] else " (we read a summary)") for s in f["sources"])
+                out += (f'<details><summary><span>{e(f["what"])}</span><small>{e(f["who"])}, {e(f["when"])}. {where(f["where"])}</small></summary><dl><dt>How many</dt><dd>{e(f["how_many"])}</dd><dt>Measured against</dt><dd>{e(f["limit"])}</dd>'
+                        f'<dt>Keep in mind</dt><dd>{e(f["caveat"])}</dd><dt>How sure</dt><dd>{SURE[f["sure"]]}</dd><dt>Sources</dt><dd>{sources}</dd></dl></details>')
+            shelves = {n: f"aisle/{a}/{slug(n)}" for a, x in load("aisles.json").items() for n, _ in x["cats"]}
+            out += '<p class="go">' + " ".join(f'<a href="../index.html#{shelves[s]}">Shop {e(s[0].lower() + s[1:])}</a>' for s in t["shelves"]) + "</p></section>"
+    table = lambda rows, last: '<div class="scroll"><table><thead><tr><th scope="col">Product</th><th scope="col">Result</th><th scope="col">' + last + '</th></tr></thead><tbody>' + "".join(f'<tr><td><b>{e(b["brand"])}</b><br>{e(b["product"])}</td><td>{e(b["result"])}</td><td>{link(b["url"], b["who"].split(" (")[0])}, {e(b["when"])}. {e(b["said"])}</td></tr>' for b in rows) + "</tbody></table></div>"
+    named = data["low"]
+    out += ('<h2 id="named">Products that tested low</h2><p>These are a few of the lower results, in the testers’ own words. Each is for certain batches in one year, so it doesn’t prove that today’s pack is the same. Open the link for the full test, with the higher results too. We list more only where a tester’s rules allow it.</p>'
+            + "".join(f"<details><summary><span>{e(topic)}</span></summary>{table([b for b in named if b['topic'] == topic], 'Who tested it, and what they said')}</details>" for topic in dict.fromkeys(b["topic"] for b in named)))
+    out += ('<h2 id="listed">Named by a government</h2><p>Officials have told people not to use certain batches of these. Our cinnamon shelf holds back every brand on the FDA’s list. The list changes often, so <a href="https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead">check the latest one</a>.</p>'
+            f'<details><summary><span>See the {len(data["listed"])} entries</span></summary>{table(data["listed"], "Who listed it")}</details>')
+    out += '<h2 id="data">Look it up yourself</h2><p>These are official or open collections that anyone can search or download.</p>' + "".join(f'<h3>{PLACE[c]}</h3><ul class="rows">' + "".join(f'<li><h4>{link(d["url"], d["name"])}</h4><p>{e(d["what"])} <span class="date">{e(d["format"][0].upper() + d["format"][1:])}.</span></p></li>' for d in data["data"] if d["covers"][0] == c) + "</ul>" for c in ("CA", "US", "GB", "EU") if any(d["covers"][0] == c for d in data["data"]))
+    return out
 
 
 def makers():

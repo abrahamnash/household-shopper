@@ -6,7 +6,7 @@ Real food and simpler basics for your home, checked for your allergies. **Househ
 
 Say who's at home, what must be kept out and what you can spend. It plans the meals, finds real products, reads every label and fills the carts. You choose delivery and pay. For Canada, the USA and the UK.
 
-> Early version, 0.10.0. It reads labels, and labels can be wrong or out of date. Always read the pack before anyone with an allergy eats it. It isn't medical advice, and no allergist or dietitian has reviewed it yet.
+> Early version, 0.11.0. It reads labels, and labels can be wrong or out of date. Always read the pack before anyone with an allergy eats it. It isn't medical advice, and no allergist or dietitian has reviewed it yet.
 
 **[Open LivLyfe](https://abrahamnash.github.io/household-shopper/)**
 

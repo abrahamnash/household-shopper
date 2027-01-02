@@ -25,7 +25,7 @@ function urgent() { const box = $("askurgent"), say = []; if (chest()) say.push(
 // A simple tally. One answer at its worst, or one that can matter on its own, is never called "going well".
 function score(a) {
   const v = a.q.map((_, i) => answers[a.id + i]).filter(x => x != null), life = answers[a.id + "L"]; if (!v.length && life == null) return null;
-  const s = v.length ? Math.round((1 - v.reduce((t, x) => t + x, 0) / (v.length * 4)) * 100) : 100; return v.includes(4) || triggered(a) || life === 3 || a.id === "mood" && answers.mood1 > 0 ? Math.min(s, 70) : s;
+  const s = v.length ? Math.round((1 - v.reduce((t, x) => t + x, 0) / (v.length * 4)) * 100) : 100; return v.includes(4) || triggered(a) || life === 3 || a.id === "stress" && life === 2 || a.id === "mood" && answers.mood1 > 0 ? Math.min(s, 70) : s;
 }
 const wordFor = s => s == null ? ["Skipped", "none"] : s >= 71 ? ["Going well", "well"] : s >= 46 ? ["Worth a look", "look"] : ["Needs care", "care"];
 // Each one is offered only to the people its evidence is about.
@@ -49,7 +49,7 @@ function endCheck() {
     const li = el("li", null, "area " + wordFor(s)[1]), head = el("header"), t = HEALTH[a.id]; head.append(el("h3", a.name), el("b", wordFor(s)[0])); li.append(head); if (s == null) return li;
     const m = el("meter"); m.min = 0; m.max = 100; m.low = 46; m.high = 71; m.optimum = 100; m.value = s; m.setAttribute("aria-hidden", "true"); li.append(m);
     if (s < 71) { const ul = el("ul"); const tips = [...t.habits.filter(fits).slice(0, 2), ...t.foods.filter(fits).slice(0, 2)]; for (const x of tips) ul.append(el("li", x.text)); li.append(ul); const src = tips.map(x => x.source).filter((x, i, l) => x && l.indexOf(x) === i), p = el("p", "Where this comes from: ", "hint"); const names = src.map(u => WHO.find(([h]) => u.includes(h))?.[1] || "a published review"); src.forEach((u, i) => p.append(i ? ", " : "", out(names[i] + (names.filter(x => x === names[i]).length > 1 ? ` (${names.slice(0, i + 1).filter(x => x === names[i]).length})` : ""), u))); if (src.length) li.append(p); }
-    if (see) { const p = el("div", null, "see"), line = w => { const m = /^([^:]{8,90}:)(.*)$/s.exec(w), x = el("li"); if (m) x.append(el("b", m[1]), m[2]); else x.textContent = w; return x; }, now = t.see_doctor.when.filter(w => /\b(911|999|988)\b/.test(w)), later = t.see_doctor.when.filter(w => !now.includes(w)), first = el("ul", null, "signs"), rest = el("details"), more = el("ul", null, "signs"); first.append(...now.map(line)); more.append(...later.map(line)); rest.append(el("summary", "When to see a doctor"), more); p.append(first, ...(later.length ? [rest] : []), out("Official advice", t.see_doctor.source)); li.append(p); } return li; }));
+    if (see) { const p = el("div", null, "see"), line = w => { const m = /^([^:]{8,90}:)(.*)$/s.exec(w), x = el("li"); if (m) x.append(el("b", m[1]), m[2]); else x.textContent = w; return x; }, now = t.see_doctor.when.filter(w => /\b(911|999|988)\b|^Get medical help today|maternity unit/.test(w)), later = t.see_doctor.when.filter(w => !now.includes(w)), first = el("ul", null, "signs"), rest = el("details"), more = el("ul", null, "signs"); first.append(...now.map(line)); more.append(...later.map(line)); rest.append(el("summary", "When to see a doctor"), more); p.append(first, ...(later.length ? [rest] : []), out("Official advice", t.see_doctor.source)); li.append(p); } return li; }));
 }
 // What goes in the basket: the normal week, with fitting dinners and foods. Supplements are only ever offered.
 async function drawPlan() {
