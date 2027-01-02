@@ -1,6 +1,6 @@
 # Handover
 
-Everything needed to carry on from another computer or another Claude account. Last updated on 2 January 2027, at version 0.12.0.
+Everything needed to carry on from another computer or another Claude account. Last updated on 2 January 2027, at version 0.13.0.
 
 ## What this is
 
@@ -58,7 +58,7 @@ To undo a bad release, run `git revert` on the commit, then publish again. Don't
 | `web/tested.json` | The Tested page and the notes on shelves: findings, named results, the FDA cinnamon list and open data. Recheck the FDA list often |
 | `web/ways.json`, `ways.js` | Ways of eating: what each person has published, the evidence, what we leave out and our matching dinners. Never use a person's photo or say they endorse us |
 | `web/makers.json` | Makers we looked up, with the page where each mark was seen |
-| `web/journal/` | The articles. Their order is `ORDER` in `tools/build_web.py` |
+| `web/journal/` | The articles. Their order is `ORDER` in `tools/build_web.py`. Ones with the topic `True story` get a picture credit and sit in their own part. Use only facts with a source, and say plainly that we aren't connected with anyone named |
 | `web/photos.json` | Who took each photo, and its fingerprint. Update it when a photo changes |
 | `web/start.js` | Runs last: moving between views, menus and search |
 | `web/parts/` | The header, the footer and the icons. Every page shares them |

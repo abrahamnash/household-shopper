@@ -1,0 +1,37 @@
+{
+ "slug": "john-snow",
+ "title": "The doctor who blamed the water pump",
+ "dek": "London, 1854. A doctor, a doubting priest and a street pump changed how we think about clean water.",
+ "topic": "True story",
+ "minutes": 3,
+ "photo": "story-pump",
+ "body": "<p>In the last days of August 1854, people around Broad Street in Soho began to die. Within ten days, <a href=\"https://www.gavi.org/vaccineswork/long-view-john-snow-and-pump-handle-public-health\">more than 500</a> were dead. It was cholera.</p>\n<p>Most experts blamed bad air. A local doctor, John Snow, didn’t believe it. He thought it was in the water.</p>\n<h2>Knocking on doors</h2>\n<p>Snow took the list of deaths and marked them on a map. They crowded around one street pump. Then he looked for the odd ones out.</p>\n<ul><li>A woman miles away in Hampstead had died too. She’d moved away from Broad Street, but <a href=\"https://www.gavi.org/vaccineswork/long-view-john-snow-and-pump-handle-public-health\">had a bottle of its water sent over</a>.</li><li>The men at the brewery near the pump were fine. They drank <a href=\"https://epi-snow.ph.ucla.edu/Stream5_additionalitems_e.html\">beer, or water from the brewery’s own well</a>.</li></ul>\n<p>He took this to the local officials. The next day, 8 September, they had the handle taken off the pump.</p>\n<h2>The part that often gets left out</h2>\n<p>The outbreak was <a href=\"https://epi-snow.ph.ucla.edu/Stream2_BSPoutbreak_e.html\">already fading</a> by then, partly because so many people had fled. Snow didn’t stop it alone.</p>\n<p>And it was a doubter who found the missing piece. Henry Whitehead, a young priest, <a href=\"https://daily.jstor.org/john-snow-and-the-birth-of-epidemiology\">thought Snow was wrong</a>. He went door to door to check, and changed his mind. He traced the start to a sick baby at number 40. Her washing water had gone into a cesspit by the door, and it was leaking into the pump’s supply.</p>\n<p>You can still see <a href=\"https://www.londonmuseum.org.uk/collections/london-stories/john-snow-cholera-broad-street-pump/\">a copy of the pump</a> there today, without its handle, outside a pub called the John Snow.</p>\n<h2>What we take from it</h2>\n<p>Clean water is the best health invention most of us never think about. If you’re curious about yours, start with your supplier’s free report, not with a filter.</p>",
+ "sources": [
+  {
+   "text": "Gavi: John Snow and the pump handle",
+   "url": "https://www.gavi.org/vaccineswork/long-view-john-snow-and-pump-handle-public-health"
+  },
+  {
+   "text": "UCLA School of Public Health: the Broad Street outbreak",
+   "url": "https://epi-snow.ph.ucla.edu/Stream2_BSPoutbreak_e.html"
+  },
+  {
+   "text": "UCLA School of Public Health: on the trail of an epidemic. We read part of it.",
+   "url": "https://epi-snow.ph.ucla.edu/Stream5_additionalitems_e.html"
+  },
+  {
+   "text": "JSTOR Daily: John Snow and the birth of epidemiology. We read part of it.",
+   "url": "https://daily.jstor.org/john-snow-and-the-birth-of-epidemiology"
+  },
+  {
+   "text": "London Museum: John Snow and the Broad Street pump. We read part of it.",
+   "url": "https://www.londonmuseum.org.uk/collections/london-stories/john-snow-cholera-broad-street-pump/"
+  }
+ ],
+ "related": {
+  "dinners": [],
+  "categories": [
+   "Kitchen"
+  ]
+ }
+}

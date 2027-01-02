@@ -1,0 +1,35 @@
+{
+ "slug": "james-lind",
+ "title": "Twelve sailors, six cures, one winner",
+ "dek": "In 1747 a ship’s surgeon ran one of the first fair tests in medicine. The answer was fruit. The navy took 48 years to act.",
+ "topic": "True story",
+ "minutes": 3,
+ "photo": "story-lind",
+ "body": "<p>It was May 1747. HMS Salisbury had been at sea for eight weeks, and the crew were falling ill. Their gums rotted. Their legs gave way. It was scurvy, and nobody agreed on a cure.</p>\n<p>The ship’s surgeon, James Lind, did something unusual. Instead of arguing, he tested.</p>\n<h2>A fair test</h2>\n<p>He picked <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC6399651\">twelve men</a> who were about as sick as each other. They slept in the same part of the ship and ate the same food. Then he split them into six pairs, and each pair got a different cure.</p>\n<ul><li>Cider</li><li>A weak acid called elixir of vitriol</li><li>Vinegar</li><li>Sea water</li><li><a href=\"https://scielosp.org/pdf/bwho/2004.v82n10/791-792/en\">Two oranges and a lemon a day</a></li><li>A paste with garlic and mustard</li></ul>\n<p>You can guess the ending. After six days, one of the men on fruit was <a href=\"https://edwebprofiles.ed.ac.uk/node/62489\">fit for duty</a>. The other was well enough to help nurse the rest.</p>\n<h2>Then nothing happened</h2>\n<p>Lind published his book in <a href=\"https://www.rcseng.ac.uk/library-and-publications/library/blog/the-many-forms-of-sea-sickness\">1753</a>. But he never made the case for lemons very clearly, and the navy didn’t order lemon juice for its ships until <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC6399651\">1795</a>. Once it did, scurvy faded and the number of sick sailors halved.</p>\n<p>The reason it worked, vitamin C, wasn’t understood until the twentieth century.</p>\n<h2>What we take from it</h2>\n<p>Be wary of a cure with a good story and no comparison. Lind’s question is still the best one to ask about any supplement: compared with what?</p>\n<p>And eat some fruit. You don’t need a ship’s surgeon for that.</p>",
+ "sources": [
+  {
+   "text": "James Lind and scurvy, 1747 to 1795. Medical journal article, free to read.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399651"
+  },
+  {
+   "text": "World Health Organization Bulletin: the case of scurvy. We read part of it.",
+   "url": "https://scielosp.org/pdf/bwho/2004.v82n10/791-792/en"
+  },
+  {
+   "text": "University of Edinburgh: James Lind. We read part of it.",
+   "url": "https://edwebprofiles.ed.ac.uk/node/62489"
+  },
+  {
+   "text": "Royal College of Surgeons of England: the many forms of sea sickness. We read part of it.",
+   "url": "https://www.rcseng.ac.uk/library-and-publications/library/blog/the-many-forms-of-sea-sickness"
+  }
+ ],
+ "related": {
+  "dinners": [
+   "salmonquinoa",
+   "chickpeatray",
+   "salmonstew"
+  ],
+  "categories": []
+ }
+}

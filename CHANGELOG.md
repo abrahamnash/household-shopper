@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.0
+
+- True stories: seven short pieces on real people and real processes. How matcha is made in Uji, Lucy Wills and the jar of Marmite, John Snow's pump, Elsie Widdowson's wartime ration, Aleppo soap, James Lind's sailors, and how three small makers started. Each has its sources and picture credits.
+- The journal now has two parts, stories and everyday guides, and the home page features three stories.
+
 ## 0.12.0
 
 - Ways of eating: an optional start for your week. Nine styles, such as Mediterranean, Mark Hyman's and Bryan Johnson's. Each says what the person has published, how sure the evidence is, what we leave out and what they sell. Nobody named is connected with the site. Allergies are still checked.

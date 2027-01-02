@@ -43,7 +43,7 @@ class Look(unittest.TestCase):
                 file, _, part = href.partition("#")
                 target = page if not file else (page.parent / file).resolve()
                 self.assertTrue(target.exists(), f"{page.name}: {href}")
-                if part and target.name == "index.html":
+                if part and target == (built / "index.html").resolve():
                     self.assertTrue(part in parts or part in ids, f"{page.name}: {href}")
                 elif part:
                     self.assertIn(f'id="{part}"', target.read_text(encoding="utf-8"), f"{page.name}: {href}")

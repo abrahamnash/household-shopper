@@ -14,7 +14,9 @@ import shopper as L
 
 TILES = [("Weekly shop", "cat-weekly", "shop"), ("Tea and matcha", "cat-tea", "aisle/food/matcha-and-tea"), ("Pantry", "cat-pantry", "aisle/food"), ("Household", "cat-home", "aisle/household"),
          ("Body and baby", "cat-body", "aisle/body"), ("Supplements", "cat-supplements", "aisle/supplements")]
-ORDER = ["thirty-plants", "sleep", "matcha", "seed-oils", "cleaning-cupboard", "healthy-on-a-budget", "supplements-worth-it", "tinned-fish", "pans", "breakfast", "longevity-sense", "water", "reading-labels", "stress-and-nature"]  # the journal, first to last
+ORDER = ["thirty-plants", "sleep", "matcha", "seed-oils", "cleaning-cupboard", "healthy-on-a-budget", "supplements-worth-it", "tinned-fish", "pans", "breakfast", "longevity-sense", "water", "reading-labels", "stress-and-nature"]
+STORY = "True story"  # the topic that marks one: real people and real processes, each with its sources
+ORDER += ["how-matcha-is-made", "lucy-wills", "three-makers", "john-snow", "elsie-widdowson", "aleppo-soap", "james-lind"]  # the journal, first to last
 BRAND = "LivLyfe"  # the name of the whole site. Household Shopper is the part that fills the cart.
 
 
@@ -81,7 +83,9 @@ def build():
     credits = load("photos.json")
     tiles = "".join(f'<li><a href="#{to}"><img src="photos/{img}.webp" width="1200" height="900" loading="lazy" alt=""><b>{name}</b></a></li>' for name, img, to in TILES)
     news = "".join(f'<li><a href="journal/{a["slug"]}.html"><img src="photos/{a["photo"]}.webp" width="1200" height="900" loading="lazy" alt=""><small>{a["topic"]}</small><h3>{a["title"]}</h3><p>{a["dek"]}</p></a></li>' for a in articles()[:4])
-    page = re.sub(r"\{\{ALT:([\w-]+)\}\}", lambda m: credits[m[1]]["alt"], page).replace("{{TILES}}", tiles).replace("{{READS}}", news)
+    told = [a for a in articles() if a["topic"] == STORY]
+    tales = "".join(f'<li><a href="journal/{a["slug"]}.html"><img src="photos/{a["photo"]}.webp" width="1200" height="900" loading="lazy" alt=""><h3>{a["title"]}</h3><p>{a["dek"]}</p></a></li>' for a in told[:3])
+    page = re.sub(r"\{\{ALT:([\w-]+)\}\}", lambda m: credits[m[1]]["alt"], page).replace("{{TILES}}", tiles).replace("{{READS}}", news).replace("{{TALES}}", tales)
     page = page.replace("{{TOP}}", read("parts/icons.html").strip() + frame("top.html", "", "guides/", "journal/", search, privacy, place, '<b id="count"></b>')).replace("{{FOOT}}", frame("foot.html", "", "guides/", "journal/", "", privacy))
     return page.replace("{{CSP}}", csp).replace("{{BRAND}}", BRAND).replace("{{SCRIPT}}", script)
 
@@ -116,10 +120,11 @@ def reading():
     every = articles()
     shell = lambda title, about, body: f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n{{{{HEAD}}}}\n<title>{esc(title)} | {BRAND}</title>\n<meta name="description" content="{esc(about)}">\n{{{{STYLE}}}}\n</head>\n<body>\n{{{{TOP}}}}\n{body}\n{{{{FOOT}}}}\n</body>\n</html>\n'
     tile = lambda a: f'<li><a href="{a["slug"]}.html"><img src="../photos/{a["photo"]}.webp" width="1200" height="900" loading="lazy" alt=""><small>{a["topic"]}</small><h3>{esc(a["title"])}</h3><p>{esc(a["dek"])}</p></a></li>'
-    first = every[0] if every else None
+    told, guides = [a for a in every if a["topic"] == STORY], [a for a in every if a["topic"] != STORY]
+    first = told[0] if told else None
     if first:
         lead = f'<a class="leadread" href="{first["slug"]}.html"><img src="../photos/{first["photo"]}.webp" width="1200" height="900" alt=""><span><small>{first["topic"]}</small><b>{esc(first["title"])}</b><i>{esc(first["dek"])}</i></span></a>'
-        out["journal/index.html"] = finish(shell("Journal", "Clear reading on food, home and everyday health.", f'<main id="main" class="wide"><h1>Journal</h1><p class="lead">Food, home and everyday health, in plain English, with sources you can open.</p>{lead}<ul class="reads">{"".join(map(tile, every[1:]))}</ul></main>'), "journal")
+        out["journal/index.html"] = finish(shell("Journal", "Clear reading on food, home and everyday health.", f'<main id="main" class="wide"><h1>Journal</h1><p class="lead">Food, home and everyday health, in plain English, with sources you can open.</p>{lead}<h2 id="stories">True stories</h2><p>Real people, real discoveries, and how good things are really made.</p><ul class="reads">{"".join(map(tile, told[1:]))}</ul><h2 id="guides">Everyday guides</h2><p>Plain answers to common questions about food, home and health.</p><ul class="reads">{"".join(map(tile, guides))}</ul></main>'), "journal")
     dishes = dict(re.findall(r'\{ id: "(\w+)", kind: "\w+", name: "([^"]+)"', css("shop.js")))
     shelves = {n: (f"aisle/{a}/{slug(n)}", n) for a, v in load("aisles.json").items() for n, _ in v["cats"]}
     for n, a in enumerate(every):
@@ -127,8 +132,11 @@ def reading():
         links = [(f"#{shelves[c][0]}", f"Shop {c[0].lower() + c[1:]}") for c in a["related"]["categories"]] + [(f"#dish/{d}", "Cook " + dishes[d][0].lower() + dishes[d][1:]) for d in a["related"]["dinners"][:3]]
         go = "".join(f'<li><a href="../index.html{to}">{esc(t)}</a></li>' for to, t in links) or '<li><a href="../index.html#shop">Plan your weekly shop</a></li>'
         src = "".join(f'<li><a href="{esc(s["url"])}">{esc(s["text"])}</a></li>' for s in a["sources"])
-        more = "".join(tile(every[(n + k) % len(every)]) for k in (1, 2, 3))
-        out[f'journal/{a["slug"]}.html'] = finish(shell(a["title"], a["dek"], f'<main id="main"><article><p class="topic"><a href="index.html">Journal</a> <i aria-hidden="true">/</i> <span>{a["topic"]}</span></p><h1 class="serif">{esc(a["title"])}</h1><p class="lead">{esc(a["dek"])}</p><p class="date">{a["minutes"]} minute read. Checked 2 January 2027.</p><img class="top" src="../photos/{a["photo"]}.webp" width="1200" height="900" alt="{esc(photos[a["photo"]]["alt"])}">{body}<div class="do"><h2>Put it to use</h2><ul>{go}</ul></div><details class="src"><summary>Sources</summary><ol>{src}</ol></details><p class="note">Written with AI from the sources above, and not yet checked by a dietitian. It’s general reading, not medical advice. See your doctor about anything that worries you, and before changing medicine or supplements.</p></article></main><section class="wide more"><h2>Read next</h2><ul class="reads">{more}</ul></section>'), "journal")
+        kin = told if a in told else guides
+        more = "".join(tile(kin[(kin.index(a) + k) % len(kin)]) for k in (1, 2, 3))
+        shot = photos[a["photo"]]
+        by = f'<p class="shot">{"Picture" if a["photo"] == "story-lind" else "Photo"}: <a href="{esc(shot["source"])}">{esc(shot["by"])}</a>{licence(shot)}</p>' if a in told else ""
+        out[f'journal/{a["slug"]}.html'] = finish(shell(a["title"], a["dek"], f'<main id="main"><article><p class="topic"><a href="index.html">Journal</a> <i aria-hidden="true">/</i> <span>{a["topic"]}</span></p><h1 class="serif">{esc(a["title"])}</h1><p class="lead">{esc(a["dek"])}</p><p class="date">{a["minutes"]} minute read. Checked 2 January 2027.</p><img class="top" src="../photos/{a["photo"]}.webp" width="1200" height="900" alt="{esc(shot["alt"])}">{by}{body}<div class="do"><h2>Put it to use</h2><ul>{go}</ul></div><details class="src"><summary>Sources</summary><ol>{src}</ol></details><p class="note">Written with AI from the sources above, and not yet checked by a dietitian. It’s general reading, not medical advice. See your doctor about anything that worries you, and before changing medicine or supplements.</p></article></main><section class="wide more"><h2>Read next</h2><ul class="reads">{more}</ul></section>'), "journal")
     return out
 
 
@@ -144,8 +152,14 @@ def tidy(body):
     return body.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
 
 
+def licence(c):
+    """Creative Commons pictures need their licence named and linked, and any change said."""
+    m = re.fullmatch(r"CC (BY(?:-SA)?) (\d\.\d)", c.get("licence", ""))
+    return f', <a href="https://creativecommons.org/licenses/{m[1].lower()}/{m[2]}/">{c["licence"]}</a>, cropped' if m else f', {c["licence"]}' if c.get("licence") else ""
+
+
 def credits(photos):
-    return "<ul>" + "".join(f'<li><a href="{html.escape(c["source"])}">{html.escape(c["alt"])}</a>{", by " + html.escape(c["by"]) if c["by"] else ""}</li>' for c in photos.values() if not c.get("cropped")) + "</ul>"
+    return "<ul>" + "".join(f'<li><a href="{html.escape(c["source"])}">{html.escape(c["alt"])}</a>{", by " + html.escape(c["by"]) if c["by"] else ""}{licence(c)}</li>' for c in photos.values() if not c.get("cropped")) + "</ul>"
 
 
 def shops():

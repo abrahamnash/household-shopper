@@ -160,7 +160,7 @@ class Ways(unittest.TestCase):
 
 class Journal(unittest.TestCase):
     def test_every_article_shows_its_sources_and_says_how_it_was_written(self):
-        self.assertEqual(len(JOURNAL), 14)
+        self.assertEqual(len(JOURNAL), 21)
         for a in JOURNAL:
             self.assertGreaterEqual(len(a["sources"]), 4, a["slug"])
             linked = set(re.findall(r'href="([^"]+)"', a["body"]))
@@ -168,6 +168,18 @@ class Journal(unittest.TestCase):
             page = (ROOT / f"docs/journal/{a['slug']}.html").read_text(encoding="utf-8")
             self.assertIn("Written with AI", page)
             self.assertNotRegex(page, r"<script|<iframe|\son\w+=|\sstyle=|\{\{")
+
+    def test_true_stories_credit_their_pictures_and_claim_no_ties(self):
+        told = [a for a in JOURNAL if a["topic"] == "True story"]
+        photos = json.loads((ROOT / "web/photos.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(told), 7)
+        for a in told:
+            page, shot = (ROOT / f"docs/journal/{a['slug']}.html").read_text(encoding="utf-8"), photos[a["photo"]]
+            self.assertTrue(shot["by"] and shot["source"] in page, a["slug"])
+            if shot.get("licence", "").startswith("CC "):
+                self.assertIn(f'">{shot["licence"]}</a>, cropped', page, a["slug"])
+        makers = next(a for a in told if a["slug"] == "three-makers")
+        self.assertIn("We aren’t connected with any of them", makers["body"])
 
 
 if __name__ == "__main__":

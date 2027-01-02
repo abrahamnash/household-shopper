@@ -370,5 +370,51 @@
   "source": "https://images.unsplash.com/photo-1714062108809-7ca61cb88045",
   "sha256": "1eba4035ed92951dbd2ed3566857cca10bf8e5dc1dd7cfdecfc147a7c8ef90a8",
   "cropped": true
+ },
+ "story-greens": {
+  "alt": "Two hands holding a bowl of spinach leaves",
+  "by": "Louis Hansel",
+  "source": "https://unsplash.com/photos/green-leaves-on-blue-plastic-bowl-4VMqrwYfmDw",
+  "sha256": "eb2e91afbebb74f78067a90e85a2ff63ea519b76bc17c948f4d8a6f466e78945"
+ },
+ "story-lind": {
+  "alt": "Painting of James Lind in a white wig, with his hand on a book",
+  "by": "Sir George Chalmers",
+  "source": "https://commons.wikimedia.org/wiki/File:James_Lind_by_Chalmers.jpg",
+  "licence": "public domain",
+  "sha256": "9c0a6ad3eabc84c319df49243c8a8a0e12572b622494430af637b66852ceafcc"
+ },
+ "story-mill": {
+  "alt": "Bright green matcha spilling from a granite mill in Uji, Japan",
+  "by": "Derjochenmeyer",
+  "source": "https://commons.wikimedia.org/wiki/File:Matcha_stone_mill_grinding_tencha_into_powder.jpg",
+  "licence": "CC BY-SA 4.0",
+  "sha256": "92dda6148a103ef0ccb281d7037c525122fa9b013a2188fe8e9e444b7963e823"
+ },
+ "story-bread": {
+  "alt": "A sliced loaf of wholegrain bread on a wooden board",
+  "by": "Jude Infantini",
+  "source": "https://unsplash.com/photos/selective-focus-photography-of-sliced-bread-rYOqbTcGp1c",
+  "sha256": "9a341a547f29acbd3e9f9e3ec6f46ef9f2ae635966e7f9c5b026946143ddfffa"
+ },
+ "story-soap": {
+  "alt": "Thousands of green soap cubes stacked to dry in a stone workshop in Aleppo",
+  "by": "Bernard Gagnon",
+  "source": "https://commons.wikimedia.org/wiki/File:Aleppo_soap_03.jpg",
+  "licence": "CC BY-SA 3.0",
+  "sha256": "f5843d31ee1be2bd230fad7aaa2dbfab36d0a9f4c626bce95d62134a9082bfa2"
+ },
+ "story-pump": {
+  "alt": "The copy of the Broad Street pump outside the John Snow pub in Soho, London",
+  "by": "Whispyhistory",
+  "source": "https://commons.wikimedia.org/wiki/File:Broadwick_street_pump_and_John_Snow_pub.jpg",
+  "licence": "CC BY-SA 4.0",
+  "sha256": "f295eba6d80bde58df1c4fb39167c6f8cc80d5252f17f08e7f13e4a89c60836d"
+ },
+ "story-boat": {
+  "alt": "A small, worn blue fishing boat tied up in clear green water",
+  "by": "Denis Gorbuleac",
+  "source": "https://unsplash.com/photos/weathered-blue-fishing-boat-on-water-xwR6jLrqZbs",
+  "sha256": "425cc981d75342c0ae44e7c9371114979e9ea10c534f577dfd2f112baa40cb5e"
  }
 }

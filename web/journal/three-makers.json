@@ -1,0 +1,51 @@
+{
+ "slug": "three-makers",
+ "title": "Three small makers, and how they started",
+ "dek": "A fisherman’s son, a turmeric latte and a jar of beans. Real people behind food we like.",
+ "topic": "True story",
+ "minutes": 3,
+ "photo": "story-boat",
+ "body": "<p>Behind a lot of good food is someone who got annoyed enough to do something. Here are three of them.</p>\n<h2>Skipper Otto, Vancouver</h2>\n<p>Otto Strobel had fished off British Columbia since <a href=\"https://modernfarmer.com/2024/09/spotlight-on-a-community-supported-fishery/\">the 1960s</a>. By the 2000s, small boats like his were struggling to break even.</p>\n<p>His son Shaun and daughter-in-law Sonia were <a href=\"https://www.vancouverisawesome.com/courier-archive/news/community-fishery-hits-the-spot-3011548\">both teachers</a>. They bought vegetables straight from a farm each season, and wondered if fish could work the same way. In 2008 they started with <a href=\"https://ocean.org/blog/skipper-ottos-community-supported-fishery\">40 members and two fishermen</a>. One was Otto.</p>\n<p>Members pay before the season, so crews know their catch is sold. By 2024 there were about 8,000 members and 45 fishing families.</p>\n<h2>Diaspora Co., Oakland and India</h2>\n<p>In 2016 Sana Javeri Kadri, who grew up in Mumbai, kept seeing turmeric lattes in California. The turmeric was <a href=\"https://www.afar.com/magazine/diaspora-co-wants-to-change-the-way-you-think-about-spices\">flat and dusty</a>, nothing like the spice she knew.</p>\n<p>She flew home and rang farm institutes until one introduced her to <a href=\"https://fortune.com/2025/07/03/diaspora-co-spices-india-startup-turmeric/\">Prabhu Kasaraneni</a>. His family had grown turmeric for generations, and he’d taught himself organic farming from YouTube. She started by selling only his. The company now buys from more than 140 farms.</p>\n<h2>Bold Bean Co, UK</h2>\n<p>Amelia Christie-Miller used to think beans were <a href=\"https://www.foodnavigator.com/Article/2025/06/05/bold-bean-co/\">boring</a>. Then, as a student in Spain, she ate butter beans straight from a jar and changed her mind on the spot.</p>\n<p>She wanted to sell beans at a good price to people used to paying pennies. So she went to <a href=\"https://www.bl.uk/bipc/success-stories/case-studies/amelia-christie-miller-bold-bean-co\">the British Library</a> to study the market, and launched in 2021.</p>\n<h2>What we take from it</h2>\n<p>None of them invented a new food. They took an old one seriously, and paid attention to who grew it or caught it.</p>\n<p>We aren’t connected with any of them, and we earn nothing if you buy from them. These stories come from interviews and articles, not from talking to them ourselves.</p>",
+ "sources": [
+  {
+   "text": "Modern Farmer: a community-supported fishery, September 2024",
+   "url": "https://modernfarmer.com/2024/09/spotlight-on-a-community-supported-fishery/"
+  },
+  {
+   "text": "Vancouver Is Awesome: community fishery hits the spot. We read part of it.",
+   "url": "https://www.vancouverisawesome.com/courier-archive/news/community-fishery-hits-the-spot-3011548"
+  },
+  {
+   "text": "Ocean Wise: Skipper Otto’s. We read part of it.",
+   "url": "https://ocean.org/blog/skipper-ottos-community-supported-fishery"
+  },
+  {
+   "text": "Fortune: Diaspora Co., July 2025",
+   "url": "https://fortune.com/2025/07/03/diaspora-co-spices-india-startup-turmeric/"
+  },
+  {
+   "text": "Afar: where your spices come from. We read part of it.",
+   "url": "https://www.afar.com/magazine/diaspora-co-wants-to-change-the-way-you-think-about-spices"
+  },
+  {
+   "text": "FoodNavigator: Bold Bean Co, June 2025. We read part of it.",
+   "url": "https://www.foodnavigator.com/Article/2025/06/05/bold-bean-co/"
+  },
+  {
+   "text": "British Library: Amelia Christie-Miller. We read part of it.",
+   "url": "https://www.bl.uk/bipc/success-stories/case-studies/amelia-christie-miller-bold-bean-co"
+  }
+ ],
+ "related": {
+  "dinners": [
+   "sardine",
+   "beans",
+   "curry"
+  ],
+  "categories": [
+   "Fish",
+   "Herbs and spices",
+   "Beans and lentils"
+  ]
+ }
+}
