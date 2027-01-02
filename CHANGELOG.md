@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0
+
+- The site is now called LivLyfe. Household Shopper is the part that fills the cart.
+- A full website: a header with search, menus, a home page, a recipes page, About, Questions, and a proper footer.
+- 34 dinners, with their own search and filters. Add one to your week and the cart changes to match. "Pick another week" gives a new balanced set.
+- New foods: ground turkey, white fish, mushrooms, cauliflower, leeks, green beans and parsley.
+- Our own block-print drawings for every dinner.
+
 ## 0.8.0
 
 - A plainer first screen: what it does in one line, the questions, and the **Fill my cart** button without scrolling on a phone.

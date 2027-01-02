@@ -190,7 +190,7 @@ const PLANTS = { rice: 1, peas: 1, seeds: 1, broccoli: 1, lentils: 1, tomatoes: 
 function balance(gate, h, meals, o) {
   const week = meals.slice(0, Math.max(1, Math.round(o.dinners / o.weeks))), plants = new Set(), kinds = {}; for (const m of week) kinds[m.kind] = (kinds[m.kind] || 0) + 1;
   for (const d of [...week, o.breakfast && DAILY.breakfast, o.lunch && DAILY.lunch].filter(Boolean)) { for (const k of Object.keys(d.use)) if (PLANTS[k] && !avoidsFood(gate, h, k)) plants.add(k); for (const f of d.fresh) if (!avoidsFresh(gate, h, f)) plants.add(f); }
-  return { kinds, plants: plants.size };
+  return { kinds, plants: plants.size, oily: week.filter(m => m.use.salmon || m.use.sardines).length };
 }
 function mealsFor(h) { const s = new Set(h.switches || []); return MEALS.filter(m => !m.out.some(x => s.has(x))); }
 // How much of each fresh food one week needs. Later weeks are bought when they come, because it won't keep.

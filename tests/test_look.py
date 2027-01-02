@@ -20,12 +20,36 @@ class Look(unittest.TestCase):
     def test_every_id_the_script_uses_is_on_the_page(self):
         ids = re.findall(r'\bid="([^"]+)"', PAGE)
         self.assertEqual(len(ids), len(set(ids)), "an id is used twice")
-        made = {"supps-d3", "mix-0"}  # app.js makes these itself
+        made = {"supps-d3", "mix-0", "dishhead"}  # the script makes these itself
+        ids += re.findall(r'\bid="([^"]+)"', (ROOT / "web/parts/top.html").read_text(encoding="utf-8") + (ROOT / "tools/build_web.py").read_text(encoding="utf-8"))
         self.assertEqual(set(re.findall(r'\$\("([\w-]+)"\)', APP)) - set(ids) - made, set())
 
-    def test_the_menu_goes_to_all_four_parts(self):
-        menu = re.search(r"<nav.*?</nav>", PAGE, re.S)[0]
-        self.assertEqual(re.findall(r'href="([^"]+)"[^>]*>([^<]+)', menu), [("#shop", "Shop"), ("#cook", "Dinners"), ("#supplements", "Supplements"), ("guides/eating-well.html", "Guides")])
+    def test_every_link_in_the_site_goes_somewhere(self):
+        """Each #part is a real part of the site, each guide exists, and the top and bottom are the same on every page."""
+        built = ROOT / "docs"
+        parts = {"home", "shop", "recipes", "supplements"} | {"recipes/" + k for k in ("fish", "meat", "eggs", "beans", "quick")}
+        main = (built / "index.html").read_text(encoding="utf-8")
+        ids = set(re.findall(r'\bid="([^"]+)"', main))
+        for page in [built / "index.html", *(built / "guides").glob("*.html")]:
+            text = page.read_text(encoding="utf-8")
+            self.assertNotIn("{{", re.sub(r"<script>.*?</script>", "", text, flags=re.S), page.name)
+            self.assertIn('class="site"', text); self.assertIn('class="foot"', text)
+            for href in re.findall(r'<a [^>]*?href="([^"]+)"', re.sub(r"<script>.*?</script>", "", text, flags=re.S)):
+                if href.startswith("http"):
+                    continue
+                file, _, part = href.partition("#")
+                target = page if not file else (page.parent / file).resolve()
+                self.assertTrue(target.exists(), f"{page.name}: {href}")
+                if part and target.name == "index.html":
+                    self.assertTrue(part in parts or part in ids, f"{page.name}: {href}")
+                elif part:
+                    self.assertIn(f'id="{part}"', target.read_text(encoding="utf-8"), f"{page.name}: {href}")
+
+    def test_every_dinner_has_pictures(self):
+        art = set(re.findall(r'<symbol id="a-(\w+)"', (ROOT / "web/parts/art.html").read_text(encoding="utf-8")))
+        cook = (ROOT / "web/cook.js").read_text(encoding="utf-8")
+        used = set(re.findall(r'\w+: "(\w+)"', re.search(r"const ART = \{.*?\};", cook, re.S)[0]))
+        self.assertLessEqual(used, art)
 
     def test_the_notice_is_in_full_view_before_the_tick_and_nothing_starts_without_it(self):
         """Short, but never folded away, and always read before the tick."""

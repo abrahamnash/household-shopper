@@ -99,6 +99,7 @@ function show() {
   const costs = h.country === "GB" ? "delivery" : "tax and delivery";
   $("result").hidden = false; $("slideout").textContent = cash(o.budget).replace(".00", "");
   if (pillMode) preview(); else serve(p);
+  $("cartnow").hidden = pillMode || !by.length; if (!pillMode) $("cartnow").replaceChildren(`Your cart now: ${cash(p.total)}. `, (() => { const a = el("a", "See it"); a.href = "#shop"; return a; })());
   $("dinnerline").hidden = pillMode || !by.length; if (!pillMode) { const n = new Set(p.meals).size; $("dinnersay").textContent = picked && n < picked.length ? `These shops have the food for ${n || "none"} of the ${picked.length} dinners you chose.` : n ? `It covers ${n === 1 ? "1 dinner" : `${n} dinners`}${n < o.dinners && n > 1 ? " that take turns" : ""}.` : "It covers no dinners."; }
   $("sum").textContent = pillMode ? `${cash(p.total)} in all` : p.nearby.length ? `${cash(p.total)} in your cart${by.length > 1 ? "s" : ""}` : `${cash(p.total)} for ${SPANS[o.span][1]}`;
   $("sumnote").textContent = (p.over ? `${p.total > o.budget ? `That's ${cash(p.total - o.budget)} over your budget` : `That leaves only ${cash(o.budget - p.total)} for fresh food and ${costs}`}, and nothing cheaper passes. Take something out or raise the budget.` : `${cash(o.budget - p.total)} is left for ${pillMode || !p.local.length ? "" : `the food on your “Buy nearby” list${h.country === "GB" ? " and " : ", "}`}${costs}.`) + ` It read ${p.checked} products${p.kept ? ` and kept out ${p.kept}` : ""}.`;
@@ -140,7 +141,7 @@ function cart(shop, lines, p) {
   top.append(words); box.append(top, list);
   for (const l of lines) {
     const li = el("li"), pic = el("div", null, "pic"), buy = el("div", null, "buy"), why = el("div", l.c.good.slice(0, 3).join(", ").replace(/^./, x => x.toUpperCase()), "why"), alt = p.options[l.key].filter(c => c === l.c || p.mix || p.shops.includes(c.shop));
-    if (l.c.img) pic.append(photo(l.c)); const tag = el("span", needFor(l.key, asked.h.country).label); tag.setAttribute("aria-hidden", "true"); pic.append(tag); // shown until there is a photo, and instead of one
+    if (l.c.img) pic.append(photo(l.c)); const tag = el("span", needFor(l.key, asked.h.country).label); tag.setAttribute("aria-hidden", "true"); pic.append(tag); if (ART[l.key]) pic.append(picture(ART[l.key])); // shown until there is a photo, and instead of one
     const note = [l.c.note, !asked.pillMode && asked.o.weeks > 1 && FREEZE.includes(l.key) ? "Freeze what you won't cook in a day or two." : ""].filter(Boolean).join(" "); if (note) why.append(el("i", note));
     const seal = ["ewg", "safer", "madesafe"].find(m => l.c.marks?.includes(m)); if (seal) why.append(out(`Check it on ${seal === "ewg" ? "EWG" : seal === "safer" ? "the EPA list" : "MADE SAFE"}`, checkLink(seal, l.key, l.c.name), "seal"));
     const b = (t, say, f, cls) => { const x = el("button", t, cls); x.type = "button"; x.setAttribute("aria-label", say); x.onclick = () => { const at = `${l.key}|${t}`; f(); show(); (document.querySelector(`[data-at="${at}"]`) || $("sum")).focus({ preventScroll: true }); }; x.dataset.at = `${l.key}|${t}`; return x; };
@@ -177,24 +178,40 @@ if (LAUNCH.pay) { $("pay").href = LAUNCH.pay; $("pay").textContent = LAUNCH.pay_
 
 /* Choosing dinners. The cart is worked out again from what's ticked, with no need to ask the shops a second time. */
 const nights = o => o.weeks > 1 ? Infinity : o.dinners; // a longer shop can hold every dinner, and they take turns
-let shownDinners = []; // what is ticked now
+const SHOWN = 12, KIND = { all: "All", ...KINDS, quick: "45 minutes or less" };
+let shownDinners = [], can = [], lost = new Set(), kind = "all", every = false, turn = 0, drawn = ""; // can: the dinners this home can eat. lost: those these shops don't have the food for
+for (const [v, text] of Object.entries(KIND)) { const l = el("label"), i = el("input"); i.type = "radio"; i.name = "kind"; i.value = v; i.id = "kind-" + v; i.checked = v === "all"; i.addEventListener("change", () => { kind = v; every = false; drawMenu(); history.replaceState(null, "", v === "all" ? "#recipes" : "#recipes/" + v); }); l.append(i, el("span", text)); $("kinds").append(l); }
+document.querySelectorAll(".howmany").forEach(e => { e.textContent = MEALS.length; });
+const quick = m => RECIPES[m.id].total <= 45;
+function drawMenu() {
+  const h = household(), q = $("rq").value.trim(), now = JSON.stringify([can.map(m => m.id), h, q, kind, every]);
+  if (now !== drawn) { // the week's own dinners come first, and the order then stays put while someone is choosing
+    drawn = now; const some = can.filter(m => (kind === "all" || (kind === "quick" ? quick(m) : m.kind === kind)) && (!q || matches(m, q))).sort((a, b) => shownDinners.includes(b.id) - shownDinners.includes(a.id)), list = every ? some : some.slice(0, SHOWN);
+    $("menu").replaceChildren(...list.map((m, n) => card(m, h, n, openDish, choose)));
+    $("found").textContent = some.length ? `${some.length} ${some.length === 1 ? "dinner" : "dinners"}${q ? ` with “${q}”` : ""}` : `Nothing with “${q}”${kind === "all" ? "" : " in this group"}. Try one food, such as chicken.`;
+    $("showall").hidden = list.length === some.length; $("showall").textContent = `Show all ${some.length}`;
+  }
+  for (const m of can) { const box = $("dish-" + m.id); if (!box) continue; box.checked = shownDinners.includes(m.id); box.closest(".card").classList.toggle("lost", lost.has(m.id)); $("good-" + m.id).textContent = lost.has(m.id) ? "These shops don't have all its food today." : `${RECIPES[m.id].total} minutes. ${m.good}.`; }
+}
 function serve(p) { // p: the filled plan, or null before filling
-  const h = household(), o = options(), all = dinnersFor(G, h); $("title").textContent = `${SPANS[o.span][0]} of healthy food, sorted.`;
-  const mine = picked ? (x => p ? x.filter(m => p.meals.includes(m) || !p.fits.includes(m.id)) : o.weeks > 1 ? x : x.slice(0, o.dinners))(all.filter(m => picked.includes(m.id))) : p ? [...new Set(p.meals)] : all.slice(0, Math.min(o.dinners, AUTO)), nightly = [];
-  shownDinners = mine.map(m => m.id); for (let i = 0; mine.length && i < o.dinners; i++) nightly.push(mine[i % mine.length]);
-  drawRecipes(all, h, o, choose);
-  for (const m of all) { $("dish-" + m.id).checked = mine.includes(m); const lost = p && !p.fits.includes(m.id); $("good-" + m.id).textContent = lost ? "These shops don't have all its food today." : `${m.good}. ${RECIPES[m.id].total} minutes.`; }
+  const h = household(), o = options(), nightly = []; can = dinnersFor(G, h); $("title").textContent = `${SPANS[o.span][0]} of healthy food, sorted.`;
+  const mine = picked ? (x => p ? x.filter(m => p.meals.includes(m) || !p.fits.includes(m.id)) : o.weeks > 1 ? x : x.slice(0, o.dinners))(can.filter(m => picked.includes(m.id))) : p ? [...new Set(p.meals)] : can.slice(0, Math.min(o.dinners, AUTO));
+  shownDinners = mine.map(m => m.id); lost = new Set(p ? can.filter(m => !p.fits.includes(m.id)).map(m => m.id) : []); for (let i = 0; mine.length && i < o.dinners; i++) nightly.push(mine[i % mine.length]);
+  drawMenu(); const few = mine.slice(0, 4), key = JSON.stringify([mine.map(m => m.id), h]);
+  if ($("homecards").dataset.key !== key) { $("homecards").dataset.key = key; $("homecards").replaceChildren(...few.map((m, n) => card(m, h, n, openDish))); $("shopcards").replaceChildren(...mine.map((m, n) => card(m, h, n, openDish))); }
+  $("shopdinners").hidden = !mine.length;
   const n = mine.length, per = Math.round(o.dinners / o.weeks), also = on("also").map(k => NAMES.also[k].toLowerCase()).join(" and "), b = balance(G, h, nightly, o), unit = o.weeks > 1 ? " a week" : "";
+  $("weektop").textContent = n ? `${n} ${n === 1 ? "dinner" : "dinners"}` : "My week";
   $("cooknote").textContent = n ? `${n} ${n === 1 ? "dinner" : "dinners"} ${picked ? "chosen" : "picked for you"}${n < o.dinners ? `, taking turns over ${o.weeks > 1 ? SPANS[o.span][1] : `${per} nights`}` : ""}.${also ? ` Your cart covers ${also} too.` : ""}` : `No dinners chosen.${also ? ` Your cart still covers ${also}.` : ""}`;
-  const say = { fish: "fish", meat: "chicken or beef", eggs: "eggs or tofu", beans: "beans or lentils" }, hidden = MEALS.length - all.length;
+  const say = { fish: "fish", meat: "chicken or beef", eggs: "eggs or tofu", beans: "beans or lentils" }, hidden = MEALS.length - can.length;
   $("weeknote").textContent = [n && `${Object.keys(KINDS).filter(k => b.kinds[k]).map(k => `${say[k]} ${b.kinds[k] === 1 ? "once" : b.kinds[k] === 2 ? "twice" : `${b.kinds[k]} times`}`).join(", ").replace(/^./, x => x.toUpperCase())}${unit}, and ${b.plants} different plants.`,
-    b.kinds.fish > 2 && "That's a lot of oily fish. The NHS says no more than two portions a week for girls, and for women who are pregnant, breastfeeding or may have a baby one day.", hidden > 0 && `${hidden} ${hidden === 1 ? "dinner is" : "dinners are"} hidden because of what you keep out.`].filter(Boolean).join(" ");
-  $("weekstop").textContent = ""; $("pickforme").hidden = !picked; $("picknone").hidden = !n; $("go2").hidden = !!p || !n && !on("also").length;
+    b.oily > 2 && "That's a lot of oily fish. The NHS says no more than two portions a week for girls, and for women who are pregnant, breastfeeding or may have a baby one day.", hidden > 0 && `${hidden} ${hidden === 1 ? "dinner is" : "dinners are"} hidden because of what you keep out.`].filter(Boolean).join(" ");
+  $("weekstop").textContent = ""; $("picknone").hidden = !n; $("go2").hidden = !n && !on("also").length; $("go2").textContent = p ? "See my cart" : "Fill my cart with these";
 }
 function choose(id, yes) {
   const o = options();
-  if (yes && shownDinners.length >= nights(o)) { $("dish-" + id).checked = false; $("weekstop").textContent = `You have ${o.dinners === 1 ? "your 1 dinner" : `${o.dinners} dinners`} already. Take one off first, then add this one.`; $("week").scrollIntoView({ block: "nearest" }); return; }
-  setPicks(yes ? [...shownDinners, id] : shownDinners.filter(x => x !== id), [id]);
+  if (yes && shownDinners.length >= nights(o)) { const box = $("dish-" + id); if (box) box.checked = false; $("weekstop").textContent = `You have ${o.dinners === 1 ? "your 1 dinner" : `${o.dinners} dinners`} already. Take one out first, then add this one.`; $("week").scrollIntoView({ block: "center" }); return false; }
+  setPicks(yes ? [...shownDinners, id] : shownDinners.filter(x => x !== id), [id]); return true;
 }
 function setPicks(list, moved) {
   picked = list; // amounts set by hand for these foods start again, so the cart really matches the dinners
@@ -202,8 +219,21 @@ function setPicks(list, moved) {
   save(); if (!$("result").hidden) show(); else preview();
 }
 $("picknone").onclick = () => { setPicks([], shownDinners); $("pickforme").focus(); };
-$("pickforme").onclick = () => { setPicks(null, MEALS.map(m => m.id)); $("picknone").focus(); };
-$("go2").onclick = () => fill();
+// Another week: about the same mix of fish, meat, eggs and beans, from further down each list.
+$("pickforme").onclick = () => {
+  const o = options(), want = Math.min(Math.round(o.dinners / o.weeks) * Math.min(2, Math.ceil(o.weeks)), can.length), by = Object.fromEntries(Object.keys(KINDS).map(k => [k, can.filter(m => m.kind === k && !lost.has(m.id))])), order = ["fish", "beans", "meat", "eggs", "beans", "meat", "fish"], list = []; turn++;
+  for (let i = 0; list.length < want && i < 99; i++) { const some = by[order[i % order.length]]; if (!some.length) continue; const m = some[(turn * 2 + Math.floor(i / order.length) * 2 + order.slice(0, i % order.length).filter(k => k === order[i % order.length]).length) % some.length]; if (!list.includes(m.id)) list.push(m.id); else { const other = some.find(x => !list.includes(x.id)); if (other) list.push(other.id); } }
+  drawn = ""; setPicks(list, MEALS.map(m => m.id));
+};
+$("go2").onclick = () => { go("shop"); if ($("result").hidden) fill(); else $("sum").focus(); };
+$("showall").onclick = () => { every = true; const at = $("menu").children.length; drawMenu(); $("menu").children[at]?.querySelector("h3 button").focus(); };
+$("rq").addEventListener("input", () => { every = false; drawMenu(); }); $("rfind").addEventListener("submit", e => { e.preventDefault(); $("rq").blur(); });
+function openDish(id) {
+  const m = MEALS.find(x => x.id === id), d = $("dish"), label = () => { const yes = shownDinners.includes(id); $("dishadd").textContent = yes ? "Take out of my week" : "Add to my week"; $("dishadd").classList.toggle("in", yes); };
+  $("dishbody").replaceChildren(drawRecipe(m, household(), options().people)); label(); $("dishadd").onclick = () => { if (choose(id, !shownDinners.includes(id))) label(); else $("dishadd").textContent = "Your week is full. Take one out first."; };
+  document.body.classList.add("reading"); d.showModal(); d.scrollTop = 0; $("dishhead").focus({ preventScroll: true });
+}
+$("dishshut").onclick = () => $("dish").close(); $("dish").addEventListener("close", () => document.body.classList.remove("reading")); $("dish").addEventListener("click", e => { if (e.target === $("dish")) $("dish").close(); });
 function preview() {
   if (supps()) { $("title").textContent = "Supplements, checked and in your cart."; return; }
   serve(null);
@@ -221,7 +251,6 @@ function setMode() {
   const m = mode(); if (m !== was) { budgets[was] = $("budget").value; $("budget").value = budgets[m]; was = m; }
   document.querySelectorAll("[data-mode]").forEach(e => { e.hidden = e.dataset.mode !== m; });
   $("lead").textContent = LEADS[m];
-  for (const x of ["food", "supps"]) if (x === m) $("nav-" + x).setAttribute("aria-current", "true"); else $("nav-" + x).removeAttribute("aria-current");
   $("extralabel").textContent = m === "supps" ? "Other allergies and choices" : "Children, pregnancy, other allergies, extras"; $("slidelabel").textContent = m === "supps" ? "Budget" : `Budget for ${SPANS[$("span").value][1]}`; $("fields").classList.toggle("few", m === "supps");
 }
 function changed() {
@@ -231,7 +260,7 @@ function changed() {
   for (const k of Object.keys(NAMES.home)) $("home-" + k).nextElementSibling.textContent = place() === "GB" && UK[k]?.label || NAMES.home[k];
   const o = others(); $("otherNote").textContent = o.unsure.length ? o.unsure.join(" ") : "Separate foods with commas."; $("otherNote").classList.toggle("alert", o.stop);
   $("otherFix").replaceChildren(...o.fix.map(([w, s]) => { const b = el("button", s ? `Change it to ${s}` : `Yes, “${w}” is right`); b.type = "button"; b.onclick = () => { if (s) $("other").value = $("other").value.split(",").map(x => x.trim() === w ? s : x.trim()).join(", "); else sure.add(w.toLowerCase()); changed(); $("other").focus(); }; return b; }));
-  if (!$("result").hidden) { $("status").textContent = "You changed something. Fill the carts again to update them."; $("result").hidden = $("bar").hidden = true; }
+  if (!$("result").hidden) { $("status").textContent = "You changed something. Fill the carts again to update them."; $("result").hidden = $("bar").hidden = $("cartnow").hidden = true; }
   preview();
 }
 document.querySelectorAll("[data-by]").forEach(b => { b.onclick = () => { const i = $(b.dataset.for); i.value = Math.min(+i.max, Math.max(+i.min, (+i.value || 0) + +b.dataset.by)); changed(); }; });
@@ -240,12 +269,36 @@ $("house").addEventListener("submit", e => { e.preventDefault(); fill(); }); $("
 $("slide").addEventListener("input", show); $("care").addEventListener("input", show); $("mix").addEventListener("input", show);
 span = +$("span").value; home = place(); changed();
 
-/* The menu at the top. Guide pages link here with #shop, #cook or #supplements. */
-function visit() {
-  const at = location.hash.slice(1), m = { shop: "food", cook: "food", supplements: "supps" }[at]; if (!m) return;
-  if (mode() !== m) { $("mode-" + m).checked = true; changed(); }
-  $(at === "cook" ? "cook" : "shop").scrollIntoView();
+/* The parts of the site. Each has its own address, such as #recipes/fish, so links and the back button work. */
+const VIEWS = { home: "healthy food for your home, sorted", shop: "Household Shopper", recipes: "recipes", supplements: "supplements" };
+let view = "";
+function go(to) { if (location.hash !== "#" + to) history.pushState(null, "", "#" + to); visit(); }
+function visit(first) {
+  const [a, b] = location.hash.slice(1).split("/"), at = a === "cook" ? "recipes" : a || "home"; if (!VIEWS[at]) { if (first === true || !view) turnTo("shop"); document.getElementById(a)?.scrollIntoView(); return; }
+  const want = at === "supplements" ? "supps" : at === "shop" ? "food" : mode(); if (at === "recipes" || at === "home" ? supps() : mode() !== want) { $("mode-" + (at === "supplements" ? "supps" : "food")).checked = true; changed(); }
+  if (at === "recipes") { kind = KIND[b] ? b : "all"; $("kind-" + kind).checked = true; every = false; drawn = ""; drawMenu(); }
+  turnTo(at); document.querySelectorAll(".drop[open]").forEach(d => { d.open = false; });
+  if (first !== true) { scrollTo({ top: 0, behavior: "instant" }); ({ home: $("homehead"), recipes: $("cookhead") }[at] || $("title")).focus({ preventScroll: true }); }
 }
-addEventListener("hashchange", visit); document.querySelectorAll(".site a[href^='#']").forEach(a => a.addEventListener("click", () => setTimeout(visit))); visit();
+function turnTo(at) {
+  view = at; document.querySelectorAll("[data-view]").forEach(e => e.classList.toggle("away", !e.dataset.view.split(" ").includes(at))); document.title = `${BRAND}: ${VIEWS[at]}`;
+  for (const [id, v] of [["nav-food", "shop"], ["nav-recipes", "recipes"], ["nav-supps", "supplements"]]) if (v === at) $(id).setAttribute("aria-current", "page"); else $(id).removeAttribute("aria-current");
+}
+addEventListener("hashchange", visit); addEventListener("popstate", visit); visit(true);
+document.addEventListener("click", e => { const a = e.target.closest?.("a[href^='#']"); if (a && a.hash === location.hash) visit(); document.querySelectorAll(".drop[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); if (!$("find").contains(e.target)) $("hits").hidden = true; });
+document.addEventListener("keydown", e => { if (e.key !== "Escape") return; const d = document.querySelector(".drop[open]"); if (d) { d.open = false; d.firstElementChild.focus(); } if (!$("hits").hidden) { $("hits").hidden = true; $("q").focus(); } });
+
+/* Search at the top. It looks through this page only, so nothing typed here leaves the device. */
+const PAGES = [["Eating well, made simple", "guides/eating-well.html", "food guide healthy habits fibre vegetables olive oil sugar organic seed oils children functional medicine"], ["How to choose a supplement", "guides/not-all-supplements-are-equal.html", "supplements vitamins seals nsf usp ifos quality fake tested"], ["Questions and answers", "guides/questions.html", "help shops delivery cost free privacy allergies account pay order"], ["About us", "guides/about.html", "about who made doctor contact"]];
+function seek() {
+  const q = $("q").value.trim(), box = $("hits"); if (q.length < 2) { box.hidden = true; return; }
+  const row = (type, text, to) => { const b = el(typeof to === "string" ? "a" : "button"); b.append(el("small", type), text); if (typeof to === "string") b.href = to; else { b.type = "button"; b.onclick = to; } return b; }, low = q.toLowerCase(), shut = f => () => { box.hidden = true; f(); };
+  const dishes = can.filter(m => matches(m, q)), pills = Object.values(SUPPS).filter(s => s.label.toLowerCase().includes(low)), pages = PAGES.filter(([a, , w]) => `${a} ${w}`.toLowerCase().includes(low));
+  const rows = [...dishes.slice(0, 4).map(m => row("Recipe", nameIn(m, place()), shut(() => openDish(m.id)))), ...(dishes.length > 4 ? [row("Recipes", `See all ${dishes.length} with “${q}”`, shut(() => all(q)))] : []), ...pills.slice(0, 3).map(s => row("Supplement", s.label, "#supplements")), ...pages.slice(0, 2).map(([a, href]) => row("Guide", a, href))];
+  box.replaceChildren(...(rows.length ? rows : [el("p", `Nothing for “${q}”. Try one food, such as salmon.`)])); box.hidden = false;
+}
+function all(q) { go("recipes"); $("rq").value = q; drawMenu(); }
+$("q").addEventListener("input", seek); $("q").addEventListener("focus", seek); $("hits").addEventListener("click", e => { if (e.target.closest("a")) $("hits").hidden = true; });
+$("find").addEventListener("submit", e => { e.preventDefault(); $("hits").hidden = true; const q = $("q").value.trim(); if (q) all(q); });
 // The bar at the bottom is only there while the open buttons are out of sight, so there is never more than one.
 new IntersectionObserver(([e]) => $("bar").classList.toggle("off", e.isIntersecting)).observe($("open"));

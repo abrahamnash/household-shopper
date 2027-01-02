@@ -1,14 +1,16 @@
-# Household Shopper
+# LivLyfe
+
+Healthy food for your home, sorted. **Household Shopper** is the part that fills the cart.
 
 **A week, two weeks or a month of functional medicine groceries, checked for your allergies and budget, already in the cart.**
 
 Say who's at home, what must be kept out and what you can spend. It plans the meals, finds real products, reads every label and fills the carts. You choose delivery and pay. For Canada, the USA and the UK.
 
-> Early version, 0.7. It reads labels, and labels can be wrong or out of date. Always read the pack before anyone with an allergy eats it. It isn't medical advice, and no allergist or dietitian has reviewed it yet.
+> Early version, 0.9. It reads labels, and labels can be wrong or out of date. Always read the pack before anyone with an allergy eats it. It isn't medical advice, and no allergist or dietitian has reviewed it yet.
 
-**[Open Household Shopper](https://abrahamnash.github.io/household-shopper/)**
+**[Open LivLyfe](https://abrahamnash.github.io/household-shopper/)**
 
-[![The welcome page, with fresh greens above a short form](docs/preview.png)](https://abrahamnash.github.io/household-shopper/)
+[![The home page, with fresh greens beside the first button](docs/preview.png)](https://abrahamnash.github.io/household-shopper/)
 
 > **Experimental.** You're responsible for the final choice of every food, supplement and household item. This tool and the AI behind the plugin can make mistakes, and shop labels can be wrong. It isn't medical advice, so see a doctor, pharmacist, dietitian or other qualified practitioner before changing your diet or taking a supplement. You place and pay for every order yourself. As far as the law allows, its makers accept no responsibility for any loss, reaction or harm.
 

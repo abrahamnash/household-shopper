@@ -357,28 +357,35 @@ function askText(r, people) {
   return ["Please help me cook this. I'm new to cooking, so take me through it one step at a time and wait for me before the next one. Don't add any ingredient without asking me first. Keep the cooking temperatures as written.", "", `${r.name}, for ${people}`, `About ${r.total} minutes. Pans: ${r.pans}.`, "", "Ingredients", ...[...r.list, ...r.cupboard].map(i => `- ${i.name}: ${i.amount}`), "", "Steps", ...r.plain.map(([a, b], i) => `${i + 1}. ${a} ${b || ""}`.trim())].join("\n");
 }
 
-let drawn = "";
-// The list of dinners, in four groups. The box chooses it, and the button opens the recipe. Ticks are set by app.js.
-function drawRecipes(meals, h, o, choose) {
-  const now = JSON.stringify([meals.map(m => m.id), h, o.people]); if (now === drawn) return; // moving the budget slider shouldn't close what someone is reading
-  const open = new Set([...document.querySelectorAll("#menu .dish:not([hidden])")].map(d => d.dataset.id)); drawn = now;
-  $("menu").replaceChildren(...Object.entries(KINDS).flatMap(([kind, title]) => {
-    const some = meals.filter(m => m.kind === kind).map(m => {
-      const li = el("li"), row = el("div", null, "row"), pick = el("label", null, "pick"), box = el("input"), words = el("span"), see = el("button", "Recipe", "swap"), dish = el("div", null, "dish"), name = h.country === "GB" ? m.name.replace("chili", "chilli") : m.name;
-      box.type = "checkbox"; box.id = "dish-" + m.id; box.value = m.id; box.addEventListener("change", () => choose(m.id, box.checked));
-      const note = el("span", `${m.good}. ${RECIPES[m.id].total} minutes.`, "good"); note.id = "good-" + m.id; box.setAttribute("aria-describedby", note.id);
-      words.append(el("b", name, "dishname"), note); pick.append(box, words);
-      see.type = "button"; dish.id = "recipe-" + m.id; dish.dataset.id = m.id; see.setAttribute("aria-controls", dish.id); see.setAttribute("aria-label", "Recipe for " + name);
-      const show = yes => { // written when it's opened, so typing an allergy stays quick
-        if (yes && !dish.childElementCount) { const r = recipeFor(m, h, o.people, G); dish.append(...r.stop ? [el("p", `This dinner is built on ${r.stop.join(" and ")}, which the checker keeps out for your home. So there's no recipe here, and you can skip it.`, "ahead")] : recipeBody(r, h, o.people, li)); }
-        dish.hidden = !yes; see.textContent = yes ? "Close" : "Recipe"; see.setAttribute("aria-expanded", String(yes));
-      };
-      see.onclick = () => show(dish.hidden); show(open.has(m.id)); row.append(pick, see); li.append(row, dish); return li;
-    });
-    return some.length ? [el("li", null, "kind"), ...some].map((x, n) => { if (!n) x.append(el("h3", title)); return x; }) : [];
-  }));
+// Pictures for the cards: the first food, then the ones in the dinner's name, then the rest.
+const ART = { salmon: "fish", whitefish: "fish", sardines: "sardines", chicken: "chicken", turkey: "mince", beef: "mince", eggs: "egg", tofu: "tofu", lentils: "lentils", blackbeans: "beans", whitebeans: "beans", chickpeas: "chickpeas", tomatoes: "tomato", coconut: "coconut", rice: "rice", quinoa: "quinoa", spinach: "leaf", broccoli: "broccoli", peas: "peas",
+  oil: "oil", berries: "blueberry", v_onions: "onion", v_carrots: "carrot", v_garlic: "garlic", v_peppers: "pepper", v_lemons: "lemon", v_sweetpotatoes: "sweetpotato", v_avocados: "avocado", v_cabbage: "cabbage", v_kale: "kale", v_salad: "leaf", v_tomatoes: "tomato", v_mushrooms: "mushroom", v_cauliflower: "cauliflower", v_greenbeans: "greenbeans", v_leeks: "leek" };
+const SVG = "http://www.w3.org/2000/svg";
+function artFor(m, avoids = () => false) {
+  const keys = [...Object.keys(m.use), ...m.fresh.map(f => FRESH[f][0])].filter(k => ART[k] && !avoids(k)), word = k => (KITCHEN[k]?.say || needFor(k, "CA").label).toLowerCase().replace(/^(red|brown|green) /, "").replace(/(es|s)$/, ""), at = k => { const i = m.name.toLowerCase().indexOf(word(k)); return i < 0 ? 999 : i; };
+  return [...new Set([keys[0], ...keys.slice(1).sort((a, b) => at(a) - at(b))].map(k => ART[k]))].slice(0, 3);
 }
-function recipeBody(r, h, people, li) {
+function picture(a) { const s = document.createElementNS(SVG, "svg"), u = document.createElementNS(SVG, "use"); s.setAttribute("aria-hidden", "true"); u.setAttribute("href", "#a-" + a); s.append(u); return s; }
+function tileFor(m, tag, avoids) {
+  const tile = el(tag, null, "tile"); tile.append(...artFor(m, avoids).map(picture)); return tile;
+}
+const nameIn = (m, c) => c === "GB" ? m.name.replace("chili", "chilli") : m.name;
+// One dinner as a card. The picture and the name open the recipe. With choose, it also has the button that puts it in the week.
+function card(m, h, n, open, choose) {
+  const li = el("li", null, `card ${m.kind}${n % 2 ? " turn" : ""}`), name = nameIn(m, h.country), tile = tileFor(m, "button", k => avoidsFood(G, h, k)), head = el("h3"), link = el("button", name), note = el("p", `${RECIPES[m.id].total} minutes. ${m.good}.`);
+  tile.type = link.type = "button"; tile.tabIndex = -1; tile.setAttribute("aria-hidden", "true"); tile.onclick = link.onclick = () => open(m.id); head.append(link); li.append(tile, head, note);
+  if (!choose) return li;
+  const add = el("label", null, "add"), box = el("input"); box.type = "checkbox"; box.id = "dish-" + m.id; box.value = m.id; box.setAttribute("aria-label", `${name}, in my week`); note.id = "good-" + m.id; box.setAttribute("aria-describedby", note.id);
+  box.addEventListener("change", () => choose(m.id, box.checked)); add.append(box, el("span", "Add to my week", "no"), el("span", "In my week ✓", "yes")); li.append(add); return li;
+}
+// Everything a search looks through for one dinner.
+const wordsOf = m => [m.name, m.good, KINDS[m.kind], ...Object.keys(m.use).map(k => needFor(k, "CA").label), ...m.fresh, ...Object.keys(m.use).filter(k => ["salmon", "whitefish", "sardines"].includes(k)).map(() => "fish seafood"), ...Object.keys(m.use).filter(k => NEEDS[k].bean).map(() => "beans pulses"), m.out.includes("vegan") ? "" : "vegan", m.out.includes("vegetarian") ? "" : "vegetarian meatless"].join(" ").toLowerCase();
+const matches = (m, q) => q.toLowerCase().split(/[^\p{L}]+/u).filter(w => w.length > 1).every(w => wordsOf(m).includes(w.replace(/(oes|ies)$/, x => x === "oes" ? "o" : "").replace(/s$/, "")));
+function drawRecipe(m, h, people) {
+  const box = el("div", null, `dish ${m.kind}`), art = el("div", null, "art"), head = el("h2", nameIn(m, h.country)); head.id = "dishhead"; head.tabIndex = -1; art.append(tileFor(m, "div", k => avoidsFood(G, h, k))); const r = recipeFor(m, h, people, G);
+  box.append(art, head, ...r.stop ? [el("p", `This dinner is built on ${r.stop.join(" and ")}, which the checker keeps out for your home. So there's no recipe here, and you can skip it.`, "ahead")] : recipeBody(r, h, people)); return box;
+}
+function recipeBody(r, h, people) {
   const cols = el("div", null, "cols"), left = el("div"), right = el("div"), steps = el("ol", null, "steps"), safely = el("div", null, "safely"), extra = el("details", null, "extras"), acts = el("div", null, "dishacts");
   const list = items => { const ul = el("ul", null, "needs"); ul.append(...items.map(i => { const x = el("li"); x.append(el("b", i.amount), " ", el("span", i.name + (i.tip ? ` (${i.tip})` : ""))); return x; })); return ul; };
   const line = ([a, b, src]) => { const p = el("p"); p.append(el("b", a), ` ${b} `); if (src) p.append(out(src[0], src[1])); return p; };
@@ -392,7 +399,7 @@ function recipeBody(r, h, people, li) {
   safely.append(...[...r.personal, ...r.notes].map(line));
   extra.append(el("summary", "Swaps and leftovers"), ...r.swaps.map(([why, t]) => line([why + ".", t])), line(r.left));
   const print = el("button", "Print", "swap"), copy = el("button", "Copy as a question for your AI app", "swap"), said = el("p"); print.type = copy.type = "button"; said.setAttribute("role", "status");
-  print.onclick = () => { li.classList.add("printme"); document.body.classList.add("printone"); addEventListener("afterprint", () => { li.classList.remove("printme"); document.body.classList.remove("printone"); }, { once: true }); window.print(); };
+  print.onclick = () => { document.body.classList.add("printone"); addEventListener("afterprint", () => { document.body.classList.remove("printone"); }, { once: true }); window.print(); };
   copy.onclick = async () => { try { await navigator.clipboard.writeText(askText(r, people)); said.textContent = "Copied. Paste it into your AI app. It doesn't know about any allergies, so tell it or check what it suggests."; } catch (e) { said.textContent = "Couldn't copy. Your browser blocked it."; } };
   acts.append(print, copy, said);
   return [el("p", `For ${people}. About ${r.hands} minutes of work, ${people > 4 ? "and longer for this many" : `${r.total} in all`}. You need: ${r.pans}.`, "facts"), cols, ...(safely.childElementCount > 1 ? [safely] : []), extra, acts];

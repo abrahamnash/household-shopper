@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 {{CSP}}
-<title>Household Shopper</title>
+<title>{{BRAND}}: healthy food for your home, sorted</title>
 <meta name="description" content="A week, two weeks or a month of functional medicine groceries, checked for your allergies and budget, already in real shop carts. Canada, the USA and the UK.">
-<meta property="og:title" content="Household Shopper: healthy food, sorted">
+<meta property="og:title" content="{{BRAND}}: healthy food for your home, sorted">
 <meta property="og:description" content="Healthy groceries, chosen the functional medicine way and checked for your allergies. Canada, the USA and the UK.">
 <meta property="og:image" content="https://abrahamnash.github.io/household-shopper/photos/share.jpg">
 <meta property="og:url" content="https://abrahamnash.github.io/household-shopper/">
@@ -15,20 +15,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 {{FONTS}}
-:root{color-scheme:light;--ink:#14342a;--soft:#4f6259;--page:#fff;--mist:#eff4ec;--line:#d5ddd3;--edge:#7b8c82;--green:#1f5c43;--leaf:#2c7a3f;--focus:#1c6fe0;--r:4px;--gap:clamp(72px,8vw,112px)}
+:root{color-scheme:light;--ink:#14342a;--soft:#4f6259;--page:#fff;--paper:#f7f2e8;--mist:#eff4ec;--line:#d5ddd3;--edge:#7b8c82;--green:#1f5c43;--leaf:#2c7a3f;--focus:#1c6fe0;--r:4px;--gap:clamp(72px,8vw,112px)}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-bottom:88px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--page);color:var(--ink);font:17px/1.55 "Hanken",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 h1,h2,h3{font-family:"Hedvig",Georgia,serif;font-weight:400;line-height:1.14;margin:0;text-wrap:balance}
 h1{font-size:clamp(33px,4.3vw,58px);letter-spacing:-.02em;line-height:1.08}
 h2{font-size:clamp(29px,3.2vw,40px);letter-spacing:-.01em}
-.wrap,.site{padding:0 max(40px,50vw - 620px)}
+.wrap{padding-left:max(40px,50vw - 660px);padding-right:max(40px,50vw - 660px)}
 :focus-visible,.chips input:focus-visible+span,.mode input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
-/* The top of every screen */
-.site{display:flex;justify-content:space-between;align-items:center;gap:0 32px;min-height:76px}
-.name{display:inline-block;font:400 24px/44px "Hedvig",Georgia,serif;color:var(--ink);text-decoration:none}
-.site nav{display:flex;gap:36px}.site nav a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:500;text-decoration:underline transparent 1.5px;text-underline-offset:7px}
-.site nav a:hover,.site nav a[aria-current]{text-decoration-color:currentColor}
 /* The first screen: a photo page facing an order page */
 .spread{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .spread figure{margin:0;background:var(--ink)}.spread figure img{display:block;position:sticky;top:0;width:100%;height:100vh;max-height:100%;object-fit:cover;object-position:31% 50%}
@@ -63,15 +58,12 @@ details[open] summary{margin-bottom:12px}
 /* The notice. It sits in full view, right above the tick. */
 .terms{margin-top:12px;padding-top:22px;border-top:1px solid var(--line)}.terms h2{font-size:22px;letter-spacing:0}.terms ul{list-style:none;margin:10px 0 0;padding:0;font-size:16px;line-height:1.45}.terms li{margin-top:7px;color:var(--soft)}.terms strong{color:var(--ink);font-weight:600}.terms .tick{margin-top:14px;padding:10px 14px;border:1px solid var(--edge);border-radius:var(--r);font-weight:600;line-height:1.35}.terms .tick:hover{background:var(--mist)}
 .go{margin:12px 0 30px}.run p{margin:16px 0 0;color:var(--soft)}.run p:empty{display:none}.go .big{width:100%}.go p{margin:12px 0 0;color:var(--soft)}.go p:empty{display:none}
-.big{display:inline-flex;align-items:center;justify-content:center;text-align:center;font:600 18px/1.2 "Hanken",sans-serif;min-height:56px;padding:8px 30px;border:0;border-radius:var(--r);background:var(--green);color:#fff;cursor:pointer;text-decoration:none}
-.big:hover{background:var(--ink)}.big:disabled{background:var(--soft);cursor:progress}
+.big:disabled{background:var(--soft);cursor:progress}
 /* While it fills: the list ticks itself off as shops answer */
 .basket{margin-top:16px;color:var(--soft)}.basket progress{display:block;width:100%;height:4px;appearance:none;border:0;background:var(--line);border-radius:2px;overflow:hidden}.basket progress::-webkit-progress-bar{background:var(--line)}.basket progress::-webkit-progress-value{background:var(--green);transition:width .3s}.basket progress::-moz-progress-bar{background:var(--green)}
 .basket ul{list-style:none;margin:14px 0 0;padding:0;columns:3;column-gap:24px;font-size:16px}.basket li{break-inside:avoid;display:flex;gap:9px;padding:3px 0;line-height:1.35}.basket li::before{content:"";flex:none;width:12px;height:7px;margin-top:4px;border:solid transparent;border-width:0 0 2px 2px;transform:rotate(-45deg)}.basket .got{color:var(--ink)}.basket .got::before{border-color:var(--green)}
-/* What you'll cook, and how it chooses */
-.cook{padding:var(--gap) 0}.cook .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 44px}.cook p{color:var(--soft);margin:14px 0 0;max-width:34ch}
-#menu{list-style:none;margin:0;padding:0;columns:2;column-gap:40px}#menu li{break-inside:avoid;border-top:1px solid var(--line);padding:15px 0 16px;font-size:18px;line-height:1.35;text-wrap:balance}
-.how{background:var(--mist);padding:var(--gap) 0}.how ul{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
+/* How it chooses */
+.how{padding:var(--gap) 0 0}.how ul{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
 .how img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}.how h3{font-size:24px;margin:20px 0 8px}.how p{margin:0;color:var(--soft);max-width:38ch}
 .after{padding:var(--gap) 0 0}.after .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:22px 48px}.after h2,.market h2{font-size:clamp(25px,2.6vw,31px)}.after p{margin:10px 0 0;color:var(--soft)}.acts{display:flex;flex-wrap:wrap;gap:12px;max-width:520px}.big.plain,.acts .big,#topuplinks .big{background:none;color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}.big.plain:hover,.acts .big:hover,#topuplinks .big:hover{background:var(--mist)}
 .trust{padding:32px 0 0}#marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 44px}#marks h3{font-size:22px;margin:6px 0 10px}#marks p{margin:0 0 12px;font-size:16px;color:var(--soft)}#marks a{color:var(--green);font-weight:600}#marks strong{color:var(--ink);font-weight:600}
@@ -90,7 +82,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--green);curs
 .goods li{display:flex;flex-direction:column}
 .pic{position:relative;aspect-ratio:1;background:var(--mist);overflow:hidden}
 .pic img{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);object-fit:contain;mix-blend-mode:multiply;opacity:0;transition:opacity .25s}.pic img.in{opacity:1}
-.pic span{position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px 18px;font:400 25px/1.14 "Hedvig",Georgia,serif;color:var(--green);overflow-wrap:anywhere}.pic img.in+span{display:none}
+.pic span{position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px 18px;font:400 25px/1.14 "Hedvig",Georgia,serif;color:var(--green);overflow-wrap:anywhere}.pic img.in~span,.pic img.in~svg{display:none}.pic{--cut:var(--mist)}.pic svg{position:absolute;left:50%;top:16%;width:54%;height:46%;transform:translateX(-50%);color:var(--green)}
 .goods a.nm{color:inherit;font-size:16.5px;font-weight:600;line-height:1.35;margin:14px 0 4px;text-decoration:none;overflow-wrap:anywhere}.goods a.nm:hover{text-decoration:underline}
 .why{color:var(--leaf);font-size:15.5px;line-height:1.4}.why i{display:block;font-style:normal;color:var(--soft)}
 .buy{display:flex;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:8px}.buy b{flex:1 0 100%;font-size:18px;font-weight:600;margin-bottom:4px}
@@ -100,17 +92,15 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--green);curs
 .market{padding:var(--gap) 0 0}.market .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px clamp(40px,7vw,104px)}
 .market h2{margin-bottom:10px}
 .market ul{margin:20px 0 0;padding:0;list-style:none}#fresh{columns:2;column-gap:32px}.market .wrap:has(#missbox[hidden]){grid-template-columns:minmax(0,1fr)}.market .wrap:has(#missbox[hidden]) #fresh{columns:3 220px}#fresh li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;break-inside:avoid;border-top:1px solid var(--line);padding:10px 0;line-height:1.35}#fresh li b{font-weight:500;color:var(--leaf);font-size:15px;text-align:right}.market a{color:var(--green)}.why .seal{display:block;color:var(--green);width:max-content;max-width:100%;text-underline-offset:3px}#miss li,#care-list li{border-top:1px solid var(--line);padding:12px 0 13px;max-width:78ch}#miss a,#care-list a{color:var(--green)}
-footer{margin-top:var(--gap);padding:44px 0 128px;border-top:1px solid var(--line);color:var(--soft);font-size:16px;line-height:1.5}footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 44px}footer h2{font-size:21px;letter-spacing:0;color:var(--ink)}footer p{margin:8px 0 0}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;z-index:5;transition:transform .25s,visibility .25s}.bar.off{transform:translateY(100%);visibility:hidden}.bar .wrap{display:flex;align-items:center;gap:10px 16px;min-height:68px;padding-top:8px;padding-bottom:8px}.bar b{font:400 25px/1 "Hedvig",Georgia,serif}.bar .sp{flex:1}
 .bar a{display:flex;align-items:center;min-height:48px;padding:4px 24px;border-radius:var(--r);background:#fff;color:var(--ink);font-weight:600;text-decoration:none;text-align:center;line-height:1.2}
-@media(max-width:900px){.wrap,.site{padding-left:24px;padding-right:24px}.spread,.bill,.market .wrap,.cook .wrap,footer .wrap,#marks{grid-template-columns:minmax(0,1fr)}.cook p{max-width:60ch}
+@media(max-width:900px){.wrap{padding-left:24px;padding-right:24px}.spread,.bill,.market .wrap,#marks{grid-template-columns:minmax(0,1fr)}
 .spread figure{height:clamp(92px,24vw,260px)}.spread figure img{position:static;height:100%;object-position:50% 46%}.sheet{padding:26px 24px 48px;border:0}.sheet>*{max-width:none}
 h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
-@media(max-width:600px){.wrap,.site{padding-left:20px;padding-right:20px}.sheet{padding:20px 20px 44px}
-.site{display:block;padding-top:6px}.name{font-size:22px}.site nav{justify-content:space-between;gap:12px}
+@media(max-width:600px){.wrap{padding-left:20px;padding-right:20px}.sheet{padding:20px 20px 44px}
 .lead{font-size:17px;line-height:1.45;margin-top:10px}.mode{margin:12px 0 14px}.fields{grid-template-columns:1fr 1fr;margin:16px 0 16px}.sheet fieldset{margin-bottom:10px}.chips span{padding:0 13px}.either span{padding:4px 6px;font-size:16px}
 .more,#fresh{grid-template-columns:minmax(0,1fr)}.terms h2{font-size:21px}.terms ul{font-size:15.5px}
-.basket ul{columns:2;column-gap:16px}#menu,#fresh{columns:1}
+.basket ul{columns:2;column-gap:16px}#fresh{columns:1}
 .how ul{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:28px}.how li{display:grid;grid-template-columns:112px 1fr;gap:0 18px}.how img{grid-row:1/3;height:100%;min-height:140px;aspect-ratio:auto}.how h3{font-size:22px;margin:0 0 6px;align-self:end}
 .goods{grid-template-columns:1fr 1fr;gap:36px 16px}.pic span{font-size:21px;padding:12px 13px}#open .big,#open .one .big,.acts,.acts .big,#topuplinks .big{width:100%;max-width:none}.bar .left{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -118,12 +108,21 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
 .both{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 0;max-width:520px}.both a{display:block;padding:14px 16px 15px;border:1px solid var(--edge);border-radius:var(--r);color:var(--soft);text-decoration:none;line-height:1.35}.both a:hover{background:var(--mist)}.both b{display:block;color:var(--ink);font:400 24px/1.2 "Hedvig",Georgia,serif}
 #freshbox{scroll-margin-top:20px}#dinnerline a,.cook .hint a{color:var(--green);font-weight:600}
 {{PIECES}}
+.away{display:none!important}
 </style>
 </head>
 <body>
-<header class="site" id="shop"><a class="name" href="#shop">Household Shopper</a>
-<nav aria-label="Main"><a href="#shop" id="nav-food">Shop</a><a href="#cook">Dinners</a><a href="#supplements" id="nav-supps">Supplements</a><a href="guides/eating-well.html">Guides</a></nav></header>
-<main>
+{{ART}}
+{{TOP}}
+<main id="main">
+<div data-view="home">
+<section class="hero"><div class="say"><h1 id="homehead" tabindex="-1">Healthy food for your home, sorted.</h1><p class="lead">Choose your dinners. We check the labels for your allergies and fill a real shop’s cart for the week.</p><p class="does"><a class="big" href="#shop">Shop for my week</a><a class="big plain" href="#recipes">See the recipes</a></p></div><figure><img src="photos/greens.webp" width="1536" height="873" alt="Fresh cabbage, courgettes and leafy greens"></figure></section>
+<section class="doors wrap" aria-label="Where to start"><a class="door fish" href="#shop"><svg aria-hidden="true"><use href="#a-basket"/></svg><b>Household Shopper</b><span>A full cart for the week, in a few taps</span></a><a class="door beans" href="#recipes"><svg aria-hidden="true"><use href="#a-pepper"/></svg><b>Recipes</b><span><span class="howmany"></span> healthy dinners, step by step</span></a><a class="door meat" href="#supplements"><svg aria-hidden="true"><use href="#a-pill"/></svg><b>Supplements</b><span>The basics, checked for strength and allergies</span></a><a class="door eggs" href="guides/eating-well.html"><svg aria-hidden="true"><use href="#a-book"/></svg><b>Guides</b><span>Eating well, in plain English</span></a></section>
+<section class="wrap shelf"><div class="top"><h2>On your menu this week</h2><a href="#recipes">Change your dinners</a></div><ul class="cards" id="homecards"></ul></section>
+<section class="steps3"><div class="wrap"><h2>How it works</h2><ol><li><b>Say who you’re feeding</b><span>How many people, your country, your budget and any allergies.</span></li><li><b>Choose your dinners</b><span>Seven are picked for you. Swap any you like.</span></li><li><b>Open your cart</b><span>Look it over at the shop, then pay there. We list the fresh food to buy nearby.</span></li></ol><a class="big" href="#shop">Start my week</a></div></section>
+<section class="basis"><div class="wrap"><div><h2>Real food, chosen the functional medicine way</h2><p>Functional medicine starts with everyday habits, and food comes first. Every dinner here follows the same few rules.</p><a class="big light" href="guides/eating-well.html">Read the food guide</a></div><ul><li><svg aria-hidden="true"><use href="#a-broccoli"/></svg><b>Vegetables every time</b></li><li><svg aria-hidden="true"><use href="#a-fish"/></svg><b>Protein in every dinner</b></li><li><svg aria-hidden="true"><use href="#a-beans"/></svg><b>Beans and grains for fibre</b></li><li><svg aria-hidden="true"><use href="#a-oil"/></svg><b>Olive oil and other good fats</b></li></ul></div></section>
+</div>
+<div data-view="shop supplements">
 <form id="house" autocomplete="off">
 <div class="spread"><figure><img src="photos/greens.webp" width="1536" height="873" alt="Fresh cabbage, courgettes and leafy greens"></figure>
 <div class="sheet">
@@ -166,7 +165,7 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
   <div class="bill"><div><h2 id="sum" tabindex="-1"></h2><p id="sumnote"></p>
     <div class="first" id="askfirst" role="note" hidden><h3>Check these before you buy</h3><p id="askfirsttext"></p></div>
     <p class="both" id="both" hidden><a href="#yours"><b id="inn"></b><span id="innsub"></span></a><a href="#freshbox"><b id="still"></b><span>to buy nearby</span></a></p>
-    <p id="dinnerline" hidden><span id="dinnersay"></span> <a href="#cook">Change them</a></p>
+    <p id="dinnerline" hidden><span id="dinnersay"></span> <a href="#recipes">Change them</a></p>
     <section class="yours" id="yours" aria-labelledby="yourshead"><h3 id="yourshead"></h3><p id="shopnote"></p><ul id="open"></ul></section><button type="button" class="swap" id="copy">Copy this list</button></div>
   <div class="tune"><label class="slide" for="slide"><span id="slidelabel">Budget for the week</span><output id="slideout" for="slide"></output></label><input type="range" id="slide" min="40" max="600" step="5"><p class="lab" id="carelab">Where the money goes</p><div class="chips either" id="care" role="radiogroup" aria-labelledby="carelab"></div><p class="lab" id="mixlab">How many shops</p><div class="chips either" id="mix" role="radiogroup" aria-labelledby="mixlab"></div></div></div>
   <p class="hint" id="trim"></p>
@@ -177,19 +176,21 @@ h1{font-size:clamp(33px,6vw,46px)}.tune{max-width:560px}}
 <section class="market"><div class="wrap"><div id="carebox" hidden><h2>Before you take them</h2><ul id="care-list"></ul></div><div id="freshbox"><h2>Buy nearby</h2><p class="hint">Fresh and chilled food, from your usual shop or market. <span id="freshwhen"></span> <span id="organic"></span></p><ul id="fresh"></ul></div><div id="missbox"><h2>Left out</h2><ul id="miss"></ul></div></div></section>
 <section class="after"><div class="wrap"><div><h2>Did this help?</h2><p>This is an early version, and hearing what went wrong makes it better.</p></div><div class="acts"><a class="big" id="feedback" target="_blank" rel="noopener noreferrer">Give feedback</a><a class="big plain" id="pay" target="_blank" rel="noopener noreferrer" hidden></a><p class="hint" id="paynote" hidden></p></div></div></section>
 </div>
-<section class="cook" id="cook" data-mode="food"><div class="wrap"><div><h2>Choose your dinners</h2><p>Healthy dinners are already picked for you. Tick the ones you’d rather have, and your cart changes to match.</p><div id="week"><p id="cooknote" role="status"></p><p id="weeknote"></p><p class="alert" id="weekstop" role="alert"></p><div class="picks"><button type="button" class="swap" id="pickforme" hidden>Pick for me</button><button type="button" class="swap" id="picknone">Clear all</button></div></div><p class="hint">Every dinner has vegetables, protein and fibre, in line with functional medicine’s basic food plan. <a href="guides/eating-well.html">Why these foods</a></p></div><div><ul id="menu"></ul><button type="button" class="big" id="go2">Fill my cart with these</button></div></div></section>
-<section class="how" data-mode="food"><div class="wrap"><h2>How it chooses</h2><ul>
+<section class="wrap shelf" data-view="shop" id="shopdinners"><div class="top"><h2>Dinners in this cart</h2><a href="#recipes">Change your dinners</a></div><ul class="cards" id="shopcards"></ul></section>
+</div>
+<section class="cook" id="cook" data-view="recipes"><div class="wrap"><div class="cooktop"><div><h1 id="cookhead" tabindex="-1">Choose your dinners</h1><p>A healthy week is already picked for you. Add the dinners you’d rather have, and your cart changes to match.</p></div>
+<div id="week"><p id="cooknote" role="status"></p><p id="weeknote"></p><p class="alert" id="weekstop" role="alert"></p><p id="cartnow" hidden></p><div class="picks"><button type="button" class="big" id="go2">Fill my cart with these</button><button type="button" class="swap" id="pickforme">Pick another week</button><button type="button" class="swap" id="picknone">Clear all</button></div></div></div>
+<div class="tools"><form class="find" id="rfind" role="search"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="seek" d="M10 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14ZM15 15l6 6"/></svg><label class="vh" for="rq">Search the recipes</label><input type="search" id="rq" placeholder="Search by food, such as salmon or beans" autocomplete="off"></form><div class="chips" id="kinds" role="radiogroup" aria-label="Kind of dinner"></div></div>
+<p class="hint" id="found" role="status"></p><ul class="cards" id="menu"></ul><p class="more1"><button type="button" class="big plain" id="showall" hidden></button></p></div></section>
+<section class="how" data-view="home"><div class="wrap"><h2>How it chooses</h2><ul>
 <li><img src="photos/leeks.webp" width="900" height="600" loading="lazy" alt="Leeks and leafy greens in a market crate"><h3>Real food first</h3><p>Vegetables, beans, fish, eggs and whole grains. It puts certified organic, wild and pasture-raised first when your budget allows.</p></li>
 <li><img src="photos/blueberries.webp" width="900" height="610" loading="lazy" alt="Punnets of fresh blueberries"><h3>Labels read for you</h3><p>It checks each product against your allergies, and looks for food without added sugar, sweeteners or refined seed oils.</p></li>
 <li><img src="photos/carrots.webp" width="900" height="610" loading="lazy" alt="Carrots with their tops in a wooden crate"><h3>You stay in charge</h3><p>Swap anything, change the amounts, then pay at the shop as usual. Nothing is ordered here.</p></li>
 </ul></div></section>
-<section class="trust"><div class="wrap"><details><summary>The marks it looks for, and what they mean</summary><div id="marks"></div><p class="hint">It goes by what the shop says, so check the pack. EWG is a campaigning charity, not a regulator, and some scientists think its lists are too cautious. This page isn’t connected to EWG or any of these groups.</p></details></div></section>
+<section class="trust" data-view="shop supplements"><div class="wrap"><details><summary>The marks it looks for, and what they mean</summary><div id="marks"></div><p class="hint">It goes by what the shop says, so check the pack. EWG is a campaigning charity, not a regulator, and some scientists think its lists are too cautious. This page isn’t connected to EWG or any of these groups.</p></details></div></section>
 </main>
-<footer><div class="wrap">
-<div><h2>Allergies</h2><p>Labels can be wrong, and “may contain” wording is optional, so read the pack before anyone with an allergy eats it. This isn't medical advice. If someone has swelling, trouble breathing or faintness after eating, use their epinephrine (adrenaline) auto-injector if they have one and call 911, or 999 in the UK.</p></div>
-<div><h2>Food and health care</h2><p>Functional medicine is a way of choosing food, not a treatment. If food is part of someone's care, such as kidney disease, insulin, blood thinners or an eating disorder, shop from the list their clinician gave you instead.</p></div>
-<div><h2>Your privacy</h2><p>{{PRIVACY}}</p></div>
-</div></footer>
+{{FOOT}}
+<dialog id="dish" aria-labelledby="dishhead"><div class="dishbar"><button type="button" class="big" id="dishadd"></button><button type="button" class="shut" id="dishshut">Close</button></div><div id="dishbody"></div></dialog>
 <div class="bar" id="bar" hidden><div class="wrap"><b id="barsum"></b><span class="left" id="barleft"></span><span class="sp"></span><span id="barlinks"></span></div></div>
 <script>{{SCRIPT}}</script>
 </body>
