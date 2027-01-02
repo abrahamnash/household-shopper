@@ -1492,6 +1492,1094 @@
      ]
     }
    ]
+  },
+  {
+   "id": "fish-plastics",
+   "group": "plastics",
+   "name": "Fish and protein foods",
+   "shelves": [
+    "Fish"
+   ],
+   "tips": [
+    "Keep eating fish. It’s good food.",
+    "Choose plain fish, meat or tofu over breaded or shaped kinds.",
+    "Eat a mix of fish and shellfish, not one kind every week."
+   ],
+   "findings": [
+    {
+     "id": "p-particles-fish-shrimp",
+     "topic": "Fish and seafood",
+     "what": "Tiny man-made particles, mostly fibres, were in 180 of 182 fish and shrimp from Oregon. Shop-bought shrimp had about 7.6 per gram, far more than fish fillets.",
+     "who": "Portland State University",
+     "when": "2024",
+     "where": [
+      "US"
+     ],
+     "how_many": "182 animals, 6 species, from boats and shops",
+     "limit": "No official limit found for microplastics in food in the USA, Canada or UK.",
+     "choose": [
+      "Keep eating fish. It's good food, and larger fish fillets had far fewer particles.",
+      "Buy whole or freshly cut fish with less plastic wrap, if you can."
+     ],
+     "caveat": "These were 'man-made particles', not all plastic. Only about a tenth were lab-checked, and many were dyed or treated natural fibres.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "Traylor 2024: Man-made particles in US West Coast seafood",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11703854/",
+       "full": false
+      }
+     ]
+    },
+    {
+     "id": "p-microplastics-protein-foods",
+     "topic": "Protein foods",
+     "what": "Microplastics turned up in all 16 protein foods tested, both animal and plant. Average per serving ran from 2 pieces in chicken breast to 370 in breaded shrimp.",
+     "who": "University of Toronto and Ocean Conservancy",
+     "when": "2024",
+     "where": [
+      "US"
+     ],
+     "how_many": "16 foods, 1 to 4 brands each, from ordinary and natural-food shops",
+     "limit": "No official limit found for microplastics in food in the USA, Canada or UK.",
+     "choose": [
+      "Choose plain meat, fish or tofu over breaded, shaped or nugget versions.",
+      "Shop wherever suits you: the same food didn't differ by brand or shop type."
+     ],
+     "caveat": "Small samples and wide spread. The authors advise against using it to swap one protein for another.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "Milne 2024: Exposure of US adults to microplastics from commonly consumed proteins",
+       "url": "https://doi.org/10.1016/j.envpol.2023.123233",
+       "full": false
+      },
+      {
+       "title": "Ocean Conservancy press release, Jan 2024",
+       "url": "https://oceanconservancy.org/?p=72371",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "p-pfas-seafood-us",
+     "topic": "Fish and seafood",
+     "what": "The FDA found most PFAS in tinned clams from China, then crab. Farmed salmon and shrimp had very little. Most clams it bought in 2023 had none detectable.",
+     "who": "US Food and Drug Administration",
+     "when": "2022 to 2024",
+     "where": [
+      "US"
+     ],
+     "how_many": "81 seafood samples in 2022, then 21 clam samples",
+     "limit": "No US food limit. The FDA judged the PFOA in the 2022 clams a likely health concern.",
+     "choose": [
+      "Check where tinned clams come from.",
+      "Eat a mix of fish and shellfish, not one kind every week."
+     ],
+     "caveat": "About ten samples of each seafood, mostly imported. Brands weren't named in the study.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "FDA: Results of testing food for PFAS",
+       "url": "https://www.fda.gov/food/process-contaminants-food/analytical-results-testing-food-pfas-environmental-contamination",
+       "full": true
+      },
+      {
+       "title": "FDA: Testing results for PFAS in clams, Dec 2024",
+       "url": "https://www.fda.gov/food/hfp-constituent-updates/fda-shares-testing-results-pfas-clams",
+       "full": true
+      },
+      {
+       "title": "FDA study: PFAS in highly consumed US seafood",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9614959",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "p-salmon-plastic-chemicals",
+     "topic": "Fish and seafood",
+     "what": "Three supermarket salmon products and one tinned tuna all held some plastic chemicals, including BPA in most samples. Microplastics weren't measured.",
+     "who": "PlasticList, a citizen project using an outside lab",
+     "when": "2024",
+     "where": [
+      "US"
+     ],
+     "how_many": "4 products, 3 samples each",
+     "limit": "BPA: EFSA 0.2 ng/kg a day. UK advisers use a figure 1,000 times higher.",
+     "choose": [
+      "Keep fish on the menu, and vary the kind you buy.",
+      "Swap some tinned fish for fresh or frozen."
+     ],
+     "caveat": "Too few packs to rank shops or brands. Most samples went over EFSA's BPA figure, but none went over the UK one.",
+     "sure": "early",
+     "sources": [
+      {
+       "title": "PlasticList report (Dec 2024)",
+       "url": "https://www.plasticlist.org/report",
+       "full": true
+      },
+      {
+       "title": "PlasticList: wild salmon page",
+       "url": "https://www.plasticlist.org/product/336",
+       "full": true
+      },
+      {
+       "title": "PlasticList: tinned tuna page",
+       "url": "https://www.plasticlist.org/product/138",
+       "full": true
+      },
+      {
+       "title": "UK Committee on Toxicity: BPA supplementary statement, July 2026",
+       "url": "https://www.gov.uk/government/publications/supplementary-statement-to-the-cots-position-paper-on-bisphenol-a-bpa/supplementary-statement-to-the-cots-position-paper-on-bisphenol-a-bpa",
+       "full": false
+      }
+     ]
+    },
+    {
+     "id": "p-microplastics-mussels-uk",
+     "topic": "Fish and seafood",
+     "what": "Every UK mussel sample tested held small debris. Pre-cooked supermarket mussels had more pieces per gram (1.4) than mussels sold live (0.9).",
+     "who": "University of Hull and Brunel University London",
+     "when": "2018",
+     "where": [
+      "GB"
+     ],
+     "how_many": "Wild mussels from 8 UK places, plus supermarket mussels",
+     "limit": "No official limit found for microplastics in food in the USA, Canada or UK.",
+     "choose": [
+      "If you buy mussels, pick live ones to cook at home over pre-cooked."
+     ],
+     "caveat": "Of the pieces identified, about half were plastic. Mussels are eaten whole, gut included, unlike fish fillets.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "Li 2018: Microplastics in mussels from UK coasts and supermarkets",
+       "url": "https://doi.org/10.1016/j.envpol.2018.05.038",
+       "full": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "water",
+   "group": "plastics",
+   "name": "Bottled and tap water",
+   "shelves": [],
+   "tips": [
+    "Where tap water is safe, make it your everyday drink.",
+    "Carry it in a steel or glass bottle.",
+    "Look up your supplier’s results before you buy a filter."
+   ],
+   "findings": [
+    {
+     "id": "p-bottled-versus-tap",
+     "topic": "Bottled and tap water",
+     "what": "Pooling 26 studies, researchers estimated people drinking only bottled water swallow about 90,000 microplastics a year from it, against 4,000 for tap only.",
+     "who": "University of Victoria, Canada",
+     "when": "2019",
+     "where": [
+      "CA",
+      "US"
+     ],
+     "how_many": "402 data points from 26 studies",
+     "limit": "No official limit found for microplastics in food in the USA, Canada or UK.",
+     "choose": [
+      "Make safe tap water your everyday drink."
+     ],
+     "caveat": "A rough estimate from older studies with very different methods. The paper was later corrected.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "Cox 2019: Human consumption of microplastics",
+       "url": "https://doi.org/10.1021/acs.est.9b01517",
+       "full": false
+      }
+     ]
+    },
+    {
+     "id": "p-bottled-water-particles",
+     "topic": "Bottled and tap water",
+     "what": "A sharper method counted about 240,000 plastic bits per litre of bottled water, nine in ten too small for older tests to see.",
+     "who": "Columbia University",
+     "when": "2024",
+     "where": [
+      "US"
+     ],
+     "how_many": "3 brands (not named), 2 bottles each",
+     "limit": "No official limit found for microplastics in food in the USA, Canada or UK.",
+     "choose": [
+      "Drink tap water where it's safe, and carry a steel or glass bottle.",
+      "Don't keep twisting a plastic cap: wear makes particles."
+     ],
+     "caveat": "Very few bottles, and a new method. Tap water wasn't tested the same way.",
+     "sure": "early",
+     "sources": [
+      {
+       "title": "Qian 2024: Nanoplastics in bottled water",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801917/",
+       "full": false
+      },
+      {
+       "title": "FDA: Microplastics and nanoplastics in foods",
+       "url": "https://www.fda.gov/food/environmental-contaminants-food/microplastics-and-nanoplastics-foods",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "p-pfas-water",
+     "topic": "Bottled and tap water",
+     "what": "The FDA found PFAS in 10 of 197 bottled waters. None was above the US limits for tap water.",
+     "who": "US Food and Drug Administration",
+     "when": "2023 to 2024",
+     "where": [
+      "US"
+     ],
+     "how_many": "197 bottles bought in shops",
+     "limit": "US: 4 parts per trillion each for PFOA and PFOS. Canada's goal: 30 for 25 PFAS together.",
+     "choose": [
+      "Look up your local water supplier's PFAS results.",
+      "If they're high, choose a filter certified for PFAS: NSF/ANSI 53 or 58."
+     ],
+     "caveat": "US suppliers have until 2029 to comply, and some may get until 2031. Certified filters work only if changed on time.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "FDA: PFAS in bottled water, 2025",
+       "url": "https://www.fda.gov/food/hfp-constituent-updates/fda-shares-testing-results-pfas-bottled-water",
+       "full": true
+      },
+      {
+       "title": "EPA: PFAS strategy, May 2026",
+       "url": "https://www.epa.gov/newsreleases/things-you-need-know-epa-unveils-comprehensive-pfas-strategy-nearly-1-billion-and",
+       "full": true
+      },
+      {
+       "title": "Health Canada: PFAS in drinking water",
+       "url": "https://www.canada.ca/en/services/health/publications/healthy-living/water-talk-drinking-water-screening-values-perfluoroalkylated-substances.html",
+       "full": true
+      },
+      {
+       "title": "Smart Water Magazine: status of the US limits",
+       "url": "https://smartwatermagazine.com/news/smart-water-magazine/us-epa-has-yet-to-finalise-its-rollback-of-forever-chemical-water-limits",
+       "full": false
+      }
+     ]
+    },
+    {
+     "id": "p-boil-filter-tap-water",
+     "topic": "Bottled and tap water",
+     "what": "In a lab test, boiling hard tap water for five minutes removed up to 90% of added plastic bits by trapping them in limescale. Soft water: about 25%.",
+     "who": "Guangzhou Medical University and Jinan University",
+     "when": "2024",
+     "where": [
+      "CN"
+     ],
+     "how_many": "Tap water from one Chinese city, with plastic added",
+     "limit": "No official limit found for microplastics in food in the USA, Canada or UK.",
+     "choose": [
+      "In a hard-water area, boil, cool and pour through a paper coffee filter."
+     ],
+     "caveat": "Plastic was added for the test, so results at home may differ. This isn’t advice for making baby formula: follow the tin and your midwife or health visitor.",
+     "sure": "early",
+     "sources": [
+      {
+       "title": "American Chemical Society news release, Feb 2024",
+       "url": "https://www.eurekalert.org/news-releases/1035369",
+       "full": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tea-bags",
+   "group": "plastics",
+   "name": "Tea bags",
+   "shelves": [
+    "Matcha and tea"
+   ],
+   "tips": [
+    "Try loose tea in a steel strainer.",
+    "Look for tea bags labelled plastic-free.",
+    "Skip the silky, see-through bags."
+   ],
+   "findings": [
+    {
+     "id": "p-tea-bags",
+     "topic": "Tea bags",
+     "what": "Plastic tea bags shed tiny particles in hot water. Counts differ wildly: about 100 to 15 billion per bag. Europe's review trusts the far lower counts.",
+     "who": "Several universities; reviewed by the European Food Safety Authority",
+     "when": "2019 to 2025",
+     "where": [
+      "CA",
+      "EU"
+     ],
+     "how_many": "More than 100 studies in EFSA's wider review of food packaging",
+     "limit": "No official limit found for microplastics in food in the USA, Canada or UK.",
+     "choose": [
+      "Try loose tea in a steel strainer.",
+      "Look for tea bags labelled plastic-free or sewn paper.",
+      "Skip the silky, see-through pyramid bags."
+     ],
+     "caveat": "Some early counts probably included specks that weren't plastic. Paper and plant-based bags shed particles too.",
+     "sure": "early",
+     "sources": [
+      {
+       "title": "Food Safety Magazine on EFSA's Oct 2025 review",
+       "url": "https://www.food-safety.com/articles/10811-efsa-current-studies-may-overestimate-microplastics-transferring-from-fcms-into-food",
+       "full": true
+      },
+      {
+       "title": "EFSA: Microplastics and nanoplastics in food",
+       "url": "https://www.efsa.europa.eu/en/topics/topic/microplastics-and-nanoplastics",
+       "full": true
+      },
+      {
+       "title": "Hernandez 2019: Plastic teabags release particles",
+       "url": "https://doi.org/10.1021/acs.est.9b02540",
+       "full": false
+      },
+      {
+       "title": "Canga 2024: Why microplastic counts in food disagree",
+       "url": "https://doi.org/10.1111/1541-4337.13315",
+       "full": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tins",
+   "group": "plastics",
+   "name": "Tins and jars",
+   "shelves": [
+    "Beans and lentils"
+   ],
+   "tips": [
+    "Keep eating tinned beans and fish. They’re cheap, good food.",
+    "Use dried, frozen or glass-jar kinds some of the time.",
+    "Move leftovers out of an opened tin."
+   ],
+   "findings": [
+    {
+     "id": "p-bpa-tins-canada",
+     "topic": "Tinned food linings",
+     "what": "BPA was in about a third of Canadian tins and jars. Levels were highest in tinned food and lowest in jarred baby food.",
+     "who": "Canadian Food Inspection Agency",
+     "when": "2023 to 2024",
+     "where": [
+      "CA"
+     ],
+     "how_many": "353 samples from 11 cities",
+     "limit": "Canada has no limit for BPA in food. Health Canada found no unacceptable concern.",
+     "choose": [
+      "Use fresh, frozen, dried or glass-jar versions some of the time.",
+      "Don't cook or store food in an opened tin."
+     ],
+     "caveat": "'BPA-free' linings may use similar chemicals: 8% of samples had one. Tinned beans and fish are still good food.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "Food Safety Magazine on the CFIA survey, Nov 2025",
+       "url": "https://www.food-safety.com/articles/10902-canadian-survey-finds-bpa-in-one-third-of-canned-jarred-food-samples",
+       "full": true
+      },
+      {
+       "title": "CFIA: Food safety testing reports",
+       "url": "https://inspection.canada.ca/en/food-safety-industry/food-chemistry-and-microbiology/testing-reports-and-journal-articles",
+       "full": false
+      }
+     ]
+    },
+    {
+     "id": "p-bpa-tinned-soup-trial",
+     "topic": "Tinned food linings",
+     "what": "People who ate a bowl of tinned soup daily for five days had about 20 times more BPA in their urine than after fresh soup.",
+     "who": "Harvard School of Public Health",
+     "when": "2011",
+     "where": [
+      "US"
+     ],
+     "how_many": "75 adults, each trying both soups",
+     "limit": "Daily limits differ 1,000-fold: EFSA 0.2 nanograms per kg, UK advisers 0.2 micrograms. FDA: safe.",
+     "choose": [
+      "Make soup fresh, or buy it frozen, chilled or in glass.",
+      "Use tinned soup now and then, not daily."
+     ],
+     "caveat": "One soup brand, and linings have changed since 2011. The rise is short-lived, and its health effect isn't known.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "Carwile 2011: Canned soup and urinary BPA trial",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3367259/",
+       "full": true
+      },
+      {
+       "title": "UK Committee on Toxicity: BPA supplementary statement, July 2026",
+       "url": "https://www.gov.uk/government/publications/supplementary-statement-to-the-cots-position-paper-on-bisphenol-a-bpa/supplementary-statement-to-the-cots-position-paper-on-bisphenol-a-bpa",
+       "full": false
+      },
+      {
+       "title": "FDA: Bisphenol A in food contact uses",
+       "url": "https://fda.gov/food/food-additives-ingredients/bisphenol-bpa-use-food-contact-application",
+       "full": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kitchen-plastics",
+   "group": "plastics",
+   "name": "Heating, chopping and pans",
+   "shelves": [
+    "Kitchen"
+   ],
+   "tips": [
+    "Move food to glass or china before you microwave it.",
+    "Replace plastic tubs, boards and non-stick pans once they’re badly scratched.",
+    "Keep a separate board for raw meat, and wash it in hot water."
+   ],
+   "findings": [
+    {
+     "id": "p-heating-in-plastic",
+     "topic": "Heating food in plastic",
+     "what": "Microwaving released more plastic bits than any other use tested. Some containers shed millions of microplastics per square centimetre in three minutes.",
+     "who": "University of Nebraska-Lincoln",
+     "when": "2023",
+     "where": [
+      "US"
+     ],
+     "how_many": "Plastic containers and a reusable food pouch, filled with water or mild acid",
+     "limit": "No official limit found for microplastics in food in the USA, Canada or UK.",
+     "choose": [
+      "Move food to glass or china before microwaving.",
+      "Let hot food cool before it goes in a plastic tub.",
+      "Retire plastic tubs that are scratched or cloudy."
+     ],
+     "caveat": "Lab liquids stood in for food, and counts like these may be too high. Harm in children hasn't been shown.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "Hussain 2023: Release from plastic containers and pouches",
+       "url": "https://doi.org/10.1021/acs.est.3c01942",
+       "full": false
+      },
+      {
+       "title": "EFSA: Microplastics and nanoplastics in food",
+       "url": "https://www.efsa.europa.eu/en/topics/topic/microplastics-and-nanoplastics",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "p-chopping-boards",
+     "topic": "Plastic chopping boards",
+     "what": "Chopping on plastic boards sheds small bits that can reach food. Polypropylene shed more than polyethylene, and cutting carrots raised the amount.",
+     "who": "North Dakota State University",
+     "when": "2023",
+     "where": [
+      "US"
+     ],
+     "how_many": "Lab chopping tests on two plastics",
+     "limit": "No official limit found for microplastics in food in the USA, Canada or UK.",
+     "choose": [
+      "Use a wooden board for bread, fruit and vegetables.",
+      "Replace plastic boards once they're deeply scored.",
+      "Keep a separate board for raw meat, and wash it in hot water."
+     ],
+     "caveat": "The yearly totals are rough sums from assumptions. An early cell test over three days showed no harm.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "Yadav 2023: Cutting boards as a source of microplastics",
+       "url": "https://doi.org/10.1021/acs.est.3c00924",
+       "full": false
+      }
+     ]
+    },
+    {
+     "id": "p-non-stick-pans",
+     "topic": "Non-stick and packaging PFAS",
+     "what": "The FDA says non-stick pans pass hardly any PFAS into food. A lab study estimated that scratched coatings could shed thousands to millions of tiny bits.",
+     "who": "US FDA; University of Newcastle, Australia",
+     "when": "2022 to 2025",
+     "where": [
+      "US",
+      "AU"
+     ],
+     "how_many": "A few pans, in simulated cooking",
+     "limit": "No limit exists for coating bits in food.",
+     "choose": [
+      "Use wooden or silicone tools on non-stick.",
+      "Replace pans that are flaking or badly scratched.",
+      "Steel or cast iron avoids the question."
+     ],
+     "caveat": "The particle figure is an estimate from microscope images. EFSA says cookware adds little to total PFAS intake.",
+     "sure": "early",
+     "sources": [
+      {
+       "title": "FDA: Authorised uses of PFAS in contact with food",
+       "url": "https://www.fda.gov/food/process-contaminants-food/authorized-uses-pfas-food-contact-applications",
+       "full": true
+      },
+      {
+       "title": "Luo 2022: Teflon particles from non-stick cookware",
+       "url": "https://doi.org/10.1016/j.scitotenv.2022.158293",
+       "full": false
+      },
+      {
+       "title": "EFSA: PFAS in food",
+       "url": "https://efsa.europa.eu/en/topics/per-and-polyfluoroalkyl-substances-pfas",
+       "full": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "takeaway",
+   "group": "plastics",
+   "name": "Takeaways and packaged food",
+   "shelves": [],
+   "tips": [
+    "Tip hot takeaway onto a plate straight away.",
+    "Cook from plain ingredients when you can.",
+    "Don’t pick or drop a brand over one test."
+   ],
+   "findings": [
+    {
+     "id": "p-takeout-containers-plasticlist",
+     "topic": "Fast food and takeaway",
+     "what": "Hot restaurant food left in takeaway containers for 45 minutes held 34% more plastic chemicals than the same dishes tested fresh.",
+     "who": "PlasticList, a citizen project using an outside lab",
+     "when": "2024",
+     "where": [
+      "US"
+     ],
+     "how_many": "6 pairs of meals from one restaurant",
+     "limit": "No limit applies to the total. Some of the single chemicals have daily limits.",
+     "choose": [
+      "Tip hot takeaway onto a plate straight away.",
+      "Eat in when it suits you."
+     ],
+     "caveat": "A very small test. Most of the rise came from newer substitutes, not older phthalates.",
+     "sure": "early",
+     "sources": [
+      {
+       "title": "PlasticList report (Dec 2024)",
+       "url": "https://www.plasticlist.org/report",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "p-fast-food-phthalates",
+     "topic": "Fast food and takeaway",
+     "what": "Two phthalates showed up in 81% and 70% of fast-food items. People who ate the most fast food had 24 to 39% more phthalate traces in urine.",
+     "who": "George Washington University",
+     "when": "2016 and 2022",
+     "where": [
+      "US"
+     ],
+     "how_many": "64 food items; separately, 8,877 people",
+     "limit": "No US limit for phthalates in food. The FDA is reviewing eight still allowed in food contact uses.",
+     "choose": [
+      "Make burgers, pizza and wraps at home more often.",
+      "Ask for food without extra wrapping or plastic tubs."
+     ],
+     "caveat": "The urine study is from 2003 to 2010 and shows a link, not a cause. The food study was small.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "Edwards 2022: Phthalates in US fast food",
+       "url": "https://doi.org/10.1038/s41370-021-00392-8",
+       "full": false
+      },
+      {
+       "title": "Zota 2016: Fast food and phthalate exposure",
+       "url": "https://doi.org/10.1289/ehp.1510803",
+       "full": false
+      },
+      {
+       "title": "FDA: Review of phthalates in food contact uses, May 2026",
+       "url": "https://www.fda.gov/food/hfp-constituent-updates/fda-advances-post-market-review-phthalates-used-food-contact-materials",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "p-takeaway-packaging-pfas",
+     "topic": "Non-stick and packaging PFAS",
+     "what": "In Toronto, moulded 'compostable' fast-food bowls had 3 to 10 times more PFAS than paper pastry bags.",
+     "who": "University of Toronto",
+     "when": "2023",
+     "where": [
+      "CA"
+     ],
+     "how_many": "42 wrappers and bowls; 8 studied closely",
+     "limit": "EU limits for food packaging began in August 2026. US makers stopped selling grease-proofing PFAS by 2024.",
+     "choose": [
+      "Move takeaway food to a plate soon after you get it.",
+      "Bring your own container where the shop allows it."
+     ],
+     "caveat": "It tested packaging, not food, and rules have changed since. EFSA says packaging adds little to total PFAS intake.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "University of Toronto news release, March 2023",
+       "url": "https://www.eurekalert.org/news-releases/984122",
+       "full": true
+      },
+      {
+       "title": "European Commission: new packaging rules, Aug 2026",
+       "url": "https://environment.ec.europa.eu/news/new-eu-rules-packaging-enter-application-2026-08-11_en",
+       "full": true
+      },
+      {
+       "title": "FDA: PFAS food contact uses and market phase-out",
+       "url": "https://www.fda.gov/food/process-contaminants-food/authorized-uses-pfas-food-contact-applications",
+       "full": true
+      },
+      {
+       "title": "EFSA: PFAS in food",
+       "url": "https://efsa.europa.eu/en/topics/per-and-polyfluoroalkyl-substances-pfas",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "p-plastic-chemicals-groceries",
+     "topic": "Everyday groceries",
+     "what": "PlasticList looked for plastic chemicals, not microplastics, in San Francisco area foods. It found at least one in 86%. Less processed foods had fewer.",
+     "who": "PlasticList, a citizen project using an outside lab",
+     "when": "2024",
+     "where": [
+      "US"
+     ],
+     "how_many": "705 samples of 296 products tested",
+     "limit": "European and US daily limits exist for about half of the 18 chemicals tested.",
+     "choose": [
+      "Cook from plain, less processed ingredients when you can.",
+      "Don't pick or drop a brand over this one test."
+     ],
+     "caveat": "The project says a find doesn't mean unsafe, and doesn't advise changing what you buy. Repeat buys varied by 39 to 59%.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "PlasticList report (Dec 2024)",
+       "url": "https://www.plasticlist.org/report",
+       "full": true
+      },
+      {
+       "title": "PlasticList data notes and licence",
+       "url": "https://www.plasticlist.org/llms.txt",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "p-phthalates-canada",
+     "topic": "Everyday groceries",
+     "what": "Canada's checks found no detectable phthalates in 93% of ready meals, fats and oils in 2020-21, and 92% of dairy, fats, meat and vegan foods in 2021-22.",
+     "who": "Canadian Food Inspection Agency",
+     "when": "2020 to 2022",
+     "where": [
+      "CA"
+     ],
+     "how_many": "500 and 250 samples",
+     "limit": "Canada has no limit for phthalates in food. Health Canada judged the levels found safe.",
+     "choose": [
+      "Choose oils and nut butters in glass if it's easy.",
+      "Eat fewer ready meals, and cook simple food more often."
+     ],
+     "caveat": "The lab only counts fairly high amounts (0.2 ppm), so finer tests find phthalates far more often.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "CFIA: Food safety testing reports",
+       "url": "https://inspection.canada.ca/en/food-safety-industry/food-chemistry-and-microbiology/testing-reports-and-journal-articles",
+       "full": false
+      },
+      {
+       "title": "CFIA: Phthalates in selected foods, 2012 to 2018",
+       "url": "https://open-science.canada.ca/server/api/core/bitstreams/ffc4d00f-1361-4a24-a506-b92f09c84dad/content",
+       "full": true
+      },
+      {
+       "title": "CFIA: Phthalates in selected foods, 2021 to 2022 (record)",
+       "url": "https://publications.gc.ca/site/eng/9.962044/publication.html",
+       "full": false
+      }
+     ]
+    },
+    {
+     "id": "p-low-plastic-diet-trial",
+     "topic": "Whole diet",
+     "what": "Eating food with little plastic contact for a week cut BPA in urine by about 60%, and two phthalate traces by 38% and 54%.",
+     "who": "University of Western Australia",
+     "when": "2026",
+     "where": [
+      "AU"
+     ],
+     "how_many": "60 adults in the trial, 211 in the wider study",
+     "limit": "None. The trial measured traces in urine, not a safety limit.",
+     "choose": [
+      "Start with the biggest sources: tinned, highly processed and plastic-wrapped foods.",
+      "Cook and store food in steel, glass or wood."
+     ],
+     "caveat": "It shows levels fall, not that health improves. Food was specially sourced, which most families can't copy fully.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "PERTH trial 2026: low-plastic diet and urinary plastic chemicals",
+       "url": "https://doi.org/10.1038/s41591-026-04324-7",
+       "full": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rice-salt-plastics",
+   "group": "plastics",
+   "name": "Rice and salt",
+   "shelves": [
+    "Whole grains"
+   ],
+   "tips": [
+    "Rinse rice before you cook it.",
+    "Cook dry rice more often than instant.",
+    "Use less salt overall."
+   ],
+   "findings": [
+    {
+     "id": "p-rice",
+     "topic": "Rice",
+     "what": "Shop-bought rice held small amounts of plastic, whatever the packet. Rinsing cut it from 3.7 to 2.8 mg per 100 g. Instant rice held four times more.",
+     "who": "University of Queensland",
+     "when": "2021",
+     "where": [
+      "AU"
+     ],
+     "how_many": "Number of packs not known; only the summary was read",
+     "limit": "No official limit found for microplastics in food in the USA, Canada or UK.",
+     "choose": [
+      "Rinse rice well before cooking.",
+      "Cook dry rice instead of using instant or pre-cooked."
+     ],
+     "caveat": "One Australian study. Changing from a plastic to a paper bag made no difference.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "Dessi 2021: Plastics contamination of store-bought rice",
+       "url": "https://doi.org/10.1016/j.jhazmat.2021.125778",
+       "full": false
+      }
+     ]
+    },
+    {
+     "id": "p-salt",
+     "topic": "Salt",
+     "what": "Most table salts from around the world held microplastics. Sea salt ranged from 0 to 1,674 pieces per kilo, rock salt from 0 to 148.",
+     "who": "Incheon National University and Greenpeace East Asia",
+     "when": "2018",
+     "where": [
+      "WW"
+     ],
+     "how_many": "39 brands, 28 of them sea salt",
+     "limit": "No official limit found for microplastics in food in the USA, Canada or UK.",
+     "choose": [
+      "Use less salt overall. That helps your heart as well.",
+      "If you're choosing, rock salt tended to have fewer pieces than sea salt."
+     ],
+     "caveat": "One sea salt had 13,629 and was set aside as an outlier. At normal amounts, salt adds few pieces.",
+     "sure": "some",
+     "sources": [
+      {
+       "title": "Kim 2018: Microplastics in food-grade salts worldwide",
+       "url": "https://doi.org/10.1021/acs.est.8b04180",
+       "full": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "everyday-food",
+   "group": "plastics",
+   "name": "Everyday food and your health",
+   "shelves": [],
+   "tips": [
+    "Make the easy swaps, and don’t worry about the rest.",
+    "Don’t give up fish, vegetables or water over this.",
+    "Eat a mix of foods from different places."
+   ],
+   "findings": [
+    {
+     "id": "p-microplastics-health",
+     "topic": "What it means for health",
+     "what": "Food and water do contain microplastics, but nobody can yet say whether the amounts we swallow harm people.",
+     "who": "US FDA, European Food Safety Authority, UK Committee on Toxicity",
+     "when": "2021 to 2026",
+     "where": [
+      "US",
+      "EU",
+      "GB"
+     ],
+     "how_many": "Reviews of published research",
+     "limit": "No official limit found for microplastics in food in the USA, Canada or UK.",
+     "choose": [
+      "Make the easy swaps, and don't worry about the rest.",
+      "Don't give up fish, vegetables or water over this."
+     ],
+     "caveat": "Not proven harmful isn't the same as proven safe. Europe's full review is due by the end of 2027.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "FDA: Microplastics and nanoplastics in foods",
+       "url": "https://www.fda.gov/food/environmental-contaminants-food/microplastics-and-nanoplastics-foods",
+       "full": true
+      },
+      {
+       "title": "EFSA: Microplastics and nanoplastics in food",
+       "url": "https://www.efsa.europa.eu/en/topics/topic/microplastics-and-nanoplastics",
+       "full": true
+      },
+      {
+       "title": "UK Committee on Toxicity: microplastics by mouth, 2021",
+       "url": "https://cot.food.gov.uk/sites/default/files/2021-11/COT%20MPs%20Oral%20exposure%20substatement%20Acc%20Version.pdf",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "p-pfas-everyday-food-us",
+     "topic": "Everyday foods and PFAS",
+     "what": "Most everyday US foods had no PFAS the lab could detect: 62 of 1,352 samples had some. Seafood has been the main exception.",
+     "who": "US Food and Drug Administration",
+     "when": "2019 to 2025",
+     "where": [
+      "US"
+     ],
+     "how_many": "1,352 Total Diet Study samples",
+     "limit": "No US food limit. The FDA compares results with its own health values.",
+     "choose": [
+      "Eat a varied diet from different sources."
+     ],
+     "caveat": "Few samples of each food, so the FDA says firm conclusions aren't possible yet. 'Not detected' isn't zero.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "FDA: Results of testing food for PFAS",
+       "url": "https://www.fda.gov/food/process-contaminants-food/analytical-results-testing-food-pfas-environmental-contamination",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "p-pfas-diet-uk",
+     "topic": "Everyday foods and PFAS",
+     "what": "A UK estimate put average intake of four PFAS above Europe's weekly limit at every age. Fish, meat, vegetables, fruit and eggs made up most of it.",
+     "who": "UK Food Standards Agency",
+     "when": "2026",
+     "where": [
+      "GB"
+     ],
+     "how_many": "A model using UK diet survey data and published food tests",
+     "limit": "EFSA (Europe): 4.4 ng per kg of body weight a week, four PFAS together.",
+     "choose": [
+      "Eat a varied, balanced diet, and keep fish in it.",
+      "Vary the kinds and sources of fish and eggs you buy."
+     ],
+     "caveat": "A screening estimate that probably runs high. It isn't a measure of anyone's own risk.",
+     "sure": "early",
+     "sources": [
+      {
+       "title": "FSA: Long-term impact of PFAS on food safety, Nov 2026",
+       "url": "https://science.food.gov.uk/article/173666-long-term-impact-of-pfas-on-food-safety-and-regulation",
+       "full": false
+      },
+      {
+       "title": "EFSA: PFAS in food",
+       "url": "https://efsa.europa.eu/en/topics/per-and-polyfluoroalkyl-substances-pfas",
+       "full": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fruit-and-veg",
+   "group": "pesticides",
+   "name": "Fruit and vegetables",
+   "shelves": [],
+   "tips": [
+    "Eat plenty of fruit and vegetables, organic or not.",
+    "Rinse and rub them under running water. Skip the soap.",
+    "Mix the kinds you buy."
+   ],
+   "findings": [
+    {
+     "id": "p-pesticides-us",
+     "topic": "Fresh fruit and vegetables",
+     "what": "Over 99% of US samples were within legal limits, and 43% had no residue the lab could find.",
+     "who": "US Department of Agriculture",
+     "when": "2025",
+     "where": [
+      "US"
+     ],
+     "how_many": "9,908 samples of produce, oats, milk and salmon",
+     "limit": "The US Environmental Protection Agency's legal limit for each pesticide on each food.",
+     "choose": [
+      "Eat plenty of fruit and vegetables, organic or not.",
+      "Rinse and rub them under running water. Skip soap.",
+      "Mix the kinds you buy."
+     ],
+     "caveat": "0.65% were over the limit, and 4.1% had a residue with no limit set. Foods are washed before testing.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "USDA Pesticide Data Program: 2025 annual summary",
+       "url": "https://www.ams.usda.gov/sites/default/files/media/PDP2025AnnualSummary.pdf",
+       "full": false
+      },
+      {
+       "title": "EPA: Pesticides and healthy food practices",
+       "url": "https://www.epa.gov/node/78189",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "p-pesticides-uk",
+     "topic": "Fresh fruit and vegetables",
+     "what": "UK checks found 45% of samples clear, 53% within legal limits and 2.3% over. Beans in pods, bagged salad and spinach went over most often.",
+     "who": "UK Health and Safety Executive",
+     "when": "2025",
+     "where": [
+      "GB"
+     ],
+     "how_many": "3,550 samples of 32 foods and drinks",
+     "limit": "UK Maximum Residue Levels. These are legal trading limits, not safety limits.",
+     "choose": [
+      "Keep eating greens, and rinse them under running water.",
+      "Mix the kinds of vegetables you buy through the week."
+     ],
+     "caveat": "The checks aim at likely problems, so they aren't a random picture. Each residue over the limit is risk-checked.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "HSE: UK pesticide residues annual report for 2025",
+       "url": "https://www.gov.uk/government/publications/uk-competent-authority-for-pesticide-residues-in-food-2025-report/uk-competent-authorities-for-pesticide-residues-in-food-annual-report-for-2025",
+       "full": true
+      },
+      {
+       "title": "EPA: Pesticides and healthy food practices",
+       "url": "https://www.epa.gov/node/78189",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "p-pesticides-canada",
+     "topic": "Fresh fruit and vegetables",
+     "what": "In Canada, 99.4% of grain-based and vegan foods met pesticide limits. The 13 that didn't were judged no risk to health.",
+     "who": "Canadian Food Inspection Agency",
+     "when": "2021 to 2022",
+     "where": [
+      "CA"
+     ],
+     "how_many": "2,048 samples",
+     "limit": "Health Canada's Maximum Residue Limits.",
+     "choose": [
+      "Eat a mix of grains, fruit and vegetables.",
+      "Rinse fresh produce under running water."
+     ],
+     "caveat": "This survey covered grain and vegan foods. Fresh produce is checked in a separate yearly programme.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "CFIA: Food safety testing reports",
+       "url": "https://inspection.canada.ca/en/food-safety-industry/food-chemistry-and-microbiology/testing-reports-and-journal-articles",
+       "full": false
+      },
+      {
+       "title": "EPA: Pesticides and healthy food practices",
+       "url": "https://www.epa.gov/node/78189",
+       "full": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "glyphosate",
+   "group": "pesticides",
+   "name": "Glyphosate in grains and beans",
+   "shelves": [
+    "Beans and lentils",
+    "Whole grains"
+   ],
+   "tips": [
+    "Keep eating beans, lentils and whole grains.",
+    "If you want less, start with organic oats, wheat and beans."
+   ],
+   "findings": [
+    {
+     "id": "p-glyphosate-canada",
+     "topic": "Glyphosate",
+     "what": "Canada found glyphosate in 30% of foods, most often beans, lentils and grains. In all, 1.3% went over the limit, and no baby food did.",
+     "who": "Canadian Food Inspection Agency",
+     "when": "2015 to 2016",
+     "where": [
+      "CA"
+     ],
+     "how_many": "3,188 samples",
+     "limit": "Health Canada's limits: 5 ppm for wheat, for example, and 0.1 ppm where none is set.",
+     "choose": [
+      "Keep eating beans, lentils and whole grains.",
+      "If you want less, organic oats, wheat and pulses are the place to start."
+     ],
+     "caveat": "The figures are ten years old. Health Canada saw no human health concern.",
+     "sure": "good",
+     "sources": [
+      {
+       "title": "CFIA: Glyphosate testing 2015 to 2016",
+       "url": "https://inspection.canada.ca/en/food-safety-industry/food-chemistry-and-microbiology/food-safety-testing-reports-and-journal-articles/executive-summary/glyphosate-testing",
+       "full": true
+      }
+     ]
+    },
+    {
+     "id": "p-glyphosate-organic-trial",
+     "topic": "Glyphosate",
+     "what": "Four US families had about 70% less glyphosate in their urine within six days of switching to organic food.",
+     "who": "Health Research Institute and Friends of the Earth",
+     "when": "2020",
+     "where": [
+      "US"
+     ],
+     "how_many": "16 people, 158 urine samples",
+     "limit": "None. The study measured traces in urine, not a safety limit.",
+     "choose": [
+      "If money is tight, buy organic for the grains you eat most.",
+      "Ordinary fruit and vegetables still beat eating less of them."
+     ],
+     "caveat": "Very small, and one author works for a group that campaigns on pesticides. It doesn't show better health.",
+     "sure": "early",
+     "sources": [
+      {
+       "title": "Fagan 2020: Organic diet and urinary glyphosate",
+       "url": "https://doi.org/10.1016/j.envres.2020.109898",
+       "full": false
+      }
+     ]
+    }
+   ]
   }
  ],
  "low": [
@@ -2236,6 +3324,106 @@
    "url": "https://www.nsf.org/knowledge-library/selecting-dietary-nutritional-supplements",
    "format": "searchable page (linked from here)",
    "terms": "NSF's own site. No reuse terms seen; link to it."
+  },
+  {
+   "name": "PlasticList",
+   "what": "18 plastic chemicals (not microplastics) in San Francisco area foods, by product. Searchable table plus four CSV files, 2024.",
+   "covers": [
+    "US"
+   ],
+   "url": "https://www.plasticlist.org/",
+   "format": "csv",
+   "terms": "CC BY 4.0: free to reuse with credit and access date. The project says results aren't enough to change what you buy."
+  },
+  {
+   "name": "USDA Pesticide Data Program",
+   "what": "Pesticide residues on US foods since 1992. Search tool exports to CSV; yearly files are zipped text. No brand names seen.",
+   "covers": [
+    "US"
+   ],
+   "url": "https://www.ams.usda.gov/datasets/pdp",
+   "format": "searchable page",
+   "terms": "The USDA page states no terms. Several yearly entries on data.gov are marked CC0 (seen in search results only)."
+  },
+  {
+   "name": "FDA PFAS in food results",
+   "what": "PFAS results for the Total Diet Study (PDF and Excel) and for seafood, clams and bottled water (PDF). Brands aren't named.",
+   "covers": [
+    "US"
+   ],
+   "url": "https://www.fda.gov/food/process-contaminants-food/analytical-results-testing-food-pfas-environmental-contamination",
+   "format": "pdf",
+   "terms": "US public domain. FDA says its site text is free to reuse without permission; credit is welcome."
+  },
+  {
+   "name": "FDA pesticide residue monitoring data",
+   "what": "Every US pesticide sample for fiscal year 2024, as zipped text files, with country and food type.",
+   "covers": [
+    "US"
+   ],
+   "url": "https://www.fda.gov/food/pesticides/pesticide-residue-monitoring-report-and-data-fy-2024",
+   "format": "csv",
+   "terms": "US public domain. FDA says its site text is free to reuse without permission; credit is welcome."
+  },
+  {
+   "name": "UK Pesticide Residues in Food (HSE, formerly with PRiF)",
+   "what": "Every UK sample, with brand or retailer and country of origin. OpenDocument spreadsheets, up to September 2026.",
+   "covers": [
+    "GB"
+   ],
+   "url": "https://www.data.gov.uk/dataset/pesticide-residues-in-food",
+   "format": "csv",
+   "terms": "UK Open Government Licence v3.0: free to reuse with credit."
+  },
+  {
+   "name": "UK pesticide residues annual report for 2025",
+   "what": "Plain tables of results by food, and each sample over the limit.",
+   "covers": [
+    "GB"
+   ],
+   "url": "https://www.gov.uk/government/publications/uk-competent-authority-for-pesticide-residues-in-food-2025-report/uk-competent-authorities-for-pesticide-residues-in-food-annual-report-for-2025",
+   "format": "searchable page",
+   "terms": "UK Open Government Licence v3.0: free to reuse with credit."
+  },
+  {
+   "name": "UK Food Standards Agency: PFAS in the food system",
+   "what": "November 2026 report with UK intake estimates by age and food group.",
+   "covers": [
+    "GB"
+   ],
+   "url": "https://science.food.gov.uk/article/173666-long-term-impact-of-pfas-on-food-safety-and-regulation",
+   "format": "searchable page",
+   "terms": "CC BY 4.0: free to reuse with credit."
+  },
+  {
+   "name": "CFIA food safety testing reports",
+   "what": "Canadian surveys of BPA, phthalates, PFAS, pesticides and metals, as a list with short results. Brands aren't named.",
+   "covers": [
+    "CA"
+   ],
+   "url": "https://inspection.canada.ca/en/food-safety-industry/food-chemistry-and-microbiology/testing-reports-and-journal-articles",
+   "format": "searchable page",
+   "terms": "No reuse terms found on the page. Reports carry Crown copyright; some records show the Open Government Licence - Canada. Check each one."
+  },
+  {
+   "name": "CFIA glyphosate testing 2015 to 2016",
+   "what": "Glyphosate results by food type.",
+   "covers": [
+    "CA"
+   ],
+   "url": "https://inspection.canada.ca/en/food-safety-industry/food-chemistry-and-microbiology/food-safety-testing-reports-and-journal-articles/executive-summary/glyphosate-testing",
+   "format": "searchable page",
+   "terms": "Open Government Licence - Canada, per the federal open science record (seen in search results only)."
+  },
+  {
+   "name": "EFSA pesticide residues dashboards",
+   "what": "Charts of pesticide results reported by European countries.",
+   "covers": [
+    "EU"
+   ],
+   "url": "https://www.efsa.europa.eu/en/data-report/pesticide-residues-dashboards",
+   "format": "searchable page",
+   "terms": "EFSA's legal notice allows reuse if EFSA is named as the source. Check each document for its own terms."
   }
  ]
 }

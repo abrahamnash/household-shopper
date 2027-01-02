@@ -214,7 +214,7 @@ let clash = ""; // two of the same nutrient
 function stopBag() { if (clash) { $("bagclash").scrollIntoView({ block: "center" }); return; } $("bagstop").textContent = "One last step: read this and tick the box. Then open your cart."; const t = document.querySelector(".terms"); t.classList.add("askhere"); t.scrollIntoView({ block: "center" }); $("agree").focus({ preventScroll: true }); }
 $("agree").addEventListener("change", () => { if (view === "basket") drawBag(); if (!$("agree").checked) $("topup").hidden = true; else if (!$("result").hidden) show(); $("bagstop").textContent = ""; document.querySelector(".terms").classList.remove("askhere"); });
 $("bagclear").onclick = () => { const had = [bag, trolley]; bag = []; trolley = { food: null, supps: null }; keepBag(); drawBag(); $("baghead").focus(); tell("Basket emptied.", () => { [bag, trolley] = had; keepBag(); drawBag(); $("toast").hidden = true; $("baghead").focus(); }); };
-function refresh() { drawKeeps(); countBag(); if (view === "aisle") drawAisle(...aisleAt); if (view === "basket") drawBag(); if (view === "home") homeRow(); }
+function refresh() { drawKeeps(); countBag(); if (view === "aisle") drawAisle(...aisleAt); if (view === "basket") drawBag(); if (view === "ways") drawWays(); if (view === "home") homeRow(); }
 
 /* Home: one row of real products. The shops are only asked once the row is near the screen. */
 let rowSeen = false;

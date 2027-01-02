@@ -133,6 +133,31 @@ class HealthCheck(unittest.TestCase):
             self.assertNotRegex(json.dumps([a["habits"], a["foods"], a["supplements"]]), r"(?i)\b(cures?|treats?|heals?|fix(es)?|detox|lose weight|calories)\b")
 
 
+class Ways(unittest.TestCase):
+    """Ways of eating: based on what someone published, never their endorsement."""
+    def test_every_way_is_sourced_honest_and_buildable(self):
+        ways = json.loads((ROOT / "web/ways.json").read_text(encoding="utf-8"))["ways"]
+        meals = {m[0]: m[1] for m in re.findall(r'\{ id: "(\w+)", kind: "(\w+)"', text("shop.js"))}
+        oily, foods = {"salmon", "salmonquinoa", "salmonstew", "sardine", "sardinerice"}, {k for a in AISLES["food"]["cats"] for k in a[1]}
+        self.assertEqual(len({w["id"] for w in ways}), len(ways))
+        for w in ways:
+            self.assertEqual(len(set(w["dinners"])), 7, w["id"])
+            self.assertLessEqual(set(w["dinners"]), set(meals), w["id"])
+            self.assertLessEqual(len(oily & set(w["dinners"])), 2, f"{w['id']}: two oily fish dinners a week at most")
+            self.assertTrue(set(w["foods"]) <= foods and all(k.startswith("x_") for k in w["foods"]), w["id"])
+            self.assertTrue(w["evidence"] and w["says"] and w["sources"] and all(s["url"].startswith("https://") for s in w["sources"]), w["id"])
+            self.assertNotRegex(json.dumps(w), r"(?i)\b(endorse[sd]?|approved by|cures?|heals?|detox|calories|lose weight)\b")
+        plants = next(w for w in ways if w["id"] == "daily-dozen")
+        self.assertEqual({meals[d] for d in plants["dinners"]}, {"beans"})
+        self.assertIn("B12", plants["ask_first"])
+
+    def test_the_page_says_nobody_is_connected_and_warns_about_nuts(self):
+        page = text("page.html")
+        for words in ("Nobody named here is connected with this site or has endorsed it", "whole nuts to children under 5", "warfarin"):
+            self.assertIn(words, page)
+        self.assertIn("passes(r.c)", text("ways.js"))
+
+
 class Journal(unittest.TestCase):
     def test_every_article_shows_its_sources_and_says_how_it_was_written(self):
         self.assertEqual(len(JOURNAL), 14)

@@ -1,0 +1,327 @@
+{
+ "checked": "2027-01-02",
+ "ways": [
+  {
+   "id": "mediterranean",
+   "name": "Mediterranean",
+   "person": "",
+   "who": "No single author. It’s the one with the most research behind it.",
+   "says": "Lots of vegetables, beans, whole grains and nuts. Olive oil instead of butter, fish at least twice a week, and little red meat.",
+   "evidence": "The best evidence here. In large studies, people who eat this way have less heart disease and tend to live longer. One big trial had mistakes and was corrected in 2018, and still found a benefit.",
+   "leave_out": "Some versions include wine. We leave it out.",
+   "dinners": [
+    "sardine",
+    "greenstew",
+    "bakedfish",
+    "lentil",
+    "chickencauli",
+    "salmonstew",
+    "chickpeatray"
+   ],
+   "foods": [
+    "x_walnuts",
+    "x_almonds"
+   ],
+   "ask_first": "",
+   "sells": "",
+   "sources": [
+    {
+     "title": "Harvard on the Mediterranean diet",
+     "url": "https://nutritionsource.hsph.harvard.edu/healthy-weight/diet-reviews/mediterranean-diet/"
+    },
+    {
+     "title": "Harvard on the corrected trial",
+     "url": "https://nutritionsource.hsph.harvard.edu/predimed-retraction-republication/"
+    }
+   ]
+  },
+  {
+   "id": "mostly-plants",
+   "name": "Real food, mostly plants",
+   "person": "Michael Pollan",
+   "who": "He’s a journalist who writes about food, not a doctor.",
+   "says": "Eat real food you could cook yourself, mostly plants, and not too much. Small amounts of meat are fine.",
+   "evidence": "His rules are good sense, not a tested diet. The main idea, more plants and less processed food, fits what the research on Mediterranean eating shows.",
+   "leave_out": "Nothing big. It’s the simplest place to start.",
+   "dinners": [
+    "beans",
+    "eggs",
+    "dal",
+    "chickensoup",
+    "beansoup",
+    "bakedfish",
+    "ragu"
+   ],
+   "foods": [
+    "x_almonds",
+    "x_buckwheat"
+   ],
+   "ask_first": "",
+   "sells": "Books, and a paid online class.",
+   "sources": [
+    {
+     "title": "Michael Pollan’s site",
+     "url": "https://michaelpollan.com/?p=565"
+    },
+    {
+     "title": "Dr Weil on Pollan’s rules",
+     "url": "https://www.drweil.com/?p=103663"
+    }
+   ]
+  },
+  {
+   "id": "thirty-plants",
+   "name": "30 plants a week",
+   "person": "Tim Spector",
+   "who": "He’s a professor in London who studies the gut.",
+   "says": "Eat 30 different plants a week. Nuts, seeds, beans, grains, herbs and spices all count. Add fermented foods, such as kimchi, every day.",
+   "evidence": "Some evidence. A large survey found a wider mix of gut bacteria in people who ate 30 or more plants. That’s a link, not proof. A small trial found the same with fermented foods.",
+   "leave_out": "We leave out advice on when to stop eating. Kimchi and sauerkraut can be salty, so go easy if you’re watching your blood pressure.",
+   "dinners": [
+    "tofutray",
+    "quinoa",
+    "greenstew",
+    "sardine",
+    "beansoup",
+    "chickpeatray",
+    "ragu"
+   ],
+   "foods": [
+    "x_kimchi",
+    "x_sauerkraut",
+    "x_walnuts",
+    "x_chia"
+   ],
+   "ask_first": "You’re pregnant, have a bowel condition or a weak immune system, or need to limit salt. That’s because of the fermented foods.",
+   "sells": "He co-founded ZOE, which sells gut tests and a food supplement.",
+   "sources": [
+    {
+     "title": "ZOE on 30 plants",
+     "url": "https://zoe.com/learn/30-plants-per-week"
+    },
+    {
+     "title": "Fortune on his habits",
+     "url": "https://fortune.com/well/2025/04/16/5-gut-healthy-habits-top-nutrition-expert-swears-by/"
+    },
+    {
+     "title": "Stanford on who should take care with fermented foods",
+     "url": "https://med.stanford.edu/nutrition/education/Resources/Fermenting-the-Facts/Do-Fermented-Foods-Need-to-be-Raw-for-Health-Benefits.html"
+    },
+    {
+     "title": "The fermented food trial",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34256014/"
+    }
+   ]
+  },
+  {
+   "id": "pegan",
+   "name": "Pegan",
+   "person": "Mark Hyman",
+   "who": "He’s a US doctor known for functional medicine. “Pegan” mixes paleo and vegan ideas.",
+   "says": "Fill over half your plate with vegetables. Add good fats, low-mercury fish and a little meat. Keep sugar, flour and dairy low.",
+   "evidence": "Plenty of vegetables and less sugar is well supported. We found no trial of this diet itself. There’s little proof that most people need to avoid gluten, dairy or seed oils.",
+   "leave_out": "He limits beans and grains. We keep some in, because they’re cheap, filling and good for you. We also leave out coconut oil.",
+   "dinners": [
+    "salmonquinoa",
+    "frittata",
+    "chicken",
+    "beeflentil",
+    "lentil",
+    "turkeyballs",
+    "salmonstew"
+   ],
+   "foods": [
+    "x_almonds",
+    "x_avooil"
+   ],
+   "ask_first": "You take insulin or other diabetes medicine. Eating fewer carbs can change the dose you need.",
+   "sells": "His business sells supplements, health programmes and books. A fish company lists him as a paid partner.",
+   "sources": [
+    {
+     "title": "His 13 rules, from his book",
+     "url": "https://experiencelife.lifetime.life/article/mark-hyman-peganism/"
+    },
+    {
+     "title": "His own daily routine",
+     "url": "https://drhyman.com/blogs/content/top-5-tips-better-brain/"
+    },
+    {
+     "title": "The fish company’s page",
+     "url": "https://seatopia.fish/hyman"
+    }
+   ]
+  },
+  {
+   "id": "longevity",
+   "name": "Lentils, greens and olive oil",
+   "person": "Bryan Johnson",
+   "who": "He’s a US businessman who tests ideas about ageing on himself. He isn’t a doctor.",
+   "says": "Lentils, broccoli, cauliflower, mushrooms and sweet potato. Olive oil with each meal, plus nuts, seeds, berries and a little kimchi.",
+   "evidence": "The foods are good choices. But one man’s results can’t show that his full routine makes anyone live longer.",
+   "leave_out": "We leave out the early last meal, eating less on purpose, and his long list of supplements. We don’t suggest them for families.",
+   "dinners": [
+    "lentil",
+    "chickpeatray",
+    "dal",
+    "ragu",
+    "blackbeansoup",
+    "tofutray",
+    "quinoa"
+   ],
+   "foods": [
+    "x_walnuts",
+    "x_hemp",
+    "x_cacao"
+   ],
+   "ask_first": "You’re pregnant, or you’ve ever had an eating disorder. His full routine isn’t for you.",
+   "sells": "He owns Blueprint, which sells food and supplements. We don’t stock them.",
+   "sources": [
+    {
+     "title": "His own routine",
+     "url": "https://protocol.bryanjohnson.com/"
+    }
+   ]
+  },
+  {
+   "id": "blue-zones",
+   "name": "Beans every day",
+   "person": "Dan Buettner",
+   "who": "He’s the US journalist who made “Blue Zones” famous: places known for people who live a long time.",
+   "says": "Nearly all plants, with beans daily, a handful of nuts, whole grains and olive oil. A little fish, and meat only now and then.",
+   "evidence": "Beans and nuts have fair support. But watching people who live long can’t prove food is the reason, and some researchers question the ages recorded in these places. Others defend them.",
+   "leave_out": "The daily wine, and any promise of living to 100.",
+   "dinners": [
+    "beans",
+    "greenstew",
+    "sardine",
+    "blackbeansoup",
+    "tofu",
+    "ragu",
+    "chickpeatray"
+   ],
+   "foods": [
+    "x_almonds",
+    "x_walnuts"
+   ],
+   "ask_first": "",
+   "sells": "He writes books and co-founded a ready-meal brand.",
+   "sources": [
+    {
+     "title": "His nine food rules",
+     "url": "https://www.nbcboston.com/news/business/money-report/ensure-that-your-diet-is-90-to-100-plant-based-9-food-rules-from-the-worlds-longest-living-people/2253979/?amp=1"
+    },
+    {
+     "title": "UCL on the doubts",
+     "url": "https://www.ucl.ac.uk/ioe/news/2024/sep/ucl-demographers-work-debunking-blue-zone-regions-exceptional-lifespans-wins-ig-nobel-prize"
+    },
+    {
+     "title": "A reply to the critics",
+     "url": "https://doi.org/10.1093/geront/gnaf246"
+    }
+   ]
+  },
+  {
+   "id": "salmon-greens",
+   "name": "Salmon and leafy greens",
+   "person": "Rhonda Patrick",
+   "who": "She’s a US scientist with a podcast about food and ageing.",
+   "says": "Dinner is often salmon or chicken with a big pile of kale or other greens. She likes broccoli, blueberries, plain yogurt and almonds too.",
+   "evidence": "Fish once or twice a week has good support. Broccoli and its cousins are healthy, but trials of the single compound she talks about are small and mixed.",
+   "leave_out": "Supplement routines, protein targets and exercising before you eat.",
+   "dinners": [
+    "salmon",
+    "chicken",
+    "eggs",
+    "salmonstew",
+    "chickensoup",
+    "turkeycabbage",
+    "bakedfish"
+   ],
+   "foods": [
+    "x_almonds",
+    "x_walnuts"
+   ],
+   "ask_first": "",
+   "sells": "Paid memberships to her site.",
+   "sources": [
+    {
+     "title": "How she builds her meals",
+     "url": "https://www.foundmyfitness.com/episodes/building-daily-meals-around-protein-and-plants"
+    },
+    {
+     "title": "A review of fish and health",
+     "url": "https://doi.org/10.21037/atm-22-6515"
+    }
+   ]
+  },
+  {
+   "id": "colour-spice",
+   "name": "Plants, colour and spice",
+   "person": "Rupy Aujla",
+   "who": "He’s the UK doctor behind The Doctor’s Kitchen.",
+   "says": "Mostly plants, lots of fibre and colour, and plenty of herbs and spices. Meat or fish about once a week.",
+   "evidence": "He calls it Mediterranean in style, and that way of eating is well studied. His own recovery from a heart rhythm problem is one person’s story, not a treatment.",
+   "leave_out": "Strict meal times.",
+   "dinners": [
+    "curry",
+    "greenstew",
+    "tofucurry",
+    "quinoa",
+    "dal",
+    "ragu",
+    "salmonquinoa"
+   ],
+   "foods": [
+    "x_walnuts",
+    "x_chia"
+   ],
+   "ask_first": "",
+   "sells": "Cookbooks and a paid recipe app.",
+   "sources": [
+    {
+     "title": "An interview with him",
+     "url": "https://lovefood.com/news/110675/an-interview-with-dr-rupy-aujla-the-doctors-kitchen"
+    },
+    {
+     "title": "His principles, on his podcast",
+     "url": "https://thedoctorskitchen.com/podcasts/1-introduction"
+    }
+   ]
+  },
+  {
+   "id": "daily-dozen",
+   "name": "All plants",
+   "person": "Michael Greger",
+   "who": "He’s a US doctor who runs the website NutritionFacts.org.",
+   "says": "A daily checklist: beans, greens, other vegetables, fruit, whole grains, nuts and flaxseed. No meat, fish, eggs or dairy.",
+   "evidence": "Beans, greens and whole grains are well supported. The checklist itself hasn’t been proven against other good diets, such as the Mediterranean one.",
+   "leave_out": "We suggest dinners only, not the whole checklist. Nobody needs to tick every box.",
+   "dinners": [
+    "beansoup",
+    "dal",
+    "chickpeatray",
+    "greenstew",
+    "quinoa",
+    "ragu",
+    "beans"
+   ],
+   "foods": [
+    "x_walnuts",
+    "x_chia",
+    "x_buckwheat"
+   ],
+   "ask_first": "You’re pregnant, breastfeeding or feeding a child. If you eat only plants, you need vitamin B12 from a supplement or foods with it added, and maybe iodine and vitamin D.",
+   "sells": "He writes books. His site says the money goes to charity.",
+   "sources": [
+    {
+     "title": "The Daily Dozen",
+     "url": "https://nutritionfacts.org/daily-dozen/"
+    },
+    {
+     "title": "NHS on vegan diets",
+     "url": "https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegan-diet/"
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0
+
+- Ways of eating: an optional start for your week. Nine styles, such as Mediterranean, Mark Hyman's and Bryan Johnson's. Each says what the person has published, how sure the evidence is, what we leave out and what they sell. Nobody named is connected with the site. Allergies are still checked.
+- Tested: plastics, packaging chemicals and pesticides join heavy metals. 31 more findings in ten topics, with simple ways to take in less.
+- About us: where the site began, who makes it, and what it will never do.
+
 ## 0.11.0
 
 - Tested: a new page on what independent tests found in everyday food, starting with heavy metals. Ten topics from chocolate to baby food, each with who tested it, the yardstick they used, and how to take in less. It lists products that tested low, products officials have named, and open data anyone can search.

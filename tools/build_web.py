@@ -34,8 +34,8 @@ def menu():
     out = '<a href="{{H}}#shop" data-nav="shop">Weekly shop</a>'
     for a, x in aisles.items():
         out += drop(x["name"], f'<a class="all" href="{{{{H}}}}#aisle/{a}">All {x["name"].lower()}</a>' + "".join(f'<a href="{{{{H}}}}#aisle/{a}/{slug(n)}">{n}</a>' for n, _ in x["cats"]), a)
-    kinds = [("All recipes", ""), ("Fish", "/fish"), ("Chicken and beef", "/meat"), ("Eggs and tofu", "/eggs"), ("Beans and lentils", "/beans"), ("45 minutes or less", "/quick")]
-    out += drop("Recipes", "".join(f'<a{" class=" + chr(34) + "all" + chr(34) if not k else ""} href="{{{{H}}}}#recipes{k}">{n}</a>' for n, k in kinds), "recipes")
+    kinds = [("All recipes", ""), ("Fish", "/fish"), ("Chicken and beef", "/meat"), ("Eggs and tofu", "/eggs"), ("Beans and lentils", "/beans"), ("45 minutes or less", "/quick")]  # and the ways of eating, below
+    out += drop("Recipes", "".join(f'<a{" class=" + chr(34) + "all" + chr(34) if not k else ""} href="{{{{H}}}}#recipes{k}">{n}</a>' for n, k in kinds) + '<a href="{{H}}#ways">Ways of eating</a>', "recipes")
     return out + '<a href="{{G}}tested.html" data-nav="tested">Tested</a><a href="{{J}}index.html" data-nav="journal">Journal</a><a href="{{G}}clinic.html" data-nav="clinic">Clinic <small>Soon</small></a>'
 
 
@@ -62,8 +62,8 @@ def build():
         sys.exit("web/launch.json: use a GitHub or Google Forms link for feedback, and a Stripe payment link for pay.")
     data += f"const LAUNCH={js(launch)},BRAND={js(BRAND)};\n"
     reads = [{"title": a["title"], "slug": a["slug"], "words": " ".join([a["title"], a["dek"], a["topic"]]).lower()} for a in articles()]
-    data += f"const AISLES={js(load('aisles.json'))},MAKERS={js(load('makers.json')['makers'])},CHECK={js(load('check.json'))},HEALTH={js(load('health.json'))},TESTED={js(shelf_notes())},ALERTS={js(load('tested.json')['alerts'])},READS={js(reads)};\n"
-    script = "\n" + data + read("gate.js") + read("marks.js") + read("shop.js") + read("supps.js") + read("cook.js") + read("basics.js") + read("pickup.js") + read("app.js") + read("store.js") + read("check.js") + read("start.js")
+    data += f"const AISLES={js(load('aisles.json'))},MAKERS={js(load('makers.json')['makers'])},CHECK={js(load('check.json'))},HEALTH={js(load('health.json'))},TESTED={js(shelf_notes())},WAYS={js(load("ways.json")["ways"])},ALERTS={js(load('tested.json')['alerts'])},READS={js(reads)};\n"
+    script = "\n" + data + read("gate.js") + read("marks.js") + read("shop.js") + read("supps.js") + read("cook.js") + read("basics.js") + read("pickup.js") + read("app.js") + read("store.js") + read("check.js") + read("ways.js") + read("start.js")
     page = read("page.html")
     shops = " ".join("https://" + h for h in re.findall(r'^  "([\w.-]+)": \{ name:', read("shop.js"), re.M))
     fonts = "".join(f'@font-face{{font-family:"{name}";src:url(data:font/woff2;base64,{base64.b64encode((ROOT / "web/fonts" / file).read_bytes()).decode()}) format("woff2");font-weight:{weight};font-display:swap}}\n'
@@ -166,7 +166,7 @@ def shelf_notes():
 
 
 SURE = {"good": "Good evidence", "some": "Some evidence", "early": "Early or thin evidence"}
-PLACE = {"CA": "Canada", "US": "USA", "GB": "UK", "EU": "Europe"}
+PLACE = {"CA": "Canada", "US": "USA", "GB": "UK", "EU": "Europe", "AU": "Australia", "CN": "China", "WW": "Worldwide"}
 
 
 def tested():
@@ -176,7 +176,8 @@ def tested():
     where = lambda codes: ", ".join(PLACE[c] for c in codes)
     out = ""
     for group, title, say in [("metals", "Heavy metals", "Lead, cadmium, arsenic and mercury are in soil and water, so small amounts reach many foods. The aim is less over the years, not none."),
-                              ("plastics", "Plastics and packaging chemicals", "This is a young science. Tests find these in many foods, and what they do to people isn’t settled yet.")]:
+                              ("plastics", "Plastics and packaging chemicals", "Microplastics are tiny bits of plastic. BPA and phthalates are chemicals used to make plastic harder or softer. PFAS are long-lasting chemicals that repel grease and water. Tests find them in many foods, and what the amounts in food do to people isn’t settled yet."),
+                              ("pesticides", "Pesticides", "Farmers use these to protect crops, and small traces can stay on food. Most food is well within the legal limits.")]:
         topics = [t for t in data["topics"] if t["group"] == group]
         if not topics:
             continue
