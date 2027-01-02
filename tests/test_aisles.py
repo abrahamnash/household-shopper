@@ -46,6 +46,12 @@ class Aisles(unittest.TestCase):
           ask('x_lotion','Body Lotion, Fragrance Free, 400 ml','Ingredients: water, glycerin, shea butter.')]""")
         self.assertEqual(got, ["yes", "not this", "held", "yes", "not this", "not this", "yes"])
 
+    def test_beans_are_beans_and_jars_are_not_called_dried(self):
+        got = js("""const uk={place:'GB'},say=(k,n)=>{form={place:'GB',switches:[],choices:[],who:[],about:[],other:[],stop:false};const c=S.judge(k,shop.GB,node(n,'A lovely thing.'));return !!(c&&c.dried)};
+          return [ask('chickpeas','Profusion Chickpea Fusilli 250g','Organic.',uk),ask('chickpeas','Chickpea & Bean Tagine Ready meal 400g','Organic.',uk),ask('chickpeas','Biona Chickpeas 400g','Organic.',uk),ask('whitebeans','White Bean Hummus','x'),
+          say('chickpeas','Bold Bean Queen Chickpeas 570g'),say('chickpeas','Planet Organic Chickpeas 500g')]""")
+        self.assertEqual(got, ["not this", "not this", "yes", "not this", False, True])
+
     def test_allergies_hold_things_back_in_every_aisle(self):
         got = js("""return [ask('x_almonds','Organic Raw Almonds, 200 g','Ingredients: organic almonds.',{switches:['nut_free']}),ask('x_almondbutter','Almond Butter, 250 g','Ingredients: almonds.',{switches:['nut_free']}),
           ask('x_ghee','Grass-Fed Ghee, 300 g','Ingredients: clarified butter (milk).',{switches:['dairy_free']}),ask('x_miso','Organic Miso Paste, 300 g','Ingredients: soybeans, rice, salt.',{switches:['soy_free']}),

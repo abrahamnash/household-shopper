@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.1
+
+- Bean shelves no longer show pasta, ready meals or dips, and cooked beans in jars aren't called dried.
+- When a shelf is empty because a shop didn't answer, the page says so.
+
 ## 0.13.0
 
 - True stories: seven short pieces on real people and real processes. How matcha is made in Uji, Lucy Wills and the jar of Marmite, John Snow's pump, Elsie Widdowson's wartime ration, Aleppo soap, James Lind's sailors, and how three small makers started. Each has its sources and picture credits.

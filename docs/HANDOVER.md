@@ -1,6 +1,6 @@
 # Handover
 
-Everything needed to carry on from another computer or another Claude account. Last updated on 2 January 2027, at version 0.13.0.
+Everything needed to carry on from another computer or another Claude account. Last updated on 2 January 2027, at version 0.13.1.
 
 ## What this is
 

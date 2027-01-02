@@ -13,9 +13,9 @@ const SHOPS = {
 // g: grams or millilitres for one person, once. size: what one pack is counted in. fresh: usually bought locally.
 const NEEDS = {
   lentils: { label: "Red lentils", q: "red lentils", must: /lentil/i, not: /pasta|penne|fusilli|spaghetti|soup|topper|french/i },
-  blackbeans: { label: "Black beans", q: "black beans canned", must: /black (turtle )?beans?/i, not: /soy bean|refried|soup|pasta|cuban|seasoned/i, bean: true },
-  whitebeans: { label: "White beans", q: "cannellini beans", must: /cannellini|white (kidney )?beans?|navy beans|great northern/i, not: /soup|pasta/i, bean: true },
-  chickpeas: { label: "Chickpeas", q: "chickpeas canned", must: /chick ?peas?|garbanzo/i, not: /pasta|shells|elbows|spirals|snack|roasted/i, bean: true },
+  blackbeans: { label: "Black beans", q: "black beans canned", must: /black (turtle )?beans?/i, not: /soy bean|refried|soup|pasta|cuban|seasoned|fusilli|penne|spaghetti|rigatoni|macaroni|noodle|ready meal|tagine|curry|stew|burger|falafel|hummus|houmous|salad|dip\b/i, bean: true },
+  whitebeans: { label: "White beans", q: "cannellini beans", must: /cannellini|white (kidney )?beans?|navy beans|great northern/i, not: /soup|pasta|fusilli|penne|spaghetti|rigatoni|macaroni|noodle|ready meal|tagine|curry|stew|burger|falafel|hummus|houmous|salad|dip\b/i, bean: true },
+  chickpeas: { label: "Chickpeas", q: "chickpeas canned", must: /chick ?peas?|garbanzo/i, not: /pasta|shells|elbows|spirals|snack|roasted|soup|fusilli|penne|spaghetti|rigatoni|macaroni|noodle|ready meal|tagine|curry|stew|burger|falafel|hummus|houmous|salad|dip\b/i, bean: true },
   tomatoes: { label: "Tomatoes", q: "canned diced tomatoes", must: /tomatoe?s/i, not: /soup|sauce|paste|sun.?dried|ketchup|basil/i },
   coconut: { label: "Coconut milk", q: "coconut milk canned", must: /coconut milk/i, not: /condensed|evaporated|oat|yogurt|original|vanilla|beverage/i },
   rice: { label: "Brown rice", q: "brown rice", must: /brown.*\brice\b|\brice\b.*brown/i, not: /pasta|cakes?|cream|protein|cracker|noodle|syrup|quinoa/i },
@@ -60,7 +60,7 @@ const UK = {
   berries: { label: "Blueberries", q: "blueberries", bare: [/^blueberries( \(.*\))?$/i, "blueberries"], not: /jam|spread|\bbars?\b|granola|pastr|sweetened|powder|juice|puree|dried|yogh?urt|muffin/i },
   yogurt: { label: "Natural yoghurt", q: "greek natural yoghurt", not: /coconut|vanilla|coated|covered|honey|soya?|oat|starter|vegan|strawberry|blackcurrant|125g|rice cakes/i },
   seeds: { q: "pumpkin seeds", not: /oil|salted|chocolate|spic|bread|roll|butter|mix/i }, flax: { label: "Ground linseed", q: "ground linseed flaxseed", must: /(ground|milled|cracked).*(flax|linseed)|(flax|linseed).*(meal|ground|milled)/i, not: /oil|cereal|chia|mix|cocoa|berr/i },
-  oil: { q: "extra virgin olive oil" }, sardines: { q: "sardines olive oil" }, chickpeas: { q: "chickpeas tin", not: /black|crisps|snack|flour|pasta|roasted|puffs/i }, quinoa: { q: "quinoa" },
+  oil: { q: "extra virgin olive oil" }, sardines: { q: "sardines olive oil" }, chickpeas: { q: "chickpeas tin", not: /black|crisps|snack|flour|pasta|roasted|puffs|soup|fusilli|penne|spaghetti|rigatoni|macaroni|noodle|ready meal|tagine|curry|stew|burger|falafel|hummus|houmous|salad|dip\b/i }, quinoa: { q: "quinoa" },
   dish: { label: "Washing up liquid", q: "washing up liquid fragrance free", q2: "washing up liquid unscented", must: /washing.?up|dish/i }, laundry: { label: "Laundry liquid", q: "laundry liquid fragrance free", q2: "laundry liquid nonscents" },
   hand: { label: "Hand wash", q: "hand wash fragrance free", q2: "hand soap unscented", must: /hand ?(wash|soap)|soap.*hand/i }, cleaner: { label: "Cleaner", q: "multi surface cleaner fragrance free", q2: "all purpose cleaner unscented", must: /all.?purpose|multi.?(surface|purpose)/i },
   dishwasher: { label: "Dishwasher tablets", q: "dishwasher tablets fragrance free", q2: "dishwasher powder" }, body: { q: "body wash fragrance free", q2: "shower gel unscented" }, shampoo: { q: "shampoo fragrance free", q2: "shampoo unscented" },
@@ -230,7 +230,7 @@ function consider(gate, h, key, shop, p, today) {
   // With no allergy in the house, a missing ingredient list is shown to the person instead of stopping the item.
   let note = "";
   if (r.verdict === "ASK" && r.reasons.filter(x => x.verdict === "ASK").every(x => x.person_can_settle && NO_LIST.test(x.why))) { r = { ...r, verdict: "OK" }; note = "No ingredient list could be read here, so check the shop's page."; }
-  const known = sizeOf(full, n.unit) || sizeOf(p.description.slice(0, 200), n.unit), size = known || (key === "storage" ? null : USUAL[key] || 400), dried = n.bean && !/\bml\b/i.test(full.replace(/\d+/g, "")) && !/water/i.test(ingredients) && !/\b(can(ned|s)?|tin(ned|s)?|jars?)\b/i.test(full + p.description) && !(SHOPS[shop].country === "GB" && known > 330 && known < 430); // UK tins often give only the weight
+  const known = sizeOf(full, n.unit) || sizeOf(p.description.slice(0, 200), n.unit), size = known || (key === "storage" ? null : USUAL[key] || 400), dried = n.bean && !/\bml\b/i.test(full.replace(/\d+/g, "")) && !/water/i.test(ingredients) && !/\b(can(ned|s)?|tin(ned|s)?|jars?)\b|bold bean/i.test(full + p.description) && !(SHOPS[shop].country === "GB" && known > 330 && known < 430); // UK tins often give only the weight, and Bold Bean only sells cooked beans in jars
   if (dried) note = [note, "Dried, so soak them the night before."].filter(Boolean).join(" ");
   if (!known && size && !n.veg) note = [note, "Pack size not shown, so check the amount."].filter(Boolean).join(" ");
   const below = STANDARDS.filter(([, re]) => re.test(ingredients) && !n.home).map(([w]) => w), marks = marksOn(`${full} . ${p.description}`, n.home ? "home" : "food");
