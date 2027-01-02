@@ -107,14 +107,7 @@ class Security(unittest.TestCase):
     def test_build_checks_are_locked_down(self):
         for p in (ROOT / ".github/workflows").glob("*.yml"):
             text = p.read_text()
-            if p.name == "publish.yml":  # Abraham agreed to this one exception: it may put the page online, and nothing else
-                self.assertEqual(re.findall(r"^ *([\w-]+): write", text, re.M), ["pages"])
-                self.assertIn("permissions:\n  pages: write\njobs:", text)
-                self.assertIn("branches: [main]", text)
-                self.assertNotRegex(text, r"uses:|pull_request|workflow_run")
-                self.assertEqual(re.findall(r"run: (.*)", text), ['gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"'])
-            else:
-                self.assertIn("permissions:\n  contents: read", text)
+            self.assertIn("permissions:\n  contents: read", text)
             self.assertNotIn("pull_request_target", text)
             self.assertNotIn("secrets.", text)
             for use in re.findall(r"uses: (\S+)", text):
