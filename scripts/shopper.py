@@ -291,7 +291,7 @@ SWITCHES = {"coeliac": ["coeliac disease"], "wheat_free": ["wheat"], "dairy_free
             "sesame_free": ["sesame"], "mustard_free": ["mustard"], "sulphite_free": ["sulphites"], "corn_free": ["corn"]}
 # Choices, not allergies: only what the product contains counts.
 CHOICES = {"vegetarian": ["red meat", "fish", "shellfish", "chicken", "turkey", "duck"],
-           "vegan": ["red meat", "fish", "shellfish", "chicken", "turkey", "duck", "milk", "egg", "honey"],
+           "vegan": ["red meat", "fish", "shellfish", "chicken", "turkey", "duck", "milk", "egg", "honey", "beeswax", "cera alba", "lanolin", "carmine", "shellac"],
            "no_pork": ["pork", "ham", "bacon", "lard"], "fragrance_free": ["fragrance"]}
 COUNTRIES = {"CA": "CAD", "US": "USD", "GB": "GBP"}
 MODES = {"basics", "pregnancy", "little_ones", "plant_based", "low_cost", "mediterranean",

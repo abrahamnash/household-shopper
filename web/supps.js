@@ -81,7 +81,8 @@ function considerSupp(gate, h, key, shop, p, today) {
   const pill = x => key === "d3k2" && !/\b(i\.?u|u\.?i)\b/i.test(x) ? null : strength(x, n.unit), dose = n.unit ? pill(full) ?? pill(p.description) : null, // a lone microgram figure could be the K2
      below = STANDARDS.slice(0, 3).filter(([, x]) => x.test(ingredients)).map(([w]) => w), marks = marksOn(`${full} . ${p.description}`, "supp"), good = marks.map(m => [m.label, m.score]).sort((a, b) => b[1] - a[1]), count = pills(full);
   if (max && dose > max) below.push(`more in one pill than the daily limit of ${max.toLocaleString("en-CA")} ${unitName}`);
-  if (expecting(h) && /retin(ol|yl)|(cod|fish) liver/i.test(`${full} ${p.description}`)) r = { verdict: "ASK", reasons: [{ verdict: "ASK", why: "It has vitamin A as retinol, which can harm a baby." }] };
+  const b6 = /\bb-?6\b[^.;,\d]{0,40}?(\d+(?:\.\d+)?)\s*mg/i.exec(`${full} ${p.description}`); if (b6 && +b6[1] > (h.country === "GB" ? 10 : 100)) below.push(`more vitamin B6 than the ${h.country === "GB" ? "10 mg UK advice says to keep to" : "daily limit of 100 mg"}`);
+  if (expecting(h) && /retin(ol|yl)|vitamin\s*a\b\W{0,3}(\(?\s*as\s+)?(palmitate|acetate)|(cod|fish) liver/i.test(`${full} ${p.description}`)) r = { verdict: "ASK", reasons: [{ verdict: "ASK", why: "It has vitamin A as retinol, which can harm a baby." }] };
   if (key === "prenatal") note.push("Check the label has no retinol (a kind of vitamin A).");
   if (n.hold && expecting(h)) r = { verdict: "ASK", reasons: [{ verdict: "ASK", why: n.hold }] };
   if (key === "multi" && group.length) note.unshift(`Made for ${group.map(g => g[2]).join(", ")}.`);

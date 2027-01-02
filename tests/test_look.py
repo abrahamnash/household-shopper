@@ -30,7 +30,7 @@ class Look(unittest.TestCase):
         """Each #part is a real part of the site, each guide exists, and the top and bottom are the same on every page."""
         built = ROOT / "docs"
         aisles = json.loads(read("aisles.json"))
-        parts = {"home", "shop", "recipes", "supplements", "check", "basket"} | {f"aisle/{a}" for a in aisles} | {f"aisle/{a}/{re.sub('[^a-z0-9]+', '-', n.lower())}" for a, x in aisles.items() for n, _ in x["cats"]} | {"dish/" + i for i in re.findall(r'\{ id: "(\w+)", kind', read("shop.js"))} | {"recipes/" + k for k in ("fish", "meat", "eggs", "beans", "quick")}
+        parts = {"home", "shop", "recipes", "supplements", "check", "basket", "search"} | {f"aisle/{a}" for a in aisles} | {f"aisle/{a}/{re.sub('[^a-z0-9]+', '-', n.lower())}" for a, x in aisles.items() for n, _ in x["cats"]} | {"dish/" + i for i in re.findall(r'\{ id: "(\w+)", kind', read("shop.js"))} | {"recipes/" + k for k in ("fish", "meat", "eggs", "beans", "quick")}
         main = (built / "index.html").read_text(encoding="utf-8")
         ids = set(re.findall(r'\bid="([^"]+)"', main))
         for page in [built / "index.html", *(built / "guides").glob("*.html"), *(built / "journal").glob("*.html")]:
@@ -70,7 +70,8 @@ class Look(unittest.TestCase):
         """Every cart opens from the basket, and only once the notice is ticked."""
         self.assertEqual(APP.count("cartLink(shop, lines), \"big\")"), 1)
         self.assertEqual(APP.count("cartLink("), 4)  # the basket, the top-up two weeks later, and twice in the list to copy. The last three only exist after a filled shop, which needs the tick.
-        self.assertIn('if (!$("agree").checked) { e.preventDefault(); return stopBag(); }', APP)
+        self.assertIn('ready = $("agree").checked && !clash;', APP)  # without the tick, the page doesn't even hold the cart's address
+        self.assertIn('if (ready) { a = out(`Open my ${SHOPS[shop].name} cart`, cartLink(shop, lines), "big");', APP)
         self.assertEqual(PAGE.count('id="agree"'), 1)
         self.assertIn('observe($("open"))', APP)  # the bar hides while the way to the basket is in sight
 

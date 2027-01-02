@@ -53,6 +53,13 @@ class Aisles(unittest.TestCase):
           ask('x_chia','Organic Chia Seeds, 300 g','A lovely seed.',{switches:['nut_free']}),ask('x_sauerkraut','Raw Sauerkraut, 500 g','Ingredients: cabbage, salt.',{other:['kiwi'],stop:true})]""")
         self.assertNotIn("yes", got)
 
+    def test_latin_names_and_animal_soaps_are_known(self):
+        got = js("""return [ask('hand','Hand Soap Fragrance Free','Ingredients: water, apium graveolens extract.',{other:['celery']}),ask('hand','Hand Soap Fragrance Free','Ingredients: water, lactis proteinum.',{switches:['dairy_free']}),
+          ask('hand','Hand Soap Fragrance Free','Ingredients: water, actinidia extract.',{other:['kiwi']}),ask('x_barsoap','Unscented Bar Soap','Ingredients: sodium tallowate, water.',{choices:['vegetarian']}),
+          ask('x_broth','Organic Chicken Bone Broth, 500 ml','Ingredients: water, chicken bones, salt.',{choices:['vegetarian']}),ask('x_lotion','Body Lotion, Fragrance Free','Ingredients: water, lanolin, cera alba.',{choices:['vegan']}),
+          ask('prenatal','Prenatal Multivitamin, 60 tablets','Ingredients: vitamin A (as palmitate), folate.',{who:['pregnant']}),ask('bcomplex','Vitamin B Complex, 60 capsules','Ingredients: vitamin B6 150 mg, B12.')]""")
+        self.assertNotIn("yes", got)
+
     def test_a_baby_matters_for_food_and_not_for_an_adults_pills(self):
         food, pill, mum = js("""form.who=[];const f=w=>{ask('oil','x','x',{who:w});return [S.homeFor(false).people.length,S.homeFor(true).people.length,S.homeFor(true).people[0].life_stage]};return [f(['baby'])[0],f(['baby'])[1],f(['pregnant'])[2]]""")
         self.assertEqual((food, pill, mum), (2, 1, ["pregnant"]))

@@ -11,7 +11,8 @@
    ],
    "url": "https://www.piquelife.com",
    "marks": [],
-   "from": []
+   "from": [],
+   "ask_first": "Pregnant or breastfeeding: it has caffeine, so ask your midwife or doctor. Also ask if you take heart, blood pressure, cholesterol or bone medicine."
   },
   {
    "aisle": "food",
@@ -32,7 +33,8 @@
      "url": "https://encha.com/pages/encha-safety"
     }
    ],
-   "from": []
+   "from": [],
+   "ask_first": "Pregnant or breastfeeding: it has caffeine, so ask your midwife or doctor. Also ask if you take heart, blood pressure, cholesterol or bone medicine."
   },
   {
    "aisle": "food",
@@ -49,7 +51,8 @@
      "url": "https://www.matchaful.com/blogs/the-matchaful-blog/lab-test-results-for-our-tea-products"
     }
    ],
-   "from": []
+   "from": [],
+   "ask_first": "Pregnant or breastfeeding: it has caffeine, so ask your midwife or doctor. Also ask if you take heart, blood pressure, cholesterol or bone medicine."
   },
   {
    "aisle": "food",
@@ -67,7 +70,8 @@
      "url": "https://ippodotea.com/blogs/frequently-asked-questions/are-ippodos-teas-grown-with-pesticides-and-fertilizers-are-they-tested"
     }
    ],
-   "from": []
+   "from": [],
+   "ask_first": "Pregnant or breastfeeding: it has caffeine, so ask your midwife or doctor. Also ask if you take heart, blood pressure, cholesterol or bone medicine."
   },
   {
    "aisle": "food",
@@ -84,7 +88,8 @@
      "url": "https://puritycoffee.com/pages/the-purity-standard"
     }
    ],
-   "from": []
+   "from": [],
+   "ask_first": "Pregnant or breastfeeding, or caffeine affects your heart, sleep or anxiety: ask your doctor how much is right."
   },
   {
    "aisle": "food",
@@ -105,7 +110,8 @@
      "url": "https://exhalecoffee.com/pages/our-process"
     }
    ],
-   "from": []
+   "from": [],
+   "ask_first": "Pregnant or breastfeeding, or caffeine affects your heart, sleep or anxiety: ask your doctor how much is right."
   },
   {
    "aisle": "food",
@@ -122,7 +128,8 @@
      "url": "https://www.saltspringcoffee.com/pages/regeneration"
     }
    ],
-   "from": []
+   "from": [],
+   "ask_first": "Pregnant or breastfeeding, or caffeine affects your heart, sleep or anxiety: ask your doctor how much is right."
   },
   {
    "aisle": "food",
@@ -139,12 +146,8 @@
      "url": "https://navitasorganics.com/blogs/navitaslife/yqa-the-real-deal-on-cacao"
     }
    ],
-   "from": [
-    {
-     "name": "On a Mark Hyman shopping list",
-     "url": "https://thrivemarket.com/p/dr-hyman-detox-shopping-list"
-    }
-   ]
+   "from": [],
+   "ask_first": "Pregnant women and children: keep cacao to small amounts, as all cacao holds some lead and cadmium. It also has a little caffeine."
   },
   {
    "aisle": "food",
@@ -365,7 +368,7 @@
    "marks": [],
    "from": [
     {
-     "name": "On a Mark Hyman shopping list",
+     "name": "Its chicken broth is on a Mark Hyman shopping list",
      "url": "https://thrivemarket.com/p/dr-hyman-detox-shopping-list"
     }
    ],

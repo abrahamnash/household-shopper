@@ -6,6 +6,8 @@
 - Aisles to browse: food and drink, household, body and baby, supplements and wellbeing. Prices and stock come live from the shops, and every product passes the same checks as the weekly shop. What's held back is listed with the reason.
 - Makers we looked up, such as those EWG has verified, with links to the proof. They aren't in our carts yet.
 - The health check: 12 areas and 71 short questions. It picks dinners that suit, adds helpful foods to the normal weekly shop, and says when to see a doctor. Supplements are only offered, never added. Answers stay on the page and are never saved.
+- Allergy checks know more Latin names on soaps, and more animal ingredients for vegetarian and vegan homes. A typed allergy that can't be matched to soap labels holds the soap back.
+- A cart's address only appears once the notice is ticked, and two products with the same nutrient stop the cart.
 - A journal with 14 articles and their sources.
 - New pages: how we choose, shops and makers, photo credits, and a clinic page marked "coming soon".
 

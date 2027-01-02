@@ -114,7 +114,7 @@
    "treenuts",
    "noix"
   ],
-  "terms": [
+  "terms": ["corylus americana", "carya illinoensis", 
    "tree nut",
    "treenut",
    "nut",
@@ -319,7 +319,7 @@
    "cmpa",
    "cmpi"
   ],
-  "terms": [
+  "terms": ["lactis proteinum", "lactis lipida", 
    "milk",
    "lait",
    "dairy",
@@ -1412,7 +1412,7 @@
    "sesame seeds",
    "graines de sesame"
   ],
-  "terms": [
+  "terms": ["sesame seed oil", 
    "sesame",
    "sesamum",
    "sesamol",
@@ -1546,7 +1546,7 @@
    "poisson",
    "fin fish"
   ],
-  "terms": [
+  "terms": ["piscum iecur", "piscum cartilage", 
    "fish",
    "poisson",
    "anchovy",
@@ -2227,7 +2227,7 @@
    "lupine",
    "lupini"
   ],
-  "terms": [
+  "terms": ["lupinus albus", 
    "lupin",
    "lupine",
    "lupini",
@@ -2323,7 +2323,7 @@
    "celeri",
    "celeriac"
   ],
-  "terms": [
+  "terms": ["apium graveolens", 
    "celery",
    "celeri",
    "celeriac",
@@ -2363,7 +2363,7 @@
    "alpha-gal",
    "mammalian meat"
   ],
-  "terms": [
+  "terms": ["tallowate", "sodium tallowate", "tallowamide", "bone broth", "bone stock", "suet", "sevum", 
    "beef",
    "boeuf",
    "veal",

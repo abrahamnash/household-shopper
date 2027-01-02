@@ -229,7 +229,7 @@
  "supplements": {
   "name": "Supplements",
   "photo": "cat-supplements",
-  "say": "You may not need any. If you do, each one here has its strength and label checked. For adults only.",
+  "say": "You may not need any. We check each label for your allergies, and the strength where the shop shows it. For adults only.",
   "start": [
    "d3",
    "omega",

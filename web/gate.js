@@ -242,7 +242,7 @@ function makeGate(ALLERGENS, LIFE, PLAIN, LABEL_WORDS) {
     egg_free: ["egg"], soy_free: ["soy"], fish_free: ["fish"], shellfish_free: ["shellfish"],
     sesame_free: ["sesame"], mustard_free: ["mustard"], sulphite_free: ["sulphites"], corn_free: ["corn"] };
   const CHOICES = { vegetarian: ["red meat", "fish", "shellfish", "chicken", "turkey", "duck"],
-    vegan: ["red meat", "fish", "shellfish", "chicken", "turkey", "duck", "milk", "egg", "honey"],
+    vegan: ["red meat", "fish", "shellfish", "chicken", "turkey", "duck", "milk", "egg", "honey", "beeswax", "cera alba", "lanolin", "carmine", "shellac"],
     no_pork: ["pork", "ham", "bacon", "lard"], fragrance_free: ["fragrance"] };
   function everyoneIn(h) {
     const on = h.switches || [];

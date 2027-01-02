@@ -223,6 +223,7 @@ function consider(gate, h, key, shop, p, today) {
     label_market: SHOPS[shop].country, label_source: pageLink(shop, p.handle), label_checked: today };
   if (n.notIn && n.notIn.test(ingredients) || n.mild && !(MILD.test(`${title} ${p.vendor}`) && !/parfum|\bfragrance\b(?!.?free)|essential oil/i.test(ingredients))) return null;
   let r = gate.checkItem(item, h, today);
+  if (n.home && ingredients && r.verdict === "OK" && h.people.some(x => (x.allergies || []).some(a => { try { return gate.resolve(a)[0].some(([k]) => !k); } catch (e) { return true; } }))) r = { verdict: "ASK", reasons: [{ verdict: "ASK", why: "Soaps often list plants by their Latin names, so we can’t match your typed allergy. Check the pack." }] };
   // With no allergy in the house, a missing ingredient list is shown to the person instead of stopping the item.
   let note = "";
   if (r.verdict === "ASK" && r.reasons.filter(x => x.verdict === "ASK").every(x => x.person_can_settle && NO_LIST.test(x.why))) { r = { ...r, verdict: "OK" }; note = "No ingredient list could be read here, so check the shop's page."; }

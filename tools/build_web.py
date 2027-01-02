@@ -96,7 +96,7 @@ def reading():
     style = "\n" + fonts + css("guides/guide.css") + css("site.css")
     privacy = re.search(r"<h3>Your privacy</h3><p>(.*?)</p>", main, re.S)[1]
     icons = css("parts/icons.html").strip()
-    search = '<a class="find toall" href="../index.html#home"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Search food, home and recipes</a>'
+    search = '<a class="find toall" href="../index.html#search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Search food, home and recipes</a>'
     sha = base64.b64encode(hashlib.sha256(style.encode()).digest()).decode()
     head = (f"<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'sha256-{sha}'; img-src 'self'; font-src data:; base-uri 'none'; form-action 'none'\">\n"
             '<meta name="referrer" content="no-referrer">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<link rel="icon" href="../photos/icon.png">')
@@ -105,6 +105,8 @@ def reading():
     def finish(text, folder):
         g, j = ("", "../journal/") if folder == "guides" else ("../guides/", "")
         top, foot = icons + frame("top.html", "../index.html", g, j, search, privacy), frame("foot.html", "../index.html", g, j, "", privacy)
+        here = "journal" if folder == "journal" else "clinic" if "<title>Clinic" in text else ""
+        top = top.replace(f'data-nav="{here}"', f'data-nav="{here}" aria-current="page"') if here else top
         for a, b in [("HEAD", head), ("STYLE", f"<style>{style}</style>"), ("TOP", top), ("FOOT", foot), ("CREDITS", credits(photos)), ("MAKERS", makers()), ("SHOPS", shops()), ("PRIVACY", privacy), ("FEEDBACK", feedback), ("BRAND", BRAND)]:
             text = text.replace("{{" + a + "}}", b)
         return text
@@ -126,7 +128,7 @@ def reading():
         go = "".join(f'<li><a href="../index.html{to}">{esc(t)}</a></li>' for to, t in links) or '<li><a href="../index.html#shop">Plan your weekly shop</a></li>'
         src = "".join(f'<li><a href="{esc(s["url"])}">{esc(s["text"])}</a></li>' for s in a["sources"])
         more = "".join(tile(every[(n + k) % len(every)]) for k in (1, 2, 3))
-        out[f'journal/{a["slug"]}.html'] = finish(shell(a["title"], a["dek"], f'<main id="main"><article><p class="topic"><a href="index.html">Journal</a> <span>{a["topic"]}</span></p><h1 class="serif">{esc(a["title"])}</h1><p class="lead">{esc(a["dek"])}</p><p class="date">{a["minutes"]} minute read. Checked 2 January 2027.</p><img class="top" src="../photos/{a["photo"]}.webp" width="1200" height="900" alt="{esc(photos[a["photo"]]["alt"])}">{body}<div class="do"><h2>Put it to use</h2><ul>{go}</ul></div><details class="src"><summary>Sources</summary><ol>{src}</ol></details><p class="note">Written with AI from the sources above, and not yet checked by a dietitian. It’s general reading, not medical advice. See your doctor about anything that worries you, and before changing medicine or supplements.</p></article></main><section class="wide more"><h2>Read next</h2><ul class="reads">{more}</ul></section>'), "journal")
+        out[f'journal/{a["slug"]}.html'] = finish(shell(a["title"], a["dek"], f'<main id="main"><article><p class="topic"><a href="index.html">Journal</a> <i aria-hidden="true">/</i> <span>{a["topic"]}</span></p><h1 class="serif">{esc(a["title"])}</h1><p class="lead">{esc(a["dek"])}</p><p class="date">{a["minutes"]} minute read. Checked 2 January 2027.</p><img class="top" src="../photos/{a["photo"]}.webp" width="1200" height="900" alt="{esc(photos[a["photo"]]["alt"])}">{body}<div class="do"><h2>Put it to use</h2><ul>{go}</ul></div><details class="src"><summary>Sources</summary><ol>{src}</ol></details><p class="note">Written with AI from the sources above, and not yet checked by a dietitian. It’s general reading, not medical advice. See your doctor about anything that worries you, and before changing medicine or supplements.</p></article></main><section class="wide more"><h2>Read next</h2><ul class="reads">{more}</ul></section>'), "journal")
     return out
 
 

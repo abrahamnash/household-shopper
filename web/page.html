@@ -44,20 +44,21 @@
 <section data-view="aisle" class="aisle"><div class="wrap">
 <nav class="crumbs" id="crumbs" aria-label="Where you are"></nav><h1 id="aislehead" tabindex="-1"></h1><p class="lead" id="aislesay"></p>
 <p class="note" id="aislesupp" hidden>Looking for one in particular? <a href="#supplements">Compare 21 supplements across every shop</a> and fill a cart in one go. <a href="guides/not-all-supplements-are-equal.html">How to tell a good one</a></p>
+<p class="warnbox" id="aislemed" hidden>Do you take any medicine, have a health condition, or are you pregnant or breastfeeding? Show a pharmacist, doctor or midwife first. Some supplements clash with medicines such as blood thinners.</p>
 <nav class="cats" id="aislecats" aria-label="In this aisle"></nav>
-<div class="filters"><p class="keepline"><span class="keeps"></span> <button type="button" class="swap" data-keeps>Change</button></p><label class="tick"><input type="checkbox" id="proofonly"> <span>With a quality mark</span></label><label class="sort">Sort by <select id="sortby"><option value="best">Best match</option><option value="low">Lowest price</option></select></label></div>
+<div class="filters"><p class="keepline"><span class="keeps"></span> <button type="button" class="swap" data-keeps>Change</button></p><label class="tick"><input type="checkbox" id="proofonly"> <span>With a quality mark</span></label><label class="sort"><span>Sort by</span> <select id="sortby"><option value="best">Best match</option><option value="low">Lowest price</option></select></label></div>
 <h2 id="goodshead"></h2><p class="hint" id="aislesays" role="status"></p><ul class="goods4" id="goods"></ul>
 <details id="heldbox" hidden><summary id="heldsum"></summary><ul class="heldlist" id="held"></ul></details>
-<section id="makersbox" hidden><h2>Makers we looked up</h2><p class="hint">These aren’t in our carts yet, so each link goes to the maker. We checked the proof shown, not every product, and we earn nothing from them.</p><ul class="makers" id="makers"></ul></section>
+<section id="makersbox" hidden><h2>Makers we looked up</h2><p class="hint">These aren’t in our carts yet, so each link goes to the maker. We checked the proof shown, not every product, and we earn nothing from them. <span id="notendorsed" hidden>Mark Hyman and Bryan Johnson aren’t connected with this site and haven’t endorsed it.</span></p><ul class="makers" id="makers"></ul></section>
 </div></section>
 <section data-view="check" class="check"><div class="wrap narrow">
 <div id="checkpick" class="withphoto"><div><h1 id="checkhead" tabindex="-1">How are you feeling?</h1><p class="lead">Choose what matters to you. You’ll get simple ideas, and a week of food to match. It isn’t a test for any illness, and it’s for adults.</p>
 <p class="warnbox"><b>Chest pain, trouble breathing, or feeling very unwell right now?</b> Don’t use this. Call 911, or 999 in the UK.</p>
 <fieldset><legend class="vh">Areas to check</legend><div class="areas" id="areas"></div></fieldset><fieldset class="aboutyou"><legend>Anything we should know?</legend><label class="tick"><input type="checkbox" id="check-expect"> <span>I’m pregnant, trying for a baby or breastfeeding</span></label><label class="tick"><input type="checkbox" id="check-med"> <span>I take regular medicine, or have a health condition</span></label></fieldset>
-<p class="does"><button type="button" class="big" id="checkgo"></button><button type="button" class="swap" id="checkall"></button></p><p class="hint">Your answers stay on this page. They’re never saved or sent, and they go when you close it.</p></div><img src="photos/check.webp" width="1200" height="900" alt=""></div>
+<p class="does"><button type="button" class="big" id="checkgo"></button><button type="button" class="swap" id="checkall"></button></p><p class="hint">Your answers to the questions stay on this page. They’re never saved or sent, and they go when you close it. The two ticks above join your other choices, which stay in this browser.</p></div><img src="photos/check.webp" width="1200" height="900" alt=""></div>
 <div id="checkask" hidden><progress id="askbar" aria-label="How far you are"></progress><h1 id="askhead" tabindex="-1"></h1><p class="lead" id="askwhere"></p><div id="askqs"></div><div class="warnbox" id="askurgent" role="alert" hidden></div><p class="does"><button type="button" class="big" id="asknext"></button><button type="button" class="big plain" id="askback">Back</button></p></div>
 <div id="checkend" hidden><h1 id="endhead" tabindex="-1"></h1><p class="lead" id="endsay"></p><div class="warnbox" id="endwarn" role="alert" hidden></div>
-<section class="plan"><h2>Your week, ready to fill</h2><p>Your normal healthy shop stays the base. This adds what may help.</p>
+<section class="plan"><h2 id="planhead"></h2><p id="plansay"></p>
 <div id="plandinnersbox"><h3>Dinners that fit</h3><ul class="cards" id="plandinners"></ul></div>
 <div id="planfoodbox"><h3>Foods to add</h3><p class="hint" id="planfoodsay" role="status"></p><ul class="planfoods" id="planfoods"></ul></div>
 <p class="does"><button type="button" class="big" id="planfill">Put this in my week</button></p></section>
@@ -69,15 +70,15 @@
 <p class="note" id="bagstale" hidden>You changed who you’re feeding or what you keep out, so your filled shop came out of the basket. <a href="#shop">Fill it again</a></p><p class="note" id="bagaway" hidden></p>
 <div id="bagempty"><p class="lead">There’s nothing here yet.</p><p class="does"><a class="big" href="#shop">Plan my weekly shop</a><a class="big plain" href="#aisle/food">Browse the aisles</a></p></div>
 <div id="bagheld" class="warnbox" hidden><b>Left out for your home</b><ul id="bagheldlist"></ul></div>
-<div class="bagcols" id="bagfull" hidden><div id="bagshops"></div><aside><p class="bagtotal"><b id="bagsum"></b><span id="bagcount"></span></p><p class="hint" id="bagmany"></p><div class="warnbox" id="bagcare" hidden><b>Before you take supplements</b><ul id="bagcarelist"></ul></div><p class="alert" id="bagstop" role="alert"></p><div id="termsbag"></div><button type="button" class="swap" id="bagclear">Empty my basket</button></aside></div>
+<div class="bagcols" id="bagfull" hidden><div><div id="bagshops"></div><button type="button" class="swap quiet" id="bagclear">Empty my basket</button></div><aside><p class="bagtotal"><b id="bagsum"></b><span id="bagcount"></span></p><p class="hint" id="bagmany"></p><div class="warnbox" id="bagcare" hidden><b>Before you take supplements</b><ul id="bagcarelist"></ul></div><p class="warnbox" id="bagclash" role="alert" hidden></p><p class="alert" id="bagstop" role="alert"></p><div id="termsbag"></div></aside></div>
 </div></section>
 <div data-view="shop supplements">
 <form id="house" autocomplete="off">
-<div class="spread"><figure><img src="photos/cat-weekly.webp" width="1200" height="900" alt=""></figure>
+<div class="spread"><figure><img id="sidephoto" src="photos/cat-weekly.webp" width="900" height="900" alt=""></figure>
 <div class="sheet">
   <p class="note" id="frombox" hidden><span id="fromsay"></span></p>
   <h1 id="title">A week of healthy food, sorted.</h1>
-  <p class="lead" id="lead">Tell it who you’re feeding. It checks labels for your allergies, fills a real shop’s cart, and lists the fresh food to buy nearby.</p>
+  <p class="lead" id="lead">Tell us who you’re feeding. We check labels for your allergies, fill your basket from real shops, and list the fresh food to buy nearby.</p>
   <div class="mode" hidden role="radiogroup" aria-label="What to shop for"><label><input type="radio" name="mode" id="mode-food" value="food" checked><span>Food</span></label><label><input type="radio" name="mode" id="mode-supps" value="supps"><span>Supplements</span></label></div>
   <div class="fields" id="fields">
     <div data-mode="food"><label class="lab" for="people">People</label><div class="box"><button type="button" data-for="people" data-by="-1" aria-label="One person fewer">−</button><input type="number" id="people" min="1" max="10" value="2" inputmode="numeric"><button type="button" data-for="people" data-by="1" aria-label="One person more">+</button></div></div>
@@ -96,7 +97,7 @@
       <fieldset><legend>Would rather not eat</legend><div class="chips" id="choices"></div></fieldset>
       <fieldset data-mode="food"><legend>Meals to cover</legend><div class="chips" id="also"></div><p class="weekly"><label for="dinners">Dinners at home each week</label> <span class="box small"><button type="button" data-for="dinners" data-by="-1" aria-label="One dinner fewer">−</button><input type="number" id="dinners" min="1" max="7" value="7" inputmode="numeric"><button type="button" data-for="dinners" data-by="1" aria-label="One dinner more">+</button></span></p></fieldset></div>
   </div><label class="tick"><input type="checkbox" id="keep"> <span>Remember my choices on this device</span></label></details>
-  <div class="go"><button type="submit" class="big" id="go">Fill my cart</button></div>
+  <div class="go"><button type="submit" class="big" id="go">Fill my basket</button></div>
   <div id="termsshop"><section class="terms" aria-labelledby="termshead"><h2 id="termshead">This is experimental. Please read before you start.</h2>
   <ul>
   <li><strong>You make the final choice.</strong> You're responsible for every food, supplement and household item you buy or use. Read each pack yourself.</li>
@@ -105,7 +106,7 @@
   <li><strong>You place and pay for every order.</strong> This page never buys anything or sees your payment details.</li>
   <li><strong>No guarantee.</strong> It's offered as it is. As far as the law allows, its makers accept no responsibility for any loss, reaction or harm from using it.</li>
   </ul>
-  <label class="tick"><input type="checkbox" id="agree"> <span>I've read this, and I'm responsible for what I buy and use</span></label></section></div>
+  <label class="tick"><input type="checkbox" id="agree" autocomplete="off"> <span>I've read this, and I'm responsible for what I buy and use</span></label></section></div>
   <div class="run"><p id="status" role="status" aria-live="polite"></p>
   <div class="basket" id="basket" hidden><progress id="back" max="1" value="0" aria-label="Searches finished"></progress><ul id="got" aria-hidden="true"></ul></div></div>
 </div></div>
@@ -126,10 +127,10 @@
 <section class="market"><div class="wrap"><div id="carebox" hidden><h2>Before you take them</h2><ul id="care-list"></ul></div><div id="freshbox"><h2>Buy nearby</h2><p class="hint">Fresh and chilled food, from your usual shop or market. <span id="freshwhen"></span> <span id="organic"></span></p><ul id="fresh"></ul></div><div id="missbox"><h2>Left out</h2><ul id="miss"></ul></div></div></section>
 <section class="after"><div class="wrap"><div><h2>Did this help?</h2><p>This is an early version, and hearing what went wrong makes it better.</p></div><div class="acts"><a class="big" id="feedback" target="_blank" rel="noopener noreferrer">Give feedback</a><a class="big plain" id="pay" target="_blank" rel="noopener noreferrer" hidden></a><p class="hint" id="paynote" hidden></p></div></div></section>
 </div>
-<section class="wrap shelf" data-view="shop" id="shopdinners"><div class="top"><h2>Dinners in this cart</h2><a href="#recipes">Change your dinners</a></div><ul class="cards" id="shopcards"></ul></section>
+<section class="wrap shelf" data-view="shop" id="shopdinners"><div class="top"><h2>Dinners in this shop</h2><a href="#recipes">Change your dinners</a></div><ul class="cards" id="shopcards"></ul></section>
 </div>
-<section class="cook" id="cook" data-view="recipes"><div class="wrap"><div class="cooktop"><div><h1 id="cookhead" tabindex="-1">Choose your dinners</h1><p>A healthy week is already picked for you. Add the dinners you’d rather have, and your cart changes to match.</p></div>
-<div id="week"><p id="cooknote" role="status"></p><p id="weeknote"></p><p class="alert" id="weekstop" role="alert"></p><p id="cartnow" hidden></p><div class="picks"><button type="button" class="big" id="go2">Fill my cart with these</button><button type="button" class="swap" id="pickforme">Pick another week</button><button type="button" class="swap" id="picknone">Clear all</button></div></div></div>
+<section class="cook" id="cook" data-view="recipes"><div class="wrap"><div class="cooktop"><div><h1 id="cookhead" tabindex="-1">Choose your dinners</h1><p>A healthy week is already picked for you. Add the dinners you’d rather have, and your basket changes to match.</p></div>
+<div id="week"><p id="cooknote" role="status"></p><p id="weeknote"></p><p class="alert" id="weekstop" role="alert"></p><p id="cartnow" hidden></p><div class="picks"><button type="button" class="big" id="go2">Fill my basket with these</button><button type="button" class="swap" id="pickforme">Pick another week</button><button type="button" class="swap" id="picknone">Clear all</button></div></div></div>
 <div class="tools"><form class="find" id="rfind" role="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><label class="vh" for="rq">Search the recipes</label><input type="search" id="rq" placeholder="Search by food, such as salmon or beans" autocomplete="off"></form><div class="chips" id="kinds" role="radiogroup" aria-label="Kind of dinner"></div></div>
 <p class="hint" id="found" role="status"></p><ul class="cards" id="menu"></ul><p class="more1"><button type="button" class="big plain" id="showall" hidden></button></p></div></section>
 <section class="trust" data-view="shop supplements"><div class="wrap"><details><summary>The marks it looks for, and what they mean</summary><div id="marks"></div><p class="hint">It goes by what the shop says, so check the pack. EWG is a campaigning charity, not a regulator, and some scientists think its lists are too cautious. This page isn’t connected to EWG or any of these groups.</p></details></div></section>
@@ -137,7 +138,7 @@
 {{FOOT}}
 <dialog id="dish" aria-labelledby="dishhead"><div class="dishbar"><button type="button" class="big" id="dishadd"></button><button type="button" class="shut" id="dishshut">Close</button></div><div id="dishbody"></div></dialog>
 <dialog id="keepbox" aria-labelledby="keephead"><div class="dishbar"><h2 id="keephead">What to keep out</h2><button type="button" class="shut" data-shut>Close</button></div><div class="keepbody"><p>Every aisle, recipe and cart is checked against these.</p><div id="keepchips"></div><label class="lab" for="keepother">Any other allergy</label><input type="text" id="keepother" placeholder="kiwi, celery"><p class="alert" id="keepnote" role="status"></p><div class="fixes" id="keepfix"></div><button type="button" class="big" id="keepdone">Save</button></div></dialog>
-<div class="toast" id="toast" role="status" hidden><span id="toasttext"></span><a href="#basket">See basket</a></div>
+<div class="toast" id="toast" role="status" hidden><span id="toasttext"></span><button type="button" id="toastundo" hidden>Undo</button><a href="#basket" id="toastsee">See basket</a></div>
 <div class="bar" id="bar" data-view="shop supplements" hidden><div class="wrap"><b id="barsum"></b><span class="left" id="barleft"></span><span class="sp"></span><span id="barlinks"></span></div></div>
 <script>{{SCRIPT}}</script>
 </body>

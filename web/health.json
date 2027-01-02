@@ -17,19 +17,33 @@
      "oats",
      "flax"
     ],
-    "source": "https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/diet-lifestyle-and-medicines/"
+    "source": "https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/diet-lifestyle-and-medicines/",
+    "names": [
+     "oats",
+     "linseed",
+     "flaxseed"
+    ]
    },
    {
     "text": "Kiwi fruit or prunes may help if you're constipated.",
     "shop": [],
-    "source": "https://doi.org/10.1017/S0029665125100694"
+    "source": "https://doi.org/10.1017/S0029665125100694",
+    "names": [
+     "kiwi",
+     "prunes"
+    ]
    },
    {
     "text": "Ginger or peppermint tea may help if you feel sick.",
     "shop": [
      "x_herbaltea"
     ],
-    "source": "https://www.nhs.uk/symptoms/feeling-sick-nausea/"
+    "source": "https://www.nhs.uk/symptoms/feeling-sick-nausea/",
+    "names": [
+     "ginger tea",
+     "peppermint tea",
+     "ginger"
+    ]
    }
   ],
   "dinners": [
@@ -77,7 +91,13 @@
     "shop": [
      "x_walnuts"
     ],
-    "source": "https://www.nhs.uk/live-well/sleep-and-tiredness/self-help-tips-to-fight-fatigue/"
+    "source": "https://www.nhs.uk/live-well/sleep-and-tiredness/self-help-tips-to-fight-fatigue/",
+    "names": [
+     "eggs",
+     "yogurt",
+     "nuts",
+     "oats"
+    ]
    },
    {
     "text": "Beans, lentils, greens or meat, for iron from food.",
@@ -85,12 +105,25 @@
      "lentils",
      "whitebeans"
     ],
-    "source": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/"
+    "source": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/",
+    "names": [
+     "lentils",
+     "beans",
+     "kale",
+     "beef",
+     "dried apricots"
+    ]
    },
    {
     "text": "Peppers, tomatoes or oranges beside beans help you take in iron.",
     "shop": [],
-    "source": "https://ods.od.nih.gov/factsheets/Iron-Consumer/"
+    "source": "https://ods.od.nih.gov/factsheets/Iron-Consumer/",
+    "names": [
+     "peppers",
+     "tomatoes",
+     "oranges",
+     "broccoli"
+    ]
    }
   ],
   "dinners": [
@@ -131,7 +164,13 @@
     "shop": [
      "oats"
     ],
-    "source": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/"
+    "source": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/",
+    "names": [
+     "eggs",
+     "oats",
+     "yogurt",
+     "wheat bread"
+    ]
    },
    {
     "text": "Vegetables, beans, fish, nuts and olive oil may help mood a little.",
@@ -142,7 +181,16 @@
      "x_walnuts",
      "oil"
     ],
-    "source": "https://doi.org/10.1093/nutrit/nuad176"
+    "source": "https://doi.org/10.1093/nutrit/nuad176",
+    "names": [
+     "beans",
+     "salmon",
+     "sardines",
+     "walnuts",
+     "olive oil",
+     "spinach",
+     "fish"
+    ]
    }
   ],
   "dinners": [
@@ -181,17 +229,34 @@
    {
     "text": "Yogurt, milk or kale, for calcium around menopause.",
     "shop": [],
-    "source": "https://www.nhs.uk/conditions/menopause/things-you-can-do/"
+    "source": "https://www.nhs.uk/conditions/menopause/things-you-can-do/",
+    "names": [
+     "yogurt",
+     "milk",
+     "kale",
+     "fortified soy milk"
+    ]
    },
    {
     "text": "Smaller, more frequent meals may help before a period.",
     "shop": [],
-    "source": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/"
+    "source": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/",
+    "names": [
+     "oats",
+     "eggs",
+     "hummus",
+     "nuts"
+    ]
    },
    {
     "text": "Milder dishes and cool drinks may help if heat sets off flushes.",
     "shop": [],
-    "source": "https://www.nhs.uk/conditions/menopause/things-you-can-do/"
+    "source": "https://www.nhs.uk/conditions/menopause/things-you-can-do/",
+    "names": [
+     "cucumber",
+     "yogurt",
+     "mint"
+    ]
    }
   ],
   "dinners": [
@@ -231,7 +296,14 @@
    {
     "text": "Many colours of vegetables and fruit, fresh or frozen.",
     "shop": [],
-    "source": "https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/"
+    "source": "https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/",
+    "names": [
+     "peppers",
+     "carrots",
+     "berries",
+     "spinach",
+     "broccoli"
+    ]
    },
    {
     "text": "Oily fish once a week.",
@@ -240,7 +312,14 @@
      "sardines",
      "x_mackerel"
     ],
-    "source": "https://www.nhs.uk/live-well/eat-well/food-types/fish-and-shellfish-nutrition/"
+    "source": "https://www.nhs.uk/live-well/eat-well/food-types/fish-and-shellfish-nutrition/",
+    "names": [
+     "salmon",
+     "sardines",
+     "mackerel",
+     "trout",
+     "fish"
+    ]
    },
    {
     "text": "Beans, nuts, seafood or whole grains, for zinc from food.",
@@ -250,7 +329,16 @@
      "seeds",
      "oats"
     ],
-    "source": "https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/"
+    "source": "https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/",
+    "names": [
+     "beans",
+     "nuts",
+     "seeds",
+     "oats",
+     "shrimp",
+     "walnuts",
+     "wheat"
+    ]
    }
   ],
   "dinners": [
@@ -299,12 +387,18 @@
     "shop": [
      "x_walnuts"
     ],
-    "source": "https://www.nhs.uk/conditions/headaches/"
+    "source": "https://www.nhs.uk/conditions/headaches/",
+    "names": [
+     "eggs",
+     "oats",
+     "nuts"
+    ]
    },
    {
     "text": "Plenty of water, with less caffeine and alcohol, if headaches bother you.",
     "shop": [],
-    "source": "https://www.nhs.uk/conditions/migraine/"
+    "source": "https://www.nhs.uk/conditions/migraine/",
+    "names": []
    },
    {
     "text": "A balanced mix of vegetables, beans, fish and whole grains for joints.",
@@ -313,7 +407,15 @@
      "salmon",
      "rice"
     ],
-    "source": "https://doi.org/10.1136/annrheumdis-2021-222020"
+    "source": "https://doi.org/10.1136/annrheumdis-2021-222020",
+    "names": [
+     "beans",
+     "salmon",
+     "brown rice",
+     "broccoli",
+     "fish",
+     "wheat"
+    ]
    }
   ],
   "dinners": [
@@ -345,7 +447,10 @@
    },
    {
     "text": "Choose water, milk or unsweetened tea more often than sweet drinks.",
-    "source": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/"
+    "source": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/",
+    "names": [
+     "milk"
+    ]
    }
   ],
   "foods": [
@@ -354,7 +459,12 @@
     "shop": [
      "oats"
     ],
-    "source": "https://www.nhs.uk/live-well/eat-well/digestive-health/how-to-get-more-fibre-into-your-diet/"
+    "source": "https://www.nhs.uk/live-well/eat-well/digestive-health/how-to-get-more-fibre-into-your-diet/",
+    "names": [
+     "oats",
+     "wheat",
+     "eggs"
+    ]
    },
    {
     "text": "Beans, lentils or chickpeas in stews, curries and salads.",
@@ -363,14 +473,26 @@
      "lentils",
      "chickpeas"
     ],
-    "source": "https://www.nhs.uk/live-well/eat-well/digestive-health/how-to-get-more-fibre-into-your-diet/"
+    "source": "https://www.nhs.uk/live-well/eat-well/digestive-health/how-to-get-more-fibre-into-your-diet/",
+    "names": [
+     "beans",
+     "lentils",
+     "chickpeas"
+    ]
    },
    {
     "text": "A snack ready for the gap between meals, such as nuts or oatcakes.",
     "shop": [
      "x_walnuts"
     ],
-    "source": "https://www.nhs.uk/live-well/sleep-and-tiredness/self-help-tips-to-fight-fatigue/"
+    "source": "https://www.nhs.uk/live-well/sleep-and-tiredness/self-help-tips-to-fight-fatigue/",
+    "names": [
+     "nuts",
+     "oats",
+     "hummus",
+     "yogurt",
+     "walnuts"
+    ]
    }
   ],
   "dinners": [
@@ -413,14 +535,30 @@
      "lentils",
      "whitebeans"
     ],
-    "source": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/"
+    "source": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/",
+    "names": [
+     "lentils",
+     "beans",
+     "spinach",
+     "beef",
+     "dried apricots"
+    ]
    },
    {
     "text": "Fish, eggs, dairy or fortified foods, for vitamin B12.",
     "shop": [
      "salmon"
     ],
-    "source": "https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/"
+    "source": "https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/",
+    "names": [
+     "eggs",
+     "salmon",
+     "yogurt",
+     "nutritional yeast",
+     "fortified soy milk",
+     "fish",
+     "milk"
+    ]
    },
    {
     "text": "Nuts, yogurt or nut butter as an extra snack.",
@@ -428,7 +566,14 @@
      "x_walnuts",
      "x_almondbutter"
     ],
-    "source": "https://www.nhs.uk/conditions/malnutrition/"
+    "source": "https://www.nhs.uk/conditions/malnutrition/",
+    "names": [
+     "nuts",
+     "yogurt",
+     "nut butter",
+     "cheese",
+     "walnuts"
+    ]
    }
   ],
   "dinners": [
@@ -478,19 +623,26 @@
     "shop": [
      "x_herbaltea"
     ],
-    "source": "https://www.nhs.uk/symptoms/flatulence/"
+    "source": "https://www.nhs.uk/symptoms/flatulence/",
+    "names": [
+     "peppermint tea"
+    ]
    },
    {
     "text": "Oats may ease wind. Beans, cabbage and onions can make more of it.",
     "shop": [
      "oats"
     ],
-    "source": "https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/diet-lifestyle-and-medicines/"
+    "source": "https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/diet-lifestyle-and-medicines/",
+    "names": [
+     "oats"
+    ]
    },
    {
     "text": "Water instead of fizzy drinks.",
     "shop": [],
-    "source": "https://www.nhs.uk/symptoms/bloating/"
+    "source": "https://www.nhs.uk/symptoms/bloating/",
+    "names": []
    }
   ],
   "dinners": [
@@ -531,14 +683,23 @@
      "whitebeans",
      "oats"
     ],
-    "source": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anxiety-fear-panic/"
+    "source": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anxiety-fear-panic/",
+    "names": [
+     "eggs",
+     "beans",
+     "oats"
+    ]
    },
    {
     "text": "Caffeine-free tea in the evening may help you sleep.",
     "shop": [
      "x_herbaltea"
     ],
-    "source": "https://www.nhs.uk/live-well/sleep-and-tiredness/self-help-tips-to-fight-fatigue/"
+    "source": "https://www.nhs.uk/live-well/sleep-and-tiredness/self-help-tips-to-fight-fatigue/",
+    "names": [
+     "chamomile",
+     "rooibos"
+    ]
    }
   ],
   "dinners": [
@@ -574,7 +735,11 @@
    {
     "text": "We found no food proven to help here. Eat a good variety.",
     "shop": [],
-    "source": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/"
+    "source": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/",
+    "names": [
+     "brown rice",
+     "beans"
+    ]
    }
   ],
   "dinners": [],
@@ -609,12 +774,17 @@
    {
     "text": "Plenty to drink may help when your nose is blocked.",
     "shop": [],
-    "source": "https://www.nhs.uk/conditions/sinusitis-sinus-infection/"
+    "source": "https://www.nhs.uk/conditions/sinusitis-sinus-infection/",
+    "names": []
    },
    {
     "text": "Eat a good variety. We found no food proven to clear allergies.",
     "shop": [],
-    "source": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/"
+    "source": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/",
+    "names": [
+     "beans",
+     "oats"
+    ]
    }
   ],
   "dinners": [],

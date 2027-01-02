@@ -59,7 +59,7 @@ function homeFor(pill) {
   if (!pill && all.includes("child")) h.people.push({ name: "Child", age: 1 }, { name: "Child", age: 4 });
   return h;
 }
-const homeKey = () => JSON.stringify([homeFor(false), homeFor(true), others().stop]);
+const homeKey = () => JSON.stringify([homeFor(false), homeFor(true), $("other").value, others().stop]);
 // The one judge for the aisles and the basket: the same two functions the weekly shop uses. Anything it can't read is held back.
 function judge(key, shop, node) {
   const h = homeFor(isPill(key)); let c = null;
@@ -88,7 +88,7 @@ function goodsFor(keys) {
 /* One product, as a card */
 const inBag = r => bag.find(b => b.shop === r.shop && b.key === r.key && b.node.handle === r.node.handle);
 function addToBag(r, by, from) {
-  const at = inBag(r); if (at) at.n = Math.max(0, Math.min(40, at.n + by)); else if (by > 0) bag.push({ shop: r.shop, key: r.key, node: r.node, n: by, from: from || "" });
+  const at = inBag(r); if (at) at.n = Math.max(0, Math.min(40, at.n + by)); else if (by > 0) bag.push({ shop: r.shop, key: r.key, node: r.node, n: by, at: today(), from: from || "" });
   bag = bag.filter(b => b.n > 0); keepBag(); countBag(); return inBag(r)?.n || 0;
 }
 function goodsCard(r, say) {
@@ -111,11 +111,11 @@ function stepper(name, n, move) {
   box.append(b("−", n > 1 ? `One fewer ${name}` : `Take out ${name}`, -1), el("span", n), b("+", `One more ${name}`, 1)); return box;
 }
 let telling = 0;
-function tell(text) { $("toasttext").textContent = text; $("toast").hidden = false; clearTimeout(telling); telling = setTimeout(() => { $("toast").hidden = true; }, 5000); }
+function tell(text, undo) { $("toastundo").hidden = !undo; $("toastsee").hidden = !!undo; $("toastundo").onclick = undo || null; $("toasttext").textContent = text; $("toast").hidden = false; clearTimeout(telling); telling = setTimeout(() => { $("toast").hidden = true; }, undo ? 9000 : 5000); }
 
 /* An aisle */
 let aisleAt = ["food", ""], sorted = "best", proofOnly = false, drawnAisle = 0;
-function crumbs(a, cat) { const n = $("crumbs"); n.replaceChildren(); const add = (t, h) => { const x = el(h ? "a" : "span", t); if (h) x.href = h; n.append(x); }; add("Home", "#home"); if (cat) { add(AISLES[a].name, "#aisle/" + a); add(cat.name); } else add(AISLES[a].name); }
+function crumbs(a, cat) { const n = $("crumbs"); n.replaceChildren(); const add = (t, h) => { const x = el(h ? "a" : "span", t); if (h) x.href = h; if (n.childNodes.length) { const s = el("i", "/"); s.setAttribute("aria-hidden", "true"); n.append(s); } n.append(x); }; add("Home", "#home"); if (cat) { add(AISLES[a].name, "#aisle/" + a); add(cat.name); } else add(AISLES[a].name); }
 function makerCard(m) {
   const li = el("li", null, "maker"), h = el("h3"); h.append(out(m.name, m.url)); li.append(h, el("p", m.makes));
   const proof = el("p", null, "proof"); (m.marks || []).forEach((k, i) => proof.append(i ? ", " : "", out(k.name, k.url))); (m.from || []).forEach((k, i) => proof.append(i || (m.marks || []).length ? ". " : "", out(k.name, k.url))); if (proof.childNodes.length) li.append(proof);
@@ -124,9 +124,9 @@ function makerCard(m) {
 async function drawAisle(a, slugged) {
   const aisle = AISLES[a], cat = CATS.find(c => c.aisle === a && c.slug === slugged), keys = cat ? cat.keys : aisle.start, mine = ++drawnAisle; aisleAt = [a, cat ? slugged : ""];
   crumbs(a, cat); $("aislehead").textContent = cat ? cat.name : aisle.name; $("aislesay").textContent = aisle.say;
-  $("aislecats").replaceChildren(...[{ name: "All", to: "aisle/" + a, slug: "" }, ...CATS.filter(c => c.aisle === a)].map(c => { const x = el("a", c.name); x.href = "#" + c.to; if (c.slug === aisleAt[1]) x.setAttribute("aria-current", "page"); return x; }));
-  $("aislesupp").hidden = a !== "supplements"; drawKeeps();
-  const list = MAKERS.filter(m => m.aisle === a && (!cat || m.cat === cat.name) && m.countries.includes(place())); $("makersbox").hidden = !list.length; $("makers").replaceChildren(...list.map(makerCard));
+  $("aislecats").replaceChildren(...[{ name: "All", to: "aisle/" + a, slug: "" }, ...CATS.filter(c => c.aisle === a)].map(c => { const x = el("a", c.name); x.href = "#" + c.to; if (c.slug === aisleAt[1]) x.setAttribute("aria-current", "page"); return x; })); const tab = $("aislecats").querySelector("[aria-current]"); $("aislecats").scrollLeft = tab.offsetLeft - $("aislecats").offsetLeft - 20;
+  $("aislesupp").hidden = a !== "supplements"; $("aislemed").hidden = a !== "supplements"; drawKeeps();
+  const list = MAKERS.filter(m => m.aisle === a && (!cat || m.cat === cat.name) && m.countries.includes(place())); $("makersbox").hidden = !list.length; $("notendorsed").hidden = !list.some(m => /Hyman|Johnson/.test(JSON.stringify(m.from || []))); $("makers").replaceChildren(...list.map(makerCard));
   $("goodshead").textContent = cat ? "" : "Good places to start"; $("goodshead").hidden = !!cat;
   const shelfless = !keys.length; document.querySelector(".filters").hidden = $("goods").hidden = $("aislesays").hidden = shelfless; if (shelfless) { $("goodshead").hidden = $("heldbox").hidden = true; return; }
   const waiting = keys.some(k => shopsFor(k).some(s => !shelf.has(`${s}|${k}`)));
@@ -143,7 +143,7 @@ async function drawAisle(a, slugged) {
 // What the home keeps out, in every aisle, and one tap from being changed.
 function drawKeeps() {
   const names = [...on("switches").map(s => NAMES.switches[s] || NAMES.switches2[s]), ...on("choices").map(s => NAMES.choices[s]), ...others().entries];
-  document.querySelectorAll(".keeps").forEach(e => { e.textContent = names.length ? `Keeping out: ${names.join(", ").toLowerCase()}` : "No allergies set"; });
+  document.querySelectorAll(".keeps").forEach(e => { e.textContent = homeLost ? "We couldn’t read your saved choices, so please set your allergies again." : names.length ? `Keeping out: ${names.join(", ").toLowerCase()}` : "No allergies set"; });
 }
 function openKeeps() { // the same choices as the weekly form. Each tick here sets that one, so there's only ever one list.
   const box = $("keepchips"); box.replaceChildren();
@@ -154,14 +154,18 @@ function openKeeps() { // the same choices as the weekly form. Each tick here se
 function sayKeeps() { $("keepother").value = $("other").value; $("keepnote").textContent = others().unsure.join(" "); drawFixes($("keepfix"), sayKeeps); }
 $("keepother").addEventListener("change", () => { $("other").value = $("keepother").value; changed(); sayKeeps(); });
 document.querySelectorAll("[data-keeps]").forEach(b => { b.onclick = openKeeps; });
-$("keepdone").onclick = () => { $("other").value = $("keepother").value; changed(); sayKeeps(); if (!others().stop) $("keepbox").close(); };
+$("keepdone").onclick = () => { homeLost = false; $("other").value = $("keepother").value; changed(); sayKeeps(); if (!others().stop) $("keepbox").close(); else { $("keepfix").scrollIntoView({ block: "center" }); $("keepfix").firstChild?.focus(); } };
 $("keepbox").addEventListener("close", () => { if ($("other").value !== $("keepother").value) { $("other").value = $("keepother").value; changed(); } refresh(); });
 $("sortby").addEventListener("change", () => { sorted = $("sortby").value; drawAisle(...aisleAt); }); $("proofonly").addEventListener("change", () => { proofOnly = $("proofonly").checked; drawAisle(...aisleAt); });
 
 /* The basket. It lives in this tab only, so it's still here after reading an article, and gone when the tab closes. */
-function keepBag() { try { sessionStorage.setItem("basket", JSON.stringify(bag)); } catch (e) { /* it then lasts until the page closes */ } }
-function keepHome() { try { sessionStorage.setItem("home", JSON.stringify({ f: Object.fromEntries(FIELDS.map(f => [f, $(f).value])), g: Object.fromEntries(GROUPS.map(g => [g, on(g)])), d: picked })); } catch (e) { /* as above */ } }
-try { const b = JSON.parse(sessionStorage.getItem("basket")); if (Array.isArray(b)) bag = b.filter(x => x && SHOPS[x.shop] && NEEDS[x.key] && x.node?.handle && Number.isInteger(x.n) && x.n > 0 && x.n <= 40); } catch (e) { /* start empty */ }
+const bagText = () => JSON.stringify(bag.map(({ from, ...b }) => b));
+function keepBag() { try { sessionStorage.setItem("basket", bagText()); } catch (e) { /* it then lasts until the page closes */ } }
+const homeText = () => JSON.stringify({ f: Object.fromEntries(FIELDS.map(f => [f, $(f).value])), g: Object.fromEntries(GROUPS.map(g => [g, on(g)])), d: picked });
+function keepHome() { try { sessionStorage.setItem("home", homeText()); } catch (e) { /* as above */ } }
+// Kept products are from today only, as labels and prices change, and they are dropped if the home's allergies couldn't be read back.
+try { const b = homeLost ? null : JSON.parse(sessionStorage.getItem("basket")); if (Array.isArray(b)) bag = b.filter(x => x && x.at === today() && SHOPS[x.shop] && NEEDS[x.key] && x.node?.handle && Number.isInteger(x.n) && x.n > 0 && x.n <= 40); } catch (e) { /* start empty */ }
+keepBag(); // so the saved basket always matches the one on the page
 const linesIn = part => { const t = trolley[part]; return t && t.home === homeKey() ? t.lines : []; };
 function bagRows() { return bag.map(b => ({ ...b, c: judge(b.key, b.shop, b.node) })); }
 function countBag() {
@@ -174,24 +178,28 @@ function drawBag() {
   const groups = Object.entries(by), sum = ls => ls.reduce((t, l) => t + l.c.price * l.n, 0), total = groups.reduce((t, [, g]) => t + sum(g.food) + sum(g.pills) + sum(g.extra), 0), count = countBag(), costs = place() === "GB" ? "delivery" : "tax and delivery";
   $("bagempty").hidden = count > 0; $("bagfull").hidden = !count; $("bagstale").hidden = !stale; $("bagaway").hidden = !away; $("bagaway").textContent = away ? `${away} ${away === 1 ? "product is" : "products are"} from another country's shops. Change the country at the top to see them.` : "";
   $("bagheld").hidden = !held.length; $("bagheldlist").replaceChildren(...held.map(r => { const li = el("li"), b = el("button", "Take out", "swap"); b.type = "button"; b.onclick = () => { addToBag(r, -r.n); drawBag(); }; li.append(el("b", r.c?.name || r.node.title), ` ${r.c?.why[0] || (r.c ? `It has ${r.c.below.join(" and ")}.` : "We can't check it now.")} `, b); return li; }));
-  if (!count) return;
+  if (!count) { $("bagshops").replaceChildren(); return; }
   $("bagsum").textContent = cash(total); $("bagcount").textContent = `${count} ${count === 1 ? "item" : "items"} from ${groups.length} ${groups.length === 1 ? "shop" : "shops"}, before ${costs}`;
   $("bagmany").textContent = groups.length > 1 ? `Each shop has its own checkout and delivery, so you'll open ${groups.length} carts. Fewer shops usually means less to pay for delivery.` : "One checkout and one delivery.";
+  const taken = [...pills.map(l => [l.key, l.c.id]), ...ok.filter(r => isPill(r.key)).map(r => [r.key, r.c.id])], kinds = [...new Set(taken.map(t => t[0]))], same = kinds.find(k => new Set(taken.filter(t => t[0] === k).map(t => t[1])).size > 1);
+  clash = twice(kinds)?.text || (same ? `You have two different products for ${SUPPS[same].label}. Keep one, so you don't take too much.` : ""); $("bagclash").hidden = !clash; $("bagclash").textContent = clash;
   $("bagshops").replaceChildren(...groups.map(([shop, g]) => {
     const box = el("section", null, "bagshop"), head = el("header"), list = el("ul", null, "baglist"), all = sum(g.food) + sum(g.pills) + sum(g.extra), merged = new Map(); for (const l of [...g.food, ...g.pills, ...g.extra]) merged.set(l.c.id, { c: l.c, n: (merged.get(l.c.id)?.n || 0) + l.n });
     head.append(el("h2", SHOPS[shop].name), el("b", cash(all))); box.append(head, el("p", SHOPS[shop].about, "hint"));
     if (SHOPS[shop].min?.cost > all || SHOPS[shop].min?.grams && !g.food.length) box.append(el("p", `${SHOPS[shop].min.say}.`, "warn"));
     for (const [part, name, to] of [["food", "Weekly shop", "#shop"], ["pills", "Supplements you filled", "#supplements"]]) if (g[part].length) { const li = el("li", null, "bundle"), n = g[part].reduce((t, l) => t + l.n, 0), d = el("details"), ul = el("ul"), a = el("a", "Edit"); a.href = to; ul.append(...g[part].map(l => el("li", `${l.n} × ${l.c.name}`))); d.append(el("summary", `${name}: ${n} ${n === 1 ? "item" : "items"}`), ul); li.append(d, a, el("b", cash(sum(g[part])))); list.append(li); }
     for (const r of g.extra) { const li = el("li"), pic = el("div", null, "mini"), words = el("div"), nm = out(r.c.name, r.c.url); if (r.c.img) pic.append(photo(r.c)); words.append(nm); if (r.from) words.append(el("small", r.from)); if (r.c.note) words.append(el("small", r.c.note)); li.append(pic, words, stepper(r.c.name, r.n, by => { addToBag(r, by); drawBag(); tell(by > 0 ? "One more added." : "One taken out."); }), el("b", cash(r.c.price * r.n))); list.append(li); }
-    const lines = [...merged.values()], a = out(`Open my ${SHOPS[shop].name} cart`, cartLink(shop, lines), "big"), done = () => { a.classList.add("done"); a.textContent = `Opened. Open ${SHOPS[shop].name} again`; }; if (opened.has(a.href)) done();
-    a.addEventListener("click", e => { if (!$("agree").checked) { e.preventDefault(); return stopBag(); } opened.add(a.href); done(); }); a.addEventListener("auxclick", e => { if (!$("agree").checked) { e.preventDefault(); stopBag(); } });
+    const lines = [...merged.values()], ready = $("agree").checked && !clash; let a; // the cart's address is only on the page once the notice is ticked
+    if (ready) { a = out(`Open my ${SHOPS[shop].name} cart`, cartLink(shop, lines), "big"); const done = () => { a.classList.add("done"); a.textContent = `Opened. Open ${SHOPS[shop].name} again`; }; if (opened.has(a.href)) done(); a.addEventListener("click", () => { opened.add(a.href); done(); }); }
+    else { a = el("button", `Open my ${SHOPS[shop].name} cart`, "big"); a.type = "button"; a.onclick = stopBag; }
     box.append(list, a); return box; }));
-  const taken = [...pills.map(l => l.key), ...ok.filter(r => isPill(r.key)).map(r => r.key)], both = twice([...new Set(taken)]), h = homeFor(true), you = h.people[0]; $("bagcare").hidden = !taken.length;
-  if (taken.length) $("bagcarelist").replaceChildren(...[both && el("li", both.text), (you.takes_medicine || expecting(h)) && el("li", `You told us ${[you.takes_medicine && "you take regular medicine", expecting(h) && "about pregnancy or breastfeeding"].filter(Boolean).join(" and ")}. Show this list to your ${expecting(h) ? "midwife or doctor" : "pharmacist"} before you buy.`), ...[...new Set(taken)].map(k => { const li = el("li"); li.append(el("b", SUPPS[k].label + ". "), SUPPS[k].care + " "); if (SUPPS[k].more) li.append(out("Official fact sheet", SUPPS[k].more)); return li; })].filter(Boolean));
+  const h = homeFor(true), you = h.people[0]; $("bagcare").hidden = !taken.length;
+  if (taken.length) $("bagcarelist").replaceChildren(...[(you.takes_medicine || expecting(h)) && el("li", `You told us ${[you.takes_medicine && "you take regular medicine", expecting(h) && "about pregnancy or breastfeeding"].filter(Boolean).join(" and ")}. Show this list to your ${expecting(h) ? "midwife or doctor" : "pharmacist"} before you buy.`), ...kinds.map(k => { const li = el("li"); li.append(el("b", SUPPS[k].label + ". "), SUPPS[k].care + " "); if (SUPPS[k].more) li.append(out("Official fact sheet", SUPPS[k].more)); return li; })].filter(Boolean));
 }
-function stopBag() { $("bagstop").textContent = "Please read this and tick the box first."; const t = document.querySelector(".terms"); t.classList.add("askhere"); t.scrollIntoView({ block: "center" }); $("agree").focus({ preventScroll: true }); }
-$("agree").addEventListener("change", () => { $("bagstop").textContent = ""; document.querySelector(".terms").classList.remove("askhere"); });
-$("bagclear").onclick = () => { bag = []; trolley = { food: null, supps: null }; keepBag(); drawBag(); $("baghead").focus(); };
+let clash = ""; // two of the same nutrient
+function stopBag() { if (clash) { $("bagclash").scrollIntoView({ block: "center" }); return; } $("bagstop").textContent = "One last step: read this and tick the box. Then open your cart."; const t = document.querySelector(".terms"); t.classList.add("askhere"); t.scrollIntoView({ block: "center" }); $("agree").focus({ preventScroll: true }); }
+$("agree").addEventListener("change", () => { if (view === "basket") drawBag(); if (!$("agree").checked) $("topup").hidden = true; else if (!$("result").hidden) show(); $("bagstop").textContent = ""; document.querySelector(".terms").classList.remove("askhere"); });
+$("bagclear").onclick = () => { const had = [bag, trolley]; bag = []; trolley = { food: null, supps: null }; keepBag(); drawBag(); $("baghead").focus(); tell("Basket emptied.", () => { [bag, trolley] = had; keepBag(); drawBag(); $("toast").hidden = true; $("baghead").focus(); }); };
 function refresh() { drawKeeps(); countBag(); if (view === "aisle") drawAisle(...aisleAt); if (view === "basket") drawBag(); if (view === "home") homeRow(); }
 
 /* Home: one row of real products. The shops are only asked once the row is near the screen. */

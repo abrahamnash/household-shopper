@@ -74,8 +74,8 @@ class Basics(unittest.TestCase):
 class OldMistakes(unittest.TestCase):
     """Things that went wrong once, replayed so they can't come back. The numbers are from the worst moments list."""
     def test_6_a_baby_or_child_at_home_doesnt_stop_an_adults_supplements(self):
-        app = (ROOT / "web/app.js").read_text(encoding="utf-8")
-        code = app[app.index("function household()"):app.index("const weeks = ()")]
+        app, store = ((ROOT / "web" / n).read_text(encoding="utf-8") for n in ("app.js", "store.js"))
+        code = store[store.index("function homeFor("):store.index("const homeKey = ")] + next(x for x in app.splitlines() if x.startswith("function household()"))
         a = js("""const ticked={who:['baby','child'],about:[],switches:[],choices:[]};const household=new Function('on','supps','place','others',%s+';return household')(id=>ticked[id]||[],()=>true,()=>'CA',()=>({entries:[]}));
           const h=household();return [h.people.length,S.considerSupp(g,h,'d3','goodnessme.ca',node('Vitamin D3 1000 IU 60 softgels',9),'2026-12-27').verdict]""" % json.dumps(code))
         self.assertEqual(a, [1, "OK"])

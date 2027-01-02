@@ -5,32 +5,45 @@ span = +$("span").value; home = place(); changed();
 const VIEWS = { home: "healthy food and safer basics for your home", shop: "Household Shopper", recipes: "recipes", supplements: "supplements", aisle: "the aisles", check: "health check", basket: "your basket" };
 let view = "";
 const filled = {}; // the last weekly shop and the last supplements, so looking at one doesn't lose the other
-function go(to) { if (location.hash !== "#" + to) history.pushState(null, "", "#" + to); visit(); }
-const now = () => JSON.stringify([household(), options()]);
+function go(to) { if (location.hash !== "#" + to) history.pushState(null, "", "#" + to); visit(false); }
+const now = () => JSON.stringify([homeKey(), household(), options()]);
 function swapTo(want) { // "food" or "supps"
   if (mode() === want) return; if (found && asked && !$("result").hidden) filled[mode()] = { found, asked, changes, at: now() };
-  $("mode-" + want).checked = true; changed(); const f = filled[want]; $("go").textContent = "Fill my cart";
-  if (f && f.at === now()) { ({ found, asked, changes } = f); $("slide").min = want === "supps" ? 10 : 40; $("slide").max = Math.max(want === "supps" ? 150 : 300, Math.ceil(asked.o.budget * 2 / 50) * 50); $("slide").value = asked.o.budget; $("status").textContent = ""; $("go").textContent = "Fill my cart again"; show(); }
+  $("mode-" + want).checked = true; changed(); const f = filled[want]; $("go").textContent = "Fill my basket";
+  if (f && f.at === now()) { ({ found, asked, changes } = f); $("slide").min = want === "supps" ? 10 : 40; $("slide").max = Math.max(want === "supps" ? 150 : 300, Math.ceil(asked.o.budget * 2 / 50) * 50); $("slide").value = asked.o.budget; $("status").textContent = ""; $("go").textContent = "Fill my basket again"; show(); }
 }
-function visit(first) {
-  const [a, b, c] = location.hash.slice(1).split("/"), dish = a === "dish" && MEALS.some(m => m.id === b) && b, at = a === "cook" || dish ? "recipes" : a || "home";
+let lastAt = null, pressed = false; // pressed: a link was used, so this isn't the back button
+const spots = {}; // how far down each part was, for coming back to it
+history.scrollRestoration = "manual";
+addEventListener("scroll", () => { if (lastAt != null && !$("dish").open) spots[lastAt] = scrollY; }, { passive: true });
+function moved() { if (location.hash === lastAt) { pressed = false; return; } const back = !pressed; pressed = false; visit(false, back); }
+function visit(first, back) {
+  const was = lastAt, hash = location.hash; lastAt = hash;
+  const [a, b, c] = hash.slice(1).split("/"), dish = a === "dish" && MEALS.some(m => m.id === b) && b, at = a === "cook" || dish ? "recipes" : a === "search" ? "home" : a || "home";
+  if ($("dish").open && !dish) $("dish").close();
+  if (!dish && was?.startsWith("#dish/") && dishOver && first !== true) { dishOver = false; return; } // back from a recipe: what's behind it never changed
+  if (dish && view && first !== true) { openDish(dish); return; }
   if (!VIEWS[at] || at === "aisle" && !AISLES[b]) { if (first === true || !view) turnTo(document.getElementById(a) ? "shop" : "home"); document.getElementById(a)?.scrollIntoView(); return; }
+  waiting = false; document.querySelectorAll(".askhere").forEach(e => e.classList.remove("askhere"));
   if (at === "supplements") swapTo("supps"); else if (["shop", "recipes", "home", "check"].includes(at)) swapTo("food");
   if (at === "recipes") { kind = KIND[b] && !dish ? b : "all"; $("kind-" + kind).checked = true; every = false; drawn = ""; drawMenu(); }
   const slot = $(at === "basket" ? "termsbag" : "termsshop"), terms = document.querySelector(".terms"); if (terms.parentElement !== slot) slot.append(terms); // one notice and one tick, wherever it's needed
   turnTo(at, b, c); document.querySelectorAll(".drop[open],.burger[open]").forEach(d => { d.open = false; });
-  if (at === "aisle") drawAisle(b, c); if (at === "basket") drawBag(); if (at === "home") homeRow(); drawKeeps();
-  if (first !== true) { scrollTo({ top: 0, behavior: "instant" }); ({ home: $("homehead"), recipes: $("cookhead"), aisle: $("aislehead"), check: [$("checkhead"), $("askhead"), $("endhead")].find(e => !e.closest("[hidden]")), basket: $("baghead") }[at] || $("title")).focus({ preventScroll: true }); }
-  if (dish) openDish(dish);
+  if (at === "check") checkAt(b); if (at === "aisle") drawAisle(b, c); if (at === "basket") drawBag(); if (at === "home") homeRow(); drawKeeps();
+  if (first !== true) { ({ home: $("homehead"), recipes: $("cookhead"), aisle: $("aislehead"), check: [$("checkhead"), $("askhead"), $("endhead")].find(e => !e.closest("[hidden]")), basket: $("baghead") }[at] || $("title")).focus({ preventScroll: true }); const y = back && spots[hash] || 0; scrollTo({ top: y, behavior: "instant" }); if (y) requestAnimationFrame(() => scrollTo({ top: y, behavior: "instant" })); }
+  if (dish) openDish(dish); if (a === "search") $("q").focus();
 }
 function turnTo(at, b, c) {
   const cat = at === "aisle" && CATS.find(x => x.aisle === b && x.slug === c);
   view = at; document.querySelectorAll("[data-view]").forEach(e => e.classList.toggle("away", !e.dataset.view.split(" ").includes(at))); document.title = `${cat ? cat.name : at === "aisle" ? AISLES[b].name : VIEWS[at].replace(/^./, x => x.toUpperCase())} | ${BRAND}`;
   const here = at === "aisle" ? b : at; document.querySelectorAll("[data-nav]").forEach(e => { if (e.dataset.nav === here) e.setAttribute("aria-current", "page"); else e.removeAttribute("aria-current"); });
 }
-addEventListener("hashchange", visit); addEventListener("popstate", visit); visit(true); countBag();
-document.addEventListener("click", e => { const a = e.target.closest?.("a[href^='#']"); if (a && a.hash === location.hash) visit(); document.querySelectorAll(".drop[open],.burger[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); if (!$("find").contains(e.target)) $("hits").hidden = true; });
+// The back button can bring back an old copy of this page. If the choices or the basket have changed since, it starts again from the saved ones.
+addEventListener("pageshow", e => { if (!e.persisted) return; try { if (sessionStorage.getItem("home") !== homeText() || sessionStorage.getItem("basket") !== bagText()) location.reload(); } catch (x) { location.reload(); } });
+addEventListener("hashchange", moved); addEventListener("popstate", moved); visit(true); countBag();
+document.addEventListener("click", e => { const a = e.target.closest?.("a[href^='#']"); if (a && a.hash === location.hash) visit(false); else if (a) pressed = true; document.querySelectorAll(".drop[open],.burger[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); if (!$("find").contains(e.target)) $("hits").hidden = true; });
 document.addEventListener("keydown", e => { if (e.key !== "Escape") return; const d = [...document.querySelectorAll(".drop[open],.burger[open]")].pop(); if (d) { d.open = false; d.firstElementChild.focus(); } if (!$("hits").hidden) { $("hits").hidden = true; $("q").focus(); } });
+document.querySelectorAll(".drop").forEach(d => d.addEventListener("focusout", e => { if (e.relatedTarget && !d.contains(e.relatedTarget) && !d.closest(".burger")) d.open = false; }));
 document.querySelectorAll("[data-shut]").forEach(b => { b.onclick = () => b.closest("dialog").close(); });
 // On a computer the menus open as the pointer rests on them, and a click still works.
 if (matchMedia("(hover: hover) and (min-width: 1001px)").matches) document.querySelectorAll(".main .drop").forEach(d => { d.addEventListener("mouseenter", () => { document.querySelectorAll(".main .drop[open]").forEach(o => { o.open = false; }); d.open = true; }); d.addEventListener("mouseleave", () => { d.open = false; }); d.firstElementChild.addEventListener("click", e => { if (e.detail) e.preventDefault(); }); });
