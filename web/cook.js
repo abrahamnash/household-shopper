@@ -357,22 +357,13 @@ function askText(r, people) {
   return ["Please help me cook this. I'm new to cooking, so take me through it one step at a time and wait for me before the next one. Don't add any ingredient without asking me first. Keep the cooking temperatures as written.", "", `${r.name}, for ${people}`, `About ${r.total} minutes. Pans: ${r.pans}.`, "", "Ingredients", ...[...r.list, ...r.cupboard].map(i => `- ${i.name}: ${i.amount}`), "", "Steps", ...r.plain.map(([a, b], i) => `${i + 1}. ${a} ${b || ""}`.trim())].join("\n");
 }
 
-// Pictures for the cards: the first food, then the ones in the dinner's name, then the rest.
-const ART = { salmon: "fish", whitefish: "fish", sardines: "sardines", chicken: "chicken", turkey: "mince", beef: "mince", eggs: "egg", tofu: "tofu", lentils: "lentils", blackbeans: "beans", whitebeans: "beans", chickpeas: "chickpeas", tomatoes: "tomato", coconut: "coconut", rice: "rice", quinoa: "quinoa", spinach: "leaf", broccoli: "broccoli", peas: "peas",
-  oil: "oil", berries: "blueberry", v_onions: "onion", v_carrots: "carrot", v_garlic: "garlic", v_peppers: "pepper", v_lemons: "lemon", v_sweetpotatoes: "sweetpotato", v_avocados: "avocado", v_cabbage: "cabbage", v_kale: "kale", v_salad: "leaf", v_tomatoes: "tomato", v_mushrooms: "mushroom", v_cauliflower: "cauliflower", v_greenbeans: "greenbeans", v_leeks: "leek" };
-const SVG = "http://www.w3.org/2000/svg";
-function artFor(m, avoids = () => false) {
-  const keys = [...Object.keys(m.use), ...m.fresh.map(f => FRESH[f][0])].filter(k => ART[k] && !avoids(k)), word = k => (KITCHEN[k]?.say || needFor(k, "CA").label).toLowerCase().replace(/^(red|brown|green) /, "").replace(/(es|s)$/, ""), at = k => { const i = m.name.toLowerCase().indexOf(word(k)); return i < 0 ? 999 : i; };
-  return [...new Set([keys[0], ...keys.slice(1).sort((a, b) => at(a) - at(b))].map(k => ART[k]))].slice(0, 3);
-}
-function picture(a) { const s = document.createElementNS(SVG, "svg"), u = document.createElementNS(SVG, "use"); s.setAttribute("aria-hidden", "true"); u.setAttribute("href", "#a-" + a); s.append(u); return s; }
-function tileFor(m, tag, avoids) {
-  const tile = el(tag, null, "tile"); tile.append(...artFor(m, avoids).map(picture)); return tile;
+function tileFor(m, tag) { // a photo of a dish like this one
+  const tile = el(tag, null, "tile"), i = document.createElement("img"); i.src = `photos/dish-${m.id}.webp`; i.width = 1200; i.height = 900; i.alt = ""; i.loading = "lazy"; tile.append(i); return tile;
 }
 const nameIn = (m, c) => c === "GB" ? m.name.replace("chili", "chilli") : m.name;
 // One dinner as a card. The picture and the name open the recipe. With choose, it also has the button that puts it in the week.
 function card(m, h, n, open, choose) {
-  const li = el("li", null, `card ${m.kind}${n % 2 ? " turn" : ""}`), name = nameIn(m, h.country), tile = tileFor(m, "button", k => avoidsFood(G, h, k)), head = el("h3"), link = el("button", name), note = el("p", `${RECIPES[m.id].total} minutes. ${m.good}.`);
+  const li = el("li", null, `card ${m.kind}${n % 2 ? " turn" : ""}`), name = nameIn(m, h.country), tile = tileFor(m, "button"), head = el("h3"), link = el("button", name), note = el("p", `${RECIPES[m.id].total} minutes. ${m.good}.`);
   tile.type = link.type = "button"; tile.tabIndex = -1; tile.setAttribute("aria-hidden", "true"); tile.onclick = link.onclick = () => open(m.id); head.append(link); li.append(tile, head, note);
   if (!choose) return li;
   const add = el("label", null, "add"), box = el("input"); box.type = "checkbox"; box.id = "dish-" + m.id; box.value = m.id; box.setAttribute("aria-label", `${name}, in my week`); note.id = "good-" + m.id; box.setAttribute("aria-describedby", note.id);
@@ -382,7 +373,7 @@ function card(m, h, n, open, choose) {
 const wordsOf = m => [m.name, m.good, KINDS[m.kind], ...Object.keys(m.use).map(k => needFor(k, "CA").label), ...m.fresh, ...Object.keys(m.use).filter(k => ["salmon", "whitefish", "sardines"].includes(k)).map(() => "fish seafood"), ...Object.keys(m.use).filter(k => NEEDS[k].bean).map(() => "beans pulses"), m.out.includes("vegan") ? "" : "vegan", m.out.includes("vegetarian") ? "" : "vegetarian meatless"].join(" ").toLowerCase();
 const matches = (m, q) => q.toLowerCase().split(/[^\p{L}]+/u).filter(w => w.length > 1).every(w => wordsOf(m).includes(w.replace(/(oes|ies)$/, x => x === "oes" ? "o" : "").replace(/s$/, "")));
 function drawRecipe(m, h, people) {
-  const box = el("div", null, `dish ${m.kind}`), art = el("div", null, "art"), head = el("h2", nameIn(m, h.country)); head.id = "dishhead"; head.tabIndex = -1; art.append(tileFor(m, "div", k => avoidsFood(G, h, k))); const r = recipeFor(m, h, people, G);
+  const box = el("div", null, `dish ${m.kind}`), art = el("div", null, "art"), head = el("h2", nameIn(m, h.country)); head.id = "dishhead"; head.tabIndex = -1; art.append(tileFor(m, "div")); const r = recipeFor(m, h, people, G);
   box.append(art, head, ...r.stop ? [el("p", `This dinner is built on ${r.stop.join(" and ")}, which the checker keeps out for your home. So there's no recipe here, and you can skip it.`, "ahead")] : recipeBody(r, h, people)); return box;
 }
 function recipeBody(r, h, people) {

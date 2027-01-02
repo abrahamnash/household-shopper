@@ -1,0 +1,374 @@
+{
+ "hero-table-alt": {
+  "alt": "Wicker basket of fresh vegetables beside small dishes of spices",
+  "by": "Vije Vijendranath",
+  "source": "https://unsplash.com/photos/red-tomatoes-and-green-vegetable-on-white-ceramic-bowl-PyOXMe8qafg",
+  "sha256": "1fbb63c2f45ad094df445f6b3f80c2585013fb86b9a9afd6a332e1953786d796"
+ },
+ "hero-market": {
+  "alt": "Wooden crates of carrots, radishes, beetroot and greens at a market",
+  "by": "",
+  "source": "https://unsplash.com/photos/a-variety-of-vegetables-are-displayed-in-wooden-crates-tHHFiw6GNEU",
+  "sha256": "0d88983e83ad6fb9db29d28ccd2b957033e5c5951523f327a2bb86ab8adb4b8f"
+ },
+ "hero-hands": {
+  "alt": "Hands holding courgettes, tomatoes and carrots gathered in a cloth",
+  "by": "",
+  "source": "https://unsplash.com/photos/green-and-orange-vegetables-y6dBhXGJkM8",
+  "sha256": "c8dca5b21c66d1ea9d81ace099441c2bc2542f30769291e19df04463581ca565"
+ },
+ "cat-weekly": {
+  "alt": "Cloth bags full of broccoli, corn, aubergine and squash",
+  "by": "",
+  "source": "https://unsplash.com/photos/reusable-bags-filled-with-fresh-vegetables--9TeWHMASzs",
+  "sha256": "1ece4ac6774e87143292c308803314cd0da7186ae9347ab2d6dd80afb95dfe10"
+ },
+ "cat-recipes": {
+  "alt": "Someone stirring chopped vegetables in a steel pan, face not shown",
+  "by": "",
+  "source": "https://unsplash.com/photos/a-woman-is-cooking-vegetables-dQZCfPMrQwE",
+  "sha256": "65945b19d9eac2504cd523678d93797c9d8ad4cdc03fc74970a6f83fc953558b"
+ },
+ "cat-pantry": {
+  "alt": "Glass jars of lentils, grains and seeds on a white shelf",
+  "by": "",
+  "source": "https://unsplash.com/photos/three-clear-glass-jars-with-brown-and-white-stones-UgeZDqfofXU",
+  "sha256": "a984f8c447bdabbfa20f25c6070c93d8d4ea0fb634ec31983b3f8cb468dfc872"
+ },
+ "cat-tea": {
+  "alt": "Bamboo whisk in a bowl of green matcha",
+  "by": "",
+  "source": "https://unsplash.com/photos/matcha-tea-being-whisked-in-a-bowl-BFeHprrF4Aw",
+  "sha256": "e80f5fb1f1d671293ff271f91e4afa1d67a39fa1699627a7b35f2c290f9132bc"
+ },
+ "cat-home": {
+  "alt": "Plain spray bottle beside three lemons on a wooden board",
+  "by": "",
+  "source": "https://unsplash.com/photos/yellow-lemon-fruit-beside-clear-glass-bottle-n5qirFAe6rQ",
+  "sha256": "faf9dcde5ca3b68ecb615551d49275cb9b3d4069c529c70df642bdd0fcfd6298"
+ },
+ "cat-body": {
+  "alt": "Stack of plain white soap bars in soft light",
+  "by": "",
+  "source": "https://unsplash.com/photos/white-soap-on-white-table-i75xzmj7Vb0",
+  "sha256": "f56519bd00a6e41449fe9aa7da321142bc940e3e887389afec7718633e1cc735"
+ },
+ "cat-supplements": {
+  "alt": "Four golden softgel capsules on a white surface",
+  "by": "",
+  "source": "https://unsplash.com/photos/four-yellow-capsules-sit-on-a-white-surface-1mcLFXCKLz0",
+  "sha256": "8c56c987e5cf1a26128e7591cf122fa6edcd65ddb5bace6ad0fa833391826dd3"
+ },
+ "cat-sleep": {
+  "alt": "White bedding with striped window light across it",
+  "by": "",
+  "source": "https://unsplash.com/photos/a-bed-with-white-sheets-and-white-pillows-pl3sj3DigxM",
+  "sha256": "ba637803045652a8e2fcff2ed94b6ae2ca8df5917e0e53ac2c69829facc92944"
+ },
+ "check": {
+  "alt": "A hand holding a dark mug beside a bright window",
+  "by": "",
+  "source": "https://unsplash.com/photos/a-person-holding-a-cup-of-coffee-in-front-of-a-window-FwEKZvmZhCc",
+  "sha256": "f5f76225d2b723b304edebf6274d1a9c57b1d26d3875c40797feef73f477ab45"
+ },
+ "clinic": {
+  "alt": "Open blank notebook, pen and dark mug on a wooden table",
+  "by": "",
+  "source": "https://unsplash.com/photos/a-cup-of-coffee-and-a-pen-on-a-wooden-table-qFapey8qgtc",
+  "sha256": "3d4326fd37218458b09dc1a929dc89a6a1ed6247089d97712013de495d362fe4"
+ },
+ "art-seed-oils": {
+  "alt": "Olive oil poured into a small dish beside bread and olives",
+  "by": "",
+  "source": "https://unsplash.com/photos/green-grapes-on-white-ceramic-bowl-fJxJDKAQU9c",
+  "sha256": "90cac7656a66a5a9fc7f1bbf5be28d3403548360d1631df6429176cdcd18f642"
+ },
+ "art-fish": {
+  "alt": "Seared fish on white beans with tomatoes and greens",
+  "by": "",
+  "source": "https://unsplash.com/photos/seared-fish-fillet-with-white-beans-VyvrVSh4HMU",
+  "sha256": "dfe193ad8716d69b624cde85d3f34968fd5d68473fbe1549e9742a7f86ec56b3"
+ },
+ "art-plants": {
+  "alt": "Onions, tomatoes, walnuts, grapes, a pear and flowers from above",
+  "by": "",
+  "source": "https://unsplash.com/photos/assorted-vegetables-fruits-and-flowers-on-white-surface--2Xuq0g2U_8",
+  "sha256": "888a03dc0aef8293b830baead251115045300d8147ab59f6087e7639690636a8"
+ },
+ "art-sleep": {
+  "alt": "White pillow and bedside lamp against a dark blue wall",
+  "by": "",
+  "source": "https://unsplash.com/photos/gray-table-lamp-beside-white-bed-pillow-uocSnWMhnAs",
+  "sha256": "d868a24345ae097f06deb14c6d0b273f9af810b98775dcb3f39add8508d65810"
+ },
+ "art-matcha": {
+  "alt": "Close view of a bamboo whisk in frothy matcha",
+  "by": "",
+  "source": "https://unsplash.com/photos/matcha-tea-whisking-in-bowl-A1FPTdsSFM4",
+  "sha256": "bb3895ce5252fc267b47e083340e1254586f05045105527e53cb3294c16ea5a9"
+ },
+ "art-cleaning": {
+  "alt": "Low sun and shadows on a tiled kitchen wall with a sink and cloth",
+  "by": "",
+  "source": "https://unsplash.com/photos/a-kitchen-with-a-sink-and-a-window-lf6jQtH7klo",
+  "sha256": "9e54973120ce854a51ad5bc632d5fd6c58e059a186ef3b88e84a81bb24fafaaa"
+ },
+ "art-pans": {
+  "alt": "A hand stirring a red pan on the stove with a wooden spoon",
+  "by": "",
+  "source": "https://unsplash.com/photos/a-woman-stirring-a-pot-with-a-wooden-spoon-eS_Y2MFncjo",
+  "sha256": "15e577bdaf96280f2d7ec4639f43120f90d14bb617da5bf698f7d06b483864d8"
+ },
+ "art-water": {
+  "alt": "A hand holding a glass of water by a window",
+  "by": "",
+  "source": "https://unsplash.com/photos/person-holding-clear-glass-cup-with-half-filled-water-12Kb5ynfxso",
+  "sha256": "c26011b7f95eaa6cd91602c02f3ae30425bd74f04c17d4f7041e978ecf5fd68a"
+ },
+ "art-breakfast": {
+  "alt": "Raspberries and blackberries on oats",
+  "by": "",
+  "source": "https://unsplash.com/photos/a-bowl-of-oatmeal-with-raspberries-and-blueberries-ht1UiIuO8E8",
+  "sha256": "d11c78bb90e677de8033f5bb74d79e99ed05593596b36f5e88048d9dd24c98d4"
+ },
+ "art-budget": {
+  "alt": "Row of glass jars of lentils, seeds and dried foods",
+  "by": "",
+  "source": "https://unsplash.com/photos/a-row-of-jars-filled-with-different-types-of-food-e6PwBakXOJM",
+  "sha256": "377081e6d7202364eb6adc4e22251091010fb15c6f051b64d7e82807892e101a"
+ },
+ "art-supplements": {
+  "alt": "Brown capsules and yellow beads beside cut oranges and limes",
+  "by": "",
+  "source": "https://unsplash.com/photos/citrus-slices-with-supplement-beads-6IfOjsRKtCg",
+  "sha256": "0743e1614cc9cc182928885764efee563a2c47a833869dfc9651dbb3064065c8"
+ },
+ "art-stress": {
+  "alt": "Someone seen from behind walking a small dog through sunlit woodland",
+  "by": "",
+  "source": "https://unsplash.com/photos/woman-in-gray-coat-walking-on-forest-during-daytime-0mHUhg1FyoA",
+  "sha256": "51becbf50b7faccb1586a19bc4ac30ef31d16fc3e5069d7b0778755d5e946e11"
+ },
+ "art-label": {
+  "alt": "A hand holding a plain unlabelled jar of oats and seeds",
+  "by": "",
+  "source": "https://unsplash.com/photos/a-person-holding-a-jar-of-food-with-a-wooden-spoon-in-it-UdRSs4L5atQ",
+  "sha256": "79d45e518d9971892be45b227fc0879477fadbe1e26b4862b769505ee18fa4a7"
+ },
+ "dish-sardine": {
+  "alt": "Grilled sardines with lemon, salad, tomato and boiled potatoes",
+  "by": "Johan Mouchet",
+  "source": "https://unsplash.com/photos/grilled-sardines-with-fresh-salad-and-boiled-potatoes-sxK4YtmLfHI",
+  "sha256": "77a901054e2f96b633dc4340b3fd432f32a7dab10ec10df6594ca4a43cfe6e2c"
+ },
+ "dish-quinoa": {
+  "alt": "Bowls of black beans, sweet potato, avocado, sweetcorn, yellow rice and white cubes",
+  "by": "Alesia Kozik",
+  "source": "https://www.pexels.com/photo/cooked-food-on-white-ceramic-plate-6065181/",
+  "sha256": "d7a6dd4c27a9edf7159109d8e8e9e656e6c3d42b846bd354bb4f3d7e6a3e38f1"
+ },
+ "dish-chicken": {
+  "alt": "Roast chicken legs with broccoli and cherry tomatoes in a tray",
+  "by": "Levi T.",
+  "source": "https://unsplash.com/photos/roasted-chicken-with-vegetables-and-mashed-potatoes-wDtErSkmevs",
+  "sha256": "0dad82b46ef371620fc05fb6b4c0c54878e38d03dd4c9e441f24316d0ddabad8"
+ },
+ "dish-chili": {
+  "alt": "Bowl of minced beef and bean chili with corn and a small spoon of white cream",
+  "by": "Julias Torten und Törtchen",
+  "source": "https://www.pexels.com/photo/chili-con-carne-stew-15881322/",
+  "sha256": "15624ef30c07a894eb1a043ad4e985b0a506bef7a16b04ea5a24548b4c240b2d"
+ },
+ "dish-salmon": {
+  "alt": "Glazed salmon on white rice with dark cooked greens and sliced avocado",
+  "by": "Ranya Obeidallah",
+  "source": "https://www.pexels.com/photo/dinner-on-a-plate-16507285/",
+  "sha256": "d57ad3e16d90666902e5971f422e2801274ea3a76f63df59d3cdd97850214f63"
+ },
+ "dish-paneggs": {
+  "alt": "Eggs cooked in spiced tomato sauce with dill and spring onion in a black pan",
+  "by": "Murat Ts.",
+  "source": "https://unsplash.com/photos/shakshuka-in-black-skillet-breakfast-ix3nciw0FsA",
+  "sha256": "68ac00167c00e9c014a1a1731e4f466499b5320a8b4c5136d9d2f8326f5b06ce"
+ },
+ "dish-bakedfish": {
+  "alt": "Whole grilled fish on a platter with small tomatoes and parsley",
+  "by": "Alexander Afanasyev",
+  "source": "https://www.pexels.com/photo/grilled-whole-fish-with-vegetables-on-ceramic-platter-28446446/",
+  "sha256": "fa509e0515839aa90a54c13cb9a19aeb6f3273fe88ca62e9d0b55a0237a27270"
+ },
+ "dish-tofu": {
+  "alt": "Tofu cubes with sauce, broccoli, avocado, tomato and white rice",
+  "by": "Tansholpan Barney",
+  "source": "https://www.pexels.com/photo/colorful-vegan-buddha-bowl-with-tofu-and-avocado-37074445/",
+  "sha256": "3d8bbae1fdc1a636f038d0fd91c68a7706c93a9d92066cb63f3dd6e54c9733a9"
+ },
+ "dish-fishcurry": {
+  "alt": "Piece of fish in orange curry with broccoli and green beans, rice behind",
+  "by": "Diego Arenas de Rodrigo",
+  "source": "https://unsplash.com/photos/a-hearty-curry-dish-with-fish-vegetables-and-rice-PziK5CfBclg",
+  "sha256": "40501363b049ab43aa40f20dfde2efe2b5a69fdd808dd7ee5538640111091ef1"
+ },
+ "dish-coconutchicken": {
+  "alt": "Creamy chicken curry with coriander, white rice and green soybeans",
+  "by": "tommao wang",
+  "source": "https://unsplash.com/photos/chicken-curry-with-rice-and-salad-ncXvQnrmStA",
+  "sha256": "a4d0938d15d82f4f633c325ac16851c6a52680ec9943093b7fba3a12dc63dbf6"
+ },
+ "dish-eggs": {
+  "alt": "Folded omelette filled with green leaves and vegetables, with an orange spread",
+  "by": "Karolin Baitinger (Bakd&Raw)",
+  "source": "https://unsplash.com/photos/a-white-plate-topped-with-an-omelet-and-greens-SCZP5rvZINk",
+  "sha256": "412408b0ade69a5078718abcaa89a71fed8bdf5b174af997be46d1e139561187"
+ },
+ "dish-curry": {
+  "alt": "Chickpea curry with green leaves beside a mound of pale grain",
+  "by": "Daniela",
+  "source": "https://unsplash.com/photos/rice-with-green-leaf-vegetable-on-white-ceramic-plate-RELOvb0rrCE",
+  "sha256": "1e99f1ecb5648dd5be8d3ac6a41ed2b560ce386e45e9a11b924b1adba87f5c4d"
+ },
+ "dish-blackbeansoup": {
+  "alt": "Thick black bean stew with sliced spring onions in a grey bowl",
+  "by": "Frank Holleman",
+  "source": "https://unsplash.com/photos/vegetable-dish-on-white-ceramic-bowl-Sw7HoZQaKT8",
+  "sha256": "b7e31fee6b4d4e2aebb66834503dbee11eae9420095e2162aacff25ef8a23d9d"
+ },
+ "dish-lentil": {
+  "alt": "Smooth orange soup with parsley, dry red lentils scattered beside the bowl",
+  "by": "Karyna Panchenko",
+  "source": "https://unsplash.com/photos/a-bowl-of-carrot-soup-with-parsley-on-top-2beCqCd8mAc",
+  "sha256": "629cacb21b5e9e09ab0ea9674b8aa115833b75c29f632a103f4d1f17cf4b84ff"
+ },
+ "dish-chickensoup": {
+  "alt": "Clear soup with a chicken leg, carrots, potato and small pale beans or grains",
+  "by": "Istvan Szabo",
+  "source": "https://www.pexels.com/photo/a-bowl-of-chicken-stew-10338448/",
+  "sha256": "0e620c7c94cf4b63887e6571fec050ebd593d8abb48a750d426ff59bb37dad9f"
+ },
+ "dish-beans": {
+  "alt": "Bean chili with sweet potato, avocado and cream",
+  "by": "",
+  "source": "https://images.unsplash.com/photo-1658308766948-01c85ade2737",
+  "sha256": "6651aaf82b6d7cfbe6d69edaacf59eb90dd207d0fc60296dd4369e2b9486320f"
+ },
+ "dish-salmonstew": {
+  "alt": "Fish and kale in a creamy sauce in an iron pan",
+  "by": "Jennifer Pallian",
+  "source": "https://images.unsplash.com/photo-1485921325833-c519f76c4927",
+  "sha256": "c28d5f42badae08e0c4746c76700df363c06bcaf62ea2a47f03159e4b35cba94"
+ },
+ "dish-turkeyrice": {
+  "alt": "Bowl of rice, black beans, peppers, corn and grilled poultry",
+  "by": "Andrew Relf",
+  "source": "https://images.unsplash.com/photo-1668665771757-4d42737d295a",
+  "sha256": "be724b8611ac504bf37f4ce3617cebb92e3090ab7397b6395cf237606ea9c7ca"
+ },
+ "dish-turkeyballs": {
+  "alt": "Meatballs in tomato sauce",
+  "by": "Fidel Fernando",
+  "source": "https://images.unsplash.com/photo-1565086869529-8c7802cca7a0",
+  "sha256": "03da69d4ddc76ea5dadae23074ad5eb56f15a227b547e2331b4ad7cdf536e27b"
+ },
+ "dish-chickenmushroom": {
+  "alt": "Chicken with mushrooms, greens and potatoes",
+  "by": "Nima Naseri",
+  "source": "https://images.unsplash.com/photo-1676471759564-8426f19510c0",
+  "sha256": "9a73a122e7b8b13b9f2937d291f3a2e59d49a73d251f3957deed8e058569498b"
+ },
+ "dish-beansoup": {
+  "alt": "Vegetable soup with tomato and mushrooms",
+  "by": "Victoria Shes",
+  "source": "https://images.unsplash.com/photo-1603105037880-880cd4edfb0d",
+  "sha256": "f8bb646048355744c0b311831c65fd60f8360ad444fab44c6b3978c90494df03"
+ },
+ "dish-ragu": {
+  "alt": "Lentils and carrots with rice",
+  "by": "Joanna Stołowicz",
+  "source": "https://images.unsplash.com/photo-1714062108809-7ca61cb88045",
+  "sha256": "6be3b29f67c266522520179d0490ee5aea9a052749b1329a6569d4e3bbf4e234"
+ },
+ "dish-chickencauli": {
+  "alt": "Roast chicken legs with broccoli and cherry tomatoes in a tray",
+  "by": "Levi T.",
+  "source": "https://unsplash.com/photos/roasted-chicken-with-vegetables-and-mashed-potatoes-wDtErSkmevs",
+  "cropped": true,
+  "sha256": "89f393d839a1fb1315b039272a9cabedf86751d5709ad9cbba897b9cb4c6938b"
+ },
+ "dish-greenstew": {
+  "alt": "Vegetable soup with tomato and mushrooms",
+  "by": "Victoria Shes",
+  "source": "https://images.unsplash.com/photo-1603105037880-880cd4edfb0d",
+  "cropped": true,
+  "sha256": "f337b1fa91c2246bc00989a1205c74512cbe40af90d056805c381371881c94e6"
+ },
+ "dish-turkeycabbage": {
+  "alt": "Someone stirring chopped vegetables in a steel pan, face not shown",
+  "by": "",
+  "source": "https://unsplash.com/photos/a-woman-is-cooking-vegetables-dQZCfPMrQwE",
+  "cropped": true,
+  "sha256": "da8e073fd7546ce5d0d0162ebb6e87f93f5b4df794c44340ec89909867a7b11d"
+ },
+ "dish-tofutray": {
+  "alt": "Tofu cubes with sauce, broccoli, avocado, tomato and white rice",
+  "by": "Tansholpan Barney",
+  "source": "https://www.pexels.com/photo/colorful-vegan-buddha-bowl-with-tofu-and-avocado-37074445/",
+  "cropped": true,
+  "sha256": "9d30d2cf70db2bd9cae5aa2dd8c13e4c2b1696f6efe85873db8bb92d0df3bf09"
+ },
+ "dish-sardinerice": {
+  "alt": "Grilled sardines with lemon, salad, tomato and boiled potatoes",
+  "by": "Johan Mouchet",
+  "source": "https://unsplash.com/photos/grilled-sardines-with-fresh-salad-and-boiled-potatoes-sxK4YtmLfHI",
+  "cropped": true,
+  "sha256": "bfa42aefd2186883e0bc782b85ef57375bbf1172df45b6714b02e023d1cd5324"
+ },
+ "dish-tofucurry": {
+  "alt": "Tofu cubes with sauce, broccoli, avocado, tomato and white rice",
+  "by": "Tansholpan Barney",
+  "source": "https://www.pexels.com/photo/colorful-vegan-buddha-bowl-with-tofu-and-avocado-37074445/",
+  "cropped": true,
+  "sha256": "9dc3270765b0a39c655f3785661edf6f4d83c239fbed8101a5a03c9ebe198082"
+ },
+ "dish-dal": {
+  "alt": "Smooth orange soup with parsley, dry red lentils scattered beside the bowl",
+  "by": "Karyna Panchenko",
+  "source": "https://unsplash.com/photos/a-bowl-of-carrot-soup-with-parsley-on-top-2beCqCd8mAc",
+  "sha256": "740d9b3a208d6f18b084b0a68b61b0a6abfb88572eeca9ce14909f4bb00e4ce8",
+  "cropped": true
+ },
+ "dish-chickpeatray": {
+  "alt": "Chickpea curry with green leaves beside a mound of pale grain",
+  "by": "Daniela",
+  "source": "https://unsplash.com/photos/rice-with-green-leaf-vegetable-on-white-ceramic-plate-RELOvb0rrCE",
+  "cropped": true,
+  "sha256": "071e8ecd1a3673e1ada1d389514251adf372ab0d61d497dd790176dfe3382826"
+ },
+ "dish-salmonquinoa": {
+  "alt": "Glazed salmon on white rice with dark cooked greens and sliced avocado",
+  "by": "Ranya Obeidallah",
+  "source": "https://www.pexels.com/photo/dinner-on-a-plate-16507285/",
+  "cropped": true,
+  "sha256": "97984f84b688f6c437fb6c6c497fa61ab91dee26b9bb124e185be5aa224d3eee"
+ },
+ "dish-eggrice": {
+  "alt": "Eggs cooked in spiced tomato sauce with dill and spring onion in a black pan",
+  "by": "Murat Ts.",
+  "source": "https://unsplash.com/photos/shakshuka-in-black-skillet-breakfast-ix3nciw0FsA",
+  "sha256": "dcc8f3f1b085f134a62ea8c438152e4f992163b81c97c258a5f49e758f579dcb",
+  "cropped": true
+ },
+ "dish-frittata": {
+  "alt": "Folded omelette filled with green leaves and vegetables, with an orange spread",
+  "by": "Karolin Baitinger (Bakd&Raw)",
+  "source": "https://unsplash.com/photos/a-white-plate-topped-with-an-omelet-and-greens-SCZP5rvZINk",
+  "sha256": "0c976b423fb127041215a4e5a33a813dd6d37ab3b438698b1dac92ab57415859",
+  "cropped": true
+ },
+ "dish-beeflentil": {
+  "alt": "Lentils and carrots with rice",
+  "by": "Joanna Stołowicz",
+  "source": "https://images.unsplash.com/photo-1714062108809-7ca61cb88045",
+  "sha256": "1eba4035ed92951dbd2ed3566857cca10bf8e5dc1dd7cfdecfc147a7c8ef90a8",
+  "cropped": true
+ }
+}

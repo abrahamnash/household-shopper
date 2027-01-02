@@ -1,0 +1,49 @@
+{
+ "slug": "water",
+ "title": "Do you need a water filter?",
+ "dek": "Often, no. How to read your local water report, when lead is a worry, and what the numbers on a filter box mean.",
+ "topic": "Home",
+ "minutes": 5,
+ "photo": "art-water",
+ "body": "<p>The best first step costs nothing, and it isn’t a filter. It’s a report that many water suppliers already publish about the water in your tap.</p>\n<p>Read that first. You may find you don’t need to buy anything. If you do, you’ll know exactly what to look for.</p>\n\n<h2>How to read your water report</h2>\n<p><strong>In the USA.</strong> Your supplier must send you a yearly report by 1 July, called a Consumer Confidence Report. If you rent, look online or ask your landlord. The <a href=\"https://www.cdc.gov/drinking-water/about/how-to-read-drinking-water-quality-reports.html\">CDC’s guide</a> says to go to the main table and find the column marked “violation” or “meets standard”. A “yes” under violation is your cue to read on: what happened, for how long, and has it been fixed?</p>\n<p><strong>In Canada.</strong> Look on your city or town’s website for “drinking water annual report”. <a href=\"https://www.toronto.ca/services-payments/water-environment/tap-water-in-toronto/tap-water-quality-system-reports/\">Toronto’s page</a> shows what a good one looks like: yearly test results, any problems reported, and a separate report on lead.</p>\n<p><strong>In the UK.</strong> Look on your water company’s website for a water quality page that takes your postcode. In England and Wales, the <a href=\"https://www.dwi.gov.uk/consumers/learn-more-about-your-water/domestic-water-filters-and-softeners/\">Drinking Water Inspectorate</a> says mains water is safe and there’s no need to treat it again at home.</p>\n\n<h2>Lead is different</h2>\n<p>A perfect report can still miss lead. That’s because lead usually gets in after the water leaves the main, from old pipes and fittings in or near your home.</p>\n<p>In the UK, a home <a href=\"https://www.dwi.gov.uk/lead-in-drinking-water/\">built before 1970</a> may have lead pipes. Ask your water company to test the kitchen tap. In Canada and the USA, ask your water supplier whether your pipe to the street is lead.</p>\n<p>US reports show lead as a “90th percentile”. If that’s above 15 parts per billion, the supplier has to act. But the <a href=\"https://www.epa.gov/lead/frequent-questions-about-lead-drinking-water\">US Environmental Protection Agency</a> is clear that this number isn’t a safe level for your home.</p>\n<p>Until you know, run the cold tap until it has cleared if it’s been standing for hours. Use only cold water for cooking and baby milk. <strong>Boiling does not remove lead.</strong></p>\n\n<h2>What the numbers on the box mean</h2>\n<p>Look for a mark from a testing body and one of these <a href=\"https://www.nsf.org/consumer-resources/articles/standards-water-treatment-systems\">standards</a>.</p>\n<table>\n<thead><tr><th>Standard</th><th>What it covers</th><th>Choose it if</th></tr></thead>\n<tbody>\n<tr><td><strong>NSF/ANSI 42</strong></td><td>Taste and smell, such as chlorine</td><td>Your water is safe but you don’t like the taste</td></tr>\n<tr><td><strong>NSF/ANSI 53</strong></td><td>Substances that affect health, which can include lead</td><td>You have a known problem, and the box names it</td></tr>\n<tr><td><strong>NSF/ANSI 58</strong></td><td>Reverse osmosis, which pushes water through a very fine skin</td><td>You need to cut several things at once</td></tr>\n<tr><td><strong>NSF/ANSI 401</strong></td><td>Up to 15 newer substances, such as traces of medicines</td><td>You want extra reassurance</td></tr>\n</tbody></table>\n<p>The number isn’t enough by itself. A filter can pass standard 53 for one thing and do nothing for lead. Find the line that says “lead reduction”, or whatever you’re worried about.</p>\n<p>Then change the cartridge on time. An old one stops working and can grow bacteria.</p>\n\n<h2>If you have your own well</h2>\n<p>Nobody sends you a report, so testing is your job.</p>\n<ul>\n<li><strong>Canada:</strong> test for germs at least <a href=\"https://www.canada.ca/en/health-canada/services/environment/drinking-water/well/test.html\">every six months</a>, and general quality every two years.</li>\n<li><strong>USA:</strong> test at least <a href=\"https://www.cdc.gov/drinking-water/safety/guidelines-for-testing-well-water.html\">once a year</a> for bacteria and nitrates. Test again if someone becomes pregnant or a child moves in.</li>\n<li><strong>UK:</strong> ask your local council’s environmental health team.</li>\n</ul>\n<p>Test after a flood, a repair, or any change in taste, colour or smell. Choose a treatment only once you have the results. A filter that only improves taste won’t protect you from germs.</p>\n\n<h2>So, do you need one?</h2>\n<ul>\n<li><strong>Clean report, newer home, tastes fine:</strong> no.</li>\n<li><strong>Clean report, tastes of chlorine:</strong> keep a covered jug in the fridge. That often fixes it for nothing. Or buy a filter with standard 42.</li>\n<li><strong>Lead pipes, or a lead result:</strong> yes, one certified for lead, while you plan to replace the pipe.</li>\n<li><strong>A well:</strong> test first.</li>\n</ul>\n\n<h2>How sure are we?</h2>\n<p><strong>Lead is harmful: very sure.</strong> Babies and young children are most at risk.</p>\n<p><strong>Certified filters work: sure, within limits.</strong> They’re tested for the claims on the label. They work only if they’re fitted and changed as the maker says.</p>\n<p><strong>Filtering safe water makes you healthier: no good evidence.</strong> We didn’t find any. If you like the taste better and so drink more water, that’s reason enough.</p>\n\n<h2>Try this week</h2>\n<ol>\n<li>Find your water report and look for one word: “violation”, or “failed” in the UK.</li>\n<li>If your home is old, ask your supplier one question: is my pipe lead?</li>\n</ol>",
+ "sources": [
+  {
+   "text": "CDC: How to Read Drinking Water Quality Reports",
+   "url": "https://www.cdc.gov/drinking-water/about/how-to-read-drinking-water-quality-reports.html"
+  },
+  {
+   "text": "City of Toronto: Tap Water Quality and System Reports",
+   "url": "https://www.toronto.ca/services-payments/water-environment/tap-water-in-toronto/tap-water-quality-system-reports/"
+  },
+  {
+   "text": "Drinking Water Inspectorate (England and Wales): Domestic water filters and softeners",
+   "url": "https://www.dwi.gov.uk/consumers/learn-more-about-your-water/domestic-water-filters-and-softeners/"
+  },
+  {
+   "text": "Drinking Water Inspectorate (England and Wales): Lead in drinking water",
+   "url": "https://www.dwi.gov.uk/lead-in-drinking-water/"
+  },
+  {
+   "text": "US Environmental Protection Agency: Frequent Questions About Lead in Drinking Water",
+   "url": "https://www.epa.gov/lead/frequent-questions-about-lead-drinking-water"
+  },
+  {
+   "text": "NSF: Standards for Water Treatment Systems",
+   "url": "https://www.nsf.org/consumer-resources/articles/standards-water-treatment-systems"
+  },
+  {
+   "text": "Health Canada: Test your well water",
+   "url": "https://www.canada.ca/en/health-canada/services/environment/drinking-water/well/test.html"
+  },
+  {
+   "text": "CDC: Guidelines for Testing Well Water",
+   "url": "https://www.cdc.gov/drinking-water/safety/guidelines-for-testing-well-water.html"
+  }
+ ],
+ "related": {
+  "dinners": [],
+  "categories": [
+   "Kitchen"
+  ]
+ }
+}

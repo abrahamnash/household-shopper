@@ -1,0 +1,56 @@
+{
+ "slug": "supplements-worth-it",
+ "title": "Which supplements are worth your money?",
+ "dek": "A short list that helps certain people, a long list that mostly doesn’t, and how to tell which group you’re in.",
+ "topic": "Wellbeing",
+ "minutes": 5,
+ "photo": "art-supplements",
+ "body": "<p>The most useful supplements are also some of the plainest. Vitamin D in a dark winter. Folic acid before a baby. B12 if you eat no animal foods. None of them is new, and plain versions do the job.</p>\n<p>The trick is to ask “who is this for?” before “is this good?” A tablet that matters a great deal to one person can do nothing for the person next to them.</p>\n\n<h2>The short list</h2>\n<table>\n<thead><tr><th>Supplement</th><th>Who it helps</th><th>What official advice says</th></tr></thead>\n<tbody>\n<tr><td><strong>Vitamin D</strong></td><td>Most people in a dark winter, and some people all year</td><td>10 micrograms (400 IU) a day. See below for who and when.</td></tr>\n<tr><td><strong>Folic acid</strong></td><td>Anyone who is pregnant or could become pregnant</td><td>400 micrograms a day, starting before pregnancy</td></tr>\n<tr><td><strong>Vitamin B12</strong></td><td>Vegans, and some people who absorb it poorly</td><td>Eat foods with B12 added every day, or take a supplement</td></tr>\n<tr><td><strong>Iron</strong></td><td>People whose blood test shows they’re low</td><td>Test first, then take what your doctor advises</td></tr>\n</tbody></table>\n\n<h2>Vitamin D: the winter one</h2>\n<p>Your skin makes vitamin D in sunlight. In a northern winter the sun is too weak. So the <a href=\"https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-d/\">NHS</a> says everyone should think about taking 10 micrograms a day in autumn and winter.</p>\n<p>Some people are advised to take it all year. That includes children aged 1 to 4, people who are rarely outdoors or keep most of their skin covered, and people with dark skin. Babies have their own advice, so ask your health visitor, nurse or doctor.</p>\n<p><a href=\"https://www.canada.ca/en/health-canada/services/food-guide/explore/dietary-guidelines/applying/advice-nutrition-different-life-stages.html\">Canada</a> advises the same daily amount for everyone aged 51 and over. Younger people can get it from food or a supplement. In the USA, ask your doctor or pharmacist what suits you.</p>\n<p>More isn’t better. Adults shouldn’t go over 100 micrograms (4,000 IU) a day unless a doctor says so.</p>\n\n<h2>Folic acid: before you know you’re pregnant</h2>\n<p>This is one of the clearest wins there is. Folic acid lowers the chance of serious problems in a baby’s brain and spine, such as spina bifida. These form in the first weeks, often before anyone knows there’s a pregnancy.</p>\n<p>That’s why the <a href=\"https://www.cdc.gov/folic-acid/about/index.html\">US advice</a> is 400 micrograms a day for every woman who could become pregnant. Canada advises a daily multivitamin with folic acid in it. In the UK, start before you stop contraception and carry on <a href=\"https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/\">until 12 weeks</a>.</p>\n<p>Some people need a higher, prescribed dose, for example after an earlier pregnancy affected by one of these problems. See your doctor before you start trying.</p>\n\n<h2>B12: a must for vegans</h2>\n<p>B12 is found naturally only in animal foods. If you eat none, you need it from somewhere: cereals, yeast flakes or plant milks with B12 added, or a supplement. Check the label, as not every brand adds it. Running low can harm your nerves, so this isn’t one to skip.</p>\n\n<h2>Iron: test, don’t guess</h2>\n<p>Feeling tired doesn’t prove that you’re low in iron. A <a href=\"https://www.nhs.uk/conditions/iron-deficiency-anaemia/\">simple blood test</a> does. It also matters why you’re low. Heavy periods and pregnancy are common reasons, but slow bleeding in the gut is another, and that needs finding.</p>\n<p><strong>Keep iron tablets locked away from children.</strong> An overdose can kill a small child.</p>\n\n<h2>What about a daily multivitamin?</h2>\n<p>For healthy adults, don’t expect much. In <a href=\"https://doi.org/10.1093/ajcn/nqac056\">a trial of 21,442 older Americans</a>, some took a daily multivitamin and the rest took a dummy pill. After about three and a half years, 518 people on the vitamins had cancer, against 535 on the dummy. Heart problems were level too: 429 against 437. Both gaps are small enough to be chance.</p>\n<p>In 2022 a <a href=\"https://doi.org/10.1001/jama.2022.8970\">US expert panel</a> said there wasn’t enough evidence to tell whether multivitamins prevent cancer or heart disease. It did advise against two single supplements for that purpose: vitamin E, which didn’t help, and beta carotene, which did more harm than good.</p>\n\n<h2>And fish oil?</h2>\n<p>Eat the fish if you can. A large review looked at <a href=\"https://doi.org/10.1002/14651858.CD003177.pub5\">86 trials with 162,796 people</a>, most of them testing omega-3 capsules. They made little or no difference to how long people lived, or to heart attacks and strokes taken together.</p>\n<p>There was a hint of fewer heart problems caused by blocked arteries. About 167 people would need to take omega-3 for one to avoid one, and the reviewers weren’t confident in that figure.</p>\n<p>If you don’t eat fish, or you have heart disease, talk it over with your doctor. Ask first if you take a blood thinner.</p>\n\n<h2>How sure are we?</h2>\n<p><strong>Folic acid: very sure.</strong> Large trials tested it.</p>\n<p><strong>B12 for vegans, and iron when a test shows you’re low: very sure.</strong> You’re replacing something that’s missing.</p>\n<p><strong>Vitamin D: sure for bones and muscles</strong> if you’re short of it. Much less sure for anything else.</p>\n<p><strong>Multivitamins and fish oil for healthy people: fairly sure the benefit is small or none.</strong> The multivitamin trial was short, though, and cancer takes years to grow.</p>\n\n<h2>Try this week</h2>\n<ol>\n<li>Put every supplement you own on the table. For each, finish this sentence: “I take this because…” If you can’t, ask a pharmacist whether you need it.</li>\n<li>If you take any medicine, show the pharmacist the whole collection before you add another.</li>\n</ol>",
+ "sources": [
+  {
+   "text": "NHS: Vitamin D",
+   "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-d/"
+  },
+  {
+   "text": "Health Canada: Advice on nutrition for different life stages",
+   "url": "https://www.canada.ca/en/health-canada/services/food-guide/explore/dietary-guidelines/applying/advice-nutrition-different-life-stages.html"
+  },
+  {
+   "text": "CDC: About Folic Acid",
+   "url": "https://www.cdc.gov/folic-acid/about/index.html"
+  },
+  {
+   "text": "NHS: B vitamins and folic acid",
+   "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/"
+  },
+  {
+   "text": "NHS: Iron deficiency anaemia",
+   "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/"
+  },
+  {
+   "text": "US Preventive Services Task Force. Vitamin, mineral, and multivitamin supplementation to prevent cardiovascular disease and cancer. JAMA, 2022. We read only the summary.",
+   "url": "https://doi.org/10.1001/jama.2022.8970"
+  },
+  {
+   "text": "Sesso HD and others. Multivitamins in the prevention of cancer and cardiovascular disease: the COSMOS trial. American Journal of Clinical Nutrition, 2022. We read only the summary.",
+   "url": "https://doi.org/10.1093/ajcn/nqac056"
+  },
+  {
+   "text": "Abdelhamid AS and others. Omega-3 fatty acids for the primary and secondary prevention of cardiovascular disease. Cochrane Database of Systematic Reviews, 2020. We read only the summary.",
+   "url": "https://doi.org/10.1002/14651858.CD003177.pub5"
+  }
+ ],
+ "related": {
+  "dinners": [
+   "salmon",
+   "sardine",
+   "sardinerice",
+   "salmonstew"
+  ],
+  "categories": [
+   "Omega-3",
+   "Vitamin D and K",
+   "Multivitamin"
+  ]
+ }
+}

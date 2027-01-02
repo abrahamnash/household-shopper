@@ -1,0 +1,318 @@
+{
+ "food": {
+  "name": "Food and drink",
+  "photo": "cat-pantry",
+  "say": "Simple, real food. We leave out added sugar, sweeteners and refined seed oils.",
+  "start": [
+   "oil",
+   "x_matcha",
+   "x_walnuts",
+   "lentils",
+   "sardines",
+   "x_sauerkraut",
+   "x_darkchoc",
+   "x_cacao"
+  ],
+  "cats": [
+   [
+    "Matcha and tea",
+    [
+     "x_matcha",
+     "x_greentea",
+     "x_herbaltea"
+    ]
+   ],
+   [
+    "Coffee and cacao",
+    [
+     "x_coffee",
+     "x_cacao"
+    ]
+   ],
+   [
+    "Olive oil and good fats",
+    [
+     "oil",
+     "x_avooil",
+     "x_coconutoil",
+     "x_ghee"
+    ]
+   ],
+   [
+    "Beans and lentils",
+    [
+     "lentils",
+     "blackbeans",
+     "whitebeans",
+     "chickpeas"
+    ]
+   ],
+   [
+    "Whole grains",
+    [
+     "oats",
+     "quinoa",
+     "rice",
+     "x_buckwheat"
+    ]
+   ],
+   [
+    "Fish",
+    [
+     "sardines",
+     "x_mackerel",
+     "salmon",
+     "whitefish"
+    ]
+   ],
+   [
+    "Nuts and seeds",
+    [
+     "x_walnuts",
+     "x_almonds",
+     "seeds",
+     "x_chia",
+     "flax",
+     "x_hemp",
+     "x_almondbutter"
+    ]
+   ],
+   [
+    "Broth and fermented food",
+    [
+     "x_broth",
+     "x_sauerkraut",
+     "x_kimchi",
+     "x_miso"
+    ]
+   ],
+   [
+    "Herbs and spices",
+    [
+     "x_turmeric",
+     "x_cinnamon",
+     "x_seasalt"
+    ]
+   ],
+   [
+    "Snacks",
+    [
+     "x_darkchoc",
+     "x_seaweed"
+    ]
+   ],
+   [
+    "Meat",
+    [
+     "beef",
+     "chicken",
+     "turkey"
+    ]
+   ]
+  ]
+ },
+ "household": {
+  "name": "Household",
+  "photo": "cat-home",
+  "say": "Fragrance-free cleaners and laundry, with independently checked products first.",
+  "start": [
+   "laundry",
+   "dish",
+   "cleaner",
+   "dishwasher",
+   "storage",
+   "tp"
+  ],
+  "cats": [
+   [
+    "Laundry",
+    [
+     "laundry",
+     "x_stain"
+    ]
+   ],
+   [
+    "Dishes",
+    [
+     "dish",
+     "dishwasher"
+    ]
+   ],
+   [
+    "Cleaning",
+    [
+     "cleaner",
+     "x_cloths"
+    ]
+   ],
+   [
+    "Kitchen",
+    [
+     "storage",
+     "x_wraps"
+    ]
+   ],
+   [
+    "Paper",
+    [
+     "tp",
+     "towels"
+    ]
+   ]
+  ]
+ },
+ "body": {
+  "name": "Body and baby",
+  "photo": "cat-body",
+  "say": "Fragrance-free care for skin, hair and teeth.",
+  "start": [
+   "hand",
+   "body",
+   "shampoo",
+   "x_lotion",
+   "x_deodorant",
+   "x_sunscreen"
+  ],
+  "cats": [
+   [
+    "Hand and body soap",
+    [
+     "hand",
+     "body",
+     "x_barsoap"
+    ]
+   ],
+   [
+    "Hair",
+    [
+     "shampoo",
+     "x_conditioner"
+    ]
+   ],
+   [
+    "Skin and sun",
+    [
+     "x_lotion",
+     "x_sunscreen"
+    ]
+   ],
+   [
+    "Teeth",
+    [
+     "x_toothpaste",
+     "x_floss"
+    ]
+   ],
+   [
+    "Deodorant",
+    [
+     "x_deodorant"
+    ]
+   ],
+   [
+    "Baby",
+    [
+     "x_babywash",
+     "x_diapers",
+     "x_wipes"
+    ]
+   ],
+   [
+    "Period care",
+    [
+     "x_pads",
+     "x_tampons"
+    ]
+   ]
+  ]
+ },
+ "supplements": {
+  "name": "Supplements",
+  "photo": "cat-supplements",
+  "say": "You may not need any. If you do, each one here has its strength and label checked. For adults only.",
+  "start": [
+   "d3",
+   "omega",
+   "mag",
+   "multi"
+  ],
+  "cats": [
+   [
+    "Multivitamin",
+    [
+     "multi",
+     "prenatal"
+    ]
+   ],
+   [
+    "Omega-3",
+    [
+     "omega",
+     "algae"
+    ]
+   ],
+   [
+    "Vitamin D and K",
+    [
+     "d3",
+     "d3k2",
+     "k2"
+    ]
+   ],
+   [
+    "Magnesium",
+    [
+     "mag",
+     "magcit"
+    ]
+   ],
+   [
+    "Gut and fibre",
+    [
+     "probiotic",
+     "psyllium"
+    ]
+   ],
+   [
+    "B vitamins and iron",
+    [
+     "bcomplex",
+     "b12",
+     "folate",
+     "iron"
+    ]
+   ],
+   [
+    "Vitamin C, zinc and more",
+    [
+     "c",
+     "zinc",
+     "selenium",
+     "calcium",
+     "coq10",
+     "curcumin"
+    ]
+   ],
+   [
+    "Creatine and collagen",
+    []
+   ]
+  ]
+ },
+ "wellbeing": {
+  "name": "Wellbeing",
+  "photo": "cat-sleep",
+  "say": "A few things for sleep, calm and keeping an eye on your health. Most of what helps here is free.",
+  "start": [],
+  "cats": [
+   [
+    "Blood pressure",
+    []
+   ],
+   [
+    "Sleep and calm",
+    []
+   ]
+  ]
+ }
+}

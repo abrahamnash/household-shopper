@@ -1,7 +1,8 @@
 # Ideas for later
 
 - **What's in your kitchen.** Remember what was bought before, so the next cart skips what's still there. Opening a cart doesn't prove someone paid, so the page would ask "Did you buy this?" and keep the answer on that person's own device.
-- **A health check.** Questions about sleep, digestion, energy, stress and movement that lead to foods and recipes. Answers stay on the device.
+- **Carts at more shops**, such as makers on the "Makers we looked up" list. Each needs its address allowed, a product list read and a cart opened first.
+- **The clinic.** The page is there and says "coming soon". Before anyone can book, it needs a named clinician, where they're licensed, prices, insurance, and a safe way to keep health details.
 - **A choice of breakfasts and lunches**, in the same way as dinners.
 - **Celebrations and treats**: Halloween, Christmas, Eid, Diwali and birthdays, scaled to guests, with their allergies in mind.
 - **Stock my pantry**, and "I already have this" ticks.

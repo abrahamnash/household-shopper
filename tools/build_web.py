@@ -4,7 +4,7 @@
   build_web.py                 write docs/index.html
   build_web.py --check         fail if docs/index.html is out of date
 """
-import base64, hashlib, json, re, sys
+import base64, hashlib, html, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,14 +12,43 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import shopper as L
 
 
+TILES = [("Weekly shop", "cat-weekly", "shop"), ("Tea and matcha", "cat-tea", "aisle/food/matcha-and-tea"), ("Pantry", "cat-pantry", "aisle/food"), ("Household", "cat-home", "aisle/household"),
+         ("Body and baby", "cat-body", "aisle/body"), ("Supplements", "cat-supplements", "aisle/supplements")]
+ORDER = ["thirty-plants", "sleep", "matcha", "seed-oils", "cleaning-cupboard", "healthy-on-a-budget", "supplements-worth-it", "tinned-fish", "pans", "breakfast", "longevity-sense", "water", "reading-labels", "stress-and-nature"]  # the journal, first to last
 BRAND = "LivLyfe"  # the name of the whole site. Household Shopper is the part that fills the cart.
 
 
-def frame(part, home, guides, search, privacy):
+def load(name):
+    return json.loads((ROOT / "web" / name).read_text(encoding="utf-8"))
+
+
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower())
+
+
+def menu():
+    """The main menu. The aisles come from web/aisles.json, so the menu, the pages and the search always agree."""
+    def drop(label, inner, nav):
+        return f'<details class="drop" data-nav="{nav}"><summary>{label}</summary><div>{inner}</div></details>'
+    aisles = load("aisles.json")
+    out = '<a href="{{H}}#shop" data-nav="shop">Weekly shop</a>'
+    for a, x in aisles.items():
+        out += drop(x["name"], f'<a class="all" href="{{{{H}}}}#aisle/{a}">All {x["name"].lower()}</a>' + "".join(f'<a href="{{{{H}}}}#aisle/{a}/{slug(n)}">{n}</a>' for n, _ in x["cats"]), a)
+    kinds = [("All recipes", ""), ("Fish", "/fish"), ("Chicken and beef", "/meat"), ("Eggs and tofu", "/eggs"), ("Beans and lentils", "/beans"), ("45 minutes or less", "/quick")]
+    out += drop("Recipes", "".join(f'<a{" class=" + chr(34) + "all" + chr(34) if not k else ""} href="{{{{H}}}}#recipes{k}">{n}</a>' for n, k in kinds), "recipes")
+    return out + '<a href="{{J}}index.html" data-nav="journal">Journal</a><a href="{{G}}clinic.html" data-nav="clinic">Clinic <small>Soon</small></a>'
+
+
+def articles():
+    """The journal, newest first. Each is web/journal/NAME.json."""
+    return sorted((json.loads(p.read_text(encoding="utf-8")) for p in (ROOT / "web/journal").glob("*.json")), key=lambda a: ORDER.index(a["slug"]))
+
+
+def frame(part, home, guides, journal, search, privacy, place="", count=""):
     """The top or bottom of every page. home and guides are where the links start from."""
     launch = json.loads((ROOT / "web/launch.json").read_text(encoding="utf-8"))
     text = (ROOT / "web/parts" / part).read_text(encoding="utf-8").strip()
-    return text.replace("{{H}}", home).replace("{{G}}", guides).replace("{{SEARCH}}", search).replace("{{FEEDBACK}}", launch["feedback"]).replace("{{PRIVACY}}", privacy).replace("{{BRAND}}", BRAND)
+    return text.replace("{{MENU}}", menu()).replace("{{PLACE}}", place).replace("{{COUNT}}", count).replace("{{J}}", journal).replace("{{H}}", home).replace("{{G}}", guides).replace("{{SEARCH}}", search).replace("{{FEEDBACK}}", launch["feedback"]).replace("{{PRIVACY}}", privacy).replace("{{BRAND}}", BRAND)
 
 
 def build():
@@ -32,54 +61,112 @@ def build():
     if not re.match(r"https://" r"(github\.com/abrahamnash/|docs\.google\.com/forms/|forms\.gle/)", launch["feedback"]) or launch["pay"] and not re.match(r"https://" r"(buy|donate)\.stripe\.com/\w+$", launch["pay"]):
         sys.exit("web/launch.json: use a GitHub or Google Forms link for feedback, and a Stripe payment link for pay.")
     data += f"const LAUNCH={js(launch)},BRAND={js(BRAND)};\n"
-    script = "\n" + data + read("gate.js") + read("marks.js") + read("shop.js") + read("supps.js") + read("cook.js") + read("basics.js") + read("pickup.js") + read("app.js")
+    reads = [{"title": a["title"], "slug": a["slug"], "words": " ".join([a["title"], a["dek"], a["topic"]]).lower()} for a in articles()]
+    data += f"const AISLES={js(load('aisles.json'))},MAKERS={js(load('makers.json')['makers'])},CHECK={js(load('check.json'))},HEALTH={js(load('health.json'))},READS={js(reads)};\n"
+    script = "\n" + data + read("gate.js") + read("marks.js") + read("shop.js") + read("supps.js") + read("cook.js") + read("basics.js") + read("pickup.js") + read("app.js") + read("store.js") + read("check.js") + read("start.js")
     page = read("page.html")
     shops = " ".join("https://" + h for h in re.findall(r'^  "([\w.-]+)": \{ name:', read("shop.js"), re.M))
     fonts = "".join(f'@font-face{{font-family:"{name}";src:url(data:font/woff2;base64,{base64.b64encode((ROOT / "web/fonts" / file).read_bytes()).decode()}) format("woff2");font-weight:{weight};font-display:swap}}\n'
                     for name, file, weight in [("Hedvig", "hedvig-letters-serif.woff2", "400"), ("Hanken", "hanken-grotesk.woff2", "100 900")])
-    page = page.replace("{{FONTS}}", fonts).replace("{{PIECES}}", read("site.css") + read("home.css") + read("cook.css") + read("basics.css") + read("pickup.css"))
+    page = page.replace("{{FONTS}}", fonts).replace("{{PIECES}}", read("base.css") + read("site.css") + read("home.css") + read("cook.css") + read("basics.css") + read("pickup.css") + read("store.css") + read("check.css"))
     style = re.search(r"<style>(.*?)</style>", page, re.S)[1]
     sha = lambda t: "'sha256-" + base64.b64encode(hashlib.sha256(t.encode()).digest()).decode() + "'"
     policy = (f"default-src 'none'; script-src {sha(script)}; style-src {sha(style)}; connect-src {shops}; img-src 'self' https://cdn.shopify.com; font-src data:; base-uri 'none'; form-action 'none'")
     csp = f'<meta http-equiv="Content-Security-Policy" content="{policy}">\n<meta name="referrer" content="no-referrer">'
-    privacy = ("No account, no tracking and no cookies. The browser lets this page contact only its own site, the shops it lists and the service that holds their photos. It asks for "
-               "products by name, such as “red lentils”. Your allergies, health answers and budget are never sent. When you open a cart, the shop's own rules apply.")
-    search = ('<form class="find" id="find" role="search"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="seek" d="M10 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14ZM15 15l6 6"/></svg><label class="vh" for="q">Search</label>'
-              '<input type="search" id="q" placeholder="Search recipes, foods and guides" autocomplete="off"><div id="hits" hidden></div></form>')
-    page = page.replace("{{TOP}}", frame("top.html", "", "guides/", search, privacy)).replace("{{FOOT}}", frame("foot.html", "", "guides/", "", privacy)).replace("{{ART}}", read("parts/art.html").strip())
+    privacy = ("No account, no tracking and no cookies. This page contacts only its own site, the shops it lists and the service that holds their photos, and it asks for "
+               "products by name, such as “red lentils”. Your allergies, health check answers and budget are never sent. Your basket and choices stay in this browser tab until you close it. When you open a cart, the shop's own rules apply.")
+    search = ('<form class="find" id="find" role="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><label class="vh" for="q">Search</label>'
+              '<input type="search" id="q" placeholder="Search food, home, recipes and articles" autocomplete="off"><div id="hits" hidden></div></form>')
+    place = '<label class="where"><span>Shops in</span> <select id="place"><option value="CA">Canada</option><option value="US">USA</option><option value="GB">UK</option></select></label>'
+    credits = load("photos.json")
+    tiles = "".join(f'<li><a href="#{to}"><img src="photos/{img}.webp" width="1200" height="900" loading="lazy" alt=""><b>{name}</b></a></li>' for name, img, to in TILES)
+    news = "".join(f'<li><a href="journal/{a["slug"]}.html"><img src="photos/{a["photo"]}.webp" width="1200" height="900" loading="lazy" alt=""><small>{a["topic"]}</small><h3>{a["title"]}</h3><p>{a["dek"]}</p></a></li>' for a in articles()[:4])
+    page = re.sub(r"\{\{ALT:([\w-]+)\}\}", lambda m: credits[m[1]]["alt"], page).replace("{{TILES}}", tiles).replace("{{READS}}", news)
+    page = page.replace("{{TOP}}", read("parts/icons.html").strip() + frame("top.html", "", "guides/", "journal/", search, privacy, place, '<b id="count"></b>')).replace("{{FOOT}}", frame("foot.html", "", "guides/", "journal/", "", privacy))
     return page.replace("{{CSP}}", csp).replace("{{BRAND}}", BRAND).replace("{{SCRIPT}}", script)
 
 
 
-def guides():
-    """Plain reading pages. They hold no script at all and can contact nothing. Each is web/guides/NAME.html, and becomes docs/guides/NAME.html."""
-    main = build()
+def reading():
+    """Plain reading pages: the guides and the journal. They hold no script at all and can contact nothing.
+    Each guide is web/guides/NAME.html, and becomes docs/guides/NAME.html. Each article is web/journal/NAME.json, and becomes docs/journal/NAME.html."""
+    main, esc = build(), html.escape
     fonts = "".join(re.findall(r"@font-face\{.*?\}\n", main))
-    look = (ROOT / "web" / "guides" / "guide.css").read_text(encoding="utf-8")
-    style = "\n" + fonts + look + (ROOT / "web/site.css").read_text(encoding="utf-8")
+    css = lambda name: (ROOT / "web" / name).read_text(encoding="utf-8")
+    style = "\n" + fonts + css("guides/guide.css") + css("site.css")
     privacy = re.search(r"<h3>Your privacy</h3><p>(.*?)</p>", main, re.S)[1]
-    art = (ROOT / "web/parts/art.html").read_text(encoding="utf-8")
-    few = '<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0"><defs>' + "".join(re.search(rf'<symbol id="a-{n}".*?</symbol>', art, re.S)[0] for n in ("sprout", "basket")) + "</defs></svg>"
-    top = few + frame("top.html", "../index.html", "", '<a class="find toall" href="../index.html#recipes">Search the recipes</a>', privacy)
-    foot = frame("foot.html", "../index.html", "", "", privacy)
+    icons = css("parts/icons.html").strip()
+    search = '<a class="find toall" href="../index.html#home"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Search food, home and recipes</a>'
     sha = base64.b64encode(hashlib.sha256(style.encode()).digest()).decode()
     head = (f"<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'sha256-{sha}'; img-src 'self'; font-src data:; base-uri 'none'; form-action 'none'\">\n"
-            '<meta name="referrer" content="no-referrer">\n<meta name="viewport" content="width=device-width, initial-scale=1">')
-    return {p.name: p.read_text(encoding="utf-8").replace("{{HEAD}}", head).replace("{{STYLE}}", f"<style>{style}</style>").replace("{{TOP}}", top).replace("{{FOOT}}", foot).replace("{{BRAND}}", BRAND).replace("{{PRIVACY}}", privacy).replace("{{FEEDBACK}}", json.loads((ROOT / "web/launch.json").read_text(encoding="utf-8"))["feedback"])
-            for p in sorted((ROOT / "web" / "guides").glob("*.html"))}
+            '<meta name="referrer" content="no-referrer">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<link rel="icon" href="../photos/icon.png">')
+    feedback, photos, out = load("launch.json")["feedback"], load("photos.json"), {}
+
+    def finish(text, folder):
+        g, j = ("", "../journal/") if folder == "guides" else ("../guides/", "")
+        top, foot = icons + frame("top.html", "../index.html", g, j, search, privacy), frame("foot.html", "../index.html", g, j, "", privacy)
+        for a, b in [("HEAD", head), ("STYLE", f"<style>{style}</style>"), ("TOP", top), ("FOOT", foot), ("CREDITS", credits(photos)), ("MAKERS", makers()), ("SHOPS", shops()), ("PRIVACY", privacy), ("FEEDBACK", feedback), ("BRAND", BRAND)]:
+            text = text.replace("{{" + a + "}}", b)
+        return text
+
+    for p in sorted((ROOT / "web/guides").glob("*.html")):
+        out["guides/" + p.name] = finish(p.read_text(encoding="utf-8"), "guides")
+    every = articles()
+    shell = lambda title, about, body: f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n{{{{HEAD}}}}\n<title>{esc(title)} | {BRAND}</title>\n<meta name="description" content="{esc(about)}">\n{{{{STYLE}}}}\n</head>\n<body>\n{{{{TOP}}}}\n{body}\n{{{{FOOT}}}}\n</body>\n</html>\n'
+    tile = lambda a: f'<li><a href="{a["slug"]}.html"><img src="../photos/{a["photo"]}.webp" width="1200" height="900" loading="lazy" alt=""><small>{a["topic"]}</small><h3>{esc(a["title"])}</h3><p>{esc(a["dek"])}</p></a></li>'
+    first = every[0] if every else None
+    if first:
+        lead = f'<a class="leadread" href="{first["slug"]}.html"><img src="../photos/{first["photo"]}.webp" width="1200" height="900" alt=""><span><small>{first["topic"]}</small><b>{esc(first["title"])}</b><i>{esc(first["dek"])}</i></span></a>'
+        out["journal/index.html"] = finish(shell("Journal", "Clear reading on food, home and everyday health.", f'<main id="main" class="wide"><h1>Journal</h1><p class="lead">Food, home and everyday health, in plain English, with sources you can open.</p>{lead}<ul class="reads">{"".join(map(tile, every[1:]))}</ul></main>'), "journal")
+    dishes = dict(re.findall(r'\{ id: "(\w+)", kind: "\w+", name: "([^"]+)"', css("shop.js")))
+    shelves = {n: (f"aisle/{a}/{slug(n)}", n) for a, v in load("aisles.json").items() for n, _ in v["cats"]}
+    for n, a in enumerate(every):
+        body = tidy(a["body"])
+        links = [(f"#{shelves[c][0]}", f"Shop {c[0].lower() + c[1:]}") for c in a["related"]["categories"]] + [(f"#dish/{d}", "Cook " + dishes[d][0].lower() + dishes[d][1:]) for d in a["related"]["dinners"][:3]]
+        go = "".join(f'<li><a href="../index.html{to}">{esc(t)}</a></li>' for to, t in links) or '<li><a href="../index.html#shop">Plan your weekly shop</a></li>'
+        src = "".join(f'<li><a href="{esc(s["url"])}">{esc(s["text"])}</a></li>' for s in a["sources"])
+        more = "".join(tile(every[(n + k) % len(every)]) for k in (1, 2, 3))
+        out[f'journal/{a["slug"]}.html'] = finish(shell(a["title"], a["dek"], f'<main id="main"><article><p class="topic"><a href="index.html">Journal</a> <span>{a["topic"]}</span></p><h1 class="serif">{esc(a["title"])}</h1><p class="lead">{esc(a["dek"])}</p><p class="date">{a["minutes"]} minute read. Checked 2 January 2027.</p><img class="top" src="../photos/{a["photo"]}.webp" width="1200" height="900" alt="{esc(photos[a["photo"]]["alt"])}">{body}<div class="do"><h2>Put it to use</h2><ul>{go}</ul></div><details class="src"><summary>Sources</summary><ol>{src}</ol></details><p class="note">Written with AI from the sources above, and not yet checked by a dietitian. It’s general reading, not medical advice. See your doctor about anything that worries you, and before changing medicine or supplements.</p></article></main><section class="wide more"><h2>Read next</h2><ul class="reads">{more}</ul></section>'), "journal")
+    return out
+
+
+SAFE = {"p", "h2", "h3", "ul", "ol", "li", "strong", "em", "table", "caption", "thead", "tbody", "tr", "th", "td", "a", "br"}
+
+
+def tidy(body):
+    """An article may hold plain text marks and https links, and nothing else."""
+    for tag in re.findall(r"<[^>]*>", body):
+        m = re.fullmatch(r'</?(\w+)(?: scope="(?:col|row)")?>|<a href="https://[^"<>\s]+">', tag)
+        if not m or m[1] and m[1] not in SAFE:
+            sys.exit(f"web/journal: this isn't allowed in an article: {tag}")
+    return body.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
+
+
+def credits(photos):
+    return "<ul>" + "".join(f'<li><a href="{html.escape(c["source"])}">{html.escape(c["alt"])}</a>{", by " + html.escape(c["by"]) if c["by"] else ""}</li>' for c in photos.values() if not c.get("cropped")) + "</ul>"
+
+
+def shops():
+    found = re.findall(r'^  "([\w.-]+)": \{ name: "([^"]+)", country: "(\w+)".*?about: "([^"]+)"', (ROOT / "web/shop.js").read_text(encoding="utf-8"), re.M)
+    return "".join(f'<h3>{place}</h3><ul class="rows">' + "".join(f'<li><h4><a href="https://{h}">{n}</a></h4><p>{a}</p></li>' for h, n, c, a in found if c == code) + "</ul>" for code, place in [("CA", "Canada"), ("US", "USA"), ("GB", "UK")])
+
+
+def makers():
+    data, out = load("makers.json")["makers"], ""
+    for a, x in load("aisles.json").items():
+        rows = "".join(f'<li><h4><a href="{html.escape(m["url"])}">{html.escape(m["name"])}</a></h4><p>{html.escape(m["makes"])}' + "".join(f' <a href="{html.escape(k["url"])}">{html.escape(k["name"])}</a>.' for k in m.get("marks", [])) + "</p></li>" for m in data if m["aisle"] == a)
+        out += f'<h3>{x["name"]}</h3><ul class="rows">{rows}</ul>' if rows else ""
+    return out
 
 
 if __name__ == "__main__":
-    out = ROOT / "docs" / "index.html"
+    pages = {"index.html": build(), **reading()}
     if sys.argv[1:2] == ["--check"]:
-        if not out.exists() or out.read_text(encoding="utf-8") != build():
-            sys.exit("docs/index.html is out of date. Run tools/build_web.py.")
-        for name, text in guides().items():
-            f = ROOT / "docs" / "guides" / name
+        for name, text in pages.items():
+            f = ROOT / "docs" / name
             if not f.exists() or f.read_text(encoding="utf-8") != text:
-                sys.exit(f"docs/guides/{name} is out of date. Run tools/build_web.py.")
+                sys.exit(f"docs/{name} is out of date. Run tools/build_web.py.")
     else:
-        out.write_text(build(), encoding="utf-8")
-        for name, text in guides().items():
-            (ROOT / "docs" / "guides").mkdir(exist_ok=True)
-            (ROOT / "docs" / "guides" / name).write_text(text, encoding="utf-8")
+        for name, text in pages.items():
+            (ROOT / "docs" / name).parent.mkdir(exist_ok=True)
+            (ROOT / "docs" / name).write_text(text, encoding="utf-8")

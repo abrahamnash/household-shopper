@@ -16,6 +16,8 @@ HOSTS = {"www.integrativeasheville.org", "www.w3.org", "checkout.wholefoodearth.
          "food-guide.canada.ca", "www.celiac.ca", "foodallergycanada.ca", "www.toronto.ca", "www.healthlinkbc.ca",
          "goodnessme.ca", "lamoisson.com", "www.vitacost.com", "grasslandbeef.com", "example.com", "shop.example.com", "SHOP", "www.fda.gov", "www.epa.gov", "www.endocrine.org", "www.ul.com", "cdn.shopify.com", "scripts.sil.org", "openfontlicense.org", "ods.od.nih.gov", "abrahamnash.github.io", "stocksnap.io", "pxhere.com", "www.rawpixel.com", "creativecommons.org", "www.ewg.org", "index.madeworks.com", "www.ecocert.com", "fsc.org", "regenorganic.org", "certifiedhumane.org", "www.msc.org", "detoxproject.org", "www.nongmoproject.org", "www.usp.org", "docs.github.com"}
 HOSTS |= {"drhyman.com", "doi.org", "medlineplus.gov", "pmc.ncbi.nlm.nih.gov", "consumer.ftc.gov", "assets.publishing.service.gov.uk", "www.nsf.org", "certifications.nutrasource.ca", "sport.wetestyoutrust.com"}  # the supplement guide's sources
+# The journal, the health check, the makers and the photo pages link to these.
+HOSTS |= {"988.ca", "988lifeline.org", "aquaomega.com", "bbbprograms.org", "bcfooddirectory.gov.bc.ca", "bihsoc.org", "bluebirdprovisions.co", "blueprint.bryanjohnson.com", "boldbeanco.com", "boroughbroth.co.uk", "ca.atplab.com", "canprev.ca", "carlsonlabs.com", "ceramics.org", "citizensofsoil.com", "doh.wa.gov", "encha.com", "ers.usda.gov", "eur-lex.europa.eu", "exhalecoffee.com", "fishchoice.com", "foodbankscanada.ca", "foodfoundation.org.uk", "forestwholefoods.co.uk", "healthspan.co.uk", "hypertension.ca", "images.unsplash.com", "ippodotea.com", "lotusfoods.com", "mcevoyranch.com", "medical.andonline.com", "naturalfoodpantry.ca", "navitasorganics.com", "omronhealthcare.com", "onedegreeorganics.com", "organicbutchery.co.uk", "pranafoods.ca", "protocol.bryanjohnson.com", "puritycoffee.com", "safecatch.helpscoutdocs.com", "seatopia.fish", "skipperotto.com", "static.ewg.org", "steenbergs.co.uk", "thorne.com", "thrivemarket.com", "unsplash.com", "whiteoakpastures.com", "wildplanetfoods.com", "www.albertahealthservices.ca", "www.artisanaorganics.com", "www.avocadogreenmattress.com", "www.barebiology.com", "www.bcorporation.net", "www.bda.uk.com", "www.bfr.bund.de", "www.bulksupplements.com", "www.cancer.org", "www.consumerlab.com", "www.diasporaco.com", "www.dwi.gov.uk", "www.efsa.europa.eu", "www.healthspan.co.uk", "www.healthystart.nhs.uk", "www.heights.com", "www.kettleandfire.com", "www.kleanathlete.com", "www.matchaful.com", "www.nordic.com", "www.nsfsport.com", "www.nutrition.org.uk", "www.pca.state.mn.us", "www.pexels.com", "www.piquelife.com", "www.saltspringcoffee.com", "www.samaritans.org", "www.sportsresearch.com", "www.usa.gov", "www.validatebp.org", "www.who.int"}
 
 
 def rel(p):
@@ -80,14 +82,10 @@ class Security(unittest.TestCase):
         """Fixed fingerprints for the photos, the tab icon and the picture shown when the page is shared."""
         got = {rel(p): p.read_bytes() for p in ROOT.rglob("*") if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico"} and ".git" not in p.parts}
         self.assertTrue(got.pop("docs/preview.png").startswith(b"\x89PNG\r\n"))
-        self.assertEqual({k: hashlib.sha256(v).hexdigest() for k, v in got.items()}, {
-            "docs/photos/blueberries.webp": "42180119d7ad3163a6ebc9f0857deb88c5666c76b64260d902b9f121227d2bca",
-            "docs/photos/carrots.webp": "6bd27f06701b5d3db04179521cab41773a10565f4af215b6f5b022028b13b9cc",
-            "docs/photos/greens.webp": "577f3b673854a91542c7de05e2e5db58f46df4b835aecea387d75ebae9a22ea7",
+        listed = {f"docs/photos/{k}.webp": v["sha256"] for k, v in json.loads((ROOT / "web/photos.json").read_text(encoding="utf-8")).items()}
+        self.assertEqual({k: hashlib.sha256(v).hexdigest() for k, v in got.items()}, {**listed,
             "docs/photos/icon.png": "523b4cfdb67acecf0eadcb2288f1e0d8ed3dfc83d994dd9de66f3b4c5db327f5",
-            "docs/photos/share.jpg": "0430a12df0fdca60b7174a461c5afda395cb90077bfd836621d9c8165b445dd2",
-            "docs/photos/leeks.webp": "19d53bd7f05acb708d566d9ac71a3ea8e5ab344a363f57543d7efb661d8b55e8",
-        })
+            "docs/photos/share.jpg": "0430a12df0fdca60b7174a461c5afda395cb90077bfd836621d9c8165b445dd2"})
 
     def test_links_go_only_to_known_sites(self):
         for p in FILES:

@@ -8,7 +8,7 @@ import functools, http.server, json, re, sys, threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDES = ("about", "questions", "eating-well", "not-all-supplements-are-equal")
+READING = ("guides/about", "guides/questions", "guides/eating-well", "guides/not-all-supplements-are-equal", "guides/how-we-choose", "guides/makers", "guides/clinic", "guides/credits", "journal/index", "journal/sleep")
 LISTINGS = json.loads((ROOT / "evals/shop_listings.json").read_text(encoding="utf-8"))["items"]
 bad = []
 
@@ -45,26 +45,45 @@ def walk(browser, home, out, width, height):
         need(not page.evaluate("document.documentElement.scrollWidth > innerWidth"), f"{width} {name}: fits the screen")
 
     page.goto(home + "index.html"), picture("home")
-    page.fill("#q", "salmon"), page.keyboard.press("Enter")
+    page.goto(home + "index.html#aisle/food/beans-and-lentils"), page.wait_for_selector(".put"), picture("aisle")
+    page.locator(".put").first.click()
+    need(page.inner_text("#count") == "1", f"{width} adding from an aisle fills the basket")
+    page.goto(home + "journal/sleep.html"), page.goto(home + "index.html#basket"), picture("basket")
+    need(page.inner_text("#count") == "1", f"{width} the basket is still there after reading an article")
+    page.locator("#bagshops .big").first.click()
+    need(page.inner_text("#bagstop") != "", f"{width} no cart opens before the notice is ticked")
+    page.goto(home + "index.html#check"), page.reload(), picture("check")
+    page.click("#checkall"), page.click("#checkgo")
+    for _ in range(12):
+        for question in page.locator("#askqs fieldset").all():
+            question.locator("label").nth(2).click()
+        page.click("#asknext")
+    page.wait_for_timeout(500), picture("results")
+    need("988" in page.inner_text("#endwarn"), f"{width} low mood shows where to get help")
+    page.click("#planfill")
+    need(page.is_visible("#frombox"), f"{width} the health check fills the week")
+    page.goto(home + "guides/about.html"), page.goto(home + "index.html#recipes"), page.reload()
+    page.fill("#rq", "salmon")
     need("dinner" in page.inner_text("#found"), f"{width} search finds dinners")
     page.fill("#rq", ""), picture("recipes")
     page.click("#menu .card h3 button"), picture("recipe"), page.keyboard.press("Escape")
     page.goto(home + "guides/about.html")  # so the next address loads fresh
+    page.evaluate("sessionStorage.clear()")  # start afresh, without the health check's dinners
     for country in ("CA", "US", "GB"):
         page.goto(home + "index.html#shop"), page.reload()
         page.select_option("#country", country)
         page.click("#go"), page.wait_for_timeout(300)
         need(not page.is_visible("#result"), f"{width} {country}: nothing is filled before the notice is ticked")
         page.check("#agree"), page.wait_for_selector("#result:not([hidden])", timeout=20000), page.wait_for_timeout(600)
-        need(page.locator('#result a[href*="/cart/"]').count() > 0, f"{width} {country}: has a cart to open")
+        need(page.inner_text("#count") != "", f"{width} {country}: the filled shop is in the basket")
         picture(f"cart-{country}")
     before = page.inner_text("#sum")
     page.goto(home + "index.html#recipes"), page.click("#picknone")
     page.wait_for_timeout(300)
     need(page.inner_text("#sum") != before, f"{width} changing dinners changes the cart")
     page.goto(home + "index.html#supplements"), picture("supplements")
-    for g in GUIDES:
-        page.goto(home + f"guides/{g}.html"), picture(g)
+    for name in READING:
+        page.goto(home + name + ".html"), picture(name.replace("/", "-"))
     page.close()
 
 

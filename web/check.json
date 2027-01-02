@@ -1,0 +1,226 @@
+[
+ {
+  "id": "gut",
+  "name": "Tummy and digestion",
+  "q": [
+   "A bloated or too-full belly",
+   "Tummy aches or cramps",
+   "Trouble going to the toilet",
+   "Loose or rushed trips to the toilet",
+   "Feeling sick",
+   "A burning feeling after eating",
+   "Foods that seem to upset you",
+   "Burping a lot, or breath that bothers you"
+  ],
+  "life": {
+   "q": "What do you eat on most days?",
+   "a": [
+    "Mostly home-cooked, simple food",
+    "A mix",
+    "Mostly packaged or takeaway food",
+    "It changes a lot"
+   ]
+  }
+ },
+ {
+  "id": "energy",
+  "name": "Energy",
+  "q": [
+   "Still tired after a whole night’s sleep",
+   "Running out of steam in the day",
+   "A foggy head",
+   "Slow to get going in the morning",
+   "Feeling cold when nobody else is",
+   "Getting worn out quickly",
+   "Arms or legs that feel heavy or weak"
+  ],
+  "life": {
+   "q": "How often do you move enough to get a bit out of breath?",
+   "a": [
+    "Most days",
+    "Three or four days a week",
+    "Once or twice a week",
+    "Hardly ever"
+   ]
+  }
+ },
+ {
+  "id": "mood",
+  "name": "Mind and mood",
+  "q": [
+   "Worry, or thoughts that race",
+   "Feeling low or flat",
+   "Moods that go up and down",
+   "Finding it hard to focus or remember",
+   "Small things feeling like too much",
+   "Eating because you’re upset or stressed"
+  ],
+  "life": {
+   "q": "How stressed are you at the moment?",
+   "a": [
+    "Not much",
+    "A bit",
+    "A lot",
+    "So much that it touches everything"
+   ]
+  }
+ },
+ {
+  "id": "hormones",
+  "name": "Sleep and hormones",
+  "q": [
+   "Taking a long time to fall asleep",
+   "Waking up in the night",
+   "Mood changes before a period",
+   "Painful or unpredictable periods",
+   "Less interest in sex than usual",
+   "Putting on weight without knowing why",
+   "Hair getting thinner",
+   "Waking up hot, or sudden hot spells in the day"
+  ],
+  "life": {
+   "q": "How well do you sleep?",
+   "a": [
+    "Well. I wake up rested",
+    "All right. I’m tired some days",
+    "Badly. I’m rarely rested",
+    "Very badly. It spoils my day"
+   ]
+  }
+ },
+ {
+  "id": "defences",
+  "name": "Aches and immune system",
+  "q": [
+   "Sore or stiff joints",
+   "Sore muscles",
+   "Catching every bug going round",
+   "Taking a long time to get over an illness or a workout",
+   "Hay fever or other allergies",
+   "Itchy, red or flaky skin",
+   "A puffy face, hands or feet"
+  ],
+  "life": {
+   "q": "How long do you usually sleep?",
+   "a": [
+    "Eight hours or more",
+    "Seven to eight hours",
+    "Six to seven hours",
+    "Less than six hours"
+   ]
+  }
+ },
+ {
+  "id": "body",
+  "name": "Back, joints and head",
+  "q": [
+   "An aching back or neck",
+   "Joints that are stiff when you wake up",
+   "Being sore for days after exercise",
+   "Headaches or migraines",
+   "Clenching your jaw or grinding your teeth"
+  ]
+ },
+ {
+  "id": "sugar",
+  "name": "Energy from food",
+  "q": [
+   "Ups and downs in energy through the day",
+   "Strong cravings for sweet or starchy food",
+   "Feeling shaky or cross when a meal is late",
+   "Finding it hard to reach a weight that suits you",
+   "Feeling sleepy after you eat"
+  ],
+  "life": {
+   "q": "How often do you have breakfast?",
+   "a": [
+    "Every day",
+    "Most days",
+    "Not often",
+    "Never. I’m not hungry then"
+   ]
+  }
+ },
+ {
+  "id": "nourish",
+  "name": "Getting enough from food",
+  "q": [
+   "Not feeling hungry, or not caring about food",
+   "A sense that food isn’t doing you much good",
+   "Weak nails, dry skin or hair loss",
+   "Low iron or vitamin B12, told by a doctor or guessed",
+   "Feeling bad after rich or oily food"
+  ]
+ },
+ {
+  "id": "after",
+  "name": "After you eat",
+  "q": [
+   "Food that seems to sit like a stone",
+   "Bits of food you can see in the toilet",
+   "A lot of wind",
+   "Swinging between constipation and loose trips",
+   "Discomfort you can’t quite place"
+  ],
+  "life": {
+   "q": "How much water do you drink in a day?",
+   "a": [
+    "Two litres or more",
+    "One to one and a half litres",
+    "Less than a litre",
+    "Mostly tea, coffee or other drinks"
+   ]
+  }
+ },
+ {
+  "id": "stress",
+  "name": "Stress and rest",
+  "q": [
+   "Worn out, but too wound up to rest",
+   "Finding it hard to relax, even with time off",
+   "Getting nervous about things that used to be fine",
+   "Tight shoulders or a tight jaw",
+   "Work or duties that are wearing you down"
+  ],
+  "life": {
+   "q": "How connected do you feel to other people?",
+   "a": [
+    "Very. I have people around me",
+    "Fairly",
+    "Not much. I’m often lonely",
+    "Hardly at all, and it hurts"
+   ]
+  }
+ },
+ {
+  "id": "home",
+  "name": "Home and products",
+  "q": [
+   "Strong smells or cleaning products that bother you",
+   "A headache or red face after a little alcohol",
+   "Feeling worse in some buildings or places",
+   "Skin that reacts to creams, soaps or metal",
+   "Changes in your cycle or hormones with no clear reason"
+  ],
+  "life": {
+   "q": "What’s your home like?",
+   "a": [
+    "Airy, with fragrance-free products",
+    "I think about it a little",
+    "Ordinary products and tap water",
+    "Old, damp, or near heavy traffic or industry"
+   ]
+  }
+ },
+ {
+  "id": "breathing",
+  "name": "Nose and breathing",
+  "q": [
+   "A stuffy or runny nose that won’t clear",
+   "Sneezing or itchy eyes",
+   "Short of breath, or a tight chest",
+   "Reacting to dust, mould or pollen",
+   "Breathing that gets worse in some places"
+  ]
+ }
+]

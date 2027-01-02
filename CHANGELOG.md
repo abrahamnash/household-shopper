@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0
+
+- A new look: real photos, a cleaner header with menus for every aisle, and one basket that everything goes into.
+- Aisles to browse: food and drink, household, body and baby, supplements and wellbeing. Prices and stock come live from the shops, and every product passes the same checks as the weekly shop. What's held back is listed with the reason.
+- Makers we looked up, such as those EWG has verified, with links to the proof. They aren't in our carts yet.
+- The health check: 12 areas and 71 short questions. It picks dinners that suit, adds helpful foods to the normal weekly shop, and says when to see a doctor. Supplements are only offered, never added. Answers stay on the page and are never saved.
+- A journal with 14 articles and their sources.
+- New pages: how we choose, shops and makers, photo credits, and a clinic page marked "coming soon".
+
 ## 0.9.1
 
 - Ready for someone else to pick up: a handover guide, one command to publish, and one to check every page in a real browser. Nothing changes for visitors.

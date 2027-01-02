@@ -1,6 +1,6 @@
 # Handover
 
-Everything needed to carry on from another computer or another Claude account. Last updated on 2 January 2027, at version 0.9.1.
+Everything needed to carry on from another computer or another Claude account. Last updated on 2 January 2027, at version 0.10.0.
 
 ## What this is
 
@@ -51,15 +51,22 @@ To undo a bad release, run `git revert` on the commit, then publish again. Don't
 
 | File | What's in it |
 | --- | --- |
-| `web/page.html` | The main page: home, shop, recipes and supplements, and most of the look |
-| `web/parts/` | The header, the footer and the drawings. Every page shares the header and footer |
-| `web/site.css`, `home.css`, `cook.css`, `basics.css` | The look of each part |
-| `web/app.js` | The form, menus, search, choosing dinners and showing carts |
+| `web/page.html` | The main page and all its views: home, weekly shop, recipes, supplements, aisles, health check and basket |
+| `web/aisles.json` | The aisles and their shelves. The menus are built from it |
+| `web/store.js`, `store.css` | The aisles and the one basket. Product searches for the aisles are at the top of `store.js` |
+| `web/check.js`, `check.json`, `health.json` | The health check: how it works, its questions, and what it suggests, with sources |
+| `web/makers.json` | Makers we looked up, with the page where each mark was seen |
+| `web/journal/` | The articles. Their order is `ORDER` in `tools/build_web.py` |
+| `web/photos.json` | Who took each photo, and its fingerprint. Update it when a photo changes |
+| `web/start.js` | Runs last: moving between views, menus and search |
+| `web/parts/` | The header, the footer and the icons. Every page shares them |
+| `web/base.css`, `site.css`, `home.css`, `cook.css`, `basics.css` | The look of each part |
+| `web/app.js` | The weekly form, choosing dinners and showing what was filled |
 | `web/shop.js` | The shops, foods, dinners, and the planner that fills a cart |
 | `web/cook.js` | The recipes and cooking temperatures |
 | `web/supps.js`, `basics.js` | Supplements and their daily limits |
 | `web/gate.js` | The page's copy of the allergy checker |
-| `web/guides/` | The food guide, supplement guide, About and Questions |
+| `web/guides/` | The food guide, supplement guide, About, Questions, How we choose, Makers, Credits and Clinic |
 | `web/pickup.js`, `pickup.css` | Empty for now. A place for "pick it up in person" |
 | `scripts/shopper.py` | The main allergy checker, also used by the Claude plugin in `skills/` |
 | `evals/` | Real and made-up labels, and saved shop listings for testing |
@@ -70,7 +77,8 @@ To undo a bad release, run `git revert` on the commit, then publish again. Don't
 
 1. Add a line to `MEALS` in `web/shop.js`.
 2. Add a recipe with the same id to `RECIPES` in `web/cook.js`.
-3. Update the count in `tests/test_cook.py`, and "34 dinners" in `web/guides/eating-well.html`.
+3. Add a photo called `docs/photos/dish-ID.webp` and its line in `web/photos.json`.
+4. Update the count in `tests/test_cook.py`, and "34 dinners" in `web/guides/eating-well.html`.
 
 The tests check that every ingredient is used, and that no recipe names a food the home keeps out.
 
@@ -89,16 +97,19 @@ The tests check that every ingredient is used, and that no recipe names a food t
 - The site is called LivLyfe, with Household Shopper as one part of it. Abraham hasn't confirmed the spelling "LivLyfe" over "LiveLyfe", and no trademark check has been done.
 - We work from Abraham's requests, one at a time. The old repeating "loop" has stopped. Don't book more rounds.
 - Instacart is out, because it needs a developer account, a secret key and a server.
-- The health check is approved in wording but not built in. It waits until Abraham says go. The draft is private and isn't in this repo.
+- The health check is on the site, at Abraham's request on 2 January 2027. No clinician has signed off what it suggests. The list for a doctor to check is in the private pack.
+- The basket lives in the browser tab. The tick on the notice is never remembered.
+- Supplements are never added by the health check, only offered.
 - Supplements can't be typed in freely, because those had no strength limits.
 
 ## What to do next
 
-1. **Fill a cart from the real shops, on a phone**, in Canada, the USA and the UK. Nobody has done this on the new page yet. Open each cart and check the food. Order nothing.
-2. **Set up a private feedback form.** The current link opens a public GitHub page.
-3. **Get five families to try it**, including one with an allergy. First ask a pharmacist, dietitian or allergy specialist to look at it.
-4. **Match the recipes to Abraham's functional medicine kit.** The files are on his computer. They belong to the institute, so use them for ideas and don't copy them.
-5. Then the list in [LATER.md](LATER.md).
+1. **Have a doctor check the health check**: the "when to get help" lists, which answers show them, and the three supplements it may mention.
+2. **Fill a cart from the real shops, on a phone**, in Canada, the USA and the UK. Nobody has done this on the new page yet. Open each cart and check the food. Order nothing.
+3. **Set up a private feedback form.** The current link opens a public GitHub page.
+4. **Get five families to try it**, including one with an allergy. First ask a pharmacist, dietitian or allergy specialist to look at it.
+5. **Match the recipes to Abraham's functional medicine kit.** The files are on his computer. They belong to the institute, so use them for ideas and don't copy them.
+6. Then the list in [LATER.md](LATER.md).
 
 What has and hasn't been tested is in [TESTING.md](TESTING.md).
 

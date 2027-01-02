@@ -1,0 +1,635 @@
+{
+ "gut": {
+  "habits": [
+   {
+    "text": "Eat at regular times, slowly, and don't skip meals.",
+    "source": "https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/diet-lifestyle-and-medicines/"
+   },
+   {
+    "text": "Write down what you eat and how you feel, to spot what upsets you.",
+    "source": "https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/diet-lifestyle-and-medicines/"
+   }
+  ],
+  "foods": [
+   {
+    "text": "Oats or ground linseed may ease wind, bloating and constipation. Add slowly.",
+    "shop": [
+     "oats",
+     "flax"
+    ],
+    "source": "https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/diet-lifestyle-and-medicines/"
+   },
+   {
+    "text": "Kiwi fruit or prunes may help if you're constipated.",
+    "shop": [],
+    "source": "https://doi.org/10.1017/S0029665125100694"
+   },
+   {
+    "text": "Ginger or peppermint tea may help if you feel sick.",
+    "shop": [
+     "x_herbaltea"
+    ],
+    "source": "https://www.nhs.uk/symptoms/feeling-sick-nausea/"
+   }
+  ],
+  "dinners": [
+   "salmonquinoa",
+   "fishcurry",
+   "turkeyballs",
+   "sardinerice"
+  ],
+  "supplements": [
+   {
+    "key": "psyllium",
+    "why": "Only for constipation. It may help, with some evidence behind it.",
+    "ask_first": "Anyone with trouble swallowing, a blocked bowel, bleeding, or a recent change in toilet habits. Also if pregnant, or taking insulin, thyroid medicine or strong painkillers.",
+    "source": "https://doi.org/10.1017/S0029665125100694"
+   }
+  ],
+  "see_doctor": {
+   "when": [
+    "Call 911, or 999 in the UK, now for: sudden very bad tummy pain; vomit with blood or that looks like coffee grounds; black, sticky poo or a lot of blood; not being able to poo or pass wind at all; swelling of the lips, mouth or throat, or trouble breathing after eating.",
+    "Get medical help today (111 in the UK) for: bloody diarrhoea; diarrhoea for more than 7 days; being sick for more than 2 days; trouble swallowing.",
+    "Book a visit with your doctor for: any blood in the toilet; a change in toilet habits that isn't normal for you; losing weight without trying; a lump in your tummy; bloating, pain or heartburn that keeps coming back."
+   ],
+   "source": "https://www.nhs.uk/conditions/stomach-ache/"
+  },
+  "trigger": [
+   2,
+   3,
+   6
+  ]
+ },
+ "energy": {
+  "habits": [
+   {
+    "text": "Take a short walk today. Even 15 minutes may give you more energy.",
+    "source": "https://www.nhs.uk/live-well/sleep-and-tiredness/self-help-tips-to-fight-fatigue/"
+   },
+   {
+    "text": "Go to bed and get up at the same times each day.",
+    "source": "https://www.nhs.uk/live-well/sleep-and-tiredness/self-help-tips-to-fight-fatigue/"
+   }
+  ],
+  "foods": [
+   {
+    "text": "Regular meals and a healthy snack, rather than one big meal.",
+    "shop": [
+     "x_walnuts"
+    ],
+    "source": "https://www.nhs.uk/live-well/sleep-and-tiredness/self-help-tips-to-fight-fatigue/"
+   },
+   {
+    "text": "Beans, lentils, greens or meat, for iron from food.",
+    "shop": [
+     "lentils",
+     "whitebeans"
+    ],
+    "source": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/"
+   },
+   {
+    "text": "Peppers, tomatoes or oranges beside beans help you take in iron.",
+    "shop": [],
+    "source": "https://ods.od.nih.gov/factsheets/Iron-Consumer/"
+   }
+  ],
+  "dinners": [
+   "beeflentil",
+   "lentil",
+   "chili",
+   "eggs",
+   "sardinerice",
+   "turkeyrice"
+  ],
+  "supplements": [],
+  "see_doctor": {
+   "when": [
+    "Call 911, or 999 in the UK, now for: sudden weakness or numbness in the face, an arm or a leg; sudden trouble speaking, seeing or walking; chest pain; severe trouble breathing.",
+    "Book a visit with your doctor for: tiredness for more than a few weeks with no clear reason; loud snoring with pauses, gasping or choking; being very thirsty and passing more pee; losing weight without trying; feeling cold all the time; pale skin, a racing heart or getting breathless; pins and needles.",
+    "Don't drive if you feel sleepy."
+   ],
+   "source": "https://www.nhs.uk/symptoms/tiredness-and-fatigue/"
+  },
+  "trigger": [
+   6
+  ]
+ },
+ "mood": {
+  "habits": [
+   {
+    "text": "Talk to someone you trust this week about how you feel.",
+    "source": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/"
+   },
+   {
+    "text": "Move a little most days. It may lift your mood.",
+    "source": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/"
+   }
+  ],
+  "foods": [
+   {
+    "text": "Regular meals may help keep your energy steady.",
+    "shop": [
+     "oats"
+    ],
+    "source": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/"
+   },
+   {
+    "text": "Vegetables, beans, fish, nuts and olive oil may help mood a little.",
+    "shop": [
+     "whitebeans",
+     "salmon",
+     "sardines",
+     "x_walnuts",
+     "oil"
+    ],
+    "source": "https://doi.org/10.1093/nutrit/nuad176"
+   }
+  ],
+  "dinners": [
+   "salmon",
+   "sardine",
+   "greenstew",
+   "chickpeatray",
+   "salmonstew",
+   "frittata"
+  ],
+  "supplements": [],
+  "see_doctor": {
+   "when": [
+    "If you might hurt yourself, or can't keep yourself safe, get help now. In Canada and the USA, call or text 988. In the UK, call Samaritans free on 116 123, or 111 for urgent mental health help. If a life is in danger, call 911, or 999 in the UK.",
+    "Book a visit with your doctor for: low mood or worry for more than 2 weeks; finding it hard to cope; memory trouble that affects daily life; mood swings that make daily life hard; eating that feels out of control, or making yourself sick.",
+    "For support with eating, call Beat in the UK on 0808 801 0677, or NEDIC in Canada on 1-866-633-4220."
+   ],
+   "source": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/"
+  },
+  "trigger": [
+   1
+  ]
+ },
+ "hormones": {
+  "habits": [
+   {
+    "text": "Get up at the same time every day, even after a bad night.",
+    "source": "https://www.nhs.uk/conditions/insomnia/"
+   },
+   {
+    "text": "Leave out tea, coffee and alcohol in the evening.",
+    "source": "https://www.nhs.uk/conditions/insomnia/"
+   }
+  ],
+  "foods": [
+   {
+    "text": "Yogurt, milk or kale, for calcium around menopause.",
+    "shop": [],
+    "source": "https://www.nhs.uk/conditions/menopause/things-you-can-do/"
+   },
+   {
+    "text": "Smaller, more frequent meals may help before a period.",
+    "shop": [],
+    "source": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/"
+   },
+   {
+    "text": "Milder dishes and cool drinks may help if heat sets off flushes.",
+    "shop": [],
+    "source": "https://www.nhs.uk/conditions/menopause/things-you-can-do/"
+   }
+  ],
+  "dinners": [
+   "tofu",
+   "ragu",
+   "salmonquinoa",
+   "chickenmushroom",
+   "greenstew",
+   "tofutray"
+  ],
+  "supplements": [],
+  "see_doctor": {
+   "when": [
+    "Get medical help today (111 in the UK) for: severe period or pelvic pain that painkillers don't help; a missed period with tummy pain and bleeding.",
+    "Book a visit with your doctor for: any bleeding after menopause, even once; bleeding between periods or after sex; periods that are irregular, heavier or more painful; night sweats with fever, a cough or losing weight without trying; trouble sleeping for months; loud snoring with pauses or gasping; weight gain with tiredness and feeling cold; hair loss that worries you; low sex drive that worries you.",
+    "If weight gain comes with swelling and trouble breathing, call 911, or 999 in the UK."
+   ],
+   "source": "https://www.nhs.uk/symptoms/period-pain/"
+  },
+  "trigger": [
+   3,
+   5
+  ]
+ },
+ "defences": {
+  "habits": [
+   {
+    "text": "Keep moving gently. Walking or swimming may ease sore, stiff joints.",
+    "source": "https://www.cdc.gov/arthritis/prevention/index.html"
+   },
+   {
+    "text": "Wash your hands often with soap. It may help you avoid colds.",
+    "source": "https://www.nhs.uk/conditions/common-cold/"
+   }
+  ],
+  "foods": [
+   {
+    "text": "Many colours of vegetables and fruit, fresh or frozen.",
+    "shop": [],
+    "source": "https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/"
+   },
+   {
+    "text": "Oily fish once a week.",
+    "shop": [
+     "salmon",
+     "sardines",
+     "x_mackerel"
+    ],
+    "source": "https://www.nhs.uk/live-well/eat-well/food-types/fish-and-shellfish-nutrition/"
+   },
+   {
+    "text": "Beans, nuts, seafood or whole grains, for zinc from food.",
+    "shop": [
+     "whitebeans",
+     "x_walnuts",
+     "seeds",
+     "oats"
+    ],
+    "source": "https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/"
+   }
+  ],
+  "dinners": [
+   "salmonstew",
+   "sardine",
+   "chicken",
+   "lentil",
+   "tofutray",
+   "chickencauli"
+  ],
+  "supplements": [
+   {
+    "key": "d3",
+    "why": "UK advice for darker months, for bones and muscles. Little proof it prevents colds.",
+    "ask_first": "Anyone with kidney problems, kidney stones or high calcium, or taking water pills (thiazides), steroids, statins or orlistat.",
+    "source": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-d/"
+   }
+  ],
+  "see_doctor": {
+   "when": [
+    "Call 911, or 999 in the UK, now for: swelling of the lips, mouth, tongue or throat; trouble breathing or chest pain, with or without a swollen leg.",
+    "Get medical help today (111 in the UK) for: swelling in one leg, ankle or foot; sudden, painful or hot swelling; a swollen face; a hot, swollen joint, or joint pain with fever; skin that is weeping, crusty, very painful or suddenly worse.",
+    "If you're pregnant or just had a baby, sudden swelling of the face, hands or feet, or a bad headache, needs urgent help from your maternity unit.",
+    "Book a visit with your doctor for: joints stiff for more than 30 minutes in the morning; joint pain for more than 2 weeks; both legs swollen for more than a few days; a cold that isn't better after 10 days."
+   ],
+   "source": "https://www.nhs.uk/conditions/oedema/"
+  },
+  "trigger": [
+   6
+  ]
+ },
+ "body": {
+  "habits": [
+   {
+    "text": "Stay active and don't rest in bed for long. Try gentle stretches.",
+    "source": "https://www.nhs.uk/conditions/back-pain/"
+   },
+   {
+    "text": "Build up new exercise bit by bit over a few weeks.",
+    "source": "https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/how-to-improve-strength-flexibility/"
+   }
+  ],
+  "foods": [
+   {
+    "text": "Regular meals. Skipping them can set off a headache.",
+    "shop": [
+     "x_walnuts"
+    ],
+    "source": "https://www.nhs.uk/conditions/headaches/"
+   },
+   {
+    "text": "Plenty of water, with less caffeine and alcohol, if headaches bother you.",
+    "shop": [],
+    "source": "https://www.nhs.uk/conditions/migraine/"
+   },
+   {
+    "text": "A balanced mix of vegetables, beans, fish and whole grains for joints.",
+    "shop": [
+     "whitebeans",
+     "salmon",
+     "rice"
+    ],
+    "source": "https://doi.org/10.1136/annrheumdis-2021-222020"
+   }
+  ],
+  "dinners": [
+   "chickpeatray",
+   "turkeyballs",
+   "bakedfish",
+   "beansoup",
+   "chickencauli"
+  ],
+  "supplements": [],
+  "see_doctor": {
+   "when": [
+    "Call 911, or 999 in the UK, now for: a sudden, extremely painful headache; a headache with weakness, confusion, trouble speaking, loss of sight, a fit, a stiff neck with fever, or after a head injury; back pain with numbness around the genitals or bottom, weakness in both legs, or new trouble with pee or poo; back pain with chest pain or after a serious accident.",
+    "Get medical help today (111 in the UK) for: a headache with vision changes, vomiting, jaw pain when eating or a sore scalp; a bad headache in pregnancy or just after a baby; severe back pain that starts suddenly; back or joint pain with fever; a hot, swollen joint.",
+    "Book a visit with your doctor for: headaches that keep coming back; back pain that lasts more than a few weeks, is worse at night, or comes with losing weight without trying; joints stiff for more than 30 minutes in the morning.",
+    "See a dentist about a sore jaw or tooth grinding."
+   ],
+   "source": "https://www.nhs.uk/conditions/headaches/"
+  },
+  "trigger": [
+   3
+  ]
+ },
+ "sugar": {
+  "habits": [
+   {
+    "text": "Eat at regular times and try not to skip meals.",
+    "source": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/"
+   },
+   {
+    "text": "Choose water, milk or unsweetened tea more often than sweet drinks.",
+    "source": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/"
+   }
+  ],
+  "foods": [
+   {
+    "text": "Porridge, wholegrain cereal or eggs for breakfast.",
+    "shop": [
+     "oats"
+    ],
+    "source": "https://www.nhs.uk/live-well/eat-well/digestive-health/how-to-get-more-fibre-into-your-diet/"
+   },
+   {
+    "text": "Beans, lentils or chickpeas in stews, curries and salads.",
+    "shop": [
+     "whitebeans",
+     "lentils",
+     "chickpeas"
+    ],
+    "source": "https://www.nhs.uk/live-well/eat-well/digestive-health/how-to-get-more-fibre-into-your-diet/"
+   },
+   {
+    "text": "A snack ready for the gap between meals, such as nuts or oatcakes.",
+    "shop": [
+     "x_walnuts"
+    ],
+    "source": "https://www.nhs.uk/live-well/sleep-and-tiredness/self-help-tips-to-fight-fatigue/"
+   }
+  ],
+  "dinners": [
+   "paneggs",
+   "quinoa",
+   "greenstew",
+   "turkeyrice",
+   "eggs",
+   "beans"
+  ],
+  "supplements": [],
+  "see_doctor": {
+   "when": [
+    "Call 911, or 999 in the UK, now for: someone who is shaky, sweating or confused and then hard to wake, passes out or has a fit.",
+    "Book a visit with your doctor for: being very thirsty, passing more pee, blurred sight, cuts that heal slowly or losing weight without trying; shaking, sweating, a racing heart or confusion when you haven't eaten.",
+    "If you take insulin or other diabetes medicine, treat low sugar the way your care team showed you, and tell them it's happening.",
+    "Worried about your weight or eating? Talk to your doctor. You don't need a diet to get help."
+   ],
+   "source": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/"
+  },
+  "trigger": [
+   2
+  ]
+ },
+ "nourish": {
+  "habits": [
+   {
+    "text": "Try small meals and snacks through the day if big ones put you off.",
+    "source": "https://www.nhs.uk/conditions/malnutrition/"
+   },
+   {
+    "text": "Ask for a blood test before you take iron.",
+    "source": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/"
+   }
+  ],
+  "foods": [
+   {
+    "text": "Lentils, beans, greens or meat, for iron from food.",
+    "shop": [
+     "lentils",
+     "whitebeans"
+    ],
+    "source": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/"
+   },
+   {
+    "text": "Fish, eggs, dairy or fortified foods, for vitamin B12.",
+    "shop": [
+     "salmon"
+    ],
+    "source": "https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/"
+   },
+   {
+    "text": "Nuts, yogurt or nut butter as an extra snack.",
+    "shop": [
+     "x_walnuts",
+     "x_almondbutter"
+    ],
+    "source": "https://www.nhs.uk/conditions/malnutrition/"
+   }
+  ],
+  "dinners": [
+   "beeflentil",
+   "lentil",
+   "turkeyrice",
+   "sardinerice",
+   "frittata",
+   "chickensoup"
+  ],
+  "supplements": [
+   {
+    "key": "b12",
+    "why": "Vegans and some older people may run low. Otherwise it won't give more energy.",
+    "ask_first": "Get a blood test first if you feel tired, weak, forgetful or have tingling. Ask too if you take metformin or stomach acid medicine.",
+    "source": "https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/"
+   }
+  ],
+  "see_doctor": {
+   "when": [
+    "Call 911, or 999 in the UK, now for: sudden very bad tummy pain; yellow skin or eyes with tummy pain or fever; vomiting blood.",
+    "Get medical help today (111 in the UK) for: trouble swallowing; tummy pain that lasts more than 30 minutes; being unable to keep fluids down.",
+    "Book a visit with your doctor for: losing weight without trying, or not wanting to eat; tiredness with pale skin, breathlessness or a racing heart; tingling, balance or memory trouble; hair loss that worries you; thinking you're low in iron or B12.",
+    "If food or your body is worrying you a lot, please tell your doctor soon."
+   ],
+   "source": "https://www.nhs.uk/symptoms/unintentional-weight-loss/"
+  },
+  "trigger": [
+   0,
+   3
+  ]
+ },
+ "after": {
+  "habits": [
+   {
+    "text": "Eat slowly, with your mouth closed, and try smaller meals.",
+    "source": "https://www.nhs.uk/symptoms/flatulence/"
+   },
+   {
+    "text": "Finish your last meal at least 3 hours before bed.",
+    "source": "https://www.nhs.uk/conditions/indigestion/"
+   }
+  ],
+  "foods": [
+   {
+    "text": "Peppermint tea after a meal may help with wind.",
+    "shop": [
+     "x_herbaltea"
+    ],
+    "source": "https://www.nhs.uk/symptoms/flatulence/"
+   },
+   {
+    "text": "Oats may ease wind. Beans, cabbage and onions can make more of it.",
+    "shop": [
+     "oats"
+    ],
+    "source": "https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/diet-lifestyle-and-medicines/"
+   },
+   {
+    "text": "Water instead of fizzy drinks.",
+    "shop": [],
+    "source": "https://www.nhs.uk/symptoms/bloating/"
+   }
+  ],
+  "dinners": [
+   "salmonquinoa",
+   "turkeyballs",
+   "fishcurry",
+   "sardinerice"
+  ],
+  "supplements": [],
+  "see_doctor": {
+   "when": [
+    "Call 911, or 999 in the UK, now for: sudden very bad tummy pain; vomit with blood or that looks like coffee grounds; black, sticky poo or a lot of blood; not being able to poo or pass wind at all.",
+    "Get medical help today (111 in the UK) for: food sticking or trouble swallowing; a stomach ache that suddenly gets worse; tummy pain that lasts more than 30 minutes.",
+    "Book a visit with your doctor for: any blood in the toilet; a change in toilet habits that isn't normal for you; losing weight without trying; a lump in your tummy; feeling full very quickly; indigestion, pain or bloating that goes on for 3 weeks."
+   ],
+   "source": "https://www.nhs.uk/conditions/bowel-cancer/symptoms/"
+  },
+  "trigger": [
+   0,
+   3
+  ]
+ },
+ "stress": {
+  "habits": [
+   {
+    "text": "Take a few quiet minutes each day for slow, calm breathing.",
+    "source": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/stress/"
+   },
+   {
+    "text": "Share a meal or a chat with someone you like this week.",
+    "source": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/five-steps-to-mental-wellbeing/"
+   }
+  ],
+  "foods": [
+   {
+    "text": "Easy, regular meals on busy days, so you don't run on empty.",
+    "shop": [
+     "whitebeans",
+     "oats"
+    ],
+    "source": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anxiety-fear-panic/"
+   },
+   {
+    "text": "Caffeine-free tea in the evening may help you sleep.",
+    "shop": [
+     "x_herbaltea"
+    ],
+    "source": "https://www.nhs.uk/live-well/sleep-and-tiredness/self-help-tips-to-fight-fatigue/"
+   }
+  ],
+  "dinners": [
+   "coconutchicken",
+   "frittata",
+   "chickensoup",
+   "eggrice",
+   "greenstew"
+  ],
+  "supplements": [],
+  "see_doctor": {
+   "when": [
+    "If you might hurt yourself, or can't keep yourself safe, get help now. In Canada and the USA, call or text 988. In the UK, call Samaritans free on 116 123, or 111 for urgent mental health help. If a life is in danger, call 911, or 999 in the UK.",
+    "Call 911 or 999 too for chest pain or trouble breathing. Don't put it down to stress.",
+    "Book a visit with your doctor for: stress or worry that you can't cope with; things you've tried that aren't helping; trouble sleeping for months; using alcohol or drugs to cope."
+   ],
+   "source": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/stress/"
+  },
+  "trigger": []
+ },
+ "home": {
+  "habits": [
+   {
+    "text": "Cut back on air fresheners, candles and strong scents. Choose fragrance-free where you can.",
+    "source": "https://www.canada.ca/en/health-canada/services/air-quality/indoor-air-contaminants/volatile-organic-compounds.html"
+   },
+   {
+    "text": "Put a carbon monoxide alarm in rooms that burn gas, oil, coal or wood.",
+    "source": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/"
+   }
+  ],
+  "foods": [
+   {
+    "text": "We found no food proven to help here. Eat a good variety.",
+    "shop": [],
+    "source": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/"
+   }
+  ],
+  "dinners": [],
+  "supplements": [],
+  "see_doctor": {
+   "when": [
+    "If a headache, feeling sick, dizzy or weak gets worse in one building and eases outside, it could be carbon monoxide. Go outside now, don't go back in, and call 911, or 111 in the UK.",
+    "In the UK, call 999 if you also have trouble breathing, confusion, chest pain, weakness or pass out.",
+    "Call 911 or 999 for swelling of the lips, mouth or throat.",
+    "Book a visit with your doctor for: periods that have changed, or any bleeding after menopause; a rash that lasts, keeps coming back or is severe; breathing trouble at home or work.",
+    "If a little alcohol turns your face red, it's best to drink less or none. Don't hide it with allergy pills."
+   ],
+   "source": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/"
+  },
+  "trigger": [
+   2,
+   4
+  ]
+ },
+ "breathing": {
+  "habits": [
+   {
+    "text": "Wash bedding often on a hot wash, at 60°C (140°F).",
+    "source": "https://www.nhs.uk/conditions/allergic-rhinitis/"
+   },
+   {
+    "text": "Deal with damp and air your rooms. Shut windows when pollen is high.",
+    "source": "https://www.nhs.uk/conditions/allergic-rhinitis/"
+   }
+  ],
+  "foods": [
+   {
+    "text": "Plenty to drink may help when your nose is blocked.",
+    "shop": [],
+    "source": "https://www.nhs.uk/conditions/sinusitis-sinus-infection/"
+   },
+   {
+    "text": "Eat a good variety. We found no food proven to clear allergies.",
+    "shop": [],
+    "source": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/"
+   }
+  ],
+  "dinners": [],
+  "supplements": [],
+  "see_doctor": {
+   "when": [
+    "Call 911, or 999 in the UK, now for: severe trouble breathing, or not being able to get your words out; a tight or heavy chest that's new or severe; pain that spreads to your arm, back, neck or jaw; blue, grey or very pale lips or skin; sudden confusion; swelling of the lips, tongue or throat; an asthma attack that isn't getting better.",
+    "Get medical help today (111 in the UK) for: being more breathless than usual; coughing up blood; pain or swelling in one leg; a racing or uneven heartbeat.",
+    "Book a visit with your doctor for: breathlessness or a tight chest that comes and goes, even if it's mild; wheezing; waking at night with a cough; a cough for 3 weeks or more; swollen ankles; a blocked nose that doesn't clear in 3 weeks, or is only on one side."
+   ],
+   "source": "https://www.nhs.uk/symptoms/shortness-of-breath/"
+  },
+  "trigger": [
+   2,
+   4
+  ]
+ }
+}

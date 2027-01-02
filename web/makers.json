@@ -1,0 +1,1508 @@
+{
+ "checked": "2027-01-02",
+ "makers": [
+  {
+   "aisle": "food",
+   "cat": "Matcha and tea",
+   "name": "Pique",
+   "makes": "Single-serve tea crystals and organic Japanese matcha. We haven’t opened independent test results for it.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.piquelife.com",
+   "marks": [],
+   "from": []
+  },
+  {
+   "aisle": "food",
+   "cat": "Matcha and tea",
+   "name": "Encha",
+   "makes": "Organic matcha from Japan.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://encha.com/pages/encha-safety",
+   "marks": [
+    {
+     "name": "USDA Organic (certificate shown)",
+     "url": "https://encha.com/pages/encha-safety"
+    },
+    {
+     "name": "Says lead not detected at a 0.5 ppm limit",
+     "url": "https://encha.com/pages/encha-safety"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "food",
+   "cat": "Matcha and tea",
+   "name": "Matchaful",
+   "makes": "Single-origin matcha and hojicha from Shizuoka, Japan.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.matchaful.com/blogs/the-matchaful-blog/lab-test-results-for-our-tea-products",
+   "marks": [
+    {
+     "name": "Publishes heavy metal results",
+     "url": "https://www.matchaful.com/blogs/the-matchaful-blog/lab-test-results-for-our-tea-products"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "food",
+   "cat": "Matcha and tea",
+   "name": "Ippodo Tea",
+   "makes": "Kyoto matcha, sencha, genmaicha and hojicha since 1717.",
+   "countries": [
+    "US",
+    "CA"
+   ],
+   "url": "https://ippodotea.com",
+   "marks": [
+    {
+     "name": "Third-party pesticide and fertiliser residue tests (the maker says so)",
+     "url": "https://ippodotea.com/blogs/frequently-asked-questions/are-ippodos-teas-grown-with-pesticides-and-fertilizers-are-they-tested"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "food",
+   "cat": "Coffee and cacao",
+   "name": "Purity Coffee",
+   "makes": "Organic coffee, including decaf.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://puritycoffee.com/pages/the-purity-standard",
+   "marks": [
+    {
+     "name": "USDA Organic (the maker says so)",
+     "url": "https://puritycoffee.com/pages/the-purity-standard"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "food",
+   "cat": "Coffee and cacao",
+   "name": "Exhale Coffee",
+   "makes": "Organic coffee and water-process decaf, roasted in London.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://exhalecoffee.com/pages/our-process",
+   "marks": [
+    {
+     "name": "Soil Association Organic (the maker says so)",
+     "url": "https://exhalecoffee.com/pages/our-process"
+    },
+    {
+     "name": "Publishes test certificates",
+     "url": "https://exhalecoffee.com/pages/our-process"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "food",
+   "cat": "Coffee and cacao",
+   "name": "Salt Spring Coffee",
+   "makes": "Organic coffee roasted in British Columbia.",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://www.saltspringcoffee.com",
+   "marks": [
+    {
+     "name": "Regenerative Organic Certified, Village Trade 400 g bag only",
+     "url": "https://www.saltspringcoffee.com/pages/regeneration"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "food",
+   "cat": "Coffee and cacao",
+   "name": "Navitas Organics",
+   "makes": "Organic unsweetened cacao powder, nibs and seeds.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://navitasorganics.com/blogs/navitaslife/yqa-the-real-deal-on-cacao",
+   "marks": [
+    {
+     "name": "Regenerative Organic Certified, cacao powder (the maker says so)",
+     "url": "https://navitasorganics.com/blogs/navitaslife/yqa-the-real-deal-on-cacao"
+    }
+   ],
+   "from": [
+    {
+     "name": "On a Mark Hyman shopping list",
+     "url": "https://thrivemarket.com/p/dr-hyman-detox-shopping-list"
+    }
+   ]
+  },
+  {
+   "aisle": "food",
+   "cat": "Olive oil and good fats",
+   "name": "McEvoy Ranch",
+   "makes": "Organic olive oil grown and milled on one California ranch.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://mcevoyranch.com/about/our-olive-oil",
+   "marks": [
+    {
+     "name": "CCOF Organic (the maker says so)",
+     "url": "https://mcevoyranch.com/about/our-olive-oil"
+    },
+    {
+     "name": "Harvest date on every bottle",
+     "url": "https://mcevoyranch.com/about/our-olive-oil"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "food",
+   "cat": "Olive oil and good fats",
+   "name": "Citizens of Soil",
+   "makes": "Extra virgin olive oil from small, traceable groves.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://citizensofsoil.com",
+   "marks": [
+    {
+     "name": "Certified B Corp",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/citizens-of-soil-ltd/"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "food",
+   "cat": "Olive oil and good fats",
+   "name": "Blueprint",
+   "makes": "Extra virgin olive oil from Bryan Johnson's own company.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://blueprint.bryanjohnson.com",
+   "marks": [],
+   "from": [
+    {
+     "name": "Bryan Johnson’s own company",
+     "url": "https://protocol.bryanjohnson.com/"
+    }
+   ]
+  },
+  {
+   "aisle": "food",
+   "cat": "Beans and lentils",
+   "name": "Bold Bean Co",
+   "makes": "Ready-cooked beans in glass jars.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://boldbeanco.com/pages/our-story-1",
+   "marks": [
+    {
+     "name": "Certified B Corp",
+     "url": "https://www.bcorporation.net/find-a-b-corp/company/bold-bean-co"
+    }
+   ],
+   "from": [],
+   "ask_first": "Low-salt diet: rinse first."
+  },
+  {
+   "aisle": "food",
+   "cat": "Whole grains",
+   "name": "Lotus Foods",
+   "makes": "Organic whole-grain, black and basmati rice.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://lotusfoods.com/pages/arsenic-serving",
+   "marks": [
+    {
+     "name": "Publishes arsenic results",
+     "url": "https://lotusfoods.com/pages/arsenic-serving"
+    }
+   ],
+   "from": [],
+   "ask_first": "Babies, young children and pregnant women: vary your grains, as all rice holds some arsenic."
+  },
+  {
+   "aisle": "food",
+   "cat": "Fish",
+   "name": "Wild Planet",
+   "makes": "Tinned wild sardines, mackerel, salmon and tuna.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://wildplanetfoods.com",
+   "marks": [],
+   "from": [
+    {
+     "name": "On a Mark Hyman shopping list",
+     "url": "https://thrivemarket.com/p/dr-hyman-detox-shopping-list"
+    }
+   ],
+   "ask_first": "Fish or shellfish allergy. Pregnant women and young children: follow your country's weekly fish advice."
+  },
+  {
+   "aisle": "food",
+   "cat": "Fish",
+   "name": "Safe Catch",
+   "makes": "Tuna and salmon tested one fish at a time for mercury.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://safecatch.helpscoutdocs.com/article/57-how-much-mercury-in-your-products",
+   "marks": [
+    {
+     "name": "Per-fish mercury test claim upheld by US ad watchdog",
+     "url": "https://bbbprograms.org/media/newsroom/decisions/safe-catch-tuna-mercury-testing-claims"
+    }
+   ],
+   "from": [],
+   "ask_first": "Fish or shellfish allergy. Pregnant women and young children: follow your country's weekly fish advice. Choose skipjack over albacore."
+  },
+  {
+   "aisle": "food",
+   "cat": "Fish",
+   "name": "St. Jean's Cannery and Raincoast Trading",
+   "makes": "Hand-packed wild Pacific salmon and albacore tuna.",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://bcfooddirectory.gov.bc.ca/?p=17261",
+   "marks": [
+    {
+     "name": "MSC Certified (MSC-C-51712)",
+     "url": "https://fishchoice.com/node/169884"
+    },
+    {
+     "name": "Ocean Wise partner",
+     "url": "https://fishchoice.com/node/169884"
+    }
+   ],
+   "from": [],
+   "ask_first": "Fish or shellfish allergy. Pregnant women and young children: follow your country's weekly fish advice. Albacore holds more mercury, so choose salmon."
+  },
+  {
+   "aisle": "food",
+   "cat": "Nuts and seeds",
+   "name": "Artisana Organics",
+   "makes": "Raw almond, cashew and walnut butters.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.artisanaorganics.com",
+   "marks": [],
+   "from": [
+    {
+     "name": "On a Mark Hyman shopping list",
+     "url": "https://thrivemarket.com/blog/dr-mark-hyman-detox-diet-essentials"
+    }
+   ],
+   "ask_first": "Nut or seed allergy. Whole nuts are a choking risk for under-fives."
+  },
+  {
+   "aisle": "food",
+   "cat": "Nuts and seeds",
+   "name": "Prana",
+   "makes": "Organic nuts, seeds and dried fruit from Montreal.",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://pranafoods.ca/pages/mission",
+   "marks": [
+    {
+     "name": "Certified B Corp since 2015",
+     "url": "https://www.bcorporation.net/find-a-b-corp/company/prana-biovegan-inc"
+    }
+   ],
+   "from": [],
+   "ask_first": "Nut or seed allergy. Whole nuts are a choking risk for under-fives. Labels warn of nuts, soy and sesame."
+  },
+  {
+   "aisle": "food",
+   "cat": "Nuts and seeds",
+   "name": "Forest Whole Foods",
+   "makes": "Organic nuts, seeds, grains, pulses and dried fruit.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://forestwholefoods.co.uk/our-story",
+   "marks": [
+    {
+     "name": "Soil Association Organic (the maker says so)",
+     "url": "https://forestwholefoods.co.uk/our-story"
+    },
+    {
+     "name": "SALSA food safety (the maker says so)",
+     "url": "https://forestwholefoods.co.uk/our-story"
+    }
+   ],
+   "from": [],
+   "ask_first": "Nut or seed allergy. Whole nuts are a choking risk for under-fives. Packed where gluten, nuts, peanuts, sesame, soya, celery and mustard are handled."
+  },
+  {
+   "aisle": "food",
+   "cat": "Broth and fermented food",
+   "name": "Kettle & Fire",
+   "makes": "Shelf-stable beef, chicken and venison bone broth.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.kettleandfire.com",
+   "marks": [],
+   "from": [
+    {
+     "name": "On a Mark Hyman shopping list",
+     "url": "https://thrivemarket.com/p/dr-hyman-detox-shopping-list"
+    }
+   ],
+   "ask_first": "Kidney disease or a low-salt diet: ask first. Check the label for allergens."
+  },
+  {
+   "aisle": "food",
+   "cat": "Broth and fermented food",
+   "name": "Borough Broth",
+   "makes": "Fresh organic bone and vegetable broths, made in London.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://boroughbroth.co.uk",
+   "marks": [
+    {
+     "name": "Certified B Corp since 2021",
+     "url": "https://www.bcorporation.net/directory/borough-broth-company-limited"
+    }
+   ],
+   "from": [],
+   "ask_first": "Kidney disease or a low-salt diet: ask first. Check the label for allergens. Made in a kitchen that handles mustard."
+  },
+  {
+   "aisle": "food",
+   "cat": "Broth and fermented food",
+   "name": "Bluebird Provisions",
+   "makes": "Organic frozen broth and plain broth powder, from Vancouver.",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://bluebirdprovisions.co",
+   "marks": [
+    {
+     "name": "Certified Organic, liquid beef broth (shop listing)",
+     "url": "https://naturalfoodpantry.ca/products/bluebird-provision-beef-bone-broth-750ml"
+    }
+   ],
+   "from": [],
+   "ask_first": "Kidney disease or a low-salt diet: ask first. Check the label for allergens."
+  },
+  {
+   "aisle": "food",
+   "cat": "Whole grains",
+   "name": "One Degree Organics",
+   "makes": "Sprouted organic oats from British Columbia.",
+   "countries": [
+    "CA",
+    "US"
+   ],
+   "url": "https://onedegreeorganics.com/testing-transparency/",
+   "marks": [
+    {
+     "name": "BioChecked Non Glyphosate Certified, oats",
+     "url": "https://onedegreeorganics.com/testing-transparency/"
+    }
+   ],
+   "from": [],
+   "ask_first": "Coeliac disease: look for the gluten-free mark and ask about oats."
+  },
+  {
+   "aisle": "food",
+   "cat": "Herbs and spices",
+   "name": "Steenbergs",
+   "makes": "Organic spices, herbs and loose tea, from North Yorkshire.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://steenbergs.co.uk",
+   "marks": [
+    {
+     "name": "Organic Food Federation, licence 00595",
+     "url": "https://steenbergs.co.uk/accreditations/"
+    },
+    {
+     "name": "Certified B Corp, score 103.4",
+     "url": "https://steenbergs.co.uk/accreditations/"
+    }
+   ],
+   "from": [],
+   "ask_first": "Food allergies: check blends for mustard, celery and sesame."
+  },
+  {
+   "aisle": "food",
+   "cat": "Herbs and spices",
+   "name": "Diaspora Co.",
+   "makes": "Single-origin spices bought directly from farms in South Asia.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.diasporaco.com/pages/understanding-prop-65",
+   "marks": [
+    {
+     "name": "Says each batch is tested for lead and pesticides (the maker says so)",
+     "url": "https://www.diasporaco.com/pages/understanding-prop-65"
+    }
+   ],
+   "from": [],
+   "ask_first": "Food allergies: check blends. Large turmeric doses can affect blood thinners."
+  },
+  {
+   "aisle": "food",
+   "cat": "Meat",
+   "name": "White Oak Pastures",
+   "makes": "Grass-fed beef and lamb, pasture-raised poultry.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://whiteoakpastures.com/pages/our-certifications",
+   "marks": [
+    {
+     "name": "American Grassfed, cattle, sheep and goats (the maker says so)",
+     "url": "https://whiteoakpastures.com/pages/our-certifications"
+    },
+    {
+     "name": "Certified Humane (the maker says so)",
+     "url": "https://whiteoakpastures.com/pages/our-certifications"
+    },
+    {
+     "name": "Savory EOV land health check (the maker says so)",
+     "url": "https://whiteoakpastures.com/pages/our-certifications"
+    }
+   ],
+   "from": [],
+   "ask_first": "Gout, kidney disease or high cholesterol: ask how much red meat suits you."
+  },
+  {
+   "aisle": "food",
+   "cat": "Meat",
+   "name": "The Organic Butchery",
+   "makes": "Organic meat and fish boxes (formerly Coombe Farm Organic).",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://organicbutchery.co.uk",
+   "marks": [
+    {
+     "name": "Certified organic meat (the maker says so)",
+     "url": "https://organicbutchery.co.uk/19-faqs"
+    }
+   ],
+   "from": [],
+   "ask_first": "Gout, kidney disease or high cholesterol: ask how much red meat suits you."
+  },
+  {
+   "aisle": "food",
+   "cat": "Fish",
+   "name": "Skipper Otto",
+   "makes": "Wild salmon and seafood from Canadian fishing families.",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://skipperotto.com",
+   "marks": [
+    {
+     "name": "Certified B Corp since 2023",
+     "url": "https://www.bcorporation.net/en-us/find-a-b-corp/company/skipper-ottos-community-supported-fishery"
+    }
+   ],
+   "from": [],
+   "ask_first": "Fish or shellfish allergy. Pregnant women and young children: follow your country's weekly fish advice."
+  },
+  {
+   "aisle": "food",
+   "cat": "Fish",
+   "name": "Seatopia",
+   "makes": "Frozen seafood boxes tested for mercury.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://seatopia.fish/hyman",
+   "marks": [
+    {
+     "name": "Says mercury is tested to 0.1 ppm or below (the maker says so)",
+     "url": "https://seatopia.fish/hyman"
+    }
+   ],
+   "from": [
+    {
+     "name": "Mark Hyman is a paid partner",
+     "url": "https://seatopia.fish/hyman"
+    }
+   ],
+   "ask_first": "Fish or shellfish allergy. Pregnant women and young children: follow your country's weekly fish advice. Do not serve raw fish to pregnant women or young children."
+  },
+  {
+   "aisle": "household",
+   "cat": "Laundry",
+   "name": "AspenClean",
+   "makes": "Unscented laundry liquid, pods and powder, and an oxygen stain remover.",
+   "countries": [
+    "CA",
+    "US"
+   ],
+   "url": "https://www.ewg.org/cleaners/products/6707-AspenCleanLaundryDetergentUnscented",
+   "marks": [
+    {
+     "name": "EWG Verified: liquid",
+     "url": "https://www.ewg.org/cleaners/products/6707-AspenCleanLaundryDetergentUnscented"
+    },
+    {
+     "name": "EWG Verified: pods",
+     "url": "https://www.ewg.org/cleaners/products/7809-AspenCleanLaundryDetergentPodsZeroPlasticUnscented"
+    },
+    {
+     "name": "EWG Verified: powder",
+     "url": "https://www.ewg.org/cleaners/products/11152-AspenCleanZeroPlasticLaundryPowderDetergentBoosterUnscented"
+    },
+    {
+     "name": "EWG Verified: stain remover",
+     "url": "https://www.ewg.org/cleaners/products/7808-AspenCleanOxygenBleachStainRemoverZeroPlastic"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "household",
+   "cat": "Dishes",
+   "name": "AspenClean",
+   "makes": "Unscented dish soap, dishwasher pods and powder.",
+   "countries": [
+    "CA",
+    "US"
+   ],
+   "url": "https://www.ewg.org/cleaners/products/6703-AspenCleanDishSoapUnscented",
+   "marks": [
+    {
+     "name": "EWG Verified: dish soap",
+     "url": "https://www.ewg.org/cleaners/products/6703-AspenCleanDishSoapUnscented"
+    },
+    {
+     "name": "EWG Verified: pods",
+     "url": "https://www.ewg.org/cleaners/products/7807-AspenCleanDishwasherPodsZeroPlasticUnscented"
+    },
+    {
+     "name": "EWG Verified: powder",
+     "url": "https://www.ewg.org/cleaners/products/11155-AspenCleanZeroPlasticDishwasherPowderUnscented"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "household",
+   "cat": "Laundry",
+   "name": "ATTITUDE",
+   "makes": "Nature+ laundry liquid, unscented.",
+   "countries": [
+    "CA",
+    "US"
+   ],
+   "url": "https://www.ewg.org/cleaners/products/10435-ATTITUDENatureLaundryDetergentUnscented",
+   "marks": [
+    {
+     "name": "EWG Verified",
+     "url": "https://www.ewg.org/cleaners/products/10435-ATTITUDENatureLaundryDetergentUnscented"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "household",
+   "cat": "Dishes",
+   "name": "ATTITUDE",
+   "makes": "Nature+ dish soap, unscented.",
+   "countries": [
+    "CA",
+    "US"
+   ],
+   "url": "https://www.ewg.org/cleaners/products/7799-ATTITUDENatureDishwashingLiquidUnscented",
+   "marks": [
+    {
+     "name": "EWG Verified",
+     "url": "https://www.ewg.org/cleaners/products/7799-ATTITUDENatureDishwashingLiquidUnscented"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "household",
+   "cat": "Cleaning",
+   "name": "ATTITUDE",
+   "makes": "Nature+ all-purpose and bathroom cleaners, unscented.",
+   "countries": [
+    "CA",
+    "US"
+   ],
+   "url": "https://www.ewg.org/cleaners/products/7797-ATTITUDENatureAllPurposeCleanerUnscented",
+   "marks": [
+    {
+     "name": "EWG Verified: all-purpose",
+     "url": "https://www.ewg.org/cleaners/products/7797-ATTITUDENatureAllPurposeCleanerUnscented"
+    },
+    {
+     "name": "EWG Verified: bathroom",
+     "url": "https://www.ewg.org/cleaners/products/7804-ATTITUDENatureBathroomcleanerUnscented"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "household",
+   "cat": "Laundry",
+   "name": "Branch Basics",
+   "makes": "Oxygen Boost for stains and whites.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.ewg.org/cleaners/products/6525-BranchBasicsOxygenBoost/",
+   "marks": [
+    {
+     "name": "EWG Verified",
+     "url": "https://www.ewg.org/cleaners/products/6525-BranchBasicsOxygenBoost/"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "household",
+   "cat": "Laundry",
+   "name": "Blueland",
+   "makes": "Laundry tablets, fragrance-free.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.ewg.org/cleaners/products/7127-BluelandLaundryDetergentTabletsFragranceFree/",
+   "marks": [
+    {
+     "name": "EWG Verified",
+     "url": "https://www.ewg.org/cleaners/products/7127-BluelandLaundryDetergentTabletsFragranceFree/"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "household",
+   "cat": "Laundry",
+   "name": "Heritage Park",
+   "makes": "Silk and wool wash, fragrance-free.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.ewg.org/cleaners/products/10462-HeritageParkLaundryEssentialsSilkWoolLaundryDetergentFragranceFree/",
+   "marks": [
+    {
+     "name": "EWG Verified",
+     "url": "https://www.ewg.org/cleaners/products/10462-HeritageParkLaundryEssentialsSilkWoolLaundryDetergentFragranceFree/"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "household",
+   "cat": "Dishes",
+   "name": "Dropps",
+   "makes": "UltraWash dishwasher pods, unscented.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.ewg.org/cleaners/products/11003-dropps-ultrawash-dishwasher-detergent-pods-unscented-/",
+   "marks": [
+    {
+     "name": "EWG Verified",
+     "url": "https://www.ewg.org/cleaners/products/11003-dropps-ultrawash-dishwasher-detergent-pods-unscented-/"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "body",
+   "cat": "Baby",
+   "name": "ATTITUDE",
+   "makes": "Unscented baby wash, bottle soap, laundry liquid and toy cleaner.",
+   "countries": [
+    "CA",
+    "US"
+   ],
+   "url": "https://www.ewg.org/skindeep/products/6088668-ATTITUDE_Baby_Leaves_Shampoo__Body_Wash_Unscented_/",
+   "marks": [
+    {
+     "name": "EWG Verified: wash",
+     "url": "https://www.ewg.org/skindeep/products/6088668-ATTITUDE_Baby_Leaves_Shampoo__Body_Wash_Unscented_/"
+    },
+    {
+     "name": "EWG Verified: bottle soap",
+     "url": "https://www.ewg.org/cleaners/products/10659-ATTITUDEBabyHomeEssentialsBabyBottleDishwashingLiquidUnscented"
+    },
+    {
+     "name": "EWG Verified: laundry",
+     "url": "https://www.ewg.org/cleaners/products/10660-ATTITUDEBabyHomeEssentialsLaundryDetergentUnscented"
+    },
+    {
+     "name": "EWG Verified: toy cleaner",
+     "url": "https://www.ewg.org/cleaners/products/6075-ATTITUDEBabyLeavesToysSurfacesCleanerUnscented"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "body",
+   "cat": "Hand and body soap",
+   "name": "Dr. Bronner’s",
+   "makes": "Pure-castile soap, baby unscented. Bar and liquid.",
+   "countries": [
+    "CA",
+    "US",
+    "GB"
+   ],
+   "url": "https://www.ewg.org/skindeep/browse/category/Babies/?brand=Dr.+Bronner%27s&category=baby+soap&page=1",
+   "marks": [
+    {
+     "name": "EWG Verified",
+     "url": "https://www.ewg.org/skindeep/browse/category/Babies/?brand=Dr.+Bronner%27s&category=baby+soap&page=1"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "body",
+   "cat": "Baby",
+   "name": "Pipette",
+   "makes": "Baby lotion, fragrance-free.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.ewg.org/skindeep/products/900347-Pipette_Baby_Lotion_Fragrance_Free/",
+   "marks": [
+    {
+     "name": "EWG Verified",
+     "url": "https://www.ewg.org/skindeep/products/900347-Pipette_Baby_Lotion_Fragrance_Free/"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "body",
+   "cat": "Skin and sun",
+   "name": "Babo Botanicals",
+   "makes": "Baby mineral sunscreen lotion and stick, SPF 50, fragrance-free.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.ewg.org/skindeep/browse/brands/5240-Babo_Botanicals/?brand=Babo+Botanicals&category=baby+sunscreen&page=1",
+   "marks": [
+    {
+     "name": "EWG Verified",
+     "url": "https://www.ewg.org/skindeep/browse/brands/5240-Babo_Botanicals/?brand=Babo+Botanicals&category=baby+sunscreen&page=1"
+    }
+   ],
+   "from": [],
+   "ask_first": "your baby is under 6 months. Shade and clothes come first."
+  },
+  {
+   "aisle": "body",
+   "cat": "Deodorant",
+   "name": "Purelygreat",
+   "makes": "Natural deodorant, unscented.",
+   "countries": [
+    "CA",
+    "US"
+   ],
+   "url": "https://www.ewg.org/skindeep/products/7492536-Purelygreat_Natural_Deodorant,_Unscented/",
+   "marks": [
+    {
+     "name": "EWG Verified",
+     "url": "https://www.ewg.org/skindeep/products/7492536-Purelygreat_Natural_Deodorant,_Unscented/"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "household",
+   "cat": "Cleaning",
+   "name": "Branch Basics",
+   "makes": "The Concentrate, fragrance-free.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.ewg.org/cleaners/products/6524-BranchBasicsTheConcentrateFragranceFree/",
+   "marks": [
+    {
+     "name": "EWG Verified",
+     "url": "https://www.ewg.org/cleaners/products/6524-BranchBasicsTheConcentrateFragranceFree/"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Omega-3",
+   "name": "AquaOmega",
+   "makes": "High EPA Omega-3 softgels; Plant Based High DHA Omega-3 softgels. Check the strength on the label.",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://aquaomega.com",
+   "marks": [
+    {
+     "name": "IFOS: High EPA Omega-3 softgels",
+     "url": "https://certifications.nutrasource.ca/certified-products/brand?id=PLEO"
+    },
+    {
+     "name": "IFOS: Plant Based High DHA Omega-3 Softgels",
+     "url": "https://certifications.nutrasource.ca/certified-products/brand?id=PLEO"
+    }
+   ],
+   "from": [],
+   "ask_first": "You take warfarin or another blood thinner, you have surgery booked, or you're pregnant or breastfeeding. Not for a fish allergy. The plant-based one comes from algae, but check its label."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Omega-3",
+   "name": "CanPrev",
+   "makes": "Omega-Pro Balance; Omega-Pro High DHA. Check the strength on the label.",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://canprev.ca",
+   "marks": [
+    {
+     "name": "IFOS: Omega-Pro Balance",
+     "url": "https://certifications.nutrasource.ca/certified-products/brand?id=CPRV"
+    },
+    {
+     "name": "IFOS: Omega-Pro High DHA",
+     "url": "https://certifications.nutrasource.ca/certified-products/brand?id=CPRV"
+    }
+   ],
+   "from": [],
+   "ask_first": "You take warfarin or another blood thinner, you have surgery booked, or you're pregnant or breastfeeding. Not for a fish allergy."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Omega-3",
+   "name": "Bare Biology",
+   "makes": "Life & Soul Omega-3 daily capsules; Vim & Vigour vegan omega-3. Check the strength on the label.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://www.barebiology.com",
+   "marks": [
+    {
+     "name": "IFOS: Life & Soul, Pure Omega-3, Daily Capsules",
+     "url": "https://certifications.nutrasource.ca/certified-products/brand?id=BARE"
+    },
+    {
+     "name": "IFOS and IAOS: Vim & Vigour, Vegan Omega-3 & Astaxanthin, Daily Capsules",
+     "url": "https://certifications.nutrasource.ca/certified-products/brand?id=BARE"
+    }
+   ],
+   "from": [],
+   "ask_first": "You take warfarin or another blood thinner, you have surgery booked, or you're pregnant or breastfeeding. Not for a fish allergy. The vegan one also holds astaxanthin."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Omega-3",
+   "name": "Igennus",
+   "makes": "Pure & Essential Omega-3 Wild Fish Oil. Check the strength on the label.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://igennus.com",
+   "marks": [
+    {
+     "name": "IFOS",
+     "url": "https://certifications.nutrasource.ca/certified-products/brand?id=IGLT"
+    }
+   ],
+   "from": [],
+   "ask_first": "You take warfarin or another blood thinner, you have surgery booked, or you're pregnant or breastfeeding. Not for a fish allergy."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Omega-3",
+   "name": "Carlson",
+   "makes": "Elite Omega-3 Gems.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://carlsonlabs.com/products/elite-omega-3-gems",
+   "marks": [
+    {
+     "name": "IFOS",
+     "url": "https://certifications.nutrasource.ca/certified-products/brand?id=CRLL"
+    }
+   ],
+   "from": [],
+   "ask_first": "You take warfarin or another blood thinner, you have surgery booked, or you're pregnant or breastfeeding. Not for a fish allergy."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Omega-3",
+   "name": "Sports Research",
+   "makes": "Omega-3 Fish Oil Triple Strength 1250 mg; Vegan Algae DHA 700 mg. Check the strength on the label.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.sportsresearch.com",
+   "marks": [
+    {
+     "name": "IFOS: Omega-3 Fish Oil Triple Strength 1250mg",
+     "url": "https://certifications.nutrasource.ca/certified-products/brand?id=SPRT"
+    },
+    {
+     "name": "IAOS: Vegan Algae DHA 700 mg",
+     "url": "https://certifications.nutrasource.ca/certified-products/brand?id=SPRT"
+    }
+   ],
+   "from": [],
+   "ask_first": "You take warfarin or another blood thinner, you have surgery booked, or you're pregnant or breastfeeding. Not for a fish allergy."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Omega-3",
+   "name": "Nordic Naturals",
+   "makes": "Ultimate Omega 2X Sport. Check the strength on the label.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.nordic.com",
+   "marks": [
+    {
+     "name": "NSF Certified for Sport",
+     "url": "https://www.nsfsport.com/certified-products/search-results.php"
+    }
+   ],
+   "from": [],
+   "ask_first": "You take warfarin or another blood thinner, you have surgery booked, or you're pregnant or breastfeeding. Not for a fish allergy."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Vitamin D and K",
+   "name": "Healthspan Elite",
+   "makes": "Vitamin D3 1,000 IU tablets.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://healthspan.co.uk/elite-vitamin-d3-1000iu/",
+   "marks": [
+    {
+     "name": "Informed Sport",
+     "url": "https://sport.wetestyoutrust.com/certified-products"
+    }
+   ],
+   "from": [],
+   "ask_first": "You take a water pill (thiazide), a statin, steroids or orlistat, have high calcium or kidney stones, or are pregnant. Count the vitamin D in your multivitamin. Stay under 4,000 IU a day in all."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Vitamin D and K",
+   "name": "Klean Athlete",
+   "makes": "Klean-D 1,000 IU tablets.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.kleanathlete.com",
+   "marks": [
+    {
+     "name": "NSF Certified for Sport",
+     "url": "https://www.nsfsport.com/certified-products/search-results.php"
+    }
+   ],
+   "from": [],
+   "ask_first": "You take a water pill (thiazide), a statin, steroids or orlistat, have high calcium or kidney stones, or are pregnant. Count the vitamin D in your multivitamin. Stay under 4,000 IU a day in all."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Magnesium",
+   "name": "Heights",
+   "makes": "Magnesium+ (glycinate).",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://www.heights.com/pages/magnesium-otp",
+   "marks": [
+    {
+     "name": "Informed Sport",
+     "url": "https://sport.wetestyoutrust.com/certified-products"
+    }
+   ],
+   "from": [],
+   "ask_first": "You have kidney disease, are pregnant or breastfeeding, or take antibiotics, bone medicine or a water pill. Take only one magnesium product."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Magnesium",
+   "name": "Healthspan Elite",
+   "makes": "Magnesium Plus.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://healthspan.co.uk/elite-magnesium-plus",
+   "marks": [
+    {
+     "name": "Informed Sport",
+     "url": "https://sport.wetestyoutrust.com/certified-products"
+    }
+   ],
+   "from": [],
+   "ask_first": "You have kidney disease, are pregnant or breastfeeding, or take antibiotics, bone medicine or a water pill. Take only one magnesium product. It also holds B vitamins, so count them."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Magnesium",
+   "name": "ATP Lab",
+   "makes": "Synermag.",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://ca.atplab.com/products/synermag",
+   "marks": [
+    {
+     "name": "Informed Sport",
+     "url": "https://sport.wetestyoutrust.com/certified-products"
+    }
+   ],
+   "from": [],
+   "ask_first": "You have kidney disease, are pregnant or breastfeeding, or take antibiotics, bone medicine or a water pill. Take only one magnesium product. It holds vitamin B6 and taurine too."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Magnesium",
+   "name": "Thorne",
+   "makes": "Magnesium Bisglycinate. Check the strength on the label.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://thorne.com",
+   "marks": [
+    {
+     "name": "NSF Certified for Sport",
+     "url": "https://www.nsfsport.com/certified-products/search-results.php"
+    }
+   ],
+   "from": [],
+   "ask_first": "You have kidney disease, are pregnant or breastfeeding, or take antibiotics, bone medicine or a water pill. Take only one magnesium product."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Multivitamin",
+   "name": "Klean Athlete",
+   "makes": "Klean Multivitamin. Check the strength on the label.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.kleanathlete.com/klean-multivitamin-trade.html",
+   "marks": [
+    {
+     "name": "NSF Certified for Sport",
+     "url": "https://www.nsfsport.com/certified-products/search-results.php"
+    }
+   ],
+   "from": [],
+   "ask_first": "You smoke or used to (it holds a lot of beta-carotene), have thyroid problems (iodine from kelp), take regular medicine, or are pregnant. Choose a pregnancy one instead."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Multivitamin",
+   "name": "Healthspan Elite",
+   "makes": "Gold A-Z Multivitamin.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://healthspan.co.uk/elite-gold-a-z-multivitamin/",
+   "marks": [
+    {
+     "name": "Informed Sport",
+     "url": "https://sport.wetestyoutrust.com/certified-products"
+    }
+   ],
+   "from": [],
+   "ask_first": "You're pregnant or might be (it holds vitamin A as retinol), take warfarin (vitamin K), have thyroid problems (iodine), or have been told you store too much iron. Keep iron away from children."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Gut and fibre",
+   "name": "Heights",
+   "makes": "Biotic+. Check the strength on the label.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://www.heights.com",
+   "marks": [
+    {
+     "name": "Informed Sport",
+     "url": "https://sport.wetestyoutrust.com/certified-products"
+    }
+   ],
+   "from": [],
+   "ask_first": "You're seriously ill, have a weak immune system, or are pregnant. Not for premature babies. It also holds zinc, so count that."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Gut and fibre",
+   "name": "Klean Athlete",
+   "makes": "Klean Probiotic. Check the strength on the label.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.kleanathlete.com",
+   "marks": [
+    {
+     "name": "NSF Certified for Sport",
+     "url": "https://www.nsfsport.com/certified-products/search-results.php"
+    }
+   ],
+   "from": [],
+   "ask_first": "You're seriously ill, have a weak immune system, or are pregnant. Not for premature babies."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "B vitamins and iron",
+   "name": "Healthspan Elite",
+   "makes": "Vitamin B12. Check the strength on the label.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://www.healthspan.co.uk",
+   "marks": [
+    {
+     "name": "Informed Sport",
+     "url": "https://sport.wetestyoutrust.com/certified-products"
+    }
+   ],
+   "from": [],
+   "ask_first": "You're always tired (ask for a blood test first), take metformin or stomach acid medicine, or are pregnant."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Creatine and collagen",
+   "name": "BioSteel",
+   "makes": "Sport Collagen Blend, unflavoured (Canada). Check the strength on the label.",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://www.nsfsport.com/certified-products/search-results.php",
+   "marks": [
+    {
+     "name": "NSF Certified for Sport",
+     "url": "https://www.nsfsport.com/certified-products/search-results.php"
+    }
+   ],
+   "from": [],
+   "ask_first": "You're pregnant or breastfeeding, have kidney disease, or have been told to limit protein. Made from animals, so check the source for allergies and diet."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Creatine and collagen",
+   "name": "Vital Proteins",
+   "makes": "Collagen Peptides. Check the strength on the label.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.nsfsport.com/certified-products/search-results.php",
+   "marks": [
+    {
+     "name": "NSF Certified for Sport",
+     "url": "https://www.nsfsport.com/certified-products/search-results.php"
+    }
+   ],
+   "from": [],
+   "ask_first": "You're pregnant or breastfeeding, have kidney disease, or have been told to limit protein. Made from animals, so check the source for allergies and diet."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Creatine and collagen",
+   "name": "fourfive",
+   "makes": "Active Collagen. Check the strength on the label.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://sport.wetestyoutrust.com/certified-products",
+   "marks": [
+    {
+     "name": "Informed Sport",
+     "url": "https://sport.wetestyoutrust.com/certified-products"
+    }
+   ],
+   "from": [],
+   "ask_first": "You're pregnant or breastfeeding, have kidney disease, or have been told to limit protein. Made from animals, so check the source for allergies and diet."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Creatine and collagen",
+   "name": "Pure Encapsulations",
+   "makes": "Creatine (Canada). Check the strength on the label.",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://www.nsfsport.com/certified-products/search-results.php",
+   "marks": [
+    {
+     "name": "NSF Certified for Sport",
+     "url": "https://www.nsfsport.com/certified-products/search-results.php"
+    }
+   ],
+   "from": [],
+   "ask_first": "You have kidney disease or take medicine that affects the kidneys, or you're pregnant or breastfeeding. Tell your doctor before a kidney blood test."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Creatine and collagen",
+   "name": "Blue Star Nutraceuticals",
+   "makes": "Creatine Monohydrate (Canada).",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://www.nsfsport.com/certified-products/search-results.php",
+   "marks": [
+    {
+     "name": "NSF Certified for Sport",
+     "url": "https://www.nsfsport.com/certified-products/search-results.php"
+    }
+   ],
+   "from": [],
+   "ask_first": "You have kidney disease or take medicine that affects the kidneys, or you're pregnant or breastfeeding. Tell your doctor before a kidney blood test."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Creatine and collagen",
+   "name": "Thorne",
+   "makes": "Creatine. Check the strength on the label.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://thorne.com",
+   "marks": [
+    {
+     "name": "NSF Certified for Sport",
+     "url": "https://www.nsfsport.com/certified-products/search-results.php"
+    }
+   ],
+   "from": [],
+   "ask_first": "You have kidney disease or take medicine that affects the kidneys, or you're pregnant or breastfeeding. Tell your doctor before a kidney blood test."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Creatine and collagen",
+   "name": "Form",
+   "makes": "Creatine. Check the strength on the label.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://sport.wetestyoutrust.com/certified-products",
+   "marks": [
+    {
+     "name": "Informed Sport",
+     "url": "https://sport.wetestyoutrust.com/certified-products"
+    }
+   ],
+   "from": [],
+   "ask_first": "You have kidney disease or take medicine that affects the kidneys, or you're pregnant or breastfeeding. Tell your doctor before a kidney blood test."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Gut and fibre",
+   "name": "BulkSupplements",
+   "makes": "Organic Psyllium Husk.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.bulksupplements.com",
+   "marks": [
+    {
+     "name": "NSF Certified for Sport",
+     "url": "https://www.nsfsport.com/certified-products/search-results.php"
+    }
+   ],
+   "from": [],
+   "ask_first": "You have trouble swallowing, a blocked or narrowed bowel, or take regular medicine. Take with a full glass of water, well apart from medicines."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Omega-3",
+   "name": "Bare Biology",
+   "makes": "Mums & Bumps omega-3. Check the strength on the label.",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://www.barebiology.com",
+   "marks": [
+    {
+     "name": "IFOS",
+     "url": "https://certifications.nutrasource.ca/certified-products/brand?id=BARE"
+    }
+   ],
+   "from": [],
+   "ask_first": "Everyone who's pregnant, trying or breastfeeding: ask your midwife or doctor first, above all if you take a blood thinner. Not for a fish allergy."
+  },
+  {
+   "aisle": "supplements",
+   "cat": "Omega-3",
+   "name": "Thorne",
+   "makes": "Prenatal DHA. Check the strength on the label.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://thorne.com",
+   "marks": [
+    {
+     "name": "NSF Certified for Sport",
+     "url": "https://www.nsfsport.com/certified-products/search-results.php"
+    }
+   ],
+   "from": [],
+   "ask_first": "Everyone who's pregnant, trying or breastfeeding: ask your midwife or doctor first, above all if you take a blood thinner. Check for a fish allergy."
+  },
+  {
+   "aisle": "wellbeing",
+   "cat": "Blood pressure",
+   "name": "Omron",
+   "makes": "Bronze upper arm monitor (BP5150).",
+   "countries": [
+    "US"
+   ],
+   "url": "https://omronhealthcare.com/clinical-validation",
+   "marks": [
+    {
+     "name": "US Validated Device Listing",
+     "url": "https://www.validatebp.org/print/pdf/node/96"
+    }
+   ],
+   "from": [],
+   "ask_first": "You're pregnant, have an irregular heartbeat, or your arm doesn't fit the cuff. Don't change medicine from home readings alone. Very high readings or chest pain need urgent help."
+  },
+  {
+   "aisle": "wellbeing",
+   "cat": "Blood pressure",
+   "name": "A&D Medical",
+   "makes": "Essential upper arm monitor (UA-651CN).",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://medical.andonline.com",
+   "marks": [
+    {
+     "name": "Hypertension Canada recommended",
+     "url": "https://hypertension.ca/recommended-devices"
+    }
+   ],
+   "from": [],
+   "ask_first": "You're pregnant, have an irregular heartbeat, or your arm doesn't fit the cuff. Don't change medicine from home readings alone. Very high readings or chest pain need urgent help."
+  },
+  {
+   "aisle": "wellbeing",
+   "cat": "Blood pressure",
+   "name": "Omron",
+   "makes": "Upper arm monitor (BP7250CAN).",
+   "countries": [
+    "CA"
+   ],
+   "url": "https://hypertension.ca/recommended-devices",
+   "marks": [
+    {
+     "name": "Hypertension Canada recommended",
+     "url": "https://hypertension.ca/recommended-devices"
+    }
+   ],
+   "from": [],
+   "ask_first": "You're pregnant, have an irregular heartbeat, or your arm doesn't fit the cuff. Don't change medicine from home readings alone. Very high readings or chest pain need urgent help."
+  },
+  {
+   "aisle": "wellbeing",
+   "cat": "Blood pressure",
+   "name": "Omron",
+   "makes": "M3 Comfort upper arm monitor (HEM-7155-E).",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://bihsoc.org/wp-content/uploads/2024/04/Validated-BP-Monitors-For-Home-Use-British-and-Irish-Hypertension-Society.pdf",
+   "marks": [
+    {
+     "name": "British and Irish Hypertension Society validated",
+     "url": "https://bihsoc.org/wp-content/uploads/2024/04/Validated-BP-Monitors-For-Home-Use-British-and-Irish-Hypertension-Society.pdf"
+    }
+   ],
+   "from": [],
+   "ask_first": "You're pregnant, have an irregular heartbeat, or your arm doesn't fit the cuff. Don't change medicine from home readings alone. Very high readings or chest pain need urgent help."
+  },
+  {
+   "aisle": "wellbeing",
+   "cat": "Blood pressure",
+   "name": "A&D Medical",
+   "makes": "Upper arm monitor (UA-651).",
+   "countries": [
+    "GB"
+   ],
+   "url": "https://bihsoc.org/wp-content/uploads/2024/04/Validated-BP-Monitors-For-Home-Use-British-and-Irish-Hypertension-Society.pdf",
+   "marks": [
+    {
+     "name": "British and Irish Hypertension Society validated",
+     "url": "https://bihsoc.org/wp-content/uploads/2024/04/Validated-BP-Monitors-For-Home-Use-British-and-Irish-Hypertension-Society.pdf"
+    }
+   ],
+   "from": [],
+   "ask_first": "You're pregnant, have an irregular heartbeat, or your arm doesn't fit the cuff. Don't change medicine from home readings alone. Very high readings or chest pain need urgent help."
+  },
+  {
+   "aisle": "wellbeing",
+   "cat": "Sleep and calm",
+   "name": "Avocado Green Mattress",
+   "makes": "Percale Organic Cotton Sheets; Organic Pillowcase.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.avocadogreenmattress.com",
+   "marks": [
+    {
+     "name": "MADE SAFE: Percale Organic Cotton Sheets",
+     "url": "https://index.madeworks.com/collections/avocado?page=3"
+    },
+    {
+     "name": "MADE SAFE: Organic Pillowcase",
+     "url": "https://index.madeworks.com/collections/avocado?page=3"
+    }
+   ],
+   "from": []
+  },
+  {
+   "aisle": "wellbeing",
+   "cat": "Sleep and calm",
+   "name": "Avocado Green Mattress",
+   "makes": "Square Meditation Yoga Pillow; Yoga Bolster Pillow.",
+   "countries": [
+    "US"
+   ],
+   "url": "https://www.avocadogreenmattress.com",
+   "marks": [
+    {
+     "name": "MADE SAFE: Square Meditation Yoga Pillow",
+     "url": "https://index.madeworks.com/collections/avocado?page=4"
+    },
+    {
+     "name": "MADE SAFE: Yoga Bolster Pillow",
+     "url": "https://index.madeworks.com/collections/avocado?page=4"
+    }
+   ],
+   "from": []
+  }
+ ]
+}

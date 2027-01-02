@@ -1,22 +1,22 @@
 # LivLyfe
 
-Healthy food for your home, sorted. **Household Shopper** is the part that fills the cart.
+Real food and simpler basics for your home, checked for your allergies. **Household Shopper** is the part that fills the cart.
 
 **A week, two weeks or a month of functional medicine groceries, checked for your allergies and budget, already in the cart.**
 
 Say who's at home, what must be kept out and what you can spend. It plans the meals, finds real products, reads every label and fills the carts. You choose delivery and pay. For Canada, the USA and the UK.
 
-> Early version, 0.9.1. It reads labels, and labels can be wrong or out of date. Always read the pack before anyone with an allergy eats it. It isn't medical advice, and no allergist or dietitian has reviewed it yet.
+> Early version, 0.10.0. It reads labels, and labels can be wrong or out of date. Always read the pack before anyone with an allergy eats it. It isn't medical advice, and no allergist or dietitian has reviewed it yet.
 
 **[Open LivLyfe](https://abrahamnash.github.io/household-shopper/)**
 
-[![The home page, with fresh greens beside the first button](docs/preview.png)](https://abrahamnash.github.io/household-shopper/)
+[![The home page, with a basket of vegetables and the main choices](docs/preview.png)](https://abrahamnash.github.io/household-shopper/)
 
 > **Experimental.** You're responsible for the final choice of every food, supplement and household item. This tool and the AI behind the plugin can make mistakes, and shop labels can be wrong. It isn't medical advice, so see a doctor, pharmacist, dietitian or other qualified practitioner before changing your diet or taking a supplement. You place and pay for every order yourself. As far as the law allows, its makers accept no responsibility for any loss, reaction or harm.
 
 ## Two ways to use it
 
-**In your browser, with no account.** [Open the page](https://abrahamnash.github.io/household-shopper/). Choose **Food** or **Supplements**, answer a few questions, press **Fill my cart**, then open each cart and pay at the shop. It works with Goodness Me! and La Moisson in Canada, Vitacost and US Wellness Meats in the USA, and Whole Food Earth, Planet Organic and Eversfield Organic in the UK, with Igennus and Metabolics for supplements. In the UK the first week of fresh vegetables goes in the cart too.
+**In your browser, with no account.** [Open the page](https://abrahamnash.github.io/household-shopper/). Plan a weekly shop, browse the aisles, or take the health check. Everything goes into one basket, and from there you open each shop's cart and pay. It works with Goodness Me! and La Moisson in Canada, Vitacost and US Wellness Meats in the USA, and Whole Food Earth, Planet Organic and Eversfield Organic in the UK, with Igennus and Metabolics for supplements. In the UK the first week of fresh vegetables goes in the cart too.
 
 **With Claude.** The plugin can use any shop, plan around what's in your cupboard, and look for local farms. In Claude Code:
 
@@ -53,7 +53,7 @@ This is a way of choosing food, not a treatment. The case for vegetables, beans,
 
 ## Supplements
 
-The web page can also find supplements you already take, or that your clinician suggested. It never recommends one. It leaves out children's products, gummies, anything stronger in one pill than the adult daily limit, and anything that clashes with your allergies. If you say you're pregnant, breastfeeding, trying to conceive or on medicine, it shows a clear warning to check the list with a professional, and holds back a few products such as general multivitamins. You pick from a list of 21, each with its own strength limit.
+The web page can also find supplements you already take, or that your clinician suggested. The health check may say that one of three is worth asking a pharmacist or doctor about, and it never adds one for you. It leaves out children's products, gummies, anything stronger in one pill than the adult daily limit, and anything that clashes with your allergies. If you say you're pregnant, breastfeeding, trying to conceive or on medicine, it shows a clear warning to check the list with a professional, and holds back a few products such as general multivitamins. You pick from a list of 21, each with its own strength limit.
 
 ## How it works
 

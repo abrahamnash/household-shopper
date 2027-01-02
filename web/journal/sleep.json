@@ -1,0 +1,51 @@
+{
+ "slug": "sleep",
+ "title": "Sleep better without buying anything",
+ "dek": "Light, coffee, a cool room and a steady alarm clock. Four free changes, and the signs that mean it’s time to see a doctor.",
+ "topic": "Wellbeing",
+ "minutes": 5,
+ "photo": "art-sleep",
+ "body": "<p>The coffee you drink at four in the afternoon may still be at work when you switch off the lamp. So may the bright kitchen light, and the Sunday lie-in. None of these costs anything to change, which may be why nobody advertises them.</p>\n<p>Most adults need at least seven hours a night. School-age children need 9 to 12, and teenagers 8 to 10, says the <a href=\"https://www.cdc.gov/sleep/about/index.html\">US health agency, the CDC</a>. If your home falls short, start here before you look at pillows, sprays or gadgets.</p>\n\n<h2>Pick one time to get up</h2>\n<p>If you change one thing, make it this. Get up at about the same time every day, weekends too. Your body runs on an inner clock, and a steady start helps to set it.</p>\n<p>After a bad night, it’s tempting to lie in or nap. The <a href=\"https://www.nhs.uk/conditions/insomnia/\">NHS advice on insomnia</a> is to do neither, and to go to bed only when you feel sleepy.</p>\n\n<h2>Bright days, dim evenings</h2>\n<p>Light helps to set that inner clock. In 2022 a group of sleep and light scientists agreed on <a href=\"https://doi.org/10.1371/journal.pbio.3001571\">targets for healthy adults</a>: plenty of bright light in the day, much dimmer light for the three hours before bed, and a bedroom as dark as you can make it.</p>\n<p>You don’t need a light meter. Have breakfast by a window, or step outside. After dinner, turn off the big ceiling lights and use a lamp. The CDC suggests switching off screens at least 30 minutes before bed.</p>\n\n<h2>Move your last coffee earlier</h2>\n<p>Caffeine lasts longer than most of us think. A 2023 review put <a href=\"https://doi.org/10.1016/j.smrv.2023.101764\">24 studies</a> together. On average, caffeine cut sleep by 45 minutes and added 9 minutes to the time it took to drop off.</p>\n<p>The same team worked out that a cup of coffee should come nearly nine hours before bed to protect your sleep. For a 10:30 pm bedtime, that means finishing by about half past one. NHS advice is gentler, at six hours or more. Tea, cola and energy drinks count too.</p>\n\n<h2>Cool, dark and quiet</h2>\n<p>The CDC suggests a cool bedroom. The <a href=\"https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/\">NHS</a> says that being too hot or too cold makes sleep harder. Neither page gives a perfect number, so go by comfort. Turn the heating down in the evening, swap a heavy cover for two light ones, or open a window if it’s quiet outside.</p>\n\n<h2>Your evening, hour by hour</h2>\n<table>\n<thead><tr><th>When</th><th>What to do</th></tr></thead>\n<tbody>\n<tr><td>After lunch</td><td>Have your last coffee. Switch to water or herbal tea.</td></tr>\n<tr><td>6 hours before bed</td><td>No more caffeine, alcohol or smoking, at the very latest.</td></tr>\n<tr><td>4 hours before bed</td><td>Finish any hard exercise. A walk earlier in the day is ideal.</td></tr>\n<tr><td>3 hours before bed</td><td>Turn off the brightest lights. Avoid a big, late meal.</td></tr>\n<tr><td>1 hour before bed</td><td>Wind down. A book, a bath, tomorrow’s clothes laid out.</td></tr>\n<tr><td>30 minutes before bed</td><td>Screens off. Phone out of the bedroom if you can.</td></tr>\n</tbody></table>\n<p>Alcohol can make you drowsy, but the NHS warns that it often leads to poor sleep later in the night.</p>\n\n<h2>When to see a doctor</h2>\n<p>Good habits don’t fix everything. Book an appointment if you’ve slept badly for months, if better habits haven’t helped, or if tiredness is making daily life hard.</p>\n<p>Go sooner if you might have <strong>sleep apnoea</strong> (spelled sleep apnea in North America). That’s when breathing stops and starts during sleep. The <a href=\"https://www.nhs.uk/conditions/sleep-apnoea/\">signs to look for</a> are:</p>\n<ul>\n<li>pauses in breathing while asleep</li>\n<li>gasping, snorting or choking noises</li>\n<li>loud snoring and waking up a lot</li>\n<li>headaches in the morning</li>\n<li>feeling very tired all day.</li>\n</ul>\n<p>You may not know you do it, so ask whoever shares your room. It can be treated. Left alone, it raises the risk of high blood pressure and stroke. Never drive when you’re sleepy.</p>\n<p>For long-lasting insomnia, ask about CBT-I, a short course that changes the habits and worries that keep you awake. In <a href=\"https://doi.org/10.7326/M14-2841\">20 trials with 1,162 people</a>, those who did it fell asleep about 19 minutes sooner and spent 26 fewer minutes awake in the night.</p>\n\n<h2>How sure are we?</h2>\n<p><strong>Caffeine: fairly sure.</strong> That comes from 24 studies taken together. How strongly it affects you will vary.</p>\n<p><strong>CBT-I: sure that it helps.</strong> But it mostly cuts time lying awake. Total sleep rose by only about 8 minutes, which could be chance.</p>\n<p><strong>Regular hours: promising.</strong> Among <a href=\"https://doi.org/10.1093/sleep/zsad253\">60,977 adults in the UK</a> who wore a wrist tracker, those with steadier sleep times were less likely to die over the next six or so years. But illness can also upset sleep, so this can’t prove that steady hours were the cause.</p>\n<p><strong>Light: sensible.</strong> The targets come from experts who weighed up many studies. They weren’t tested in homes as a complete plan.</p>\n\n<h2>Try this week</h2>\n<ol>\n<li>Set one alarm time and keep it for seven days, including the weekend.</li>\n<li>Have your last coffee by early afternoon. On day seven, notice how you feel at ten in the morning.</li>\n</ol>",
+ "sources": [
+  {
+   "text": "CDC (US Centers for Disease Control and Prevention): About Sleep",
+   "url": "https://www.cdc.gov/sleep/about/index.html"
+  },
+  {
+   "text": "NHS: Insomnia",
+   "url": "https://www.nhs.uk/conditions/insomnia/"
+  },
+  {
+   "text": "NHS Every Mind Matters: Sleep problems",
+   "url": "https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/"
+  },
+  {
+   "text": "NHS: Sleep apnoea",
+   "url": "https://www.nhs.uk/conditions/sleep-apnoea/"
+  },
+  {
+   "text": "Brown TM and others. Recommendations for daytime, evening, and nighttime indoor light exposure. PLoS Biology, 2022. We searched the full paper for its light targets and didn’t read every page.",
+   "url": "https://doi.org/10.1371/journal.pbio.3001571"
+  },
+  {
+   "text": "Gardiner C and others. The effect of caffeine on subsequent sleep: a systematic review and meta-analysis. Sleep Medicine Reviews, 2023. We read only the summary.",
+   "url": "https://doi.org/10.1016/j.smrv.2023.101764"
+  },
+  {
+   "text": "Trauer JM and others. Cognitive behavioral therapy for chronic insomnia. Annals of Internal Medicine, 2015. We read only the summary.",
+   "url": "https://doi.org/10.7326/M14-2841"
+  },
+  {
+   "text": "Windred DP and others. Sleep regularity is a stronger predictor of mortality risk than sleep duration. Sleep, 2024. We read only the summary.",
+   "url": "https://doi.org/10.1093/sleep/zsad253"
+  }
+ ],
+ "related": {
+  "dinners": [
+   "lentil",
+   "chickensoup",
+   "beansoup"
+  ],
+  "categories": []
+ }
+}

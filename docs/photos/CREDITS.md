@@ -1,13 +1,5 @@
 # Photo credits
 
-All four photos are public domain ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). They come from the Greenseed theme in the [Automattic themes](https://github.com/Automattic/themes) library, whose readme lists these sources:
+The photographers and links are on the site's [photo credits page](../guides/credits.html), which is built from `web/photos.json`. The photos come from Unsplash and Pexels, under their own free licences. They were resized, and a few were cropped.
 
-- Lisa Fotios, https://stocksnap.io/photo/outdoor-vegetable-37DTDTYBW5
-- Jakub Kapusnak, https://www.rawpixel.com/image/448663/free-photo-image-agriculture-eating-farm
-- https://pxhere.com/en/photo/1626938
-- U.S. Government image, https://www.rawpixel.com/image/9648144/freshly-harvest-vegetables
-- Kamusal Alan, https://pxhere.com/tr/photo/808550
-
-They were resized here, and the photo of greens was also cropped and sharpened.
-
-`share.jpg` is made from the photo of greens. `icon.png` was drawn for this project.
+`share.jpg` is made from a public domain ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)) photo by Lisa Fotios, https://stocksnap.io/photo/outdoor-vegetable-37DTDTYBW5. `icon.png` was drawn for this project.

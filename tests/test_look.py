@@ -1,10 +1,12 @@
 """The first screen, the menu and the path to a filled cart."""
-import re, unittest
+import json, re, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGE, APP = ((ROOT / "web" / n).read_text(encoding="utf-8") for n in ("page.html", "app.js"))
-TONE = dict(re.findall(r"--(\w+):(#\w+)", PAGE))
+read = lambda *names: "\n".join((ROOT / "web" / n).read_text(encoding="utf-8") for n in names)
+PAGE, APP = read("page.html"), read("app.js", "store.js", "check.js", "start.js")
+CSS = read("base.css", "site.css", "home.css", "store.css", "check.css")
+TONE = dict(re.findall(r"--(\w+):(#\w+)", read("base.css")))
 
 
 def contrast(a, b):
@@ -20,17 +22,18 @@ class Look(unittest.TestCase):
     def test_every_id_the_script_uses_is_on_the_page(self):
         ids = re.findall(r'\bid="([^"]+)"', PAGE)
         self.assertEqual(len(ids), len(set(ids)), "an id is used twice")
-        made = {"supps-d3", "mix-0", "dishhead"}  # the script makes these itself
+        made = {"supps-d3", "mix-0", "dishhead", "nav"}  # the script makes these itself
         ids += re.findall(r'\bid="([^"]+)"', (ROOT / "web/parts/top.html").read_text(encoding="utf-8") + (ROOT / "tools/build_web.py").read_text(encoding="utf-8"))
         self.assertEqual(set(re.findall(r'\$\("([\w-]+)"\)', APP)) - set(ids) - made, set())
 
     def test_every_link_in_the_site_goes_somewhere(self):
         """Each #part is a real part of the site, each guide exists, and the top and bottom are the same on every page."""
         built = ROOT / "docs"
-        parts = {"home", "shop", "recipes", "supplements"} | {"recipes/" + k for k in ("fish", "meat", "eggs", "beans", "quick")}
+        aisles = json.loads(read("aisles.json"))
+        parts = {"home", "shop", "recipes", "supplements", "check", "basket"} | {f"aisle/{a}" for a in aisles} | {f"aisle/{a}/{re.sub('[^a-z0-9]+', '-', n.lower())}" for a, x in aisles.items() for n, _ in x["cats"]} | {"dish/" + i for i in re.findall(r'\{ id: "(\w+)", kind', read("shop.js"))} | {"recipes/" + k for k in ("fish", "meat", "eggs", "beans", "quick")}
         main = (built / "index.html").read_text(encoding="utf-8")
         ids = set(re.findall(r'\bid="([^"]+)"', main))
-        for page in [built / "index.html", *(built / "guides").glob("*.html")]:
+        for page in [built / "index.html", *(built / "guides").glob("*.html"), *(built / "journal").glob("*.html")]:
             text = page.read_text(encoding="utf-8")
             self.assertNotIn("{{", re.sub(r"<script>.*?</script>", "", text, flags=re.S), page.name)
             self.assertIn('class="site"', text); self.assertIn('class="foot"', text)
@@ -45,11 +48,11 @@ class Look(unittest.TestCase):
                 elif part:
                     self.assertIn(f'id="{part}"', target.read_text(encoding="utf-8"), f"{page.name}: {href}")
 
-    def test_every_dinner_has_pictures(self):
-        art = set(re.findall(r'<symbol id="a-(\w+)"', (ROOT / "web/parts/art.html").read_text(encoding="utf-8")))
-        cook = (ROOT / "web/cook.js").read_text(encoding="utf-8")
-        used = set(re.findall(r'\w+: "(\w+)"', re.search(r"const ART = \{.*?\};", cook, re.S)[0]))
-        self.assertLessEqual(used, art)
+    def test_every_dinner_has_a_photo(self):
+        for dinner in re.findall(r'\{ id: "(\w+)", kind', read("shop.js")):
+            self.assertTrue((ROOT / f"docs/photos/dish-{dinner}.webp").exists(), dinner)
+        for photo in re.findall(r'src="(?:\.\./)?photos/([\w.-]+)"', "".join(p.read_text(encoding="utf-8") for p in (ROOT / "docs").rglob("*.html"))):
+            self.assertTrue((ROOT / "docs/photos" / photo).exists(), photo)
 
     def test_the_notice_is_in_full_view_before_the_tick_and_nothing_starts_without_it(self):
         """Short, but never folded away, and always read before the tick."""
@@ -61,11 +64,15 @@ class Look(unittest.TestCase):
         self.assertIn('if (waiting && $("agree").checked) fill();', APP)
         before = PAGE[:PAGE.index(notice)]
         self.assertEqual(before.count("<details"), before.count("</details>"))
-        self.assertGreaterEqual(min(float(x) for x in re.findall(r"\.terms ul\{[^}]*?font-size:([\d.]+)px", PAGE)), 15)
+        self.assertGreaterEqual(min(float(x) for x in re.findall(r"\.terms ul\{[^}]*?font-size:([\d.]+)px", CSS)), 15)
 
     def test_there_is_one_way_to_open_each_cart(self):
+        """Every cart opens from the basket, and only once the notice is ticked."""
         self.assertEqual(APP.count("cartLink(shop, lines), \"big\")"), 1)
-        self.assertIn('observe($("open"))', APP)  # the bar hides while that button is in sight
+        self.assertEqual(APP.count("cartLink("), 4)  # the basket, the top-up two weeks later, and twice in the list to copy. The last three only exist after a filled shop, which needs the tick.
+        self.assertIn('if (!$("agree").checked) { e.preventDefault(); return stopBag(); }', APP)
+        self.assertEqual(PAGE.count('id="agree"'), 1)
+        self.assertIn('observe($("open"))', APP)  # the bar hides while the way to the basket is in sight
 
     def test_instacart_is_gone(self):
         """It can't fill a cart without an account, a secret key and a server."""
@@ -78,7 +85,7 @@ class Look(unittest.TestCase):
         self.assertNotRegex(APP, r"setInterval")
 
     def test_text_is_easy_to_see(self):
-        for a, b in [("ink", "page"), ("soft", "page"), ("soft", "mist"), ("leaf", "page"), ("green", "page"), ("green", "mist"), ("page", "green"), ("page", "soft"), ("#64766d", "page"), ("#8a2b12", "page"), ("ink", "#fdf3dc")]:
+        for a, b in [("ink", "page"), ("soft", "page"), ("soft", "mist"), ("leaf", "page"), ("green", "page"), ("green", "mist"), ("page", "green"), ("page", "soft"), ("soft", "paper"), ("green", "paper"), ("leaf", "paper"), ("clay", "page"), ("#616b64", "page"), ("#8a2b12", "page"), ("ink", "#fdf3dc")]:
             self.assertGreaterEqual(contrast(a, b), 4.5, (a, b))
         self.assertGreaterEqual(contrast("edge", "page"), 3)  # outlines of boxes and choices
 
