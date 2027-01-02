@@ -1,0 +1,461 @@
+{
+ "checked": "2027-01-02",
+ "activities": [
+  {
+   "id": "city-farm",
+   "name": "Visit a city farm",
+   "ages": "2 and up",
+   "season": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "cost": "low",
+   "where": "farm",
+   "do": "Go in the morning, when animals are awake and hungry. Let your child choose one to watch for ten whole minutes, then draw it at home.",
+   "why": "Children who grow up on farms get less asthma. Nobody has shown that one visit does the same.",
+   "safe": "Soap and water after every pen and before food. No snacks or dummies near animals. If you’re pregnant, skip lambing.",
+   "sure": "early",
+   "source": "https://doi.org/10.1111/j.1399-3038.2012.01312.x",
+   "to": ""
+  },
+  {
+   "id": "feed-hens",
+   "name": "Feed the hens",
+   "ages": "3 and up",
+   "season": [
+    "any"
+   ],
+   "cost": "low",
+   "where": "farm",
+   "do": "Ask a farm or a neighbour with hens if you can come at feeding time. Scatter the grain, count the hens and look for eggs.",
+   "why": "Mostly for the joy of it. Children see where an egg begins.",
+   "safe": "Under-fives watch and scatter, but don’t touch the birds. Everyone washes with soap after, even after holding eggs.",
+   "sure": "just for fun",
+   "source": "https://www.cdc.gov/healthy-pets/about/backyard-poultry.html",
+   "to": "#aisle/food/eggs-dairy-and-tofu"
+  },
+  {
+   "id": "pick-your-own",
+   "name": "Pick your own fruit",
+   "ages": "2 and up",
+   "season": [
+    "summer",
+    "autumn"
+   ],
+   "cost": "some",
+   "where": "farm",
+   "do": "Give each child a small tub. Pick the reddest, the wonkiest and the biggest. Weigh it, pay, and cook something with it that day.",
+   "why": "Growing and cooking projects at school often make children more willing to taste fruit and vegetables.",
+   "safe": "Wash hands and fruit before eating. For under-fives, cut round fruit into quarters. Watch for tractors and wasps.",
+   "sure": "some",
+   "source": "https://doi.org/10.3390/nu15133008",
+   "to": "#aisle/food/fruit-and-vegetables"
+  },
+  {
+   "id": "windowsill-beans",
+   "name": "Grow a bean on the windowsill",
+   "ages": "3 and up",
+   "season": [
+    "spring",
+    "summer"
+   ],
+   "cost": "free",
+   "where": "home",
+   "do": "Tuck a dried bean between wet kitchen paper and the side of a glass. Keep it damp. Watch the root come first, then the shoot.",
+   "why": "Children who grow food at school often become more willing to taste it.",
+   "safe": "Don’t let anyone eat the dried or sprouted beans. Raw red kidney beans make people ill. Small children can choke on them.",
+   "sure": "some",
+   "source": "https://doi.org/10.3390/nu15133008",
+   "to": "#aisle/food/beans-and-lentils"
+  },
+  {
+   "id": "jar-sauerkraut",
+   "name": "Make sauerkraut in a jar",
+   "ages": "4 and up",
+   "season": [
+    "autumn",
+    "winter"
+   ],
+   "cost": "low",
+   "where": "home",
+   "do": "Weigh shredded cabbage and salt from a tested recipe. Let children squash it with clean hands until it’s juicy. Pack, cover with its juice, and wait.",
+   "why": "Live fermented foods widened gut bacteria in one small trial of adults. It hasn’t been tested in children.",
+   "safe": "Never cut the salt: it keeps bad germs out. It’s salty, so taste a little. Ask a doctor first if immunity is weak.",
+   "sure": "early",
+   "source": "https://doi.org/10.1016/j.cell.2021.06.019",
+   "to": "#aisle/food/broth-and-fermented-food"
+  },
+  {
+   "id": "overnight-yogurt",
+   "name": "Make yogurt together",
+   "ages": "5 and up",
+   "season": [
+    "any"
+   ],
+   "cost": "low",
+   "where": "home",
+   "do": "Follow a tested recipe: heat milk, cool it, stir in a spoonful of live plain yogurt, and keep it warm for some hours. Add fruit.",
+   "why": "Live fermented foods widened gut bacteria in one small trial of adults. It hasn’t been tested in children.",
+   "safe": "A grown-up handles hot milk. Use pasteurised milk, a thermometer and clean jars. Chill it once set. Bin it if it smells wrong.",
+   "sure": "early",
+   "source": "https://doi.org/10.1016/j.cell.2021.06.019",
+   "to": "#aisle/food/eggs-dairy-and-tofu"
+  },
+  {
+   "id": "rainbow-shop",
+   "name": "Play the rainbow shopping game",
+   "ages": "3 and up",
+   "season": [
+    "any"
+   ],
+   "cost": "low",
+   "where": "shop or market",
+   "do": "Your child picks one plant food for each colour: red, orange, yellow, green, purple, white and brown. Cook two of them tonight.",
+   "why": "More plants mean more fibre, which helps many children with constipation. The colours are just the game.",
+   "safe": "Wash what you’ll eat raw. For under-fives, quarter round fruit and grate or cook hard vegetables.",
+   "sure": "good",
+   "source": "https://doi.org/10.3345/cep.2026.00276",
+   "to": "#aisle/food/fruit-and-vegetables"
+  },
+  {
+   "id": "mud-kitchen",
+   "name": "Open a mud kitchen",
+   "ages": "2 and up",
+   "season": [
+    "any"
+   ],
+   "cost": "free",
+   "where": "garden or balcony",
+   "do": "Put out old pans, spoons, soil and a jug of water. Take orders for mud pies, leaf soup and petal tea. A washing-up bowl is enough.",
+   "why": "Soil-rich sand changed the bacteria on children’s skin in one small trial. No proof that it prevents illness.",
+   "safe": "Nobody eats the cooking. Keep cats and dogs off the patch. Soap and water before real food. Tip out the water after.",
+   "sure": "early",
+   "source": "https://doi.org/10.1016/j.ecoenv.2022.113900",
+   "to": ""
+  },
+  {
+   "id": "worm-hunt",
+   "name": "Go on a worm hunt",
+   "ages": "2 and up",
+   "season": [
+    "spring",
+    "autumn"
+   ],
+   "cost": "free",
+   "where": "garden or balcony",
+   "do": "After rain, lift a log or dig one spadeful of soil. Count the worms, give one a name, then put everybody gently back.",
+   "why": "Just for fun. Wriggly things get children looking closely and staying outside.",
+   "safe": "Check the ground for pet mess first. Keep fingers out of mouths, and wash hands with soap before eating.",
+   "sure": "just for fun",
+   "source": "",
+   "to": ""
+  },
+  {
+   "id": "rock-pools",
+   "name": "Look in a rock pool",
+   "ages": "4 and up",
+   "season": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "cost": "free",
+   "where": "beach",
+   "do": "Go as the tide goes out. Sit still, keep your shadow off the water and wait. Use a see-through tub for one creature, then return it.",
+   "why": "Just for fun. Waiting quietly for a crab is a skill worth having.",
+   "safe": "Check tide times and watch the water. Wear shoes with grip. Stay within arm’s reach of small children.",
+   "sure": "just for fun",
+   "source": "https://kentwildlifetrust.org.uk/blog/guide-to-rockpooling",
+   "to": ""
+  },
+  {
+   "id": "bread-proving",
+   "name": "Watch bread dough grow",
+   "ages": "3 and up",
+   "season": [
+    "any"
+   ],
+   "cost": "low",
+   "where": "home",
+   "do": "Mix flour, water, salt and yeast. Mark the bowl with tape and guess how high it will rise. Shape small rolls and bake.",
+   "why": "Just for fun. Yeast is alive, and children can see it breathe out. The oven stops it, so there’s no live-food bonus.",
+   "safe": "No tasting the dough: raw flour can carry E. coli. Wash hands and tables after. Grown-ups do the oven.",
+   "sure": "just for fun",
+   "source": "https://www.cdc.gov/food-safety/foods/no-raw-dough.html",
+   "to": "#aisle/food/whole-grains"
+  },
+  {
+   "id": "compost-pot",
+   "name": "Turn peelings into soil",
+   "ages": "3 and up",
+   "season": [
+    "any"
+   ],
+   "cost": "free",
+   "where": "garden or balcony",
+   "do": "Layer peelings, torn cardboard and leaves in a lidded tub with holes in it. Turn it each week and see what has vanished.",
+   "why": "Just for fun, and less in the bin. It shows that tiny living things do real work.",
+   "safe": "Damp it before turning, and keep faces back from the dust. No cooked food or meat. Wash hands after.",
+   "sure": "just for fun",
+   "source": "https://www.rhs.org.uk/advice/health-and-wellbeing/minimising-health-risks-in-the-garden",
+   "to": ""
+  },
+  {
+   "id": "blackberries",
+   "name": "Pick blackberries",
+   "ages": "3 and up",
+   "season": [
+    "summer",
+    "autumn"
+   ],
+   "cost": "free",
+   "where": "woods",
+   "do": "Take a tub and long sleeves. Pick the dark ones that fall off easily, leave plenty for the birds, and make a crumble.",
+   "why": "Free fruit, with fibre in it. Picking your own may make tasting easier.",
+   "safe": "Only pick what a grown-up knows for certain. Stay away from busy roads and low branches. Wash well. Children never pick alone.",
+   "sure": "just for fun",
+   "source": "https://www.gov.uk/government/publications/guidance-for-safe-foraging/guidance-for-safe-foraging",
+   "to": "#aisle/food/fruit-and-vegetables"
+  },
+  {
+   "id": "cook-dal",
+   "name": "Cook a pot of dal",
+   "ages": "4 and up",
+   "season": [
+    "any"
+   ],
+   "cost": "low",
+   "where": "home",
+   "do": "Children rinse the lentils until the water runs clear, choose the spices by smell, and stir in spinach at the end.",
+   "why": "Lentils are rich in fibre, which most children don’t get enough of.",
+   "safe": "A grown-up does the hot pan and the frying spices. Cool it well before small children eat.",
+   "sure": "good",
+   "source": "https://doi.org/10.3345/cep.2026.00276",
+   "to": "#dish/dal"
+  },
+  {
+   "id": "sprout-chickpeas",
+   "name": "Sprout chickpeas, then cook them",
+   "ages": "4 and up",
+   "season": [
+    "any"
+   ],
+   "cost": "low",
+   "where": "home",
+   "do": "Soak dried chickpeas overnight. Drain, then rinse twice a day. Little tails appear in two or three days. Boil until soft and add to a curry.",
+   "why": "Just for fun. It shows that a dry pea is a sleeping plant.",
+   "safe": "Never serve sprouts raw to children. Cook right through, until soft. Squash chickpeas for under-fives.",
+   "sure": "just for fun",
+   "source": "https://www.canada.ca/en/health-canada/services/food-safety-fruits-vegetables/sprouts.html",
+   "to": "#dish/curry"
+  },
+  {
+   "id": "neighbour-dinner",
+   "name": "Invite the neighbours for dinner",
+   "ages": "any age",
+   "season": [
+    "any"
+   ],
+   "cost": "low",
+   "where": "home",
+   "do": "Make one big pot. Ask each family to bring one plant dish. Children write the name cards and decide who sits where.",
+   "why": "Children who eat with others more often tend to eat a little better. That’s a link, not proof.",
+   "safe": "Ask every guest about allergies before you cook. Keep the packets, so people can read the labels.",
+   "sure": "some",
+   "source": "https://doi.org/10.1111/obr.12659",
+   "to": "#dish/beansoup"
+  },
+  {
+   "id": "herb-pots",
+   "name": "Plant a pizza pot",
+   "ages": "2 and up",
+   "season": [
+    "spring",
+    "summer"
+   ],
+   "cost": "low",
+   "where": "garden or balcony",
+   "do": "Plant basil, oregano and chives in one big pot. Your child waters it, strokes the leaves, sniffs, and snips some onto dinner.",
+   "why": "Children who grow food at school often become more willing to taste it.",
+   "safe": "Damp the compost before you start, so there’s no dust to breathe. Wash hands after, and wash herbs before eating.",
+   "sure": "some",
+   "source": "https://doi.org/10.3390/nu15133008",
+   "to": "#aisle/food/herbs-and-spices"
+  },
+  {
+   "id": "den-building",
+   "name": "Build a den in the woods",
+   "ages": "3 and up",
+   "season": [
+    "any"
+   ],
+   "cost": "free",
+   "where": "woods",
+   "do": "Lean fallen branches against a tree. Pad the floor with leaves, and have lunch inside. Take it down before you leave.",
+   "why": "Forest-floor play areas changed children’s skin bacteria in one Finnish study. It didn’t test for fewer allergies.",
+   "safe": "Use fallen wood only. Wash hands before lunch. In tick areas, check hair, ears, armpits and behind knees at home.",
+   "sure": "early",
+   "source": "https://doi.org/10.1126/sciadv.aba2578",
+   "to": ""
+  },
+  {
+   "id": "tray-forest",
+   "name": "Make a forest in a tray",
+   "ages": "2 and up",
+   "season": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "cost": "free",
+   "where": "home",
+   "do": "Fill a washing-up bowl with turf, leaves, cones, bark and moss from your own garden or a friend’s. Add toy animals. Mist it with water.",
+   "why": "Inspired by Finnish day-care yards with real forest floor. Theirs was bigger, and the results are early.",
+   "safe": "Take only what you’re allowed to. No berries or mushrooms. Keep it out of babies’ reach, and wash hands after.",
+   "sure": "early",
+   "source": "https://doi.org/10.1126/sciadv.aba2578",
+   "to": ""
+  },
+  {
+   "id": "community-garden",
+   "name": "Help at a community garden",
+   "ages": "4 and up",
+   "season": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "cost": "free",
+   "where": "garden or balcony",
+   "do": "Find a garden with a family day. Ask for a child-sized job, like watering, and come back to see what has grown.",
+   "why": "In one small study, gardening families shared some gut bacteria with their soil. What that means for health is unknown.",
+   "safe": "Wash hands before eating. Keep children clear of sharp tools, water butts and garden chemicals. Cover cuts.",
+   "sure": "early",
+   "source": "https://doi.org/10.1038/s41598-022-05387-5",
+   "to": "#aisle/food/fruit-and-vegetables"
+  },
+  {
+   "id": "taste-chart",
+   "name": "Keep a ten-taste chart",
+   "ages": "2 to 7",
+   "season": [
+    "any"
+   ],
+   "cost": "free",
+   "where": "home",
+   "do": "Pick one vegetable. Offer a pea-sized taste each day. One taste earns one sticker, even if it comes straight back out.",
+   "why": "Trials show that repeated tasting helps small children accept vegetables. In one, stickers helped too.",
+   "safe": "Never force it. Grate or cook hard vegetables for under-fives, and sit with them while they chew.",
+   "sure": "good",
+   "source": "https://doi.org/10.3945/ajcn.111.024596",
+   "to": "#aisle/food/fruit-and-vegetables"
+  },
+  {
+   "id": "torch-walk",
+   "name": "Take a torch walk",
+   "ages": "3 and up",
+   "season": [
+    "autumn",
+    "winter"
+   ],
+   "cost": "free",
+   "where": "park",
+   "do": "After dinner, walk round the block with a torch. Look for the moon, snails and lit windows. Then straight to bath, story and bed.",
+   "why": "Swapping screens for quiet things before bed helped toddlers’ sleep a little in one trial. Walks weren’t tested.",
+   "safe": "Wear something bright. Hold hands near roads, and never shine the torch in anyone’s eyes.",
+   "sure": "early",
+   "source": "https://doi.org/10.1001/jamapediatrics.2024.3997",
+   "to": ""
+  },
+  {
+   "id": "pond-dipping",
+   "name": "Go pond dipping",
+   "ages": "4 and up",
+   "season": [
+    "spring",
+    "summer"
+   ],
+   "cost": "free",
+   "where": "park",
+   "do": "Join a session at a nature reserve, or bring a net and a white tub. Sweep, tip, look, draw, and put everything back.",
+   "why": "Just for fun. A tub of pond water holds more wild animals than most zoos.",
+   "safe": "One grown-up per small child, within arm’s reach, never on a phone. Cover cuts. Wash hands before food.",
+   "sure": "just for fun",
+   "source": "https://www.rospa.com/water-safety/pond-safety",
+   "to": ""
+  },
+  {
+   "id": "lunch-bar",
+   "name": "Set up a lunchbox bar",
+   "ages": "3 and up",
+   "season": [
+    "any"
+   ],
+   "cost": "low",
+   "where": "home",
+   "do": "On Sunday, put out bowls of cut vegetables, fruit, pitta, beans and cheese. Everyone packs their own box: one of each, two colours of plant.",
+   "why": "Official advice says children are more likely to eat a lunch they helped to make.",
+   "safe": "Wash hands first. For under-fives, quarter grapes and tomatoes, and squash beans. Keep boxes cold. Check school nut rules.",
+   "sure": "some",
+   "source": "https://www.nhs.uk/healthier-families/recipes/healthier-lunchboxes/",
+   "to": "#aisle/food/tins-and-jars"
+  }
+ ],
+ "finders": [
+  {
+   "country": "UK",
+   "name": "Social Farms & Gardens",
+   "url": "https://www.farmgarden.org.uk/about-us/our-members",
+   "say": "A charity’s map and list of city farms and community gardens. Search by postcode. Not every member is on the map."
+  },
+  {
+   "country": "UK",
+   "name": "LEAF Open Farm Sunday",
+   "url": "https://farmsunday.org/visit-a-farm",
+   "say": "Farms across the UK open their gates for one day. The next is 13 June 2027. Many ask you to book."
+  },
+  {
+   "country": "USA",
+   "name": "LocalHarvest",
+   "url": "https://www.localharvest.org/",
+   "say": "Set your location to find farms, pick-your-own, farm stands and farmers’ markets."
+  },
+  {
+   "country": "USA",
+   "name": "USDA Local Food Directories",
+   "url": "https://www.ams.usda.gov/node/6723",
+   "say": "The US government’s lists of farmers’ markets and farms that welcome visitors. Follow its link to the search page."
+  },
+  {
+   "country": "USA",
+   "name": "PickYourOwn.org",
+   "url": "https://www.pickyourown.org/",
+   "say": "A long-running list of pick-your-own farms. It covers Canada and the UK too. Call before you go, as details can be old."
+  },
+  {
+   "country": "Canada",
+   "name": "BC Farm Fresh",
+   "url": "https://www.bcfarmfresh.com/farms/",
+   "say": "Farms in British Columbia, by area and by what they offer, such as pick-your-own."
+  },
+  {
+   "country": "Canada",
+   "name": "Alberta Open Farm Days",
+   "url": "https://albertaopenfarmdays.ca/",
+   "say": "Free farm visits across Alberta each August, with maps. The next are 21 and 22 August 2027."
+  },
+  {
+   "country": "Canada",
+   "name": "Farms in the Greenbelt, Ottawa",
+   "url": "https://ncc-ccn.gc.ca/places/farms-in-the-greenbelt",
+   "say": "Pick-your-own, petting farms and maple season around Ottawa, listed by the National Capital Commission."
+  },
+  {
+   "country": "Canada",
+   "name": "PickYourOwn.org",
+   "url": "https://www.pickyourown.org/",
+   "say": "Pick-your-own farms for other provinces, from its Canada pages. Call before you go, as details can be old."
+  }
+ ]
+}

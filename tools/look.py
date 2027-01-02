@@ -8,7 +8,7 @@ import functools, http.server, json, re, sys, threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-READING = ("guides/about", "guides/questions", "guides/eating-well", "guides/not-all-supplements-are-equal", "guides/how-we-choose", "guides/makers", "guides/clinic", "guides/tested", "guides/credits", "journal/index", "journal/sleep")
+READING = ("guides/about", "guides/questions", "guides/eating-well", "guides/not-all-supplements-are-equal", "guides/how-we-choose", "guides/makers", "guides/clinic", "guides/tested", "guides/kids-vitamins", "guides/credits", "journal/index", "journal/sleep", "journal/mud-farms-and-friendly-germs")
 LISTINGS = json.loads((ROOT / "evals/shop_listings.json").read_text(encoding="utf-8"))["items"]
 bad = []
 
@@ -88,12 +88,25 @@ def walk(browser, home, out, width, height):
     page.goto(home + "index.html#research"), picture("research")
     page.fill("#paperq", "sleep")
     need("papers" in page.inner_text("#papersay"), f"{width} the research library can be searched")
+    page.goto(home + "index.html#kids"), picture("kids")
+    page.click("#dosurprise"), need("How about this" in page.inner_text("#dosay"), f"{width} surprise us picks something to do")
+    page.goto(home + "index.html#research/case-stories"), picture("cases")
+    page.goto(home + "index.html#aisle/supplements/for-children"), picture("children")
+    need(page.locator("#goods .item").count() == 0, f"{width} no children's vitamins show before the age is known")
+    for part in ("things", "science", "reads", "places"):
+        page.goto(home + "index.html#discover/" + part), picture("discover-" + part)
     page.goto(home + "index.html#recipes"), page.wait_for_timeout(200), page.locator("#cook [data-keeps]").click()
     page.locator("#keepchips label", has_text="Halal").click(), page.wait_for_timeout(200), picture("eats")
     page.click("#keepdone"), page.wait_for_timeout(300)
     need(page.evaluate("can.every(m => m.kind !== 'meat')") and page.locator("#menu .card.meat").count() == 0, f"{width} choosing halal takes meat out of the dinners")
     for name in READING:
         page.goto(home + name + ".html"), picture(name.replace("/", "-"))
+    places = [{"type": "node", "id": i, "lat": 51.5 + i / 2000, "lon": -.1 + i / 3000, "tags": t} for i, t in enumerate([{"amenity": "cafe", "name": "Corner Coffee", "outdoor_seating": "yes"}, {"amenity": "cafe", "name": "Happy Boba"}, {"amenity": "restaurant", "name": "Olive Tree", "cuisine": "greek", "diet:vegetarian": "yes"}, {"amenity": "fast_food", "name": "Big Burger", "cuisine": "burger"}, {"shop": "greengrocer", "name": "Green Stall"}, {"amenity": "drinking_water"}])]
+    page.route("https://nominatim.openstreetmap.org/**", lambda r: r.fulfill(json=[{"lat": "51.5", "lon": "-0.1"}], headers={"access-control-allow-origin": "*"}))
+    page.route("https://overpass-api.de/**", lambda r: r.fulfill(json={"elements": places}, headers={"access-control-allow-origin": "*"}))
+    page.goto(home + "map.html"), page.evaluate("document.querySelectorAll('#diets input:checked').forEach(x => x.click())"), page.fill("#town", "London"), page.press("#town", "Enter"), page.wait_for_selector("#places .place"), picture("map")
+    need(page.locator("#places .place").count() == 6 and "Olive Tree" in page.inner_text("#places"), f"{width} the map lists places")
+    page.locator("#diets label", has_text="Vegetarian").click(), need("Big Burger" not in page.inner_text("#places"), f"{width} food choices narrow the map")
     page.close()
 
 

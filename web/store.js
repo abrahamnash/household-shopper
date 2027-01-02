@@ -47,6 +47,8 @@ const readPatterns = n => { for (const k of ["must", "not", "notIn"]) if (n[k]) 
 for (const [k, n] of Object.entries(SHELVES.items)) { MORE[k] = readPatterns(n); if (n.cold) COLD.push(k); }
 Object.assign(NEEDS, MORE);
 for (const w of SHELVES.words) { const n = NEEDS[w.key], to = w.country === "ALL" ? n : n[w.country] ??= {}; to.q = w.q; to.q2 = w.q2; }
+// Wrong things that were seen on a live shelf, such as make-up called KimChi. "key@GB" is for Britain only.
+for (const [at, words] of Object.entries(SHELVES.never)) { const [k, c] = at.split("@"); if (c) NEEDS[k][c].never = new RegExp([words, SHELVES.never[k]].filter(Boolean).join("|"), "i"); else NEEDS[k].never = new RegExp(words, "i"); }
 for (const k of ["x_babywash", "x_wipes", "x_diapers", "x_barsoap"]) NEEDS[k].any = true; // the word "baby" is fine here
 NEEDS.laundry.tabs = true; NEEDS.laundry.GB.must = /laundry|washing (liquid|powder)/i; NEEDS.whitebeans.GB.must = /cannellini|white (kidney )?beans?|navy beans|great northern|haricot/i;
 
@@ -68,8 +70,8 @@ function homeFor(pill) {
 const homeKey = () => JSON.stringify([homeFor(false), homeFor(true), $("other").value, others().stop]);
 // The one judge for the aisles and the basket: the same two functions the weekly shop uses. Anything it can't read is held back.
 function judge(key, shop, node, at) { // at: the day the label was read
-  const h = homeFor(isPill(key)); let c = null;
-  try { c = (isPill(key) ? considerSupp : consider)(G, h, key, shop, node, today()); } catch (e) { return null; }
+  const h = homeFor(isPill(key) || isKid(key)); let c = null;
+  try { c = (isKid(key) ? considerKid : isPill(key) ? considerSupp : consider)(G, h, key, shop, node, today()); } catch (e) { return null; }
   if (c && others().stop) c = { ...c, verdict: "ASK", why: ["One of your allergies needs its spelling checked first."] };
   if (c && at && at !== today()) c = { ...c, verdict: "ASK", why: ["We read this label on another day. Take it out and add it again, so we can check it afresh."] };
   if (c && ["x_herbaltea", "x_rooibos"].includes(key) && expecting(h)) c = { ...c, verdict: "ASK", why: ["Some herbal teas aren’t advised in pregnancy or breastfeeding. Ask your midwife which are safe."] };
@@ -78,7 +80,7 @@ function judge(key, shop, node, at) { // at: the day the label was read
   return c;
 }
 const passes = c => c && c.verdict === "OK" && !c.below.length;
-const shopsFor = key => Object.keys(SHOPS).filter(s => SHOPS[s].country === place() && (isPill(key) ? SHOPS[s].supps : !SHOPS[s].only));
+const shopsFor = key => Object.keys(SHOPS).filter(s => SHOPS[s].country === place() && (isKid(key) ? SHOPS[s].supps && KIDS.items[key].countries.includes(SHOPS[s].country) : isPill(key) ? SHOPS[s].supps : !SHOPS[s].only));
 
 // Asks each shop for a few kinds of product at once, and remembers the answer for this visit.
 let shelfDay = today();
@@ -92,13 +94,14 @@ async function stock(keys) {
 }
 function goodsFor(keys) {
   const rows = [], seen = new Set();
-  for (const key of keys) for (const shop of shopsFor(key)) for (const node of shelf.get(`${shop}|${key}`) || []) { const c = judge(key, shop, node); if (c && !seen.has(c.shop + c.id)) { seen.add(c.shop + c.id); rows.push({ key, shop, node, c }); } }
+  for (const key of keys) for (const shop of shopsFor(key)) for (const node of shelf.get(`${shop}|${key}`) || []) { const c = judge(key, shop, node); const twin = c && `${c.shop} ${c.brand} ${c.name}`.toLowerCase(); if (c && !seen.has(c.shop + c.id) && !seen.has(twin)) { seen.add(c.shop + c.id).add(twin); rows.push({ key, shop, node, c }); } }
   return rows;
 }
 
 /* One product, as a card */
 const inBag = r => bag.find(b => b.shop === r.shop && b.key === r.key && b.node.handle === r.node.handle);
 function addToBag(r, by, from) {
+  if (isKid(r.key) && by > 0) { if (inBag(r)) { tell("One is enough. Giving two could be too much."); return 1; } const other = bag.find(b => isKid(b.key) && b.n > 0); if (other) { bag = bag.filter(b => b !== other); setTimeout(() => tell("We swapped it for the one you had, as two children’s vitamins can add up to too much."), 50); } }
   const at = inBag(r); if (at) at.n = Math.max(0, Math.min(40, at.n + by)); else if (by > 0) bag.push({ shop: r.shop, key: r.key, node: r.node, n: by, at: today(), from: from || "" });
   bag = bag.filter(b => b.n > 0); keepBag(); countBag(); return inBag(r)?.n || 0;
 }
@@ -136,10 +139,12 @@ async function drawAisle(a, slugged) {
   const aisle = AISLES[a], cat = CATS.find(c => c.aisle === a && c.slug === slugged), keys = cat ? cat.keys : aisle.start, mine = ++drawnAisle; aisleAt = [a, cat ? slugged : ""];
   crumbs(a, cat); $("aislehead").textContent = cat ? cat.name : aisle.name; $("aislesay").textContent = aisle.say;
   $("aislecats").replaceChildren(...[{ name: "All", to: "aisle/" + a, slug: "" }, ...CATS.filter(c => c.aisle === a)].map(c => { const x = el("a", c.name); x.href = "#" + c.to; if (c.slug === aisleAt[1]) x.setAttribute("aria-current", "page"); return x; })); const tab = $("aislecats").querySelector("[aria-current]"); $("aislecats").scrollLeft = tab.offsetLeft - $("aislecats").offsetLeft - 20;
-  $("aislesupp").hidden = a !== "supplements"; $("aislemed").hidden = a !== "supplements"; drawKeeps();
+  const kids = keys.some(isKid); $("kidbox").hidden = !kids; if (kids) { $("kidage").value = kidAge; $("kidpoison").textContent = KIDS.safety.find(s => s.id === "poison_" + place()).say; $("aislesay").textContent = "Made for children, and checked against official advice for their age."; }
+  $("aislesupp").hidden = a !== "supplements" || kids; $("aislemed").hidden = a !== "supplements" || kids; drawKeeps();
   const list = MAKERS.filter(m => m.aisle === a && (!cat || m.cat === cat.name) && m.countries.includes(place())); $("makersbox").hidden = !list.length; $("notendorsed").hidden = !list.some(m => /Hyman|Johnson/.test(JSON.stringify(m.from || []))); $("makers").replaceChildren(...list.map(makerCard));
   drawTested(cat); $("goodshead").textContent = cat ? "" : "Good places to start"; $("goodshead").hidden = !!cat;
   const shelfless = !keys.length; document.querySelector(".filters").hidden = $("goods").hidden = $("aislesays").hidden = shelfless; if (shelfless) { $("goodshead").hidden = $("heldbox").hidden = true; return; }
+  if (kids && !BAND[kidAge]) { $("goods").replaceChildren(); $("heldbox").hidden = true; document.querySelector(".filters").hidden = true; $("aislesays").textContent = kidAge === "baby" ? "For a baby, ask your pharmacist, doctor or health visitor which drops to use. Formula already has vitamins in it." : "Choose your child’s age to see what passes."; return; }
   const waiting = keys.some(k => shopsFor(k).some(s => !shelf.has(`${s}|${k}`)));
   if (waiting) { $("goods").replaceChildren(...Array.from({ length: 8 }, () => { const s = el("li", null, "item wait"); s.append(el("div", null, "shot"), el("p"), el("p")); return s; })); $("aislesays").textContent = "Asking the shops and reading the labels."; }
   const how = await stock(keys); if (mine !== drawnAisle || view !== "aisle") return;
@@ -177,6 +182,7 @@ $("keepother").addEventListener("change", () => { $("other").value = $("keepothe
 document.querySelectorAll("[data-keeps]").forEach(b => { b.onclick = openKeeps; });
 $("keepdone").onclick = () => { homeLost = false; $("other").value = $("keepother").value; changed(); sayKeeps(); if (!others().stop) $("keepbox").close(); else { $("keepfix").scrollIntoView({ block: "center" }); $("keepfix").firstChild?.focus(); } };
 $("keepbox").addEventListener("close", () => { if ($("other").value !== $("keepother").value) { $("other").value = $("keepother").value; changed(); } refresh(); });
+$("kidage").addEventListener("change", () => { kidAge = $("kidage").value; try { sessionStorage.setItem("kid", kidAge); } catch (e) { /* asked again next time */ } countBag(); drawAisle(...aisleAt); });
 $("easyaisle").addEventListener("change", () => { $("easy-metals").checked = $("easyaisle").checked; changed(); drawAisle(...aisleAt); });
 $("sortby").addEventListener("change", () => { sorted = $("sortby").value; drawAisle(...aisleAt); }); $("markpick").addEventListener("change", () => { markOnly = $("markpick").value; drawAisle(...aisleAt); });
 
@@ -215,14 +221,14 @@ function drawBag() {
     if (ready) { a = out(`Open my ${SHOPS[shop].name} cart`, cartLink(shop, lines), "big"); const done = () => { a.classList.add("done"); a.textContent = `Opened. Open ${SHOPS[shop].name} again`; }; if (opened.has(a.href)) done(); a.addEventListener("click", () => { opened.add(a.href); done(); }); }
     else { a = el("button", `Open my ${SHOPS[shop].name} cart`, "big"); a.type = "button"; a.onclick = stopBag; }
     box.append(list, a); return box; }));
-  const h = homeFor(true), you = h.people[0]; $("bagcare").hidden = !taken.length;
-  if (taken.length) $("bagcarelist").replaceChildren(...[(you.takes_medicine || expecting(h)) && el("li", `You told us ${[you.takes_medicine && "you take regular medicine", expecting(h) && "about pregnancy or breastfeeding"].filter(Boolean).join(" and ")}. Show this list to your ${expecting(h) ? "midwife or doctor" : "pharmacist"} before you buy.`), ...kinds.map(k => { const li = el("li"); li.append(el("b", SUPPS[k].label + ". "), SUPPS[k].care + " "); if (SUPPS[k].more) li.append(out("Official fact sheet", SUPPS[k].more)); return li; })].filter(Boolean));
+  const h = homeFor(true), you = h.people[0]; const young = ok.filter(r => isKid(r.key)); $("bagcare").hidden = !taken.length && !young.length;
+  if (taken.length || young.length) $("bagcarelist").replaceChildren(...young.map(r => { const li = el("li"); li.append(el("b", `${needFor(r.key, place()).label}. `), KIDS.items[r.key].care + " ", out("Official advice", KIDS.items[r.key].more)); return li; }), ...[(you.takes_medicine || expecting(h)) && el("li", `You told us ${[you.takes_medicine && "you take regular medicine", expecting(h) && "about pregnancy or breastfeeding"].filter(Boolean).join(" and ")}. Show this list to your ${expecting(h) ? "midwife or doctor" : "pharmacist"} before you buy.`), ...kinds.map(k => { const li = el("li"); li.append(el("b", SUPPS[k].label + ". "), SUPPS[k].care + " "); if (SUPPS[k].more) li.append(out("Official fact sheet", SUPPS[k].more)); return li; })].filter(Boolean));
 }
 let clash = ""; // two of the same nutrient
 function stopBag() { if (clash) { $("bagclash").scrollIntoView({ block: "center" }); return; } $("bagstop").textContent = "One last step: read this and tick the box. Then open your cart."; const t = document.querySelector(".terms"); t.classList.add("askhere"); t.scrollIntoView({ block: "center" }); $("agree").focus({ preventScroll: true }); }
 $("agree").addEventListener("change", () => { if (view === "basket") drawBag(); if (!$("agree").checked) $("topup").hidden = true; else if (!$("result").hidden) show(); $("bagstop").textContent = ""; document.querySelector(".terms").classList.remove("askhere"); });
 $("bagclear").onclick = () => { const had = [bag, trolley]; bag = []; trolley = { food: null, supps: null }; keepBag(); drawBag(); $("baghead").focus(); tell("Basket emptied.", () => { [bag, trolley] = had; keepBag(); drawBag(); $("toast").hidden = true; $("baghead").focus(); }); };
-function refresh() { drawKeeps(); countBag(); if (view === "aisle") drawAisle(...aisleAt); if (view === "basket") drawBag(); if (view === "ways") drawWays(); if (view === "practitioners") drawClinics(); if (view === "home") homeRow(); }
+function refresh() { drawKeeps(); countBag(); if (view === "aisle") drawAisle(...aisleAt); if (view === "basket") drawBag(); if (view === "ways") drawWays(); if (view === "practitioners") drawClinics(); if (view === "kids") drawKids(); if (view === "discover") drawDiscover(); if (view === "home") homeRow(); }
 
 /* Home: one row of real products. The shops are only asked once the row is near the screen. */
 let rowSeen = false;

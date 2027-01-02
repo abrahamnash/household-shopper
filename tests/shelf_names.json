@@ -907,5 +907,20 @@
 "Period Pads",
 "Menstrual Cup Cleaner wipes"
 ]
+},
+"x_travelmug": {
+"pass": [
+"Klean Kanteen Insulated Coffee Mug 355ml",
+"Stainless Steel Travel Mug, 16 oz",
+"Insulated Tumbler, Stainless Steel, 20 oz",
+"Reusable Coffee Cup Steel 340ml"
+],
+"refuse": [
+"Dark Roast Coffee K-Cups",
+"Menstrual Cup Stainless Case",
+"Plastic Travel Mug",
+"Kids Reusable Sippy Cup",
+"Measuring Cups Stainless Steel"
+]
 }
 }

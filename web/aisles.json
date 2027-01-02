@@ -243,10 +243,11 @@
     ]
    ],
    [
-    "Water",
+    "Bottles, cups and water",
     [
-     "x_waterjug",
-     "x_bottle"
+     "x_bottle",
+     "x_travelmug",
+     "x_waterjug"
     ]
    ],
    [
@@ -342,7 +343,7 @@
  "supplements": {
   "name": "Supplements",
   "photo": "cat-supplements",
-  "say": "You may not need any. We check each label for your allergies, and the strength where the shop shows it. For adults only.",
+  "say": "You may not need any. We check each label for your allergies, and the strength where the shop shows it. These are for adults. Children have their own shelf.",
   "start": [
    "d3",
    "omega",
@@ -409,6 +410,14 @@
    [
     "Creatine and collagen",
     []
+   ],
+   [
+    "For children",
+    [
+     "k_vitd",
+     "k_acd",
+     "k_multi"
+    ]
    ]
   ]
  },

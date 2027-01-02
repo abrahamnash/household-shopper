@@ -735,6 +735,19 @@
     "q2": "period cup"
    },
    "g": 1
+  },
+  "x_travelmug": {
+   "label": "Steel travel cup",
+   "q": "stainless steel travel mug",
+   "q2": "insulated coffee cup stainless",
+   "must": "(travel|coffee|insulated|commuter|reusable|to.?go|keep).*(mug|cup|tumbler)\\b|(mug|cup|tumbler)\\b.*(travel|stainless|steel|insulated|reusable)",
+   "not": "k.?cups?|pods?\\b|\\bcase\\b|plastic|bamboo fib|menstrual|period|diva|moon|measuring|sippy|toddler|baby|kids?\\b|shaker|ice cream|muffin|paper|sleeve|lid\\b(?!ded)|brush|filter|ground coffee|roast|beans|candle|suction|bra\\b|\\bset of 50\\b",
+   "home": true,
+   "g": 1,
+   "GB": {
+    "q": "reusable coffee cup steel",
+    "q2": "travel mug stainless"
+   }
   }
  },
  "words": [
@@ -1319,6 +1332,173 @@
    "country": "ALL",
    "q": "pasture raised eggs",
    "q2": "organic eggs"
+  },
+  {
+   "key": "x_popcorn",
+   "country": "CA",
+   "q": "popcorn kernels",
+   "q2": "popping corn organic"
+  },
+  {
+   "key": "x_bathcleaner",
+   "country": "CA",
+   "q": "bathroom cleaner",
+   "q2": "shower cleaner unscented"
+  },
+  {
+   "key": "x_wraps",
+   "country": "CA",
+   "q": "beeswax",
+   "q2": "food wrap"
+  },
+  {
+   "key": "x_periodpants",
+   "country": "CA",
+   "q": "period panties",
+   "q2": "leakproof underwear"
+  },
+  {
+   "key": "x_darkchoc",
+   "country": "US",
+   "q": "85% cacao dark chocolate",
+   "q2": "90% cocoa chocolate bar"
+  },
+  {
+   "key": "x_tompaste",
+   "country": "US",
+   "q": "tomato paste",
+   "q2": "double concentrated tomato"
+  },
+  {
+   "key": "coconut",
+   "country": "US",
+   "q": "organic coconut milk can",
+   "q2": "coconut milk unsweetened"
+  },
+  {
+   "key": "x_kimchi",
+   "country": "US",
+   "q": "napa cabbage kimchi",
+   "q2": "vegan kimchi"
+  },
+  {
+   "key": "storage",
+   "country": "US",
+   "q": "glass containers with lids",
+   "q2": "mason jars"
+  },
+  {
+   "key": "x_castiron",
+   "country": "US",
+   "q": "cast iron pan",
+   "q2": "cast iron frying pan"
+  },
+  {
+   "key": "x_waterjug",
+   "country": "US",
+   "q": "water filter pitcher",
+   "q2": "filter jug"
+  },
+  {
+   "key": "x_tissues",
+   "country": "US",
+   "q": "facial tissues",
+   "q2": "tissue box"
+  },
+  {
+   "key": "x_whitevinegar",
+   "country": "US",
+   "q": "distilled white vinegar",
+   "q2": "white vinegar organic"
+  },
+  {
+   "key": "x_glasscleaner",
+   "country": "US",
+   "q": "glass cleaner",
+   "q2": "window cleaner"
+  },
+  {
+   "key": "x_bathcleaner",
+   "country": "US",
+   "q": "bathroom cleaner",
+   "q2": "tub and tile cleaner"
+  },
+  {
+   "key": "x_shave",
+   "country": "US",
+   "q": "shave cream fragrance free",
+   "q2": "shave soap unscented"
   }
- ]
+ ],
+ "never": {
+  "x_matcha": "lemonade|almonds|drink|mushroom|elixir|biscuits?|granola|mulberry",
+  "x_blacktea": "banana|mushroom",
+  "x_greentea": "dragon ?fruit|pomegranate|blueberry|citrus|coconut|\\bcaps\\b",
+  "x_herbaltea": "\\bflavou?r\\b|\\d\\s?ml\\b|healtea|relief|belly comfort|nights\\b|nighty|echinacea|probiotic|coffee|chocolate|cinnamon apple|fresh mints|\\bwash\\b",
+  "x_coffee": "concentrate",
+  "x_decaf": "concentrate",
+  "x_cacao": "dark chocolate|\\bcups?\\b|mushroom|reishi|wafers|be well",
+  "oil": "chilli|\\bpeppers\\b",
+  "x_avooil": "seaweed|cleansing|covered bridge|\\bsolutions\\b|cliganic|pura d'or|handcraft blends",
+  "x_coconutoil": "fractionated|himalayan|pulling",
+  "x_ghee": "popcorn",
+  "x_seasalt": "sardines?|tuna|bakery|hardbite|garlic|lupins?|truffle|mushroom|pepper\\b|rice cakes|steak",
+  "x_acv": "\\bv?caps?\\b|bitters|\\bdiet\\b|\\b50 lbs\\b",
+  "coconut": "spiced|protein|chocolate",
+  "x_olives": "sticks|focaccia",
+  "blackbeans": "\\brice\\b",
+  "lentils": "crunchy|barbecue|madras|crispbread|orzo|elbows",
+  "chickpeas@GB": "triangles|chickpea cakes|crispbread|pesto",
+  "oats": "beverage|oat rice|\\bbran\\b|protein|chocolate",
+  "oats@GB": "digestives?|crumbles?|wraps?",
+  "quinoa": "\\bmac\\b|chocolate",
+  "rice": "crisps|rice paper|\\bmiso\\b|breadcrumbs",
+  "x_buckwheat": "cookies?|\\bloaf\\b|cakes?\\b|spread|honey|chocolate|biscuits?",
+  "x_millet": "rice cakes?",
+  "x_gfpasta": "seasoned",
+  "x_anchovies": "pesto",
+  "whitefish": "black cod|sablefish|collagen|marinated",
+  "x_walnuts": "milked|\\bchia\\b|snacks?\\b",
+  "x_almonds": "maple|tamari|bbq|matcha|honey|topper|caramel|truffles?|flapjacks?|morsels",
+  "x_cashews": "coconut",
+  "x_hazelnuts": "crispbread|crunch\\b|truffle|bennetto",
+  "x_pecans": "\\bdates?\\b",
+  "seeds": "butter|topper|vinegar",
+  "seeds@GB": "tamari|flax",
+  "x_chia": "walnuts?|wraps?",
+  "x_hemp": "butter",
+  "flax@GB": "q10|vitamin|cultures",
+  "x_peanutbutter": "pillows|cosmic dealer",
+  "x_tahini": "cashew",
+  "x_broth": "chocolate|collagen|seasoning|\\bfat\\b",
+  "x_kimchi": "kimchi chic|beauty",
+  "x_miso": "\\boil\\b|miso-?cup|nooch|biscuits?|\\bcod\\b|mushrooms?|caramel|maple",
+  "eggs": "protein|powder",
+  "berries": "spread|pur[eé]e|melties|months",
+  "berries@GB": "\\bglow\\b|\\bmask\\b",
+  "x_mixedberry": "melts?\\b|toddler|superfood",
+  "broccoli": "^broccoli, 100 ?g$|sprouting",
+  "x_turmeric": "broth|supergreens|protein|vinegar|\\bcaps\\b|\\d\\s?ml\\b",
+  "x_cinnamon": "\\d\\s?ml\\b|candies|incense|\\bcaps\\b|softgels?|berberine|celestial|honey|popcorn|\\bbars?\\b|maple",
+  "x_paprika": "broth",
+  "x_oregano": "\\d\\s?ml\\b|\\bv?caps\\b|\\d\"$",
+  "x_pepper": "sausage|puffs|steak",
+  "x_darkchoc": "\\bcups\\b|\\bbeef\\b",
+  "x_driedfruit": "applesauce|apple snacks",
+  "x_seaweed": "spicy|chipotle|rice cakes?|tempura|gomasio|crisps",
+  "turkey": "turkey tail|mushroom|coffee",
+  "x_dryerballs": "aroma",
+  "x_cloths": "cheese ?cloth|konjac|sea sponge",
+  "x_wraps": "compression|therapy|shoulder|\\bbread\\b|raw wrap",
+  "x_parchment": "\\bmat\\b",
+  "x_bottle": "\\bsoap\\b|lotion|food flask",
+  "shampoo": "medicated|psoriasis",
+  "x_conditioner": "medicated|psoriasis",
+  "x_floss": "(?<!un)flavou?red|watermelon|charcoal",
+  "x_toothbrush": "toothbrush protection|replacement",
+  "x_deodorant": "antiperspirant",
+  "x_diapers": "cleanser|liniment",
+  "x_wipes": "deodorant|\\bdude\\b|breast pump|body wipes",
+  "x_pads": "70 ?pcs|round pads|cooling|herbal infusion"
+ }
 }

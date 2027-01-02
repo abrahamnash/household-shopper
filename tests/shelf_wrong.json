@@ -1,0 +1,697 @@
+{
+"x_matcha": {
+"refuse": [
+"Matcha Lemonade - Raspberry, 355 ml",
+"Matcha Lemonade - Mango, 355 ml",
+"Matcha Lemonade - Lime, 355 ml"
+],
+"pass": [
+"DoMatcha - Organic Summer Harvest Matcha - 80 g",
+"DōMatcha Summer Harvest - Organic, 30g"
+]
+},
+"x_blacktea": {
+"refuse": [
+"Four O'Clock - Banana Cinnamon Spice Black Tea, 15 Count",
+"La Republica, Organic Mushroom Black Tea, 2.12 oz (60 g)"
+],
+"pass": [
+"Stash - Organic Earl Grey Tea, 16 Count",
+"Four O'Clock - Black Tea - Earl Grey, 16 Count"
+]
+},
+"x_greentea": {
+"refuse": [
+"Organic green tea - Dragon fruit, 100 g",
+"Pomegranate raspberry green tea and matcha, 18 bag",
+"Citrus green tea, 100g"
+],
+"pass": [
+"Celestial Seasonings - Organic Pure Green Tea, 18 Count",
+"Stash - Organic Premium Green Tea, 16 Count"
+]
+},
+"x_herbaltea": {
+"refuse": [
+"Peppermint flavour Organic, 59ml",
+"Herbal tea - Chamomile passionflower stress relief, 16 sac",
+"Peppermint Japanese Organic, 15ml"
+],
+"pass": [
+"Four O'Clock - Rooibos Classic Herbal Tea, 16 Count",
+"Organic Peppermint herbal tea, 40g"
+]
+},
+"x_coffee": {
+"refuse": [
+"Javvy Coffee, Coffee Concentrate, Decaf, 6 fl oz (177 ml)"
+],
+"pass": [
+"Romano Espresso Medium Blend Organic Coffee Beans, 454g",
+"Costa Rica Monte Verde Medium Organic Coffee Beans, 454g"
+]
+},
+"x_decaf": {
+"refuse": [
+"Javvy Coffee, Coffee Concentrate, Decaf, 6 fl oz (177 ml)"
+],
+"pass": [
+"Oscar Decaf - Whole beans, 300g",
+"Decaf - Whole beans, 300g"
+]
+},
+"x_cacao": {
+"refuse": [
+"Total Black Out Organic Dark Chocolate 100% Cocoa, 75g",
+"Dark Chocolate 85% Cocoa Coconut Cups, 98g",
+"Blume - Reishi Hot Cacao Blend, 125 g"
+],
+"pass": [
+"Processed cocoa powder organic, 224g",
+"Natural cocoa powder organic, 224g"
+]
+},
+"oil": {
+"refuse": [
+"Organic Bio Orto Red Hot Chilli Peppers in Extra Virgin Olive Oil 175g"
+],
+"pass": [
+"Organic - Extra Virgin Olive Oil, 500ml",
+"Organic Extra Virgin Olive Oil - Smooth flavor, 500 ml"
+]
+},
+"x_avooil": {
+"refuse": [
+"Gimme - Roasted Seaweed - Sea Salt & Avocado Oil, 9 g",
+"Gimme - Roasted Seaweed Snacks - Salt Avocado Oil, 6x5 g",
+"Premium roasted Seaweed - Sea salt & Avocado oil - Organic, 6 x 4.5g"
+],
+"pass": [
+"Avocado oil - 100% Pure, 250ml",
+"Simply Goodness - 100% Pure Avocado Oil, 1 L"
+]
+},
+"x_coconutoil": {
+"refuse": [
+"Coconut oil liquid pure fractionated, 118ml",
+"Pili Hunters™Organic Coconut Oil & Himalayan Salt, 1 lb ($2.50/oz)",
+"Georganics Coconut Oil Pulling Peppermint 100ml"
+],
+"pass": [
+"Nutiva - Liquid Coconut Oil, 236 mL",
+"Liquid coconut oil - Classic Organic, 237ml"
+]
+},
+"x_ghee": {
+"refuse": [
+"Lesser Evil - Popcorn - Oh My Ghee!, 140 g"
+],
+"pass": [
+"OG Ghee - Organic & Grass-Fed Ghee, 200 g",
+"Prasad Ayurveda - Organic Ghee Clarified Butter, 425 g"
+]
+},
+"x_seasalt": {
+"refuse": [
+"Sardines - Smoked in olive oil and sea salt, 120 g",
+"Carbs Bakery - Sea Salt, 150 g",
+"Raincoast Trading - Skipjack Tuna - Sea Salt, 142 g"
+],
+"pass": [
+"Herbamare Herbed Sea Salt, 125g",
+"Celtic sea salt - Light grey, 227 g"
+]
+},
+"x_acv": {
+"refuse": [
+"Naka Platinum - Organic Apple Cider Vinegar, 120 Vcaps",
+"Canadian Bitters - Apple Cider Vinegar, 250ml",
+"Platinum Naturals - Super Apple Cider Vinegar+, 180 Cap"
+],
+"pass": [
+"Bragg - Organic Apple Cider Vinegar - 946 mL",
+"Filsinger’s - Organic Apple Cider Vinegar - 500 g"
+]
+},
+"coconut": {
+"refuse": [
+"Curry Masala Spiced Coconut Milk - Organic, 400ml",
+"Lemongrass Ginger Spiced Coconut Milk - Organic, 400ml",
+"Coconut milk protein chocolate, 52 g"
+],
+"pass": [
+"Coconut milk - Light (5%) Organic, 400ml",
+"Coconut milk - Premium (17%) Organic, 400ml"
+]
+},
+"x_olives": {
+"refuse": [
+"Crispy Focaccia Sticks - Olives, 100 g"
+],
+"pass": [
+"Pitted olives Organic, 375ml",
+"Olives medley Organic, 375ml"
+]
+},
+"blackbeans": {
+"refuse": [
+"Eden - Org Mexican Rice & Black Beans - 398 mL"
+],
+"pass": [
+"Black beans Organic, 398ml",
+"Black turtle beans, 500 g"
+]
+},
+"lentils": {
+"refuse": [
+"Three Farmers - Crunchy Little Lentils, Barbecue, 140 g",
+"Madras Lentils, 285g",
+"Amisa Protein Lentil Crispbread 100g"
+],
+"pass": [
+"Organic red lentils, 1 kg",
+"Organic black beluga lentils, 1 kg"
+]
+},
+"chickpeas@GB": {
+"refuse": [
+"Rude Health Chickpea Triangles 80g",
+"Profusion Protein Chickpea Cakes Organic 100g",
+"Amisa Chickpea Crispbread 100g"
+],
+"pass": [
+"Planet Organic Chickpeas 500g",
+"Bold Bean Queen Organic Chickpeas 570g"
+]
+},
+"oats": {
+"refuse": [
+"Oat Beverage Chocolate Organic Gluten Free, 946ml",
+"Oat Rice - Garlic and Herbs, 454 g",
+"Oat Bran - Gluten free, 454g"
+],
+"pass": [
+"Stoked Oats - Gf Rolled Oats, 810 g",
+"Organic oat flakes instant, 300 g"
+]
+},
+"oats@GB": {
+"refuse": [
+"Doves Farm Fruit Oat Digestives 200g",
+"Island Bakery Oat Crumbles 125g",
+"Mountain Bread Oat Wraps 200g"
+],
+"pass": [
+"Planet Organic Porridge Oats 500g",
+"Amisa Organic Gluten Free Porridge Oats 325g"
+]
+},
+"quinoa": {
+"refuse": [
+"Gogo Quinoa - Mac & Vegan Cheese, 170 g",
+"Hu Almond Butter and Crispy Quinoa Dark Chocolate Bar 60g"
+],
+"pass": [
+"Gogo Quinoa - Organic Fusilli Rice & Quinoa, 227 g",
+"Quinoa Royal Red and White - Organic, 500g"
+]
+},
+"rice": {
+"refuse": [
+"One Degree Brown Rice Crisps 227 g",
+"Brown rice paper, 200 g",
+"Brown rice paper - Turmeric, 200 g"
+],
+"pass": [
+"Lundberg Family Farms - Brown Jasmine Rice, 227 g",
+"Brown Short Grain Rice - Organic, 907g"
+]
+},
+"x_buckwheat": {
+"refuse": [
+"Buckwheat Chocolate - Cookies, 240g",
+"Little Stream - Buckwheat Loaf, 680 g",
+"Goodness Me! - Buckwheat Unsalted Rice Cakes, 150 g, 150g / Buckwheat Unsalted"
+],
+"pass": [
+"Biowig Buckwheat Organic Cream, 350g",
+"Organic Roasted buckwheat (Kasha), 450g"
+]
+},
+"x_millet": {
+"refuse": [
+"Goodness Me! - Organic Millet Salted Rice Cakes, 150 g, 150g / Organic Millet Salted",
+"Rice cakes - Salted - Millet - Organic, 150g"
+],
+"pass": [
+"Biowig Millet Organic Cream, 350g",
+"Hulled Millet - Organic, 500g"
+]
+},
+"x_gfpasta": {
+"refuse": [
+"Plant-based seasoned pea protein - Spaghetti, 130 g"
+],
+"pass": [
+"Artisan pasta red lentil - Organic fusilli, 227 g",
+"Gogo Quinoa - Organic Fusilli Rice & Quinoa, 227 g"
+]
+},
+"x_anchovies": {
+"refuse": [
+"Organic Bio Orto Broccoli Pesto with Anchovies"
+],
+"pass": [
+"Sea Tales - Anchovy Fillets In Olive Oil, 45 g",
+"Wild Planet, Wild White Anchovies In Extra Virgin Olive Oil, 4.4 oz (125 g)"
+]
+},
+"whitefish": {
+"refuse": [
+"Alaskan Black Cod (Sablefish) - 6 oz",
+"Nutricost, Marine Collagen from Wild-Caught Pacific Cod, Unflavored, 8.1 oz (227 g)",
+"Wild Miso Marinated Black Cod, 140g"
+],
+"pass": [
+"Wild Hake, 140g",
+"Wild Haddock, 300g"
+]
+},
+"x_walnuts": {
+"refuse": [
+"Chia Walnuts Organic, 130g",
+"Milked walnuts - Unsweetened, 946ml",
+"Sunny Fruit, Have A Ball™, Organic Fruit & Nut Snacks, Fig & Walnut, 4.4 oz ( 126 g)"
+],
+"pass": [
+"Organic raw walnuts, 150g",
+"Elan Bio - Walnuts, 150 g"
+]
+},
+"x_almonds": {
+"refuse": [
+"Alegria - Hickory BBQ Almonds Organic, 150g",
+"Amandine - Maple Sea Salt Almonds, 150g",
+"Prana - Organic Samadhi Tamari Almonds, 150 g"
+],
+"pass": [
+"Organic raw almonds, 200g",
+"Prana - Org Raw Euro Almonds - 200 g"
+]
+},
+"x_cashews": {
+"refuse": [
+"Coconut Cashews Organic, 160g"
+],
+"pass": [
+"Organic raw cashews, 185g",
+"Elan Bio - Raw Cashews, 185 g"
+]
+},
+"x_hazelnuts": {
+"refuse": [
+"Crispbread - Hazelnut organic, 150 g",
+"Booja Booja Hazelnut Crunch - Two Truffle Packs 23g",
+"Bennetto Toasted Hazelnuts 80g"
+],
+"pass": [
+"Organic flood hazelnuts, 165g",
+"Prana - Hazelnuts, 250 g"
+]
+},
+"x_pecans": {
+"refuse": [
+"What a Date Pecan Singles",
+"What a Date Pecan - Snack Box 5 pcs",
+"What a Date Pecan Large Box 12 pcs"
+],
+"pass": [
+"Pecans Raw Organic, 180g",
+"Left Coast Organics - Organic Pecans, Raw, 200 g"
+]
+},
+"seeds": {
+"refuse": [
+"Raw pumpkin seed butter organic, 210g",
+"Salad Topper - Roasted Pumpkin Seeds with Apple Cider Vinegar, 100 g",
+"Dastony, Organic Sprouted Pumpkin Seed Butter, Ultra Smooth, 8 oz (227 g)"
+],
+"pass": [
+"Organic pumpkin seeds, 185g",
+"Elan Bio - Pumpkin Seeds, 185 g"
+]
+},
+"seeds@GB": {
+"refuse": [
+"Clearspring Tamari Roasted Pumpkin Seeds 35g",
+"Linwoods Milled Flaxseed, Sunflower & Pumpkin Seeds 425g"
+],
+"pass": [
+"Planet Organic Pumpkin Seeds 500g",
+"2die4 Activated Pumpkin Seeds 100g"
+]
+},
+"x_chia": {
+"refuse": [
+"Chia Walnuts Organic, 130g",
+"Mountain Bread Chia Seed Wraps 200g"
+],
+"pass": [
+"Chia and Flax Organic, 225g",
+"Manitoba Harvest - Organic Hemp + Chia & Flax, 198 g"
+]
+},
+"x_hemp": {
+"refuse": [
+"Raw hemp seed butter organic, 210g",
+"Wilderness Poets, Organic Raw Hemp Seed Butter, 8 oz (227 g)",
+"Dastony, Organic Hemp Seed Butter, Ultra Smooth, 8 oz (227 g)"
+],
+"pass": [
+"Raw shelled hemp seed Organic, 100g",
+"Manitoba Harvest - Organic Hemp Hearts, 200 g"
+]
+},
+"flax@GB": {
+"refuse": [
+"Linwoods Milled Flaxseed; Nuts & CO Q10 360g",
+"Linwoods Milled Flaxseed with Bio Cultures & Vitamin D 360g"
+],
+"pass": [
+"Linwoods Milled Flaxseed, Sunflower & Pumpkin Seeds 425g"
+]
+},
+"x_peanutbutter": {
+"refuse": [
+"Turtle Organic Pillows Peanut Butter & GF 300g",
+"Cosmic Dealer Peanut Butter & Black Sesame 20g"
+],
+"pass": [
+"Nuts to You Nut Butter - Organic Crunchy Peanut Butter, 500 g",
+"Creamy organic peanut butter + Salt, 375 g"
+]
+},
+"x_tahini": {
+"refuse": [
+"Artisana, Organics, Raw Cashini, Cashew, Tahini Butter, 14 oz (397 g)"
+],
+"pass": [
+"Nuts to You Nut Butter - Organic Fair Trade Smooth Tahini, 250 g",
+"Smooth Fair Trade Sesame Tahini - Organic, 250g"
+]
+},
+"x_broth": {
+"refuse": [
+"Bone Broth Collagen - Chocolate, 357g",
+"Organika - Bone Broth Beef - Chocolate, 300 g",
+"Bone Broth Seasoning Mix"
+],
+"pass": [
+"Beef bone broth with parsley and cumin, 500 ml",
+"Bone broth - Beef, tomato and smoked paprika, 500 ml"
+]
+},
+"x_kimchi": {
+"refuse": [
+"KimChi Chic Beauty, The Effin Liner®, Liquid Liner, 03 D.Brown + D.Brown, 0.26 fl oz (7.75 ml)",
+"KimChi Chic Beauty, Stage Proof Liquid Liner®, 01 Classic Brush, Blackest Black , 0.1 fl oz (3 ml)",
+"KimChi Chic Beauty, Lip Oil, 01 Huile, 0.15 fl oz (4.5 ml)"
+],
+"pass": [
+"Eden - Kimchi Sauerkraut, 447 mL",
+"Eden Foods, Organic Kimchi Sauerkraut, 18 oz (510 g)"
+]
+},
+"x_miso": {
+"refuse": [
+"Chili miso oil - Mild, 230 ml",
+"Chili miso oil - Spicy, 230 ml",
+"Chili oil - Curry miso, 230 ml"
+],
+"pass": [
+"Amano Foods - Organic Genmai Miso Paste, 400 g",
+"Amano Foods - Organic Shiro White Miso Paste, 400 g"
+]
+},
+"eggs": {
+"refuse": [
+"Nutricost, Organic Egg White Protein, Unflavored, 1 lb (454 g)"
+],
+"pass": []
+},
+"berries": {
+"refuse": [
+"Spread - Wild Blueberry, 235ml",
+"Le Fruit Organic Blueberry Spread, 235ml",
+"Wild blueberry purée, 150 ml"
+],
+"pass": []
+},
+"berries@GB": {
+"refuse": [
+"Sknfed Organic Blueberry Glow Face Mask 50g",
+"Manucurist - Active Glow Blueberry 15ml"
+],
+"pass": []
+},
+"x_mixedberry": {
+"refuse": [
+"Once Upon A Farm, Organic Coconut Melts, Toddler, Mixed Berry, 1 oz (28 g)",
+"Navitas Organics, Organic Superfood+® Berry Blend, 5.3 oz (150 g)"
+],
+"pass": []
+},
+"broccoli": {
+"refuse": [
+"Broccoli, 100g"
+],
+"pass": []
+},
+"x_turmeric": {
+"refuse": [
+"Bone broth - Chicken, turmeric and ginger, 500 ml",
+"Organic Traditions - Supergreens with Turmeric & Probiotics, 100 g",
+"Organika - Bone Broth Turmeric Protein Powder, 300 g"
+],
+"pass": [
+"Turmeric Organic, 67g",
+"Turmeric Powder Organic, 200g"
+]
+},
+"x_cinnamon": {
+"refuse": [
+"Cinnamon - leaf Organic, 15ml",
+"Honey and cinnamon candies, 85 g",
+"Celestial Seasonings - Cinnamon & Cardamom, 18 Count"
+],
+"pass": [
+"Ceylon cinnamon Organic, 59g",
+"Cha's Organics - True Cinnamon Quills, 80 g"
+]
+},
+"x_paprika": {
+"refuse": [
+"Bone broth - Beef, tomato and smoked paprika, 500 ml",
+"Broya - Bone Broth Beef Tomato & Smoked Paprika, 500 mL"
+],
+"pass": [
+"Paprika Organic, 74g",
+"Splendor Garden - Organic Paprika Smoked, 35 g"
+]
+},
+"x_oregano": {
+"refuse": [
+"Wild Oregano C93, 15ml",
+"New Roots Herbal - Wild Oregano w/ Garlic, 30ml",
+"Freeman Organic Herbs - Organic Oregano, 5.5\""
+],
+"pass": [
+"Oregano Organic, 25g",
+"Simply Organic - Oregano, 21 g"
+]
+},
+"x_pepper": {
+"refuse": [
+"Beef & Cracked Black Pepper Sausage, 360g",
+"Profusion Organic Protein Puffs Lemon & Black Pepper 40g",
+"Vilgain Organic Tender Steak Strips Black pepper 25g"
+],
+"pass": [
+"Black pepper Organic, 65g",
+"Splendor Garden - Organic Peppercorn, Black, 50 g"
+]
+},
+"x_darkchoc": {
+"refuse": [
+"Dark Chocolate 85% Cocoa Coconut Cups, 98g",
+"90% Lean Ground Beef - 1 lb pkg",
+"90% Lean Ground Beef Bundle - 25 lbs"
+],
+"pass": [
+"Giddy Yoyo - 100% Raw Dark Chocolate, 60 g",
+"Total Black Out Organic Dark Chocolate 100% Cocoa, 75g"
+]
+},
+"x_driedfruit": {
+"refuse": [
+"Organic Unsweetened Apple Snacks, 6 x 113g",
+"Applesnax - Organic Unsweetened Applesauce, 6x113 g"
+],
+"pass": [
+"Organic Dried Apricots, 250 g",
+"Organic dried plums, 5X 30 g"
+]
+},
+"x_seaweed": {
+"refuse": [
+"Seasnax - Seaweed Snack Spicy Chipotle, 5g",
+"Rice cakes - Unsalted - Nori seaweed - Organic, 150g",
+"Seaweed snacks - Crispy spicy flavour, 32g"
+],
+"pass": [
+"Organic whole seaweed sheets - Sushi Nori, 28 g",
+"Seasnax - Seaweed Snack Classic Olive, 5g"
+]
+},
+"turkey": {
+"refuse": [
+"Four Sigmatic, Gut Health, Organic Coffee with Probiotics and Turkey Tail Mushroom, Ground, Medium Roast, 10 oz (283 g)"
+],
+"pass": [
+"Pasture Raised Ground Turkey - 1 lb."
+]
+},
+"x_dryerballs": {
+"refuse": [
+"ZUM, Wool Dryer Balls with Aroma Blend, Frankincense & Myrrh, 4 Pieces",
+"ZUM, Wool Dryer Balls with Aroma Blend, Sea Salt, 4 Pieces"
+],
+"pass": [
+"Moss Creek - Pure Wool Dryer Balls, 3 PACK",
+"Essence of Life Organics - Wool Dryer Balls - Heart Felted, 3 Count"
+]
+},
+"x_cloths": {
+"refuse": [
+"If You Care - Enviro Friendly - Unbleached Cheese Cloth, 2 sq. yards",
+"Bulk konjac sponge - Soothing rose Flower, 1 unité",
+"Urban Spa - The All Natural Sea Sponge"
+],
+"pass": [
+"Your Green Kitchen - Compostable Sponge Cloth - Floral Cow, Each",
+"Essence of Life Organics - Heavy Duty Scrubbing Sponge, Each"
+]
+},
+"x_wraps": {
+"refuse": [
+"Strive, Reusable Compression Therapy, Compression Wrap , 1 Count",
+"TheraPearl, Color Changing Hot + Cold Reusable Pack, Shoulder Wrap with Strap, 1 Wrap",
+"Mountain Bread Spelt Wraps 200g"
+],
+"pass": [
+"Lunchskins, Compostable Clear Food Wrap, 100 Sq Ft (9.25 m²)",
+"Full Circle, Cling Wrap, Home Compostable, 150 sq ft (11.8 in x 1,830 in)"
+]
+},
+"x_parchment": {
+"refuse": [
+"Essence of Life Organics - Unparchment Baking Mat, Each"
+],
+"pass": [
+"If You Care - Enviro Friendly - Parchment Paper, 70 sq.ft.",
+"Large parchment paper molds, 60 un"
+]
+},
+"x_bottle": {
+"refuse": [
+"Hand Soap - Glass Bottle, 500ml",
+"Lotion - Glass Bottle, 500ml",
+"Black+Blum Insulated Food Flask - Olive 400ml"
+],
+"pass": [
+"Blender Bottle, Radian, Insulated Stainless Steel, Matte Black, 26 oz (770 ml)",
+"iHerb Goods, iHerb® Bohtal Insulated Sports Bottle, Green, 32 oz (960 ml)"
+]
+},
+"shampoo": {
+"refuse": [
+"Dermarest, Psoriasis, Maximum Strength Medicated Shampoo + Conditioner, Fragrance Free, 8 fl oz (236 ml)"
+],
+"pass": [
+"Super leaves Shampoo Extra gentle Unscented, 473ml",
+"Seaweed Bath Co. - Gentle Shampoo Unscented, 354 mL"
+]
+},
+"x_conditioner": {
+"refuse": [
+"Dermarest, Psoriasis, Maximum Strength Medicated Shampoo + Conditioner, Fragrance Free, 8 fl oz (236 ml)"
+],
+"pass": [
+"Super leaves Conditioner Extra gentle Unscented, 240ml",
+"Phillip Adam - Apple Cider Vinegar Unscented Conditioner, 355 mL"
+]
+},
+"x_floss": {
+"refuse": [
+"Grin - Floss Picks - Peach Flavoured, 80 Count",
+"Grin - Floss Picks - Watermelon, 80 Count",
+"Grin - Floss Picks - Grape Flavoured, 80 Conut"
+],
+"pass": [
+"Organic floss - Pure silk unscented, 30m",
+"RADIUS Vegan Xylitol Mint Floss - 55 yards"
+]
+},
+"x_toothbrush": {
+"refuse": [
+"Dr. Tung's, Ecosentials™, Snap-On Toothbrush Protection, Fresh Lime, 4 Count",
+"SURI Replacement Toothbrush Heads Morning Waves 3 heads"
+],
+"pass": [
+"Brush With Bamboo - Toothbrush - Bamboo Kids, Each",
+"Bamboo toothbrush - Superhero ultra soft, 1 unit"
+]
+},
+"x_deodorant": {
+"refuse": [
+"Arm & Hammer, UltraMax™, Solid Antiperspirant Deodorant, Unscented, 2.6 oz (73 g)",
+"Arm & Hammer, Ultra Max™, Antiperspirant Deodorant Solid, Unscented, 2.6 oz (73 g)",
+"Dove, Advanced Care, Antiperspirant Deodorant, Unscented, 2.6 oz (74 g)"
+],
+"pass": [
+"Green Beaver - Natural Deodorant - Unscented, 50 g",
+"Deodorant - Spray - Unscented, 236ml"
+]
+},
+"x_diapers": {
+"refuse": [
+"Mustela, Baby, Liniment Diaper Change Cleanser, 13.52 fl oz (400 ml)"
+],
+"pass": [
+"Baby Leaves Baby Diapers - Size 5 (11–16 kg), 20 unités",
+"Eco by NATY - Bioembrace Diapers Size 5, 22 Count"
+]
+},
+"x_wipes": {
+"refuse": [
+"fomin, Deodorant Wipes, Fragrance Free, 15 Individually Wrapped Wipes",
+"Dude Products, Flushable Wipes, XL, Fragrance Free, 3 Pack, 48 Wipes Each",
+"Dapple Baby, Breast Pump Wipes, Fragrance Free, 25 Wipes"
+],
+"pass": [
+"Attitude - Baby Wipes Unscented, 216 Count",
+"Nature Babycare - Sensitive Fragrance Free Wipes, 56 count"
+]
+},
+"x_pads": {
+"refuse": [
+"Organic cotton pads, 70pcs",
+"The Honey Pot Company, 100% Organic Cotton Cover, Cooling Herbal Infusion, Pads with Wings, Super, 16 Count",
+"Organyc Cotton Round Pads Biodeg 70 pcs"
+],
+"pass": [
+"Organic Cotton Daily Pads - Regular, 10 units",
+"Organic Cotton Panty Liners - Long, 64 units"
+]
+}
+}

@@ -1,0 +1,225 @@
+{
+ "checked": "2027-01-02",
+ "list": [
+  {
+   "id": "case-b12-and-falls",
+   "title": "Falls and tiredness, and a missed B12 problem",
+   "topic": "Hidden deficiencies",
+   "person": "A man in his 80s",
+   "what_happened": "He had been tired and falling for ten months, and had bleeding around the brain. He had taken metformin for diabetes for more than 25 years. Doctors noticed he could no longer feel vibration in his feet.",
+   "what_they_did": "A blood test found almost no vitamin B12. He was given B12 injections, his doctors changed his diabetes medicine, and he had surgery for the bleeding.",
+   "what_changed": "His nerve symptoms began to improve within a week. His walking and dizziness got better, though some loss of feeling in his feet stayed. His blood counts were better a month later.",
+   "catch": "One person. The bleeding and the surgery could also explain his falls and recovery. Age and a stomach acid medicine may have lowered his B12 as well.",
+   "lesson": "If you have taken metformin for years, ask your doctor about a simple B12 blood test. Keep taking your medicine until you’ve talked.",
+   "kind": "missed diagnosis",
+   "paper": {
+    "title": "Metformin-Associated Vitamin B12 Deficiency: An Underrecognized Complication",
+    "authors": "Thewjitcharoen Y and others",
+    "journal": "JCEM Case Reports",
+    "year": 2024,
+    "pmid": "38623534",
+    "doi": "10.1210/jcemcr/luae029",
+    "url": "https://doi.org/10.1210/jcemcr/luae029"
+   },
+   "free": true
+  },
+  {
+   "id": "case-diabetes-food-and-support",
+   "title": "Type 2 diabetes and a year of steady support",
+   "topic": "Blood sugar",
+   "person": "A woman in her 30s",
+   "what_happened": "She had lived with type 2 diabetes for about ten years. Her long-term sugar reading had climbed above 12%, even with insulin prescribed. Taking medicines every day had been hard, and she had once been in hospital with a dangerous sugar crisis.",
+   "what_they_did": "Her clinic set up monthly visits, a dietitian’s plan with fewer calories and carbohydrates, some fasting, and exercise that built up slowly. Her insulin was lowered step by step as her sugar fell.",
+   "what_changed": "Within about eight months her readings were below the diabetes range without diabetes medicine. At a year her long-term reading was 5.3%, and she weighed about a third less.",
+   "catch": "One person, with many changes at once, so nobody can say which helped. She had some low sugars early on. Follow-up was about a year. The authors reported no funding or conflicts.",
+   "lesson": "Food changes can drop sugar fast. If you take diabetes medicine, plan them with your care team, and never stop insulin on your own.",
+   "kind": "went well",
+   "paper": {
+    "title": "Type 2 diabetes remission: How does it work?",
+    "authors": "Ahmad Fuat MS and others",
+    "journal": "Malaysian Family Physician",
+    "year": 2021,
+    "pmid": "33948152",
+    "doi": "10.51866/cr1026",
+    "url": "https://doi.org/10.51866/cr1026"
+   },
+   "free": true
+  },
+  {
+   "id": "case-vitamin-d-poisoning",
+   "title": "Over twenty supplements, and far too much vitamin D",
+   "topic": "Supplements",
+   "person": "A middle-aged man",
+   "what_happened": "On advice from a private nutritionist, he began taking more than 20 supplements. About a month later he felt ill. Over nearly three months he had vomiting, tummy pain, cramps, thirst and a lot of weight loss.",
+   "what_they_did": "He stopped the supplements but still felt ill. Blood tests found dangerously high calcium, very high vitamin D and strained kidneys. He had eight days of hospital care with fluids, then medicine to lower calcium.",
+   "what_changed": "His kidney tests improved in hospital. Two months later his calcium had come down to the top of the normal range, but his vitamin D was still too high for the test to measure.",
+   "catch": "One person taking many products, with other health problems too, so more than one thing may have added to it. We saw no note of who paid for the report.",
+   "lesson": "Show your doctor or pharmacist everything you take, powders and drops included. With vitamin D, more isn’t better, and it leaves the body slowly.",
+   "kind": "went wrong",
+   "paper": {
+    "title": "Vitamin D intoxication and severe hypercalcaemia complicating nutritional supplements misuse",
+    "authors": "Alkundi A and others",
+    "journal": "BMJ Case Reports",
+    "year": 2022,
+    "pmid": "35793850",
+    "doi": "10.1136/bcr-2022-250553",
+    "url": "https://doi.org/10.1136/bcr-2022-250553"
+   },
+   "free": true
+  },
+  {
+   "id": "case-coeliac-in-the-joints",
+   "title": "Swollen joints that turned out to be coeliac disease",
+   "topic": "Hidden coeliac disease",
+   "person": "A woman in her 20s",
+   "what_happened": "For eight weeks her hands, wrists, knees and ankles were swollen and sore. A month of steroids and painkillers hadn’t fixed it. She had no tummy trouble at all, but her iron was very low.",
+   "what_they_did": "Tests for the usual kinds of arthritis were negative. Doctors looked for the cause of her low iron, and a camera test, tissue samples and a blood test showed coeliac disease. She began a gluten-free diet.",
+   "what_changed": "Her joints settled in three weeks. Her blood tests were back to normal after about 11 months, and her joints were still fine two years on.",
+   "catch": "One person. Some joint swelling clears by itself, and her earlier steroids may have helped. Most sore joints aren’t caused by coeliac disease.",
+   "lesson": "Ask for a coeliac blood test before you give up gluten. Going gluten-free first can hide the answer.",
+   "kind": "missed diagnosis",
+   "paper": {
+    "title": "Isolated polyarthritis revealing celiac disease: A case report",
+    "authors": "Mougui A and others",
+    "journal": "SAGE Open Medical Case Reports",
+    "year": 2023,
+    "pmid": "37434897",
+    "doi": "10.1177/2050313X231186305",
+    "url": "https://doi.org/10.1177/2050313X231186305"
+   },
+   "free": true
+  },
+  {
+   "id": "case-migraine-leafy-greens",
+   "title": "Frequent migraines and a diet full of greens",
+   "topic": "Migraine",
+   "person": "A man of about 60",
+   "what_happened": "He had lived with severe migraines for more than 12 years. By the time he was seen, he had a headache on 18 to 24 days a month. Medicines, avoiding trigger foods and stress work had not given him relief.",
+   "what_they_did": "He switched to mostly whole plant foods, with a generous helping of dark leafy greens every day, and wrote down what he ate. His usual treatment carried on alongside.",
+   "what_changed": "By the second month he had about one headache day, and by the third he had none. The paper says he was still free of migraine about seven years later.",
+   "catch": "One person, and migraine can ease by itself. He had another long-term condition whose treatment may have played a part. The authors declared no competing interests.",
+   "lesson": "A food and headache diary is useful to show your doctor. Don’t stop migraine medicine, or cut out whole food groups, on your own.",
+   "kind": "went well",
+   "paper": {
+    "title": "Chronic migraine reversal and prevention with the LIFE diet: a nutrient dense whole food plant-based diet (WFPBD)",
+    "authors": "Perzia BM and others",
+    "journal": "BMJ Case Reports",
+    "year": 2021,
+    "pmid": "34794983",
+    "doi": "10.1136/bcr-2021-243987",
+    "url": "https://doi.org/10.1136/bcr-2021-243987"
+   },
+   "free": true
+  },
+  {
+   "id": "case-turmeric-liver",
+   "title": "Turmeric capsules and an injured liver",
+   "topic": "Supplements",
+   "person": "A woman in her 40s",
+   "what_happened": "About six weeks after she started a turmeric supplement with black pepper, she felt tired and sick. Her urine turned dark and her skin turned yellow. Blood tests showed a badly irritated liver.",
+   "what_they_did": "She stopped the capsules the day before going to hospital. Doctors checked for viruses, alcohol, blocked bile ducts and immune illness, and found no other clear cause. A lab also tested the capsules.",
+   "what_changed": "Her liver tests were already improving by her third day in hospital. At a check about ten weeks after she fell ill, they were back to normal and the yellow colour had gone.",
+   "catch": "One person, and no liver sample was taken. Doctors rated the link as probable, not certain. This was a strong capsule, not turmeric in cooking. The authors had no financial ties to report.",
+   "lesson": "Natural doesn’t always mean safe. Get help quickly if your skin turns yellow or your urine turns dark, and mention every supplement.",
+   "kind": "went wrong",
+   "paper": {
+    "title": "Turmeric-Associated Drug-Induced Liver Injury",
+    "authors": "Sunagawa SW and others",
+    "journal": "ACG Case Reports Journal",
+    "year": 2022,
+    "pmid": "36600786",
+    "doi": "10.14309/crj.0000000000000941",
+    "url": "https://doi.org/10.14309/crj.0000000000000941"
+   },
+   "free": true
+  },
+  {
+   "id": "case-colitis-diet-then-medicine",
+   "title": "When diet helped, but medicine was needed too",
+   "topic": "Autoimmune and gut",
+   "person": "A woman in her 30s",
+   "what_happened": "She had had loose stools for nearly five years. A camera test and samples from her bowel showed mild ulcerative colitis, a long-term illness where the immune system inflames the bowel.",
+   "what_they_did": "She spent 19 days in hospital learning to eat a mostly plant-based diet. When blood tests and symptoms slipped again over the next months, doctors added a standard colitis medicine.",
+   "what_changed": "Her stools settled within days on the diet, but her bowel had hardly healed. About five months after the medicine was added, a camera test showed the colitis had gone quiet.",
+   "catch": "One person, and colitis comes and goes by itself. The authors created this diet and ran the programme. With both used, nobody can say how much each one did.",
+   "lesson": "Food can sit beside medicine, not in place of it. Feeling better isn’t proof of healing, so keep your check-ups.",
+   "kind": "went well",
+   "paper": {
+    "title": "Stepwise Treatment With Plant-Based Diet and Medication for Patient With Mild Ulcerative Colitis",
+    "authors": "Chiba M and others",
+    "journal": "The Permanente Journal",
+    "year": 2021,
+    "pmid": "35348099",
+    "doi": "10.7812/TPP/21.052",
+    "url": "https://doi.org/10.7812/TPP/21.052"
+   },
+   "free": true
+  },
+  {
+   "id": "case-lead-in-asthma-powder",
+   "title": "A powder for asthma that contained lead",
+   "topic": "Lead and remedies",
+   "person": "A child under 5",
+   "what_happened": "The child was pale, weak and very low in healthy red blood cells. Early tests, including one on the bone marrow, gave no answer. Days after going home, tummy pain, behaviour changes and high blood pressure brought the child back.",
+   "what_they_did": "Blood cells seen under a microscope pointed to lead. The family then mentioned a herbal powder, given for asthma over three winters. It held lead and mercury. The child had hospital treatment to remove the lead.",
+   "what_changed": "The child felt better quickly. But 18 months later the lead level was still high, with some delay in movement skills and ups and downs in mood. Doctors are keeping watch.",
+   "catch": "One child. Lab tests on the powder make the cause clear, but they can’t tell us about other remedies. Nobody can be sure the later difficulties came from lead alone.",
+   "lesson": "Tell your doctor about every remedy your child takes. If you have used an imported powder, ask about a blood test for lead.",
+   "kind": "went wrong",
+   "paper": {
+    "title": "Case Report: Severe lead poisoning due to exposure to ayurvedic herbal medicine",
+    "authors": "Cericola G and others",
+    "journal": "Frontiers in Pediatrics",
+    "year": 2025,
+    "pmid": "41244251",
+    "doi": "10.3389/fped.2025.1692561",
+    "url": "https://doi.org/10.3389/fped.2025.1692561"
+   },
+   "free": true
+  },
+  {
+   "id": "case-long-covid-pacing",
+   "title": "Resting before the crash after long COVID",
+   "topic": "Long-lasting fatigue",
+   "person": "Eleven people with long COVID",
+   "what_happened": "They had symptoms that dragged on after COVID, often flaring after too much activity. They were invited from support groups to try out a wrist tracker before a larger study began.",
+   "what_they_did": "For a few weeks each person wore a tracker that estimated their energy, and read simple guidance on pacing. Pacing means resting before you run out of energy.",
+   "what_changed": "Of nine who finished, eight found the guidance helpful. Seven had a flare, and six felt it was milder or shorter. Of seven who replied a year later, all still used the tracker.",
+   "catch": "Tiny, short, and no comparison group. People judged the results themselves, and symptom scores weren’t analysed. The trackers were free, and the authors run the larger study.",
+   "lesson": "Tiredness that lasts, or gets worse after activity, deserves a doctor’s visit. Pushing through isn’t right for everyone.",
+   "kind": "went well",
+   "paper": {
+    "title": "Wearable Devices Enable Long COVID Patients to Decrease Symptom Severity: A Case Series From Pilot User Testing",
+    "authors": "Goosen A and others",
+    "journal": "Cardiopulmonary Physical Therapy Journal",
+    "year": 2025,
+    "pmid": "40190996",
+    "doi": "10.1097/CPT.0000000000000268",
+    "url": "https://doi.org/10.1097/CPT.0000000000000268"
+   },
+   "free": true
+  },
+  {
+   "id": "case-five-foods-scurvy",
+   "title": "Five foods for a year, then scurvy",
+   "topic": "Restricted diets",
+   "person": "A man in his 50s",
+   "what_happened": "He had Crohn’s disease, which was under control. To keep it that way he had eaten only five foods, with no fruit or vegetables, for over a year. Then his legs became very painful and covered in deep bruises.",
+   "what_they_did": "Scans and clotting tests gave no answer, and he needed a blood transfusion. Doctors then looked at his skin again and asked what he ate. He was given vitamin C and helped to eat more widely.",
+   "what_changed": "His blood count rose quickly and the bruises cleared bit by bit. He was back on his usual Crohn’s medicine after a month, with no problems, and was well when last seen.",
+   "catch": "One person. His vitamin C was just inside the normal range, perhaps because he was eating better by then. His medicine had been paused too, so this was the likeliest answer, not a certain one.",
+   "lesson": "If you have cut out many foods, for any reason, ask for a dietitian. Your doctor can check for gaps.",
+   "kind": "went wrong",
+   "paper": {
+    "title": "When a diet is followed too strictly. Scurvy - An old disease in a modern gut: A case report",
+    "authors": "Guarino L and others",
+    "journal": "Medicine",
+    "year": 2025,
+    "pmid": "40760540",
+    "doi": "10.1097/MD.0000000000043688",
+    "url": "https://doi.org/10.1097/MD.0000000000043688"
+   },
+   "free": true
+  }
+ ]
+}

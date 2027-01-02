@@ -30,10 +30,10 @@ class Look(unittest.TestCase):
         """Each #part is a real part of the site, each guide exists, and the top and bottom are the same on every page."""
         built = ROOT / "docs"
         aisles = json.loads(read("aisles.json"))
-        parts = {"home", "shop", "recipes", "supplements", "check", "basket", "search", "ways", "practitioners", "research"} | {f"aisle/{a}" for a in aisles} | {f"aisle/{a}/{re.sub('[^a-z0-9]+', '-', n.lower())}" for a, x in aisles.items() for n, _ in x["cats"]} | {"dish/" + i for i in re.findall(r'\{ id: "(\w+)", kind', read("shop.js"))} | {"recipes/" + k for k in ("fish", "meat", "eggs", "beans", "quick")}
+        parts = {"home", "shop", "recipes", "supplements", "check", "basket", "search", "ways", "practitioners", "research", "research/children", "kids", "discover"} | {f"aisle/{a}" for a in aisles} | {f"aisle/{a}/{re.sub('[^a-z0-9]+', '-', n.lower())}" for a, x in aisles.items() for n, _ in x["cats"]} | {"dish/" + i for i in re.findall(r'\{ id: "(\w+)", kind', read("shop.js"))} | {"recipes/" + k for k in ("fish", "meat", "eggs", "beans", "quick")}
         main = (built / "index.html").read_text(encoding="utf-8")
         ids = set(re.findall(r'\bid="([^"]+)"', main))
-        for page in [built / "index.html", *(built / "guides").glob("*.html"), *(built / "journal").glob("*.html")]:
+        for page in [built / "index.html", built / "map.html", *(built / "guides").glob("*.html"), *(built / "journal").glob("*.html")]:
             text = page.read_text(encoding="utf-8")
             self.assertNotIn("{{", re.sub(r"<script>.*?</script>", "", text, flags=re.S), page.name)
             self.assertIn('class="site"', text); self.assertIn('class="foot"', text)

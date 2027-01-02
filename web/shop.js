@@ -220,7 +220,7 @@ function consider(gate, h, key, shop, p, today) {
   const v = p.variants.nodes.find(x => x.availableForSale !== false && +x.price.amount > 0);
   if (!v || p.requiresSellingPlan) return null;
   const full = v.title && !/^(default|\d{4,}$)/i.test(v.title) && !title.replace(/\s/g, "").toLowerCase().includes(v.title.replace(/\s/g, "").toLowerCase()) ? `${title}, ${v.title}` : title;
-  if (!n.must.test(title) || (n.not && n.not.test(full)) || !n.tabs && !n.any && NEVER.test(title)) return null;
+  if (!n.must.test(title) || (n.not && n.not.test(full)) || (n.never && n.never.test(full)) || !n.tabs && !n.any && NEVER.test(title)) return null;
   // Loose fresh food from a shop that sells it is judged as itself, so a serving idea on its page doesn't hold it up.
   const whole = n.veg ? n.veg.replace(/^bell /, "") : SHOPS[shop].fresh && n.bare?.[0].test(title) ? n.bare[1] : "", ingredients = whole ? "" : labelFrom(p.description), item = { name: whole || full, ingredients, contains: whole ? "" : containsLine(p.description), page_text: whole ? title : pageText(p.description) || title, kind: n.home ? "household" : ingredients ? null : "plain_food",
     label_market: SHOPS[shop].country, label_source: pageLink(shop, p.handle), label_checked: today };

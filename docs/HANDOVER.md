@@ -1,6 +1,6 @@
 # Handover
 
-Everything needed to carry on from another computer or another Claude account. Last updated on 2 January 2027, at version 0.14.0.
+Everything needed to carry on from another computer or another Claude account. Last updated on 2 January 2027, at version 0.15.0.
 
 ## What this is
 
@@ -57,7 +57,10 @@ To undo a bad release, run `git revert` on the commit, then publish again. Don't
 | `web/check.js`, `check.json`, `health.json` | The health check: how it works, its questions, and what it suggests, with sources |
 | `web/tested.json` | The Tested page and the notes on shelves: findings, named results, the FDA cinnamon list and open data. Recheck the FDA list often |
 | `web/ways.json`, `ways.js` | Ways of eating: what each person has published, the evidence, what we leave out and our matching dinners. Never use a person's photo or say they endorse us |
-| `web/shelves.json` | More products to look for, and better search words. `tests/shelf_names.json` holds names that should and shouldn't get in |
+| `web/shelves.json` | More products to look for, and better search words. `tests/shelf_names.json` holds names that should and shouldn't get in. `never` in `shelves.json` keeps out wrong things seen on a live shelf |
+| `web/kids.js`, `kids.json` | Children's vitamins, with official limits by age. Each limit has its source. Never loosen one |
+| `web/family.js`, `activities.json`, `discover.json`, `cases.json` | Healthy kids, Discover and the case stories. Discover goes out of date: recheck it every month or so |
+| `web/map/` | The map for eating out, built into `docs/map.html`. It's the only page that talks to map services. Labels are in `rules.json`. Leaflet is someone else's library: don't edit it |
 | `web/clinics.json`, `web/research.json`, `clinic.js` | Find a practitioner and the research library. Open each clinic's page again every few months, and check papers for retractions |
 | `web/makers.json` | Makers we looked up, with the page where each mark was seen |
 | `web/journal/` | The articles. Their order is `ORDER` in `tools/build_web.py`. Ones with the topic `True story` get a picture credit and sit in their own part. Use only facts with a source, and say plainly that we aren't connected with anyone named |
@@ -104,6 +107,8 @@ The tests check that every ingredient is used, and that no recipe names a food t
 - The health check is on the site, at Abraham's request on 2 January 2027. No clinician has signed off what it suggests. The list for a doctor to check is in the private pack.
 - No logo for now: the name on its own, with one plain line under it. Abraham was happy either way.
 - Practitioners are listed from pages we opened. We leave out clinics that push drips, peptides or "detox" cures. Nobody pays to be listed. Every clinic has a medical doctor, and naturopathic doctors are never listed (Abraham, 2 January 2027).
+- Map labels go by the kind of place, never by a visit, and always say why. No invented ratings or reviews; the Reviews link opens Google Maps.
+- Discover and the map stay small extras, never main features (Abraham, 2 January 2027).
 - Halal and kosher homes get no meat, as a shop page can't prove it.
 - Honey stays out of the carts, as we leave out added sugar. Venison stays out too, as wild game can hold lead from shot.
 - The basket lives in the browser tab. The tick on the notice is never remembered.
@@ -112,7 +117,7 @@ The tests check that every ingredient is used, and that no recipe names a food t
 
 ## What to do next
 
-1. **Have a doctor check the health check**: the "when to get help" lists, which answers show them, and the three supplements it may mention.
+1. **Have a doctor check the health check**: the "when to get help" lists, which answers show them, and the three supplements it may mention. Also the children's vitamin limits, the kids' articles, the case stories and "Science to watch" on Discover.
 2. **Fill a cart from the real shops, on a phone**, in Canada, the USA and the UK. Nobody has done this on the new page yet. Open each cart and check the food. Order nothing.
 3. **Set up a private feedback form.** The current link opens a public GitHub page.
 4. **Get five families to try it**, including one with an allergy. First ask a pharmacist, dietitian or allergy specialist to look at it.

@@ -1,0 +1,447 @@
+{
+ "checked": "2027-01-02",
+ "warning": "Most healthy children don’t need vitamins, but official advice does suggest vitamin D for many. Too much can harm a child, and iron can kill. Ask a pharmacist, doctor or health visitor first. Buy only what’s made for your child’s age, follow its label, give one product at a time, and lock it away.",
+ "advice": [
+  {
+   "id": "vitd",
+   "name": "Vitamin D",
+   "who": "Birth to 17, and above all babies and under-5s",
+   "food": "Oily fish, egg yolks, some cereals. Cow’s milk has it in Canada and the US, not the UK.",
+   "most_children": "Many do, because food alone rarely gives enough: breastfed babies everywhere, and all UK children aged 1 to 4.",
+   "ask_first": "Anyone whose baby was born early, has formula, has kidney, liver or calcium problems, takes medicine, or lives in the far north of Canada.",
+   "why": "It helps the body take in calcium for bones. Too little can cause rickets, and too much can make a child ill.",
+   "CA": {
+    "say": "Breastfed babies and toddlers under 2: 400 IU (10 µg) a day. Under-2s who drink no cow’s milk need the same. From 2, serve food with vitamin D every day, or give 400 IU (10 µg).",
+    "source": "https://www.canada.ca/en/health-canada/services/canada-food-guide/resources/nutrition-healthy-term-infants/nutrition-healthy-term-infants-recommendations-birth-six-months/6-24-months.html"
+   },
+   "US": {
+    "say": "400 IU (10 mcg) a day before the first birthday, then 600 IU (15 mcg) a day. Babies who drink enough fortified formula don’t need drops. Ask your pediatrician how much your child already gets.",
+    "source": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Vitamin-Iron-Supplements.aspx"
+   },
+   "GB": {
+    "say": "Under 1: 8.5 to 10 micrograms a day, unless they have more than 500ml of formula. Ages 1 to 4: 10 micrograms (400 IU) every day. Over 4: think about 10 micrograms in autumn and winter.",
+    "source": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-d/"
+   }
+  },
+  {
+   "id": "acd",
+   "name": "Vitamins A, C and D together",
+   "who": "6 months to 5 years (UK advice only)",
+   "food": "A: carrots, sweet potato, dark greens, dairy. C: oranges, strawberries, peppers, broccoli, tomatoes.",
+   "most_children": "In the UK, yes, from 6 months to 5 years; in Canada and the US, no.",
+   "ask_first": "Anyone whose child has formula, already takes drops or fish oil, or has liver or kidney disease.",
+   "why": "The UK gives it as a safety net for young children who may not get enough A and D. Free drops are there for families on Healthy Start.",
+   "CA": {
+    "say": "There’s no advice to give these three together. Vitamin and mineral supplements aren’t usually needed when a child eats a variety of healthy food. Vitamin D has its own advice.",
+    "source": "https://www.canada.ca/en/health-canada/services/food-guide/explore/dietary-guidelines/applying/advice-vitamin-mineral-supplementation.html"
+   },
+   "US": {
+    "say": "There’s no advice to give these three together. Pediatricians say a healthy child who eats well doesn’t need extra vitamins, and that very large amounts of A, C or D can be poisonous.",
+    "source": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx"
+   },
+   "GB": {
+    "say": "A daily supplement of A, C and D from 6 months to 5 years. Skip it if your baby drinks more than 500ml of formula a day. Healthy Start drops hold 233 micrograms A, 20mg C and 10 micrograms D.",
+    "source": "https://www.nhs.uk/baby/weaning-and-feeding/vitamins-for-children/"
+   }
+  },
+  {
+   "id": "iron",
+   "name": "Iron",
+   "who": "All ages. Only when a doctor, nurse or dietitian says so",
+   "food": "Meat, fish, eggs, beans, lentils, fortified cereal. Fruit or tomatoes at the same meal help it go in.",
+   "most_children": "No, most healthy children who eat solid food don’t need an iron supplement.",
+   "ask_first": "Everyone. Ask soon if your child was born early or small, eats no meat, or drinks a lot of milk.",
+   "why": "Iron makes healthy blood and helps the brain grow, but an overdose can kill a small child, so we don’t offer it for children.",
+   "CA": {
+    "say": "Children over 1 don’t usually need an iron supplement, so check with your doctor first. Low birth weight babies do need one, and the doctor sets the amount.",
+    "source": "https://caringforkids.cps.ca/handouts/healthy-living/iron_needs_of_babies_and_children"
+   },
+   "US": {
+    "say": "Breastfed babies: 1 mg for each kg of body weight a day from 4 months, until they eat iron-rich foods. Babies are tested for low iron at 12 months. Agree any iron with your pediatrician.",
+    "source": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Vitamin-Iron-Supplements.aspx"
+   },
+   "GB": {
+    "say": "Children aged 1 to 5 don’t need iron supplements unless a health professional advises it. Keep offering foods with iron. Very high doses can kill, and children are most at risk.",
+    "source": "https://www.gov.uk/government/publications/sacn-report-feeding-young-children-aged-1-to-5-years/feeding-young-children-aged-1-to-5-years-summary-report"
+   }
+  },
+  {
+   "id": "omega3",
+   "name": "Omega-3",
+   "who": "From 2 years, as food first",
+   "food": "Salmon, sardines, trout, herring. Without fish: ground flax, chia, walnuts (ground for small children), rapeseed (canola) oil.",
+   "most_children": "No, a supplement is a choice, not a need, if your child eats oily fish.",
+   "ask_first": "Anyone whose child has a fish or shellfish allergy, a bleeding problem, an operation coming up, or takes medicine.",
+   "why": "DHA is part of the brain and eyes. European advisers put enough at about 250 mg of EPA and DHA a day from age 2, and 100 mg of DHA before that.",
+   "CA": {
+    "say": "Offer fish, mainly oily fish, building up to two servings a week by age 2. We found no official Canadian advice to give healthy children omega-3 supplements.",
+    "source": "https://www.canada.ca/en/health-canada/services/canada-food-guide/resources/nutrition-healthy-term-infants/nutrition-healthy-term-infants-recommendations-birth-six-months/6-24-months.html"
+   },
+   "US": {
+    "say": "Small servings of different fish once or twice a week. NIH says no recommended amount of EPA and DHA has been set. We found no AAP advice to give healthy children supplements.",
+    "source": "https://www.healthychildren.org/English/safety-prevention/all-around/Pages/Protecting-Your-Children-From-Contaminated-Fish.aspx"
+   },
+   "GB": {
+    "say": "At least 1 portion of oily fish a week. Boys should have no more than 4 portions, and girls no more than 2. NHS advice is about fish, not supplements.",
+    "source": "https://www.nhs.uk/baby/weaning-and-feeding/what-to-feed-young-children/"
+   }
+  },
+  {
+   "id": "multi",
+   "name": "Multivitamins",
+   "who": "From 1 year, if a child’s diet is very limited",
+   "food": "Different fruit and vegetables, whole grains, dairy or fortified swaps, beans, eggs, fish and meat.",
+   "most_children": "No, most healthy children who eat a mix of foods don’t need a multivitamin.",
+   "ask_first": "Anyone whose child eats very few foods, isn’t growing well, has a long-term illness or takes medicine.",
+   "why": "A US survey found that supplements pushed some young children over the safe limit for vitamin A, folic acid and zinc.",
+   "CA": {
+    "say": "Supplements aren’t usually needed when a child eats a variety of healthy food. Children on vegan diets may need one, so ask your family doctor or a dietitian.",
+    "source": "https://www.canada.ca/en/health-canada/services/food-guide/explore/dietary-guidelines/applying/advice-vitamin-mineral-supplementation.html"
+   },
+   "US": {
+    "say": "Most healthy kids don’t need one. A child may if they don’t get enough from food or have a health problem that leaves them short. Talk to your pediatrician before you start.",
+    "source": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Do-Kids-Really-Need-Vitamins-or-Supplements-to-Stay-Healthy-and-Boost-Immunity.aspx"
+   },
+   "GB": {
+    "say": "From 6 months to 5 years, a daily supplement with A, C and D is advised. A full multivitamin isn’t. Never give two at once, and check what else is in it with a pharmacist.",
+    "source": "https://www.nhs.uk/baby/weaning-and-feeding/vitamins-for-children/"
+   }
+  },
+  {
+   "id": "b12",
+   "name": "Vitamin B12 for vegan children",
+   "who": "Any child who eats no meat, fish, eggs or dairy, and babies breastfed by a vegan mother",
+   "food": "Fortified cereal, fortified soya drink, yeast extract. Meat, fish, eggs and dairy for those who eat them.",
+   "most_children": "No, only children who eat little or no animal food.",
+   "ask_first": "Every vegan family with a baby or child, and any breastfeeding mother who is vegan.",
+   "why": "A baby who runs low on B12 can have lasting nerve damage.",
+   "CA": {
+    "say": "B12 is naturally only in animal foods, so offer foods with it added. Vegan children may need a supplement. Ask your family doctor or a dietitian.",
+    "source": "https://caringforkids.cps.ca/handouts/healthy-living/vegetarian_diets_for_children_and_teens"
+   },
+   "US": {
+    "say": "Vegan children should take a B12 supplement or eat foods with B12 added. Your pediatrician can say how much, and can check it with a blood test.",
+    "source": "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/My-child-wants-to-be-a-vegetarian-Is-that-ok.aspx"
+   },
+   "GB": {
+    "say": "Vegans have few sources of B12 and may need a supplement as well as fortified foods. The page gives no child amount, so ask a health visitor or dietitian.",
+    "source": "https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegan-diet/"
+   }
+  },
+  {
+   "id": "fluoride",
+   "name": "Fluoride",
+   "who": "All ages. Ask the dentist, don’t buy it as a supplement",
+   "food": "It comes from tap water in some areas and from toothpaste, not from food.",
+   "most_children": "No, toothpaste and the dentist are enough for most children.",
+   "ask_first": "Everyone. It’s the dentist’s or doctor’s call.",
+   "why": "It protects teeth, but too much while teeth are growing can mark them.",
+   "CA": {
+    "say": "Most children don’t need fluoride drops or lozenges. If your water has 0.3 ppm or less, ask your dentist or doctor about them. First dental visit by 12 months.",
+    "source": "https://caringforkids.cps.ca/handouts/healthy-living/healthy_teeth_for_children"
+   },
+   "US": {
+    "say": "None before 6 months. After that, your pediatrician or dentist decides, based on your water. Under 0.3 ppm may mean your child needs them.",
+    "source": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Fluoride-Supplements.aspx"
+   },
+   "GB": {
+    "say": "Use fluoride toothpaste twice a day: a smear up to age 3, then a pea-sized amount to 6. From 3, children should be offered fluoride varnish at the dentist at least twice a year.",
+    "source": "https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/"
+   }
+  },
+  {
+   "id": "dairyfree",
+   "name": "Calcium and iodine without dairy",
+   "who": "Children who have no milk, cheese or yogurt",
+   "food": "Fortified soya drink, calcium-set tofu, beans, kale, tinned fish with bones. Iodine: white fish, eggs.",
+   "most_children": "No, fortified drinks and food cover most dairy-free children, so supplements are for a dietitian to decide.",
+   "ask_first": "Every family with a milk allergy, a vegan child, or a child with a thyroid problem. Ask for a dietitian.",
+   "why": "Calcium builds bones and iodine runs the thyroid. Too much iodine can upset the thyroid, and the amount in seaweed varies widely.",
+   "CA": {
+    "say": "Calcium foods each day: 2 servings at ages 1 to 3, 2 or 3 at 4 to 8, 3 or 4 from 9. From 2, fortified plain soy drink counts. Other plant drinks aren’t usually recommended.",
+    "source": "https://caringforkids.cps.ca/handouts/preteens-and-teens/healthy-bones-in-children-youth"
+   },
+   "US": {
+    "say": "Get calcium from food first: fortified soy milk, tofu, beans, kale, canned salmon with bones. If that isn’t enough, your pediatrician may suggest a supplement. NIH lists dairy-free eaters as at risk of low iodine.",
+    "source": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/calcium-the-bone-builder-kids-and-teens-need.aspx"
+   },
+   "GB": {
+    "say": "From 1, choose an unsweetened soya, oat or almond drink with calcium, iodine, B12 and vitamin D added. No rice drinks under 5. See your health visitor or GP before you swap milk.",
+    "source": "https://www.uhsussex.nhs.uk/resources/managing-cows-milk-protein-allergy-cmpa/"
+   }
+  },
+  {
+   "id": "probiotics",
+   "name": "Probiotics",
+   "who": "Healthy children don’t need them",
+   "food": "Plain live yogurt, kefir, sauerkraut, kimchi, miso, tempeh.",
+   "most_children": "No, no official body we read advises them for healthy children.",
+   "ask_first": "Never give them without a doctor to a baby born early, or a child who is very ill, has a weak immune system or has a central line.",
+   "why": "Some kinds may help with one problem, such as diarrhoea from antibiotics, and your doctor can name the right one. In babies born early they have caused serious infections.",
+   "CA": {
+    "say": "They’re generally safe for healthy children, but nobody knows how much to give or for how long. Talk to your health care provider, pharmacist or dietitian before you buy one.",
+    "source": "https://caringforkids.cps.ca/handouts/healthy-living/probiotics-and-children"
+   },
+   "US": {
+    "say": "Fermented foods are the best source, and powders or tablets are a last resort. NIH says expert groups make no recommendation for or against them in healthy people.",
+    "source": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Do-Kids-Really-Need-Vitamins-or-Supplements-to-Stay-Healthy-and-Boost-Immunity.aspx"
+   },
+   "GB": {
+    "say": "There’s little evidence for many of the claims, and they’re sold as food, so they aren’t tested like medicines. The page gives no advice for children.",
+    "source": "https://www.nhs.uk/tests-and-treatments/probiotics/"
+   }
+  }
+ ],
+ "avoid": [
+  {
+   "what": "Adult-strength vitamins",
+   "why": "One adult or pregnancy tablet can hold more than a small child’s daily limit, and the iron in them is a real poisoning risk. Use only products labelled for your child’s age.",
+   "source": "https://www.poison.org/articles/iron-poisoning"
+  },
+  {
+   "what": "Melatonin without a doctor",
+   "why": "In Canada it has needed a prescription for under-18s since 2 June 2026. In the UK a specialist decides. US pediatricians say talk to them first, and tests have found some products far stronger than the label.",
+   "source": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/prescription-drug-list/notices-changes/qualifier-pediatric-melatonin-amendment.html"
+  },
+  {
+   "what": "Herbal remedies, such as echinacea",
+   "why": "UK regulators say herbal cold remedies aren’t generally for under-12s, and echinacea shouldn’t be given to them because of a small risk of serious allergic reactions. Herbal products can also be mixed with other things.",
+   "source": "https://www.gov.uk/government/news/are-you-accidentally-doubling-up-on-your-cold-and-flu-medicines"
+  },
+  {
+   "what": "Cod liver oil or fish liver oil on top of vitamins",
+   "why": "Fish liver oil is rich in vitamins A and D. With vitamin drops or a multivitamin, the two can add up to too much. The NHS says don’t give both.",
+   "source": "https://www.nhs.uk/baby/weaning-and-feeding/vitamins-for-children/"
+  },
+  {
+   "what": "Protein powders, creatine and muscle products",
+   "why": "Studies haven’t shown that they help young athletes, and products are often contaminated or wrongly labelled. Some bodybuilding products hide steroids.",
+   "source": "https://www.healthychildren.org/English/healthy-living/sports/Pages/Performance-Enhancing-Substances.aspx"
+  },
+  {
+   "what": "Weight-loss pills",
+   "why": "Some hold dangerous amounts of caffeine or hidden medicines.",
+   "source": "https://www.nccih.nih.gov/health/tips/things-to-know-about-dietary-supplements-for-children-and-teens"
+  },
+  {
+   "what": "Mega doses of any vitamin",
+   "why": "Large amounts of vitamins A, C or D can make a child ill, from nausea and rashes to worse.",
+   "source": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx"
+  },
+  {
+   "what": "Iron without a doctor’s advice",
+   "why": "Most children over 1 don’t need it, and too much can kill.",
+   "source": "https://caringforkids.cps.ca/handouts/healthy-living/iron_needs_of_babies_and_children"
+  },
+  {
+   "what": "Kelp, seaweed or iodine pills",
+   "why": "The iodine in seaweed varies widely, and a young child’s daily limit is low. Ask a professional first.",
+   "source": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/"
+  },
+  {
+   "what": "Loose or unlabelled gummies and vitamins",
+   "why": "Without a label you can’t check the age, the dose or the allergens. A maker had to recall gummies sold this way in Canada.",
+   "source": "https://recalls-rappels.canada.ca/en/alert-recall/unlabelled-herbaland-brand-gummy-vitamins-and-supplements-sold-bulk-may-pose-serious"
+  },
+  {
+   "what": "Probiotics for babies born early, unless the hospital gives them",
+   "why": "They can cause infections that may be fatal.",
+   "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/"
+  }
+ ],
+ "safety": [
+  {
+   "id": "label",
+   "say": "Follow the label on the product you bought. Give only the amount it lists for your child’s age, and never more. If you aren’t sure, ask a pharmacist.",
+   "source": "https://www.nhs.uk/baby/weaning-and-feeding/vitamins-for-children/"
+  },
+  {
+   "id": "sweets",
+   "say": "Gummies aren’t sweets. Never call them sweets or candy, and don’t let children help themselves.",
+   "source": "https://www.cdc.gov/medication-safety/php/toolkit/index.html"
+  },
+  {
+   "id": "lock",
+   "say": "Keep every vitamin up high, out of sight and locked. Close the cap each time. Don’t leave the bottle on the counter or in a bag.",
+   "source": "https://www.cdc.gov/medication-safety/php/toolkit/index.html"
+  },
+  {
+   "id": "iron",
+   "say": "Iron can kill a small child. That includes iron in adult, pregnancy and children’s multivitamins. If a child may have swallowed some, get help at once, even if they look well.",
+   "source": "https://www.poison.org/articles/iron-poisoning"
+  },
+  {
+   "id": "one",
+   "say": "One product at a time. Don’t give two that hold the same vitamin, such as drops with a multivitamin, or either with cod liver oil.",
+   "source": "https://www.nhs.uk/baby/weaning-and-feeding/vitamins-for-children/"
+  },
+  {
+   "id": "choke",
+   "say": "No gummies under 4: they can choke a small child. No chewable tablets under 3. For little ones, use drops, and sit with them.",
+   "source": "https://recalls-rappels.canada.ca/en/alert-recall/nature-s-bounty-kids-multivitamin-gummies-recalled-due-missing-label-information-could"
+  },
+  {
+   "id": "drops",
+   "say": "Check how many drops make one dose. Brands differ, and mistakes with vitamin D drops have made babies very ill. Use only the dropper in the box.",
+   "source": "https://www.gov.uk/government/publications/vitamin-d/statement-on-the-potential-effects-of-excess-vitamin-d-intake-during-preconception-pregnancy-and-lactation"
+  },
+  {
+   "id": "formula",
+   "say": "Formula already has vitamins in it. Before you give a formula-fed baby any drops, ask your health visitor, pharmacist or doctor.",
+   "source": "https://www.nhs.uk/baby/weaning-and-feeding/vitamins-for-children/"
+  },
+  {
+   "id": "poison_CA",
+   "say": "Canada: call 1-844-POISON-X (1-844-764-7669), or 1-800-463-5060 in Quebec. Call 911 if the child is unconscious, not breathing or having a seizure.",
+   "source": "https://infopoison.ca/wp-content/uploads/2026/03/27-25-4057-POISON-X_POSTER_CANADA.pdf"
+  },
+  {
+   "id": "poison_US",
+   "say": "US: call Poison Help on 1-800-222-1222 straight away, even if you aren’t sure. Call 911 if the child has collapsed, has a seizure, can’t breathe well or won’t wake.",
+   "source": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/melatonin-and-childrens-sleep.aspx"
+  },
+  {
+   "id": "poison_GB",
+   "say": "UK: call 999 if the child has trouble breathing, changes colour or passes out. If they seem well, call 111 now. Take the packet with you to A&E.",
+   "source": "https://www.hey.nhs.uk/patient-leaflet/accidental-poisoning-in-children/"
+  }
+ ],
+ "items": {
+  "k_vitd": {
+   "label": "Children's vitamin D drops or spray",
+   "must": "^(?=.*\\b(?:kids?|kiddies|child(?:ren)?s?|bab(?:y|ies)|infants?|toddlers?|juniors?)\\b)(?=.*(?:\\bvitamins? ?d-?[23]?\\b|\\bd-?3\\b|\\bd.?drops\\b))",
+   "not": "\\badults?\\b|grown.?ups?|\\b(?:wo)?m[ea]n(?:['’]?s)?\\b|\\bseniors?\\b|\\bteen(?:s|agers?)?\\b|\\bfamily\\b|pre.?natal|ante.?natal|post.?natal|pregnan|conception|breast.?feeding|\\bnursing\\b|\\bm[ou]ms?\\b|\\bmothers?\\b|child.?(?:resistant|proof|bearing)|(?:high|extra|double|triple|max(?:imum)?|super|ultra|professional).?(?:strength|potency|dose)|\\bmega|\\bloading\\b|weekly|monthly|melatonin|sleep|\\bnight|bed.?time|\\bcalm|relax|stress|adhd|elderberr|sambuc|echinacea|ashwagandha|ginseng|astragalus|propolis|\\bherb(?:s|al)?\\b|homeopath|\\bcbd\\b|hemp|cannabi|detox|cleanse|weight|slim|\\benergy\\b|caffeine|protein|creatine|muscle|\\bliver\\b|krill|\\bkelp\\b|bundle|\\b(?:set|kit|duo|trio)\\b|multi.?(?:pack|buy|purpose)|cream|lotion|\\bbalm\\b|shampoo|\\bwash\\b|toothpaste|sun.?screen|diaper|napp(?:y|ies)|\\btest(?:s|ing)?\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(?:y|ies)|kitten|\\bbulk\\b|refill|k-?2\\b|calcium|magnesium|\\bzinc\\b|omega|\\bdha\\b|probiotic|multi|vitamins? ?[abcek]\\b|(?:\\+|&|,|\\band) ?(?:vitamin )?[abcek]-?\\d{0,2}\\b|(?<!\\b(?:no|without|zero|free of|free from|excludes) (?:added )?)\\biron\\b(?!.?free)|ferrous|ferric",
+   "care": "Follow the label for your child’s age, and ask a pharmacist, doctor or health visitor first. Count the vitamin D in formula and other vitamins. Check how many drops make one dose.",
+   "more": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-d/",
+   "CA": {
+    "label": "Children’s vitamin D drops",
+    "q": "kids vitamin d drops",
+    "q2": "baby vitamin d3 drops 400 iu"
+   },
+   "US": {
+    "label": "Children’s vitamin D drops",
+    "q": "kids vitamin d3 drops",
+    "q2": "baby vitamin d drops 400 iu"
+   },
+   "GB": {
+    "label": "Children’s vitamin D drops or spray",
+    "q": "children's vitamin d drops",
+    "q2": "baby vitamin d spray"
+   },
+   "countries": [
+    "CA",
+    "US",
+    "GB"
+   ],
+   "q": "kids vitamin d drops",
+   "q2": "baby vitamin d3 drops 400 iu"
+  },
+  "k_acd": {
+   "label": "Children's vitamins A, C and D",
+   "must": "^(?=.*\\b(?:kids?|kiddies|child(?:ren)?s?|bab(?:y|ies)|infants?|toddlers?|juniors?)\\b)(?=.*(?:\\bvitamins? ?a\\b.{0,14}\\bc\\b.{0,16}\\bd-?3?\\b|\\ba ?[,+&]? ?c ?(?:,|\\+|&|and)? ?d-?3?\\b))",
+   "not": "\\badults?\\b|grown.?ups?|\\b(?:wo)?m[ea]n(?:['’]?s)?\\b|\\bseniors?\\b|\\bteen(?:s|agers?)?\\b|\\bfamily\\b|pre.?natal|ante.?natal|post.?natal|pregnan|conception|breast.?feeding|\\bnursing\\b|\\bm[ou]ms?\\b|\\bmothers?\\b|child.?(?:resistant|proof|bearing)|(?:high|extra|double|triple|max(?:imum)?|super|ultra|professional).?(?:strength|potency|dose)|\\bmega|\\bloading\\b|weekly|monthly|melatonin|sleep|\\bnight|bed.?time|\\bcalm|relax|stress|adhd|elderberr|sambuc|echinacea|ashwagandha|ginseng|astragalus|propolis|\\bherb(?:s|al)?\\b|homeopath|\\bcbd\\b|hemp|cannabi|detox|cleanse|weight|slim|\\benergy\\b|caffeine|protein|creatine|muscle|\\bliver\\b|krill|\\bkelp\\b|bundle|\\b(?:set|kit|duo|trio)\\b|multi.?(?:pack|buy|purpose)|cream|lotion|\\bbalm\\b|shampoo|\\bwash\\b|toothpaste|sun.?screen|diaper|napp(?:y|ies)|\\btest(?:s|ing)?\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(?:y|ies)|kitten|\\bbulk\\b|refill|calcium|magnesium|\\bzinc\\b|omega|\\bdha\\b|probiotic|immun|\\bk-?[12]\\b|(?<!\\b(?:no|without|zero|free of|free from|excludes) (?:added )?)\\biron\\b(?!.?free)|ferrous|ferric",
+   "care": "Follow the label for your child’s age, and ask a pharmacist, doctor or health visitor first. Give this or vitamin D drops, not both. Families on Healthy Start get drops free.",
+   "more": "https://www.nhs.uk/baby/weaning-and-feeding/vitamins-for-children/",
+   "GB": {
+    "label": "Children’s vitamins A, C and D (6 months to 5 years)",
+    "q": "children's vitamins a c d drops",
+    "q2": "baby vitamin a c d drops"
+   },
+   "countries": [
+    "GB"
+   ],
+   "q": "children's vitamins a c d drops",
+   "q2": "baby vitamin a c d drops"
+  },
+  "k_multi": {
+   "label": "Children's multivitamin, without iron",
+   "must": "^(?=.*\\b(?:kids?|kiddies|child(?:ren)?s?|bab(?:y|ies)|infants?|toddlers?|juniors?)\\b)(?=.*(?:multi(?:s\\b|\\b|.?vit|.?min)))",
+   "not": "\\badults?\\b|grown.?ups?|\\b(?:wo)?m[ea]n(?:['’]?s)?\\b|\\bseniors?\\b|\\bteen(?:s|agers?)?\\b|\\bfamily\\b|pre.?natal|ante.?natal|post.?natal|pregnan|conception|breast.?feeding|\\bnursing\\b|\\bm[ou]ms?\\b|\\bmothers?\\b|child.?(?:resistant|proof|bearing)|(?:high|extra|double|triple|max(?:imum)?|super|ultra|professional).?(?:strength|potency|dose)|\\bmega|\\bloading\\b|weekly|monthly|melatonin|sleep|\\bnight|bed.?time|\\bcalm|relax|stress|adhd|elderberr|sambuc|echinacea|ashwagandha|ginseng|astragalus|propolis|\\bherb(?:s|al)?\\b|homeopath|\\bcbd\\b|hemp|cannabi|detox|cleanse|weight|slim|\\benergy\\b|caffeine|protein|creatine|muscle|\\bliver\\b|krill|\\bkelp\\b|bundle|\\b(?:set|kit|duo|trio)\\b|multi.?(?:pack|buy|purpose)|cream|lotion|\\bbalm\\b|shampoo|\\bwash\\b|toothpaste|sun.?screen|diaper|napp(?:y|ies)|\\btest(?:s|ing)?\\b|\\bdogs?\\b|\\bcats?\\b|\\bpets?\\b|pupp(?:y|ies)|kitten|\\bbulk\\b|refill|immun|probiotic|biotic cultures|collagen|omega|\\bdha\\b|fish oil|(?<!\\b(?:no|without|zero|free of|free from|excludes) (?:added )?)\\biron\\b(?!.?free)|ferrous|ferric",
+   "care": "Follow the label for your child’s age, and ask a pharmacist, doctor or health visitor first. Most healthy children don’t need one. Don’t add vitamin D drops or cod liver oil on top.",
+   "more": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Do-Kids-Really-Need-Vitamins-or-Supplements-to-Stay-Healthy-and-Boost-Immunity.aspx",
+   "CA": {
+    "label": "Children’s multivitamin, without iron",
+    "q": "kids multivitamin",
+    "q2": "children's multi vitamin liquid"
+   },
+   "US": {
+    "label": "Children’s multivitamin, without iron",
+    "q": "kids multivitamin iron free",
+    "q2": "children's multivitamin liquid"
+   },
+   "GB": {
+    "label": "Children’s multivitamin, without iron",
+    "q": "children's multivitamin",
+    "q2": "kids multi vitamin liquid"
+   },
+   "countries": [
+    "CA",
+    "US",
+    "GB"
+   ],
+   "q": "kids multivitamin",
+   "q2": "children's multi vitamin liquid"
+  }
+ },
+ "caps": {
+  "vitamin_a_retinol_mcg": {
+   "1-3y": 300,
+   "4-8y": 400,
+   "9-13y": 600,
+   "GB under 5": 233
+  },
+  "vitamin_d_iu": {
+   "CA": 400,
+   "GB": 400,
+   "US": 600
+  },
+  "vitamin_c_mg": {
+   "1-3y": 100,
+   "4-8y": 160,
+   "9-13y": 300
+  },
+  "vitamin_b6_mg": {
+   "1-3y": 1.6,
+   "4-8y": 2.2,
+   "9-13y": 3.0
+  },
+  "niacin_mg": {
+   "1-3y": 6,
+   "4-8y": 8,
+   "9-13y": 12
+  },
+  "folic_acid_mcg": {
+   "1-3y": 90,
+   "4-8y": 120,
+   "9-13y": 180
+  },
+  "folate_mcg_dfe": {
+   "1-3y": 150,
+   "4-8y": 200,
+   "9-13y": 300
+  },
+  "zinc_mg": {
+   "1-3y": 3,
+   "4-8y": 5,
+   "9-13y": 8
+  },
+  "iodine_mcg": {
+   "1-3y": 90,
+   "4-8y": 90,
+   "9-13y": 120
+  },
+  "selenium_mcg": {
+   "1-3y": 20,
+   "4-8y": 30,
+   "9-13y": 40
+  },
+  "calcium_mg": {
+   "1-3y": 700,
+   "4-8y": 1000,
+   "9-13y": 1300
+  },
+  "iron_mg": {
+   "all": 0
+  }
+ }
+}

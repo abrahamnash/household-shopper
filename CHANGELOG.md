@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.15.0 (2 January 2027)
+
+**New**
+- **Eat well when you're out.** A map of places near you, with a plain label (easy to eat well, choose with care, treat stop), the reason for it, and what to order. It reminds you to bring a steel cup. It's its own page, asks for your location only when you press the button, and uses free map services.
+- **Healthy kids.** 24 things to do together, seven articles, and a shelf of children's vitamins checked against official limits for each age. Iron and fish oil for children are left to a doctor or pharmacist.
+- **Discover.** Clever objects, new science, good magazines, family breaks and local groups. Crowdfunded ideas vanish after their closing date. "See what's new today" opens live searches.
+- **Case stories** in the research library: ten published cases, each with what it can't prove. Children's research too.
+- More medical doctors in Canada and the UK.
+- Steel travel cups.
+
+**Fixed**
+- Took out about 260 wrong things seen on the live shelves in three countries, such as essential oils among the teas and make-up called KimChi. The names are now tests.
+- The same product no longer shows twice on a shelf.
+
 ## 0.14.0 (2 January 2027)
 
 **New**

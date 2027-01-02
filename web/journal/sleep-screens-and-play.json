@@ -1,0 +1,48 @@
+{
+ "slug": "sleep-screens-and-play",
+ "title": "Sleep, screens and playing out",
+ "dek": "How much sleep children need, what an hour without screens can do, and why outdoor play earns its place.",
+ "topic": "Children",
+ "minutes": 4,
+ "photo": "kids-sleep",
+ "body": "<p>The day a child needs is old-fashioned: run about, eat, wind down, sleep. Screens aren’t the villain of that story. But they’re very good at pushing the other parts out of the way.</p>\n\n<h2>How much sleep?</h2>\n<p>This guide comes from sleep doctors and is used by <a href=\"https://gosh.nhs.uk/conditions-and-treatments/procedures-and-treatments/sleep-hygiene-children/\">Great Ormond Street Hospital</a> in London. It counts the whole 24 hours, naps included.</p>\n<table>\n<thead><tr><th>Age</th><th>Hours</th></tr></thead>\n<tbody>\n<tr><td>4 to 12 months</td><td>12 to 16</td></tr>\n<tr><td>1 to 2 years</td><td>11 to 14</td></tr>\n<tr><td>3 to 5 years</td><td>10 to 13</td></tr>\n<tr><td>6 to 12 years</td><td>9 to 12</td></tr>\n<tr><td>13 to 18 years</td><td>8 to 10</td></tr>\n</tbody></table>\n<p>Children vary. One who wakes cheerful and copes with the day is probably getting enough.</p>\n\n<h2>What screens do to bedtime</h2>\n<p><a href=\"https://doi.org/10.1001/jamapediatrics.2016.2341\">A review of 20 studies</a>, with over 125,000 children and teenagers, compared those who used a phone or tablet at bedtime with those who didn’t. The bedtime users had about twice the odds of too little sleep. Even having a device within reach, unused, went with worse sleep.</p>\n<p>Those studies were snapshots. Perhaps children who can’t sleep reach for a phone. So a UK team ran a fairer test with <a href=\"https://doi.org/10.1001/jamapediatrics.2024.3997\">105 toddlers</a>. Some parents swapped screens in the last hour for a box of quiet activities, such as books and puzzles. Those toddlers slept a little more soundly. The gain was modest, and the authors want a bigger trial. But nearly every family managed it, which is a finding in itself.</p>\n\n<h2>What’s the official line?</h2>\n<ul>\n<li><strong>Under 2:</strong> <a href=\"https://www.gov.uk/government/news/new-screen-time-guidance-for-parents-of-under-5s\">UK advice</a> is no screens, except things you do together, like a video call with Grandma. <a href=\"https://csepguidelines.ca/guidelines/early-years/\">Canada</a> says none.</li>\n<li><strong>Age 2 to 4:</strong> up to one hour a day, in both countries.</li>\n<li><strong>Age 5 to 17:</strong> in Canada, <a href=\"https://csepguidelines.ca/guidelines/children-youth/\">up to two hours a day</a> for fun. Homework doesn’t count.</li>\n<li><strong>Before bed:</strong> turn screens off an hour ahead. <a href=\"https://healthychildren.org/English/healthy-living/sleep/Pages/Healthy-Sleep-Habits-How-Many-Hours-Does-Your-Child-Need.aspx\">US children’s doctors</a> say the same, and keep them out of bedrooms.</li>\n</ul>\n<p>If your child uses a screen to talk, learn or manage a disability, these limits aren’t meant for that.</p>\n\n<h2>Playing out</h2>\n<p>Canada’s guide for toddlers and preschoolers is three hours of movement, spread over the day. That sounds like a lot until you watch a three-year-old. For ages 5 to 17 it’s at least one hour that makes them puff.</p>\n<p>It doesn’t need a club or kit. A puddle will do. So will the long way home.</p>\n\n<h2>An evening that works</h2>\n<table>\n<thead><tr><th>When</th><th>What</th></tr></thead>\n<tbody>\n<tr><td>After school</td><td>Outside first, even for 20 minutes, even in drizzle</td></tr>\n<tr><td>Dinner</td><td>Phones in a basket. Yours too.</td></tr>\n<tr><td>One hour to go</td><td>Screens off. Lights low. Bath, puzzle, drawing, tomorrow’s lunch.</td></tr>\n<tr><td>Last 20 minutes</td><td>Toilet, teeth, story, bed. Same order every night.</td></tr>\n</tbody></table>\n<p>Keep wake-up time about the same at weekends. If tonight falls apart, start again tomorrow. One film on a rainy Sunday hasn’t ruined anyone.</p>\n\n<h2>Making the swap without a war</h2>\n<ul>\n<li><strong>Say it early.</strong> “Two more minutes, then you turn it off.” Let them press the button.</li>\n<li><strong>Have the next thing ready.</strong> A box by the sofa with a book, a puzzle and some paper is easier to reach for than an idea.</li>\n<li><strong>Charge everything in the kitchen.</strong> Buy a cheap alarm clock if a teenager says they need the phone to wake up.</li>\n<li><strong>Use screens together</strong> when you can. Ask what just happened in the story.</li>\n</ul>\n\n<h2>When to ask for help</h2>\n<p>See your doctor if sleep has been a struggle for weeks, if your child is very sleepy in the day, or if they snore loudly, gasp or seem to stop breathing at night. Don’t give melatonin or other sleep gummies without medical advice. Worry keeps children awake too, so ask gently what’s on their mind.</p>\n\n<h2>How sure are we?</h2>\n<p><strong>That bedtime screens and poor sleep go together: sure.</strong></p>\n<p><strong>That switching off helps: fairly sure, but the effect may be small.</strong></p>\n<p><strong>The exact hours for screens: these are careful judgements.</strong> Nobody has shown that 60 minutes is fine and 70 is harmful. What the screen pushes out probably matters most.</p>\n\n<h2>Try this week</h2>\n<ol>\n<li>Pick three nights. Screens off an hour before bed, and a box of quiet things in their place.</li>\n<li>Let your child choose one outdoor thing to do after school on two days.</li>\n</ol>",
+ "sources": [
+  {
+   "text": "Great Ormond Street Hospital (UK): healthy sleep habits for children.",
+   "url": "https://gosh.nhs.uk/conditions-and-treatments/procedures-and-treatments/sleep-hygiene-children/"
+  },
+  {
+   "text": "Carter B and others. Phones, tablets and children’s sleep, a review of 20 studies. JAMA Pediatrics, 2016. Found through PubMed. We read only the summary.",
+   "url": "https://doi.org/10.1001/jamapediatrics.2016.2341"
+  },
+  {
+   "text": "Pickard H and others. Toddlers and screens before bed. JAMA Pediatrics, 2024. Found through PubMed. We read only the summary.",
+   "url": "https://doi.org/10.1001/jamapediatrics.2024.3997"
+  },
+  {
+   "text": "UK government: screen time for under-5s. March 2026.",
+   "url": "https://www.gov.uk/government/news/new-screen-time-guidance-for-parents-of-under-5s"
+  },
+  {
+   "text": "Canadian 24-hour movement guidelines: birth to 4.",
+   "url": "https://csepguidelines.ca/guidelines/early-years/"
+  },
+  {
+   "text": "Canadian 24-hour movement guidelines: 5 to 17.",
+   "url": "https://csepguidelines.ca/guidelines/children-youth/"
+  },
+  {
+   "text": "American Academy of Pediatrics: healthy sleep habits. August 2026.",
+   "url": "https://healthychildren.org/English/healthy-living/sleep/Pages/Healthy-Sleep-Habits-How-Many-Hours-Does-Your-Child-Need.aspx"
+  }
+ ],
+ "related": {
+  "dinners": [
+   "eggs",
+   "chickensoup"
+  ],
+  "categories": [
+   "Sleep and calm"
+  ]
+ }
+}

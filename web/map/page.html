@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+{{HEAD}}
+<title>Eat well when you’re out: a map | {{BRAND}}</title>
+<meta name="description" content="Find cafés, restaurants, markets and farm shops near you, with what to order in each one. Free, and nothing to sign up for.">
+{{STYLE}}
+</head>
+<body class="out">
+{{TOP}}
+<div class="mast">
+<h1>Eat well when you’re out</h1>
+<p class="lead">Find somewhere near you, and know what to order before you walk in. Even a sugary tea shop has something good.</p>
+<div class="finder"><button type="button" class="big" id="near">Look around me</button><form id="search" role="search"><label class="vh" for="town">A town, street or postcode</label><input type="search" id="town" placeholder="Or type a town or postcode" autocomplete="off"><button type="submit" class="big plain">Find</button></form></div>
+<p class="small">We ask for your location only when you press the button. It’s rounded to about 100 metres and sent to OpenStreetMap’s free services to find places. We never see it or keep it.</p>
+</div>
+<main id="main" class="outmain">
+<div class="mapwrap"><div id="map" aria-label="Map of food places. The same places are listed below it."></div><button type="button" class="big" id="again" hidden>Search this area</button></div>
+<ul class="key"><li><span class="dot easy" aria-hidden="true">✓</span><span><b>Easy to eat well.</b> Most of the menu suits</span></li><li><span class="dot care" aria-hidden="true">~</span><span><b>Choose with care.</b> Good choices are there</span></li><li><span class="dot treat" aria-hidden="true">★</span><span><b>Treat stop.</b> Enjoy it now and then</span></li></ul>
+<section id="results" hidden><div class="sift"><fieldset><legend>Show</legend><div class="chips" id="levels"></div></fieldset><fieldset><legend>Kind of place</legend><div class="chips" id="sorts"></div></fieldset><fieldset><legend>Must say it has</legend><div class="chips" id="diets"></div></fieldset></div><p class="small" id="fromhome" hidden>We’ve used the food choices you made on the rest of the site.</p>
+<p id="status" role="status"></p><ul class="placelist" id="places"></ul><p><button type="button" class="big plain" id="more" hidden></button></p>
+<div class="say stop"><p><b>Allergies and coeliac disease:</b> the map can’t tell you what’s safe. “Gluten-free” here only means someone says they serve it. Tell the staff every time, and ask how they keep it apart.</p></div></section>
+<h2>On the move</h2><p>No map needed. Something decent, wherever you’ve ended up.</p><ul class="moving" id="moving"></ul>
+<h2>How the labels work</h2><p>We go by the kind of food a place is listed for, not by a visit. A label isn’t a review, a hygiene score or medical advice, and nobody can pay for a better one. Press “Reviews” to see what other people say on Google Maps. The places come from <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, which volunteers keep up to date, so some will be missing, moved or closed. You can fix one yourself, free.</p>
+<p>Food is for company too. One lovely treat with friends is part of a good week.</p>
+</main>
+{{FOOT}}
+<script>{{MAPSCRIPT}}</script>
+</body>
+</html>

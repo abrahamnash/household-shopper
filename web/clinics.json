@@ -63,6 +63,86 @@
    "proof_url": "https://www.drbryn.ca/about/"
   },
   {
+   "id": "lifespan-medical-north-vancouver",
+   "name": "Lifespan Medical",
+   "country": "CA",
+   "region": "British Columbia",
+   "city": "North Vancouver",
+   "online": true,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr. Sue Stock",
+     "role": "Medical doctor (MD, FRCPC), hormone specialist, medical director"
+    }
+   ],
+   "training": "Dr. Stock says she trained in functional medicine through the Institute for Functional Medicine.",
+   "helps_with": [
+    "Healthy ageing",
+    "Heart and blood sugar",
+    "Children"
+   ],
+   "about": "A private clinic led by a hormone specialist, offering prevention checks and ongoing care, with plans for children and young adults.",
+   "ages": "Children (12 and under), young adults and adults",
+   "fees": "No prices shown for its plans; not covered by MSP",
+   "new_patients": "Accepting new patients; sign-up form on the site",
+   "url": "https://lifespanmedical.ca/",
+   "proof_url": "https://lifespanmedical.ca/about-us"
+  },
+  {
+   "id": "orchid-pediatrics-halifax",
+   "name": "Orchid Pediatrics",
+   "country": "CA",
+   "region": "Nova Scotia",
+   "city": "Halifax",
+   "online": true,
+   "where_online": "Nova Scotia",
+   "who": [
+    {
+     "name": "Dr. Joy Eberhardt De Master",
+     "role": "Medical doctor (MD, FAAP), paediatrician"
+    }
+   ],
+   "training": "Says it practises functional medicine and integrative paediatrics; no functional medicine certificate is named.",
+   "helps_with": [
+    "Children",
+    "Digestion",
+    "Mood and stress"
+   ],
+   "about": "A children’s doctor in Halifax who mixes standard paediatric care with functional medicine, including for attention and behaviour.",
+   "ages": "Children and teenagers",
+   "fees": "No prices shown; doctor visits covered by MSI need a medical referral",
+   "new_patients": "By medical referral; new referrals are reviewed first",
+   "url": "https://orchidpediatrics.ca/",
+   "proof_url": "https://orchidpediatrics.ca/about-the-holistic-pediatrician/"
+  },
+  {
+   "id": "bespoke-functional-medicine-burlington",
+   "name": "Bespoke Functional Medicine",
+   "country": "CA",
+   "region": "Ontario",
+   "city": "Burlington",
+   "online": true,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr. Anna-Marie Wysynski",
+     "role": "Medical doctor (MD)"
+    }
+   ],
+   "training": "Lists a fellowship in functional medicine from the American Academy of Anti-Aging Medicine.",
+   "helps_with": [
+    "Hormones",
+    "Women’s health"
+   ],
+   "about": "A medical doctor in Burlington whose practice is mostly about hormones, periods and menopause, with video or phone visits.",
+   "ages": "",
+   "fees": "",
+   "new_patients": "Call to book a first visit",
+   "url": "https://www.torontobioidenticalhormones.com/",
+   "proof_url": "https://www.torontobioidenticalhormones.com/"
+  },
+  {
    "id": "manus-solis-toronto",
    "name": "Manus Solis",
    "country": "CA",
@@ -832,6 +912,159 @@
    "proof_url": "https://myprivategp.co.uk/dr-matthew-dennison/"
   },
   {
+   "id": "agami-health-london",
+   "name": "Agami Health",
+   "country": "GB",
+   "region": "England",
+   "city": "London",
+   "online": true,
+   "where_online": "Across the UK",
+   "who": [
+    {
+     "name": "Dr Ankit Chawla",
+     "role": "GP (MBBS, MRCGP)"
+    },
+    {
+     "name": "Dr Reamika West",
+     "role": "GP (MBBS, MRCGP), online only"
+    }
+   ],
+   "training": "Dr Chawla says he trained with the Institute for Functional Medicine.",
+   "helps_with": [
+    "Digestion",
+    "Hormones",
+    "Heart and blood sugar",
+    "Energy and sleep",
+    "Women’s health",
+    "Immune and allergies"
+   ],
+   "about": "Two GPs who offer functional medicine visits in Harley Street and online. The team also includes nutrition staff and health coaches.",
+   "ages": "",
+   "fees": "First visit £350 (1 hour); tests extra",
+   "new_patients": "Free 15-minute introductory call",
+   "url": "https://agamihealth.co.uk/",
+   "proof_url": "https://agamihealth.co.uk/about-dr-ankit-team/"
+  },
+  {
+   "id": "dr-alexandra-davidson-cambridge",
+   "name": "Dr Alexandra Davidson (Spire Cambridge Lea Hospital)",
+   "country": "GB",
+   "region": "England",
+   "city": "Cambridge",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Alexandra Davidson",
+     "role": "GP (MBBS, MRCGP)"
+    }
+   ],
+   "training": "Completed the Institute for Functional Medicine’s introductory course (AFMCP) in 2018.",
+   "helps_with": [
+    "Digestion",
+    "Mood and stress",
+    "Energy and sleep",
+    "Immune and allergies",
+    "Heart and blood sugar",
+    "Children"
+   ],
+   "about": "A private GP at a Cambridge hospital with functional medicine training, who sees people of all ages.",
+   "ages": "All ages",
+   "fees": "From £130",
+   "new_patients": "",
+   "url": "https://www.spirehealthcare.com/consultant-profiles/dr-alexandra-davidson-p6129864/",
+   "proof_url": "https://www.spirehealthcare.com/consultant-profiles/dr-alexandra-davidson-p6129864/"
+  },
+  {
+   "id": "dr-amina-davison-leeds",
+   "name": "Dr Amina Davison",
+   "country": "GB",
+   "region": "England",
+   "city": "Leeds",
+   "online": true,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Amina Davison",
+     "role": "GP"
+    }
+   ],
+   "training": "Shows the Institute for Functional Medicine logo; no certificate is named on the pages opened.",
+   "helps_with": [
+    "Hormones",
+    "Digestion",
+    "Energy and sleep",
+    "Immune and allergies",
+    "Heart and blood sugar"
+   ],
+   "about": "A GP in Leeds who offers functional medicine visits in person and online, with much of her work on hormones.",
+   "ages": "",
+   "fees": "First visit £550; 3-month review £420; follow-up £220; tests extra",
+   "new_patients": "Booking form on the site",
+   "url": "https://www.draminadavison.com/",
+   "proof_url": "https://www.draminadavison.com/"
+  },
+  {
+   "id": "dr-indra-leeds",
+   "name": "Dr Indra (Functional Medicine Practice)",
+   "country": "GB",
+   "region": "England",
+   "city": "Leeds",
+   "online": true,
+   "where_online": "UK",
+   "who": [
+    {
+     "name": "Dr Indra Barathan",
+     "role": "GP (MBBS, MRCGP), founder"
+    },
+    {
+     "name": "Dr Louise Clarke",
+     "role": "GP (MRCGP)"
+    },
+    {
+     "name": "Dr Natasha Patel",
+     "role": "Diabetes and hormone specialist (MBBS, FRCP)"
+    }
+   ],
+   "training": "Dr Indra lists the IFMCP credential from the Institute for Functional Medicine.",
+   "helps_with": [
+    "Hormones",
+    "Digestion",
+    "Immune and allergies"
+   ],
+   "about": "A GP-led functional medicine practice with clinics in Leeds and video visits. The team includes a nurse and a nutritional therapist.",
+   "ages": "",
+   "fees": "30-minute doctor visit from £297; 8-week programme £2,000 to £3,000",
+   "new_patients": "Free 20-minute introductory call",
+   "url": "https://www.drindra.co.uk/",
+   "proof_url": "https://www.drindra.co.uk/meet-the-team"
+  },
+  {
+   "id": "dr-isioma-nwokolo-bournemouth",
+   "name": "Dr Isioma Nwokolo (Nuffield Health Bournemouth Hospital)",
+   "country": "GB",
+   "region": "England",
+   "city": "Bournemouth",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Isioma Nwokolo",
+     "role": "Consultant psychiatrist (MBBS)"
+    }
+   ],
+   "training": "",
+   "helps_with": [
+    "Mood and stress"
+   ],
+   "about": "A consultant psychiatrist at a Bournemouth hospital who adds functional medicine to standard mental health care for adults.",
+   "ages": "Adults",
+   "fees": "",
+   "new_patients": "Enquiry form on the hospital page",
+   "url": "https://www.nuffieldhealth.com/consultants/dr-isioma-nwokolo",
+   "proof_url": "https://www.nuffieldhealth.com/consultants/dr-isioma-nwokolo"
+  },
+  {
    "id": "dr-sally-bramley",
    "name": "Dr Sally Bramley (Tru Health)",
    "country": "GB",
@@ -972,32 +1205,57 @@
    "proof_url": "https://mosaic-medical.com/about-us/"
   },
   {
-   "id": "maris-practice-twickenham",
-   "name": "The Maris Practice",
+   "id": "norwich-private-gp",
+   "name": "Norwich Private GP",
    "country": "GB",
    "region": "England",
-   "city": "Twickenham",
-   "online": false,
-   "where_online": "",
+   "city": "Norwich",
+   "online": true,
+   "where_online": "Across the UK",
    "who": [
     {
-     "name": "Dr Andrew Greenland",
-     "role": "Medical doctor (consultant in emergency medicine)"
+     "name": "Dr Ike Nnene",
+     "role": "GP (MBBS, MRCGP)"
     }
    ],
-   "training": "Dr Greenland is described as a certified functional medicine practitioner (FMCP-M).",
+   "training": "Listed practitioner with the Institute for Functional Medicine; also holds a lifestyle medicine diploma.",
    "helps_with": [
+    "Energy and sleep",
     "Digestion",
-    "Hormones",
-    "Immune and allergies",
-    "Long-term illness"
+    "Hormones"
    ],
-   "about": "A Twickenham practice where a hospital doctor offers functional medicine alongside osteopaths and other therapists.",
+   "about": "A Norwich GP who sees people mainly by video, for everyday GP care and functional medicine.",
+   "ages": "Adults; children with a parent’s consent",
+   "fees": "",
+   "new_patients": "",
+   "url": "https://norwichprivategp.com/",
+   "proof_url": "https://norwichprivategp.com/about/"
+  },
+  {
+   "id": "bodymapping-clinic-bawtry",
+   "name": "The bodymapping clinic",
+   "country": "GB",
+   "region": "England",
+   "city": "Bawtry",
+   "online": true,
+   "where_online": "UK and Ireland",
+   "who": [
+    {
+     "name": "Dr Michael Bazlinton",
+     "role": "GP"
+    }
+   ],
+   "training": "Completed the Institute for Functional Medicine’s introductory course (AFMCP) in 2018.",
+   "helps_with": [
+    "Heart and blood sugar",
+    "Energy and sleep"
+   ],
+   "about": "A South Yorkshire GP who offers video visits built around blood tests, food, sleep, exercise and daily habits.",
    "ages": "",
-   "fees": "From £395 for a first visit; from £395 for a follow-up",
-   "new_patients": "Free 15-minute introductory call",
-   "url": "https://themarispractice.com/",
-   "proof_url": "https://themarispractice.com/meet-the-team/dr-andrew-greenland/"
+   "fees": "40-minute review £120; 60-minute review £180",
+   "new_patients": "",
+   "url": "https://bodymapping.squarespace.com/",
+   "proof_url": "https://bodymapping.squarespace.com/"
   },
   {
    "id": "beechill-clinic-belfast",
@@ -1028,6 +1286,33 @@
    "new_patients": "Apply first; each application is reviewed",
    "url": "https://beechillclinic.com/",
    "proof_url": "https://beechillclinic.com/functional-medicine-programme/"
+  },
+  {
+   "id": "cardiff-wellness-centre",
+   "name": "Cardiff Wellness Centre",
+   "country": "GB",
+   "region": "Wales",
+   "city": "Treforest, near Cardiff",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Avkash Jain",
+     "role": "GP (MBChB, nMRCGP)"
+    }
+   ],
+   "training": "Lifestyle medicine diploma; no functional medicine certificate is named.",
+   "helps_with": [
+    "Heart and blood sugar",
+    "Energy and sleep",
+    "Mood and stress"
+   ],
+   "about": "An NHS GP near Cardiff who offers hour-long functional medicine visits about tiredness, weight, cholesterol and blood pressure.",
+   "ages": "",
+   "fees": "First visit £149 (about 1 hour); tests and scans extra",
+   "new_patients": "Book online or by phone",
+   "url": "https://www.cardiffwellnesscentre.com/",
+   "proof_url": "https://www.cardiffwellnesscentre.com/functional-medicine"
   }
  ],
  "licence": {

@@ -1,0 +1,1425 @@
+{
+ "checked": "2027-01-02",
+ "things": [
+  {
+   "id": "saki-luna-kettle",
+   "name": "Luna Electric Kettle Pro",
+   "maker": "Saki",
+   "group": "Kitchen",
+   "what": "An electric kettle where the walls, lid underside, spout and strainer are all steel. The water never meets plastic, says Saki.",
+   "why": "Hot water sits against steel, including the lid, where some kettles hide plastic.",
+   "honest": "Rubber handle; the base may have plastic. Older ones have a silicone lid ring, so check the serial number. 120 volts only.",
+   "cost": "high",
+   "countries": [
+    "US"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://sakiproducts.com/pages/plastic-free",
+   "proof_url": "https://sakiproducts.com/support/help/what-materials-are-used-in-the-luna"
+  },
+  {
+   "id": "caraway-coffee-maker",
+   "name": "10-Cup Coffee Maker",
+   "maker": "Caraway",
+   "group": "Kitchen",
+   "what": "Push-button drip coffee with a glass water tank, steel tubes, a steel basket and a glass jug. New in September 2026.",
+   "why": "Keeps hot water and coffee off plastic without giving up the one-button morning.",
+   "honest": "Silicone is on the materials list, but not where. The shop page doesn’t say if plastic is used elsewhere. It costs a lot.",
+   "cost": "high",
+   "countries": [
+    "US"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://www.crateandbarrel.com/caraway-stone-coffee-maker/s110696",
+   "proof_url": "https://www.fastcompany.com/91610499/caraways-coffee-maker-plastic-free"
+  },
+  {
+   "id": "elephant-box",
+   "name": "The Elephant Box",
+   "maker": "Elephant Box",
+   "group": "Kitchen",
+   "what": "A steel lunchbox with two clips and nothing else to lose. Deep enough for an apple, which is rarer than you’d think.",
+   "why": "No plastic against the sandwich, and no silicone seal to go mouldy.",
+   "honest": "It leaks, and the maker says so. Yoghurt needs its own pot. Don’t put it in the microwave.",
+   "cost": "middle",
+   "countries": [
+    "GB",
+    "CA"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://elephantbox.co.uk/products/elephant-box",
+   "proof_url": "https://elephantbox.co.uk/products/elephant-box"
+  },
+  {
+   "id": "larch-wood-board",
+   "name": "End-grain chopping board",
+   "maker": "Larch Wood Canada",
+   "group": "Kitchen",
+   "what": "A chopping board made from Cape Breton larch, with the wood standing on end so the knife slips between the fibres.",
+   "why": "Wood instead of plastic under the knife, from local woodlots.",
+   "honest": "Needs hand washing and regular oiling. The maker’s pages we read don’t name the glue. Smaller boards cost less.",
+   "cost": "high",
+   "countries": [
+    "CA"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://www.larchwoodcanada.com/",
+   "proof_url": "https://novascotia.com/listing/larch-wood"
+  },
+  {
+   "id": "lee-valley-crock",
+   "name": "Fermentation crock with stone weights",
+   "maker": "Lee Valley Tools",
+   "group": "Kitchen",
+   "what": "A two-gallon stoneware crock with a lid and two half-moon stones that sit on the cabbage and keep it under the brine.",
+   "why": "Big batches of sauerkraut with pottery, not plastic, touching the food.",
+   "honest": "Heavy, and far too big for a first try. The lid just rests on top, so follow a tested recipe for salt.",
+   "cost": "middle",
+   "countries": [
+    "CA",
+    "US"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://www.leevalley.com/en-ca/shop/kitchen/canning-and-preserving/112297-fermentation-crock-set",
+   "proof_url": "https://www.leevalley.com/en-us/shop/kitchen/canning-and-preserving/112297-fermentation-crock-set"
+  },
+  {
+   "id": "blunt-umbrella",
+   "name": "Blunt umbrella",
+   "maker": "Blunt",
+   "group": "Outdoors",
+   "what": "An umbrella with round, blunt tips and a drum-tight top. The maker says it was tested in wind of 115 km/h.",
+   "why": "It comes apart in four pieces, so a broken bit can be mended.",
+   "honest": "The wind test is the maker’s own, done in controlled conditions. We found no children’s size, and the page doesn’t name the fabric.",
+   "cost": "high",
+   "countries": [
+    "GB",
+    "US"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://www.bluntumbrellas.co.uk/",
+   "proof_url": "https://bluntumbrellas.co.nz/pages/umbrella-explore"
+  },
+  {
+   "id": "fairechild-raincoat",
+   "name": "Child midi raincoat",
+   "maker": "Fairechild",
+   "group": "Outdoors",
+   "what": "A Nova Scotia raincoat with welded seams, cut to last through about three sizes. Puddles have been warned.",
+   "why": "The seller says no PFAS, and it can be repaired and handed down.",
+   "honest": "It’s recycled polyester, so still plastic. The PFAS claim is the seller’s; we saw no lab report. Check the price and sizes.",
+   "cost": "high",
+   "countries": [
+    "CA"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://advicefromacaterpillar.ca/products/fairechild-child-midi-rain-coat-ochre-brown",
+   "proof_url": "https://advicefromacaterpillar.ca/products/fairechild-child-midi-rain-coat-ochre-brown"
+  },
+  {
+   "id": "fair-rubber-wellies",
+   "name": "Natural rubber ankle wellies",
+   "maker": "Little Green Radicals",
+   "group": "Outdoors",
+   "what": "Stompy little boots in natural rubber, tapped by hand in Sri Lanka under Fair Rubber rules. Made for small, wide feet.",
+   "why": "Mostly tree rubber, in a soft shape that’s easy to pull on.",
+   "honest": "The outer is 10% man-made rubber, and the lining is wrapped in recycled polyester. Sizes sell out. Not for latex allergy.",
+   "cost": "middle",
+   "countries": [
+    "GB",
+    "US",
+    "CA"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://littlegreenradicals.com/products/red-ankle-natural-rubber-rain-boots",
+   "proof_url": "https://littlegreenradicals.com/products/red-ankle-natural-rubber-rain-boots"
+  },
+  {
+   "id": "early-rider-classic",
+   "name": "Classic balance bike",
+   "maker": "Early Rider",
+   "group": "Play",
+   "what": "A birch wood bike with no pedals. Small people push, glide, then forget to come home for lunch.",
+   "why": "Gets two to four year olds outside and balancing, with spare parts sold separately.",
+   "honest": "The frame is layered birch held with glue, and the seat is man-made leather. Helmet on, and stay away from roads.",
+   "cost": "middle",
+   "countries": [
+    "GB",
+    "US",
+    "CA"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://earlyrider.com/products/classic",
+   "proof_url": "https://us.earlyrider.com/products/classic"
+  },
+  {
+   "id": "orta-microgreens-pot",
+   "name": "Self-watering microgreens pot",
+   "maker": "Orta Kitchen Garden",
+   "group": "Growing and making",
+   "what": "A clay pot with a hidden tank. Fill it, sow it, and the thirsty clay waters the salad for you.",
+   "why": "Fresh leaves from a windowsill in about 7 to 10 days, with no plastic tray.",
+   "honest": "A small pot for the price, so think garnish, not dinner. Wash the leaves well. We couldn’t see if it’s in stock.",
+   "cost": "middle",
+   "countries": [
+    "US"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://www.geturbanleaf.com/products/microgreen-kit-zero-waste-and-self-watering",
+   "proof_url": "https://www.geturbanleaf.com/products/microgreen-kit-zero-waste-and-self-watering"
+  },
+  {
+   "id": "worm-studio",
+   "name": "Worm Studio",
+   "maker": "The Box of Life",
+   "group": "Growing and making",
+   "what": "A three-storey cedar flat for worms. You send down the carrot tops; they send up compost. Possibly your quietest tenants.",
+   "why": "Turns kitchen scraps into plant food indoors, and children get to run a worm hotel.",
+   "honest": "Worms are sold separately. The seller says no smell, but overfeeding any worm bin can cause one. It isn’t cheap.",
+   "cost": "high",
+   "countries": [
+    "CA",
+    "US"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://shop.artnoise.ca/products/worm-studio",
+   "proof_url": "https://shop.artnoise.ca/products/worm-studio",
+   "quirky": true
+  },
+  {
+   "id": "seed-swaps",
+   "name": "Seedy Saturdays and Sundays",
+   "maker": "Seeds of Diversity; Brighton & Hove Food Partnership",
+   "group": "Growing and making",
+   "what": "Swap spare seeds with strangers. Canada’s list shows 74 dates for 2027, from 30 January. Brighton’s Seedy Sunday is 7 February.",
+   "why": "Low-cost seeds, free advice and a reason to leave the house in winter.",
+   "honest": "Dates can change, so check before you travel. Home-saved seeds are a lucky dip: some won’t come up.",
+   "cost": "low",
+   "countries": [
+    "CA",
+    "GB"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://seeds.ca/events/",
+   "proof_url": "https://bhfood.org.uk/seedy-sunday/"
+  },
+  {
+   "id": "rspb-bee-home",
+   "name": "Solitary bee home",
+   "maker": "RSPB",
+   "group": "Growing and making",
+   "what": "A small pine block of flats for mason and leafcutter bees, with trays that come out for a spring clean.",
+   "why": "A front-row seat for bees at work, and it can be cleaned properly.",
+   "honest": "It needs cleaning every year or two, and cocoons need a cool winter spot. Without flowers nearby, nobody moves in.",
+   "cost": "low",
+   "countries": [
+    "GB"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://shopping.rspb.org.uk/bee-houses/solitary-bee-home.html",
+   "proof_url": "https://shopping.rspb.org.uk/bee-houses/solitary-bee-home.html"
+  },
+  {
+   "id": "amber-night-light",
+   "name": "SleepLite amber night light",
+   "maker": "GE by Jasco",
+   "group": "Sleep and light",
+   "what": "A plug-in light that glows like a candle, wakes up at dusk and goes off at dawn. No app, no password.",
+   "why": "Enough glow to find the bathroom without switching on the big light.",
+   "honest": "The maker says it gives almost no blue light; we saw no test. We don’t promise better sleep. Check it fits your socket.",
+   "cost": "low",
+   "countries": [
+    "US"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://enbrightenme.com/products/ge-enbrighten-warm-amber-sleeplite-light-sensing-led-night-light-brushed-nickel",
+   "proof_url": "https://www.target.com/p/ge-plugin-led-sleep-lite/-/A-53140543"
+  },
+  {
+   "id": "devon-wool-duvet",
+   "name": "Toddler wool duvet",
+   "maker": "Devon Duvets",
+   "group": "Sleep and light",
+   "what": "British wool inside a cotton cover, sewn by hand in a Devon workshop. A sheep’s winter coat, in cot-bed size.",
+   "why": "Wool and cotton instead of a polyester filling, and it goes in the wash.",
+   "honest": "Never for babies under 12 months. Wool wash only, and no tumble dryer. Check your child isn’t too hot.",
+   "cost": "high",
+   "countries": [
+    "GB"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://www.devonduvets.com/toddler-wool-duvet",
+   "proof_url": "https://www.devonduvets.com/toddler-wool-duvet"
+  },
+  {
+   "id": "library-radon-detector",
+   "name": "Borrow a radon detector",
+   "maker": "Public libraries in British Columbia and Winnipeg",
+   "group": "Air and water",
+   "what": "Take home a detector with your library card. It sits in a room and sniffs for radon, a gas you can’t see or smell.",
+   "why": "You can’t tell if your home has radon without measuring.",
+   "honest": "A loan is only a first look; Health Canada advises a longer test. Waiting lists happen. UK homes can order a test on GOV.UK.",
+   "cost": "low",
+   "countries": [
+    "CA"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://bclung.ca/lung-health/radon/radon-detector-library-lending-program/",
+   "proof_url": "https://winnipeg.ca/recreation-leisure/libraries/library-collections/radon-screening-kits",
+   "quirky": true
+  },
+  {
+   "id": "airgradient-one",
+   "name": "AirGradient ONE air monitor",
+   "maker": "AirGradient",
+   "group": "Air and water",
+   "what": "A little wall box with coloured lights for stuffy or smoky air. The plans are public, and you can build it yourself.",
+   "why": "Shows when to open a window or run the extractor fan.",
+   "honest": "It measures; it doesn’t clean. The home-built kit is less exact and has no warranty. Two of its readings are only rough scores.",
+   "cost": "high",
+   "countries": [
+    "CA",
+    "US",
+    "GB"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://www.airgradient.com/indoor/",
+   "proof_url": "https://www.airgradient.com/indoor/"
+  },
+  {
+   "id": "box-fan-cleaner",
+   "name": "Box fan air cleaner",
+   "maker": "Plans from the US EPA",
+   "group": "Air and water",
+   "what": "Tape a furnace filter to a box fan. It looks like a school project, yet the EPA measured it clearing smoke.",
+   "why": "A low-cost way to cut smoke from a room when wildfire haze arrives.",
+   "honest": "Use a fan from 2012 or later with a UL or ETL mark. No extension leads, never leave children alone with it. It’s noisy.",
+   "cost": "low",
+   "countries": [
+    "US"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://www.epa.gov/node/270895",
+   "proof_url": "https://www.epa.gov/node/270895"
+  },
+  {
+   "id": "nsf-filter-search",
+   "name": "Certified water filter search",
+   "maker": "NSF",
+   "group": "Air and water",
+   "what": "Before you buy a water filter, look it up. Tick lead or PFAS and see which ones have been certified for it.",
+   "why": "Sorts tested filters from ones that only say so on the box.",
+   "honest": "It’s a plain, old-looking list. A filter passes only for the things listed beside it. Test your water first if you can.",
+   "cost": "low",
+   "countries": [
+    "US"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://info.nsf.org/Certified/DWTU/",
+   "proof_url": "https://info.nsf.org/Certified/DWTU/"
+  },
+  {
+   "id": "mud-kitchen-book",
+   "name": "Making a Mud Kitchen",
+   "maker": "Jan White and Liz Edwards, Muddy Faces",
+   "group": "Play",
+   "what": "A free book on building a kitchen where the soup is mud and nobody has to eat it. Newly updated for 2026.",
+   "why": "Uses old pans and second-hand shelves, so it can cost almost nothing.",
+   "honest": "Keep cats and dogs out of the soil, and wash hands after. The laundry is real.",
+   "cost": "low",
+   "countries": [
+    "CA",
+    "US",
+    "GB"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://muddyfaces.co.uk/outdoor-hub/mud/mud-kitchen-book",
+   "proof_url": "https://muddyfaces.co.uk/content/files/Making-a-mud-kitchen_3rd-edition_download.pdf",
+   "quirky": true
+  },
+  {
+   "id": "katrinkles-darning-loom",
+   "name": "Small darning loom",
+   "maker": "Katrinkles",
+   "group": "Mending",
+   "what": "A wooden loom that fits in your palm and weaves a neat patch over a hole. Socks live to see another winter.",
+   "why": "Turns a worn heel into an evening’s craft instead of a bin bag.",
+   "honest": "Small holes only, and the first patch will look wobbly. It has a needle and small parts, so sit with younger children.",
+   "cost": "middle",
+   "countries": [
+    "US",
+    "CA",
+    "GB"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://thewoollythistle.com/products/katrinkles-darning-loom",
+   "proof_url": "https://thewoollythistle.com/pages/shipping-info"
+  },
+  {
+   "id": "repair-cafe",
+   "name": "Repair Café finder",
+   "maker": "Repair Café International",
+   "group": "Mending",
+   "what": "Bring a broken toaster, leave with a working one and a new friend. The map lists 4,087 places.",
+   "why": "Free help from people who like fixing things, and children can see how things work.",
+   "honest": "Volunteers can’t fix everything, and you may pay for parts. Many open only now and then, so check first.",
+   "cost": "low",
+   "countries": [
+    "CA",
+    "US",
+    "GB"
+   ],
+   "seen": "2027-01-02",
+   "url": "https://www.repaircafe.org/en/visit/",
+   "proof_url": "https://www.repaircafe.org/en/about/"
+  },
+  {
+   "id": "insect-cups",
+   "name": "Make 100: handmade insect cups",
+   "maker": "Susie Kathol",
+   "group": "New ideas",
+   "what": "Clay cups with insects scratched in by hand, made in a studio in Revelstoke, British Columbia. Tea with a beetle.",
+   "why": "Clay instead of plastic, made by one potter, one cup at a time.",
+   "honest": "Backing isn’t buying: you can lose your money. The page text doesn’t give a delivery date or the glaze details, so ask.",
+   "cost": "middle",
+   "countries": [
+    "CA"
+   ],
+   "stage": "Past its goal on 2 January 2027; closes 31 January 2027.",
+   "seen": "2027-01-02",
+   "url": "https://www.kickstarter.com/projects/susiekatholceramics/make-100-handmade-insect-ceramic-cups",
+   "proof_url": "https://www.backerkit.com/projects/susiekatholceramics/make-100-handmade-insect-ceramic-cups",
+   "quirky": true,
+   "closes": "2027-01-31"
+  },
+  {
+   "id": "stranger-than-fiction-books",
+   "name": "Nature Is Stranger Than Fiction",
+   "maker": "Moppet Books",
+   "group": "New ideas",
+   "what": "Two new picture encyclopedias: animals with real superpowers, and very odd fungi. Expect facts at breakfast.",
+   "why": "Screen-free, and likely to send children out looking under logs.",
+   "honest": "Not at its goal yet, so it may not happen. Backers can lose money. Looking at wild mushrooms is fine; tasting isn’t.",
+   "cost": "middle",
+   "countries": [
+    "US"
+   ],
+   "stage": "About two thirds of its goal on 2 January 2027; closes 17 January 2027.",
+   "seen": "2027-01-02",
+   "url": "https://www.kickstarter.com/projects/catcity/nature-is-stranger-than-fiction-two-new-volumes-of-wonder",
+   "proof_url": "https://www.backerkit.com/projects/catcity/nature-is-stranger-than-fiction-two-new-volumes-of-wonder",
+   "closes": "2027-01-17"
+  },
+  {
+   "id": "irori-pot",
+   "name": "IRORI Pot",
+   "maker": "Shoendo",
+   "group": "New ideas",
+   "what": "A cast-iron pot from Iwate, Japan, with a lid of charred cedar. One pot to simmer, steam, fry and cook rice.",
+   "why": "Iron and wood, built to be handed down instead of replaced.",
+   "honest": "Backers can lose money. We couldn’t see if it’s coated, or where it ships, so ask. Iron rusts if left wet.",
+   "cost": "high",
+   "countries": [
+    "CA",
+    "US",
+    "GB"
+   ],
+   "stage": "Far past its goal on 2 January 2027; closes 29 January 2027.",
+   "seen": "2027-01-02",
+   "url": "https://www.kickstarter.com/projects/shoendo/irori-pot-traditional-nambu-ironware-for-everyday-cooking",
+   "proof_url": "https://www.backerkit.com/projects/shoendo/irori-pot-traditional-nambu-ironware-for-everyday-cooking",
+   "closes": "2027-01-29"
+  },
+  {
+   "id": "nyc-traveling-tailor",
+   "name": "NYC Traveling Tailor",
+   "maker": "Gage Flores",
+   "group": "New ideas",
+   "what": "A clothes-mending shop inside a tiny Japanese truck. It parks, it stitches, your coat goes home the same day.",
+   "why": "Makes mending as easy as buying a coffee. We’d like one on every street.",
+   "honest": "New York only, and a long way from its goal, so the bigger truck may not happen. Backers can lose money.",
+   "cost": "low",
+   "countries": [
+    "US"
+   ],
+   "stage": "About 3% of its goal on 2 January 2027; closes 14 February 2027.",
+   "seen": "2027-01-02",
+   "url": "https://www.kickstarter.com/projects/nyctravelingtailor/nyc-traveling-tailor-a-repair-shop-in-a-japanese-kei-truck",
+   "proof_url": "https://www.backerkit.com/projects/nyctravelingtailor/nyc-traveling-tailor-a-repair-shop-in-a-japanese-kei-truck",
+   "quirky": true,
+   "closes": "2027-02-14"
+  },
+  {
+   "id": "kindling-farm",
+   "name": "Kindling Farm",
+   "maker": "Kindling Farm, Merseyside",
+   "group": "New ideas",
+   "what": "A 78-acre farm near Liverpool, owned by its community, growing organic veg between rows of fruit trees.",
+   "why": "You can gift an organic veg bag to a family, or help plant an oak.",
+   "honest": "This is giving, not shopping. There’s no set target, and you can lose your money if plans change.",
+   "cost": "low",
+   "countries": [
+    "GB"
+   ],
+   "stage": "Still taking gifts on 2 January 2027, with no closing date. First round ended 1 February 2026.",
+   "seen": "2027-01-02",
+   "url": "https://www.crowdfunder.co.uk/p/kindlingfarm2",
+   "proof_url": "https://www.crowdfunder.co.uk/p/kindlingfarm2"
+  }
+ ],
+ "searches": [
+  {
+   "name": "New product ideas on Kickstarter, newest first",
+   "url": "https://www.kickstarter.com/discover/advanced?category_id=28&sort=newest",
+   "say": "Fresh from the workshop, and not checked by us. Backers can lose money."
+  },
+  {
+   "name": "Plastic-free projects on Kickstarter, newest first",
+   "url": "https://www.kickstarter.com/discover/advanced?term=plastic-free&sort=newest",
+   "say": "Anyone can write “plastic-free”. Look for what the lid and seals are made of."
+  },
+  {
+   "name": "New crowdfunded home ideas, as reported by Homecrux",
+   "url": "https://www.homecrux.com/crowdfunding-news/",
+   "say": "A magazine round-up. It doesn’t always test what it shows, so read with one eyebrow up."
+  },
+  {
+   "name": "UK projects raising money now",
+   "url": "https://www.crowdfunder.co.uk/search",
+   "say": "Pick “Just added”, or type “community garden” and your town."
+  },
+  {
+   "name": "Seed swaps across Canada",
+   "url": "https://seeds.ca/events/",
+   "say": "New dates are added through winter and spring. Bring an envelope."
+  },
+  {
+   "name": "Repair Cafés near you",
+   "url": "https://www.repaircafe.org/en/visit/",
+   "say": "Use “Search from my location” and bring the wobbly lamp."
+  }
+ ],
+ "science": [
+  {
+   "id": "akkermansia",
+   "name": "Akkermansia, the gut-lining microbe",
+   "in_short": "A microbe that lives in the gut’s mucus layer. People with less of it often have a higher weight or type 2 diabetes, so could topping it up help?",
+   "so_far": "After dieting, 90 adults took heat-treated Akkermansia or a dummy for 24 weeks. Those on Akkermansia regained about 1.2 kg, the others 3.2 kg. But a trial of 142 adults found no change in its main insulin measure.",
+   "not_yet": "Trials are small and short. Staff from the company that makes it helped write both. We don’t know if the effect lasts.",
+   "food_first": "Eat plenty of plants: beans, oats, onions, berries and nuts. No capsule needed.",
+   "stage": "early trials",
+   "papers": [
+    {
+     "title": "Pasteurized Akkermansia muciniphila MucT for weight loss maintenance in people with overweight and obesity: a controlled randomized trial",
+     "authors": "Mount S and others",
+     "journal": "Nature Medicine",
+     "year": 2026,
+     "url": "https://doi.org/10.1038/s41591-026-04394-7"
+    },
+    {
+     "title": "Effect of pasteurized Akkermansia muciniphila MucT on insulin sensitivity, body composition, and GLP-1 production in subjects with metabolic syndrome: impact of low baseline gut Akkermansia levels",
+     "authors": "Suenaert P and others",
+     "journal": "Gut Microbes",
+     "year": 2026,
+     "url": "https://doi.org/10.1080/19490976.2026.2690689"
+    }
+   ],
+   "latest": "https://pubmed.ncbi.nlm.nih.gov/?term=akkermansia%5Bti%5D+AND+%28randomized+controlled+trial%5Bpt%5D+OR+clinical+trial%5Bpt%5D+OR+meta-analysis%5Bpt%5D%29&sort=date"
+  },
+  {
+   "id": "glp1-gut",
+   "name": "GLP-1 medicines and the gut",
+   "in_short": "Medicines such as semaglutide slow the gut and curb hunger. Scientists wonder whether part of their effect comes from changing gut microbes.",
+   "so_far": "A review of 38 human and animal studies found shifts in microbes, but not the same ones each time. In a trial follow-up of 36 people, the overall gut mix didn’t clearly differ between groups over 16 weeks.",
+   "not_yet": "Nobody knows if the microbes help, or just follow from eating less. No food or supplement has been shown to match these medicines.",
+   "food_first": "On one? Don’t stop or change it alone. Ask your prescriber about protein, fibre and fluids.",
+   "stage": "early trials",
+   "papers": [
+    {
+     "title": "Longitudinal Taxonomic and Predicted Functional Gut Microbiome Responses to Tirzepatide and Semaglutide: An Exploratory Secondary Analysis of the OMDOT-1 Randomized Controlled Trial",
+     "authors": "Morioka T and others",
+     "journal": "Diabetes, Obesity & Metabolism",
+     "year": 2026,
+     "url": "https://doi.org/10.1111/dom.71533"
+    },
+    {
+     "title": "Effects of GLP-1 Analogues and Agonists on the Gut Microbiota: A Systematic Review",
+     "authors": "Gofron KK and others",
+     "journal": "Nutrients",
+     "year": 2025,
+     "url": "https://doi.org/10.3390/nu17081303"
+    }
+   ],
+   "latest": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%22glp-1%22%5Bti%5D+OR+semaglutide%5Bti%5D+OR+tirzepatide%5Bti%5D+OR+liraglutide%5Bti%5D%29+AND+%28microbiome%5Bti%5D+OR+microbiota%5Bti%5D%29+AND+%28patients+OR+participants%29+AND+%28randomized+OR+cohort+OR+systematic+review%5Bpt%5D%29&sort=date"
+  },
+  {
+   "id": "glucose-sensors",
+   "name": "Glucose sensors and personal diets",
+   "in_short": "A patch on the arm shows your blood sugar all day. Apps promise a diet made just for you, even if you don’t have diabetes.",
+   "so_far": "A review of 12 studies found sensors may nudge people without diabetes to eat a little differently. In a trial of 347 adults, a personal diet app lowered blood fats slightly, but not LDL cholesterol.",
+   "not_yet": "Long-term benefit is unproven. Worry about food is barely studied. The app trial was run with the company selling the app.",
+   "food_first": "Walk after meals. Eat vegetables and protein along with your bread, rice or pasta.",
+   "stage": "early trials",
+   "papers": [
+    {
+     "title": "Behavioral and Psychosocial Effects of Participant-Visible Continuous Glucose Monitoring in Adults Without Diabetes: A Systematic Review",
+     "authors": "Makkena HB and others",
+     "journal": "Medicina",
+     "year": 2026,
+     "url": "https://doi.org/10.3390/medicina62091814"
+    },
+    {
+     "title": "Research and Clinical Considerations for Continuous Glucose Monitoring in Healthy Populations",
+     "authors": "Bellissimo N and others",
+     "journal": "Advances in Nutrition",
+     "year": 2026,
+     "url": "https://doi.org/10.1016/j.advnut.2026.100763"
+    },
+    {
+     "title": "Effects of a personalized nutrition program on cardiometabolic health: a randomized controlled trial",
+     "authors": "Bermingham KM and others",
+     "journal": "Nature Medicine",
+     "year": 2024,
+     "url": "https://doi.org/10.1038/s41591-024-02951-6"
+    }
+   ],
+   "latest": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%22continuous+glucose+monitoring%22%5Bti%5D+OR+%22personalized+nutrition%22%5Bti%5D+OR+%22personalised+nutrition%22%5Bti%5D%29+AND+%28%22without+diabetes%22+OR+%22healthy+adults%22+OR+%22general+population%22%29+AND+%28randomized+controlled+trial%5Bpt%5D+OR+systematic+review%5Bpt%5D+OR+meta-analysis%5Bpt%5D%29&sort=date"
+  },
+  {
+   "id": "postbiotics",
+   "name": "Postbiotics: microbes that are no longer alive",
+   "in_short": "These are microbes, or parts of them, that have been killed, often by heat. They keep well, and could be simpler to use than live probiotics.",
+   "so_far": "Four trials with 1,062 people with irritable bowel syndrome were pooled. Those taking postbiotics were about two and a half times as likely to get real relief from pain. Side effects were similar to the dummy.",
+   "not_yet": "The reviewers rated the certainty low. Each product is different, so one result can’t speak for the next.",
+   "food_first": "Sourdough, tempeh and miso soup are old foods where many microbes die in cooking.",
+   "stage": "early trials",
+   "papers": [
+    {
+     "title": "Efficacy and Safety of Postbiotics in Irritable Bowel Syndrome: A Systematic Review and Meta-Analysis",
+     "authors": "Ayad ME and others",
+     "journal": "Journal of Gastroenterology and Hepatology",
+     "year": 2026,
+     "url": "https://doi.org/10.1111/jgh.70421"
+    }
+   ],
+   "latest": "https://pubmed.ncbi.nlm.nih.gov/?term=%28postbiotic%2A%5Bti%5D+OR+%22heat-killed%22%5Bti%5D+OR+paraprobiotic%2A%5Bti%5D%29+AND+%28randomized+controlled+trial%5Bpt%5D+OR+meta-analysis%5Bpt%5D%29+AND+%28adults+OR+children+OR+patients+OR+participants%29&sort=date"
+  },
+  {
+   "id": "spore-probiotics",
+   "name": "Spore probiotics",
+   "in_short": "Some Bacillus microbes sleep inside a tough shell. Fans say this helps them reach the gut alive, without a fridge.",
+   "so_far": "In 61 adults with diarrhoea-type irritable bowel, pain and stools improved over four weeks. A bigger review ranked two Bacillus coagulans strains among the better ones for pain. In 48 healthy people, the gut mix barely changed.",
+   "not_yet": "Trials are small, and makers often take part. Anyone with weak immunity or a very ill child should avoid these unless a doctor agrees.",
+   "food_first": "Healthy already? There’s little reason to buy these. Spend it on vegetables and beans.",
+   "stage": "early trials",
+   "papers": [
+    {
+     "title": "Effects of a Bacillus subtilis HU58 and Heyndrickxia faecalis SC208 spore-forming probiotic formula on gastrointestinal health: results of a randomised, double-blind, placebo-controlled pilot study",
+     "authors": "Sorensen K and others",
+     "journal": "Beneficial Microbes",
+     "year": 2026,
+     "url": "https://doi.org/10.1163/18762891-bja00113"
+    },
+    {
+     "title": "Healthy subjects gut microbiome modulation by Bacillus coagulans BCP92: A randomized, double-blind, placebo-controlled clinical trial",
+     "authors": "Shaikh SS and others",
+     "journal": "Medicine",
+     "year": 2026,
+     "url": "https://doi.org/10.1097/MD.0000000000050435"
+    },
+    {
+     "title": "Outcome-Specific Efficacy of Different Probiotic Strains and Mixtures in Irritable Bowel Syndrome: A Systematic Review and Network Meta-Analysis",
+     "authors": "Xie P and others",
+     "journal": "Nutrients",
+     "year": 2023,
+     "url": "https://doi.org/10.3390/nu15173856"
+    }
+   ],
+   "latest": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%22bacillus+coagulans%22%5Bti%5D+OR+%22bacillus+subtilis%22%5Bti%5D+OR+%22heyndrickxia%22%5Bti%5D+OR+%22spore-based%22%5Bti%5D+OR+%22spore-forming%22%5Bti%5D%29+AND+probiotic%2A+AND+%28randomized+controlled+trial%5Bpt%5D+OR+meta-analysis%5Bpt%5D%29&sort=date"
+  },
+  {
+   "id": "microbiome-tests",
+   "name": "Home gut tests",
+   "in_short": "Post off a stool sample and get a gut “score” with diet tips. It sounds like a blood test for your microbes.",
+   "so_far": "US scientists sent one standard sample to seven companies. The answers differed as much as samples from different people would. An international expert panel says there’s no proven value in everyday care.",
+   "not_yet": "No one can yet say what a healthy gut mix is for you. A result may cause worry, or lead to needless supplements.",
+   "food_first": "Keep your money. Eat varied plants, and see a doctor about blood, weight loss or lasting changes.",
+   "stage": "on sale, unproven",
+   "papers": [
+    {
+     "title": "Evaluating the analytical performance of direct-to-consumer gut microbiome testing services",
+     "authors": "Servetas SL and others",
+     "journal": "Communications Biology",
+     "year": 2026,
+     "url": "https://doi.org/10.1038/s42003-025-09301-3"
+    },
+    {
+     "title": "International consensus statement on microbiome testing in clinical practice",
+     "authors": "Porcari S and others",
+     "journal": "Lancet Gastroenterology & Hepatology",
+     "year": 2025,
+     "url": "https://doi.org/10.1016/S2468-1253(24)00311-X"
+    }
+   ],
+   "latest": "https://pubmed.ncbi.nlm.nih.gov/?term=%28microbiome%5Bti%5D+OR+microbiota%5Bti%5D%29+AND+%28testing%5Bti%5D+OR+tests%5Bti%5D%29+AND+%28consumer+OR+consensus+OR+%22direct-to-consumer%22%29&sort=date"
+  },
+  {
+   "id": "psychobiotics",
+   "name": "Psychobiotics: microbes and mood",
+   "in_short": "The gut and brain talk to each other through nerves and chemicals. Could the right microbes lift mood or help with sleep?",
+   "so_far": "Twenty trials with 1,508 healthy adults found a small drop in low-mood scores and slightly better sleep. Anxiety didn’t clearly change. Seven trials in people with depression also pointed to some help.",
+   "not_yet": "We don’t know which strain, for whom or for how long. This is no replacement for talking therapy or prescribed medicine.",
+   "food_first": "Live yogurt or kefir, regular meals, daylight and company. Please get help early if you’re low.",
+   "stage": "several trials",
+   "papers": [
+    {
+     "title": "Effects of probiotic supplementation on depression, anxiety, and sleep quality in healthy participants: A systematic review and meta-analysis",
+     "authors": "Liu Q and others",
+     "journal": "Pharmacological Research",
+     "year": 2026,
+     "url": "https://doi.org/10.1016/j.phrs.2026.109716"
+    },
+    {
+     "title": "Effectiveness of probiotic supplementation in managing depressive symptoms and inflammatory status in patients with depression: A systematic review and meta-analysis",
+     "authors": "Shakir Shakir HN and others",
+     "journal": "Clinical Nutrition",
+     "year": 2026,
+     "url": "https://doi.org/10.1016/j.clnu.2025.106554"
+    }
+   ],
+   "latest": "https://pubmed.ncbi.nlm.nih.gov/?term=%28psychobiotic%2A%5Bti%5D+OR+probiotic%2A%5Bti%5D%29+AND+%28depression%5Bti%5D+OR+anxiety%5Bti%5D+OR+mood%5Bti%5D+OR+stress%5Bti%5D%29+AND+%28randomized+controlled+trial%5Bpt%5D+OR+meta-analysis%5Bpt%5D%29&sort=date"
+  },
+  {
+   "id": "fermented-foods",
+   "name": "Fermented foods and immunity",
+   "in_short": "Yogurt, kefir, kimchi and sauerkraut have been eaten for centuries. Researchers are asking if they calm inflammation.",
+   "so_far": "In a small 2021 trial, people eating lots of fermented food gained a wider mix of microbes and lower inflammation markers. But in 2026, 87 healthy people ate sauerkraut daily for four weeks with no real benefit to the whole body.",
+   "not_yet": "Digestion may improve, but that evidence is mostly low certainty. Whether it means fewer infections or allergies isn’t settled.",
+   "food_first": "Add a spoonful of something live to lunch. Watch the salt, and choose pasteurised milk products.",
+   "stage": "several trials",
+   "papers": [
+    {
+     "title": "Fermented foods and inflammation: a crossover intervention trial with fresh and pasteurized sauerkraut",
+     "authors": "Schropp N and others",
+     "journal": "European Journal of Clinical Nutrition",
+     "year": 2026,
+     "url": "https://doi.org/10.1038/s41430-026-01776-5"
+    },
+    {
+     "title": "Impact of fermented foods consumption on gastrointestinal wellbeing in healthy adults: a systematic review and meta-analysis",
+     "authors": "Mukherjee A and others",
+     "journal": "Frontiers in Nutrition",
+     "year": 2025,
+     "url": "https://doi.org/10.3389/fnut.2025.1668889"
+    },
+    {
+     "title": "Gut-microbiota-targeted diets modulate human immune status",
+     "authors": "Wastyk HC and others",
+     "journal": "Cell",
+     "year": 2021,
+     "url": "https://doi.org/10.1016/j.cell.2021.06.019"
+    }
+   ],
+   "latest": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%22fermented+food%22%5Bti%5D+OR+%22fermented+foods%22%5Bti%5D+OR+kefir%5Bti%5D+OR+kimchi%5Bti%5D+OR+sauerkraut%5Bti%5D%29+AND+%28randomized+controlled+trial%5Bpt%5D+OR+meta-analysis%5Bpt%5D+OR+systematic+review%5Bpt%5D%29&sort=date"
+  },
+  {
+   "id": "prebiotic-fibres",
+   "name": "Prebiotic fibres",
+   "in_short": "These fibres feed your own microbes instead of adding new ones. Inulin, from chicory root, is the best known.",
+   "so_far": "Across 50 studies with 2,525 people of all ages, chicory fibre raised Bifidobacterium, a microbe seen as friendly. Healthy people’s bowels also worked better. A small trial of 60 adults hinted at better mood.",
+   "not_yet": "More of one microbe isn’t the same as better health. Fibre makers had staff on both papers. Large amounts can cause wind.",
+   "food_first": "Onions, leeks, garlic, oats, beans and cooled potatoes. Build up slowly, and drink water.",
+   "stage": "several trials",
+   "papers": [
+    {
+     "title": "Effect of chicory-derived inulin-type fructans on abundance of Bifidobacterium and on bowel function: a systematic review with meta-analyses",
+     "authors": "Nagy DU and others",
+     "journal": "Critical Reviews in Food Science and Nutrition",
+     "year": 2023,
+     "url": "https://doi.org/10.1080/10408398.2022.2098246"
+    },
+    {
+     "title": "Effects of a diverse prebiotic fibre blend on inflammation, the gut microbiota and affective symptoms in metabolic syndrome: a pilot open-label randomised controlled trial",
+     "authors": "Hall CV and others",
+     "journal": "British Journal of Nutrition",
+     "year": 2024,
+     "url": "https://doi.org/10.1017/S0007114524002186"
+    }
+   ],
+   "latest": "https://pubmed.ncbi.nlm.nih.gov/?term=%28prebiotic%2A%5Bti%5D+OR+inulin%5Bti%5D%29+AND+%28randomized+controlled+trial%5Bpt%5D+OR+meta-analysis%5Bpt%5D%29+AND+%28adults+OR+children+OR+patients+OR+participants%29&sort=date"
+  },
+  {
+   "id": "polyphenols",
+   "name": "Polyphenols and microbes",
+   "in_short": "The plant compounds that give berries, cocoa, tea and olive oil their colour and bite may also feed useful gut microbes.",
+   "so_far": "A review of 50 trials with 2,042 adults linked polyphenol supplements to more butyrate, a substance that feeds the gut wall. Several microbes thought to be helpful rose in some of the trials.",
+   "not_yet": "These are lab signs, not better health. Most trials used supplements. Strong extracts, such as green tea, have harmed livers.",
+   "food_first": "Berries, beans, herbs, olive oil, plain cocoa, and tea for the grown-ups.",
+   "stage": "several trials",
+   "papers": [
+    {
+     "title": "Effects of Polyphenol Supplementation on Gut Microbiota Composition and Fecal Short-Chain Fatty Acids: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "authors": "Alshatari S and others",
+     "journal": "Nutrients",
+     "year": 2026,
+     "url": "https://doi.org/10.3390/nu18111762"
+    }
+   ],
+   "latest": "https://pubmed.ncbi.nlm.nih.gov/?term=polyphenol%2A%5Bti%5D+AND+%28microbiota+OR+microbiome%29+AND+%28randomized+controlled+trial%5Bpt%5D+OR+meta-analysis%5Bpt%5D%29&sort=date"
+  },
+  {
+   "id": "outdoor-microbes",
+   "name": "Muddy hands: soil and children’s immunity",
+   "in_short": "City children meet fewer wild microbes than children once did. Could mud, sand and leaves help train their defences?",
+   "so_far": "In Finland, 26 children aged three to five played in plain or soil-enriched sand for two weeks. Blood signs of immune balance improved with the soil. Volunteers who gardened indoors for a month saw a similar change.",
+   "not_yet": "These studies didn’t test whether children got fewer allergies. A soil-microbe lotion did no better than a dummy lotion for eczema severity.",
+   "food_first": "Dig, plant, climb and picnic. Wash hands before eating, and after touching animals.",
+   "stage": "early trials",
+   "papers": [
+    {
+     "title": "Testing the safety of nature-based microbial exposure in atopic dermatitis patients: a randomized, placebo-controlled, double-blinded pilot trial",
+     "authors": "Kalmari JE and others",
+     "journal": "European Journal of Dermatology",
+     "year": 2026,
+     "url": "https://doi.org/10.1684/ejd.2026.5168"
+    },
+    {
+     "title": "Urban indoor gardening enhances immune regulation and diversifies skin microbiota - A placebo-controlled double-blinded intervention study",
+     "authors": "Saarenpää M and others",
+     "journal": "Environment International",
+     "year": 2024,
+     "url": "https://doi.org/10.1016/j.envint.2024.108705"
+    },
+    {
+     "title": "A Placebo-controlled double-blinded test of the biodiversity hypothesis of immune-mediated diseases: Environmental microbial diversity elicits changes in cytokines and increase in T regulatory cells in young children",
+     "authors": "Roslund MI and others",
+     "journal": "Ecotoxicology and Environmental Safety",
+     "year": 2022,
+     "url": "https://doi.org/10.1016/j.ecoenv.2022.113900"
+    }
+   ],
+   "latest": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%22soil+exposure%22%5Btiab%5D+OR+%22indoor+gardening%22%5Btiab%5D+OR+%22biodiversity+hypothesis%22%5Btiab%5D+OR+%22biodiversity+intervention%22%5Btiab%5D+OR+%22environmental+microbiota%22%5Btiab%5D%29+AND+%28children+OR+adults+OR+volunteers%29+AND+%28immune+OR+skin%29&sort=date"
+  },
+  {
+   "id": "csection-microbes",
+   "name": "Birth, C-section and first microbes",
+   "in_short": "Babies born by C-section start life with a different gut mix. Scientists are testing ways to pass on more of a mother’s microbes.",
+   "so_far": "A review of 10 studies found that giving babies their mother’s microbes may shift the gut mix, but results conflict. There was little sign yet of better growth or fewer allergies.",
+   "not_yet": "Long-term safety isn’t known, and germs can be passed on too. Please don’t try swabbing at home.",
+   "food_first": "A needed C-section is good care. Enjoy cuddles, and ask for feeding help if you’d like it.",
+   "stage": "early trials",
+   "papers": [
+    {
+     "title": "The impact of maternal microbial transfer on the infant gut microbiome after cesarean delivery: a systematic review",
+     "authors": "Jurgiel J and others",
+     "journal": "American Journal of Obstetrics and Gynecology",
+     "year": 2026,
+     "url": "https://doi.org/10.1016/j.ajog.2025.09.001"
+    },
+    {
+     "title": "Impact of vaginal seeding on the gut microbiome of infants born via cesarean section: A systematic review",
+     "authors": "Wang X and others",
+     "journal": "Journal of Infection",
+     "year": 2024,
+     "url": "https://doi.org/10.1016/j.jinf.2024.106348"
+    },
+    {
+     "title": "Maternal Bacterial Engraftment in Multiple Body Sites of Cesarean Section Born Neonates after Vaginal Seeding-a Randomized Controlled Trial",
+     "authors": "Mueller NT and others",
+     "journal": "mBio",
+     "year": 2023,
+     "url": "https://doi.org/10.1128/mbio.00491-23"
+    }
+   ],
+   "latest": "https://pubmed.ncbi.nlm.nih.gov/?term=%28cesarean%5Bti%5D+OR+caesarean%5Bti%5D+OR+%22vaginal+seeding%22%5Bti%5D%29+AND+%28microbiome%5Bti%5D+OR+microbiota%5Bti%5D+OR+seeding%5Bti%5D%29+AND+infant%2A+AND+%28randomized+controlled+trial%5Bpt%5D+OR+systematic+review%5Bpt%5D+OR+cohort%29&sort=date"
+  },
+  {
+   "id": "creatine",
+   "name": "Creatine beyond muscle",
+   "in_short": "Long used by athletes, creatine is now being studied for memory, mood and ageing well.",
+   "so_far": "European food safety experts weighed over 20 studies of memory and thinking. Gains were rare, mostly at very high amounts, and they weren’t convinced. For depression, 11 trials with 1,093 people averaged a benefit too small to matter much.",
+   "not_yet": "It can nudge up a common kidney blood test, apparently without harm in short trials. Kidney problems, pregnant, or under 18? Ask a doctor.",
+   "food_first": "Fish and meat contain some. For strength at any age, lifting and carrying come first.",
+   "stage": "several trials",
+   "papers": [
+    {
+     "title": "Creatine supplementation for treating symptoms of depression: a systematic review and meta-analysis",
+     "authors": "Eckert I and others",
+     "journal": "British Journal of Nutrition",
+     "year": 2025,
+     "url": "https://doi.org/10.1017/S0007114525105588"
+    },
+    {
+     "title": "Effect of creatine supplementation on kidney function: a systematic review and meta-analysis",
+     "authors": "Naeini EK and others",
+     "journal": "BMC Nephrology",
+     "year": 2025,
+     "url": "https://doi.org/10.1186/s12882-025-04558-6"
+    },
+    {
+     "title": "Creatine and improvement in cognitive function: Evaluation of a health claim pursuant to article 13(5) of regulation (EC) No 1924/2006",
+     "authors": "EFSA nutrition panel",
+     "journal": "EFSA Journal",
+     "year": 2024,
+     "url": "https://doi.org/10.2903/j.efsa.2024.9100"
+    }
+   ],
+   "latest": "https://pubmed.ncbi.nlm.nih.gov/?term=creatine%5Bti%5D+AND+supplement%2A+AND+%28cognition+OR+cognitive+OR+memory+OR+depression+OR+brain+OR+bone%29+AND+%28randomized+controlled+trial%5Bpt%5D+OR+systematic+review%5Bpt%5D+OR+meta-analysis%5Bpt%5D%29&sort=date"
+  }
+ ],
+ "reads": [
+  {
+   "id": "gastro-obscura",
+   "name": "Gastro Obscura",
+   "kind": "website",
+   "what": "Odd, lovely true stories about what people eat and drink around the world, with a regular newsletter.",
+   "good_for": "Curious eaters and bedtime food facts",
+   "country": "USA",
+   "free": "some",
+   "honest": "Runs adverts and sponsored pieces, and sells trips and courses. It’s for wonder, not health advice.",
+   "url": "https://www.atlasobscura.com/articles/about-gastro-obscura"
+  },
+  {
+   "id": "gastropod",
+   "name": "Gastropod",
+   "kind": "podcast",
+   "what": "Two reporters dig into the history and science behind one food at a time. New episode every two weeks.",
+   "good_for": "Long drives and washing-up",
+   "country": "USA",
+   "free": true,
+   "honest": "Has sponsors, and some funding from science foundations.",
+   "url": "https://gastropod.com/about/"
+  },
+  {
+   "id": "nutrition-source",
+   "name": "The Nutrition Source",
+   "kind": "website",
+   "what": "Harvard’s public health school explains foods, diets and headlines in clear pages, with a monthly email.",
+   "good_for": "Checking a food claim",
+   "country": "USA",
+   "free": true,
+   "honest": "Asks for donations. It says it doesn’t endorse products.",
+   "url": "https://nutritionsource.hsph.harvard.edu/"
+  },
+  {
+   "id": "nutrition-action",
+   "name": "Nutrition Action",
+   "kind": "magazine",
+   "what": "Plain advice on food, labels and supplements from a US consumer group, published since 1974.",
+   "good_for": "Seeing through a label",
+   "country": "USA",
+   "free": "some",
+   "honest": "Takes no adverts or industry money. It also campaigns for food laws, so expect firm opinions.",
+   "url": "https://www.cspi.org/page/nutrition-action"
+  },
+  {
+   "id": "first-steps-nutrition",
+   "name": "First Steps Nutrition Trust",
+   "kind": "website",
+   "what": "A UK charity with free guides to eating well, from before pregnancy up to age five.",
+   "good_for": "Pregnancy, babies and toddlers",
+   "country": "UK",
+   "free": true,
+   "honest": "Takes no money from baby-milk makers. Most of its funding has come from one donor.",
+   "url": "https://www.firststepsnutrition.org/"
+  },
+  {
+   "id": "civil-eats",
+   "name": "Civil Eats",
+   "kind": "website",
+   "what": "Independent reporting on farms, school meals, food workers and who gets to eat well in America.",
+   "good_for": "Understanding where food comes from",
+   "country": "USA",
+   "free": true,
+   "honest": "No adverts. A charity that wants food to change, and its choice of stories shows it.",
+   "url": "https://civileats.com/about/"
+  },
+  {
+   "id": "the-narwhal",
+   "name": "The Narwhal",
+   "kind": "website",
+   "what": "Careful, beautifully photographed reporting on Canada’s rivers, forests, wildlife and the people who live beside them.",
+   "good_for": "Nature lovers in Canada",
+   "country": "Canada",
+   "free": true,
+   "honest": "Ad-free and paid for by members. Some stories are heavy, so choose with children around.",
+   "url": "https://thenarwhal.ca/about-us/"
+  },
+  {
+   "id": "harrowsmith",
+   "name": "Harrowsmith",
+   "kind": "magazine",
+   "what": "A Canadian country classic since 1976: growing food, cooking, fixing things and watching the stars.",
+   "good_for": "Gardeners and slow weekends",
+   "country": "Canada",
+   "free": "some",
+   "honest": "Carries adverts. Food and drink pages include cocktails. Treat it as craft, not health advice.",
+   "url": "https://harrowsmithmag.com/about"
+  },
+  {
+   "id": "kitchen-garden",
+   "name": "Kitchen Garden",
+   "kind": "magazine",
+   "what": "A monthly guide to growing fruit and vegetables on an allotment, in a back garden or on a balcony.",
+   "good_for": "First-time veg growers",
+   "country": "UK",
+   "free": "some",
+   "honest": "New varieties, offers and giveaways sit beside the advice.",
+   "url": "https://www.kitchengarden.co.uk/?p=879"
+  },
+  {
+   "id": "positive-news",
+   "name": "Positive News",
+   "kind": "magazine",
+   "what": "Good journalism about what’s going right, online daily, by weekly email and in a quarterly magazine.",
+   "good_for": "Anyone worn out by the news",
+   "country": "UK",
+   "free": "some",
+   "honest": "Owned by about 1,500 readers. Carries some adverts and partner content.",
+   "url": "https://www.positive.news/about/"
+  },
+  {
+   "id": "vittles",
+   "name": "Vittles",
+   "kind": "newsletter",
+   "what": "Sharp, surprising essays on food, culture and class from the UK and India, with a free one on Mondays.",
+   "good_for": "People who love to read about food",
+   "country": "UK",
+   "free": "some",
+   "honest": "Full access is paid. It’s about culture and politics, and isn’t meant as health advice.",
+   "url": "https://www.vittlesmagazine.com/about"
+  },
+  {
+   "id": "ranger-rick",
+   "name": "Ranger Rick",
+   "kind": "magazine",
+   "what": "Animal and nature magazines for children, with separate editions from babyhood to age 12.",
+   "good_for": "Children who love animals",
+   "country": "USA",
+   "free": false,
+   "honest": "Made by the National Wildlife Federation, a charity that also campaigns. Written for American families.",
+   "url": "https://rangerrick.org/"
+  }
+ ],
+ "places": [
+  {
+   "id": "carefree-breaks",
+   "name": "Carefree breaks for carers",
+   "country": "UK",
+   "region": "Across the UK",
+   "for": "Unpaid carers",
+   "what": "One or two nights in a hotel room that would have stood empty, with a friend or partner. Up to two breaks a year.",
+   "cost": "low",
+   "cost_checked": true,
+   "honest": "£38 a break plus travel. You must be over 18 and care for more than 30 hours a week.",
+   "url": "https://carefreespace.org/how-it-works"
+  },
+  {
+   "id": "family-holiday-charity",
+   "name": "Family Holiday Charity",
+   "country": "UK",
+   "region": "Across the UK",
+   "for": "Families going through a hard time",
+   "what": "Funded family holidays for parents who can’t stretch to one. Apply yourself, or ask a professional to refer you.",
+   "cost": "free",
+   "cost_checked": false,
+   "honest": "Places are limited and there are rules on who qualifies. Check what you’d still need to pay for.",
+   "url": "https://www.familyholidaycharity.org.uk/"
+  },
+  {
+   "id": "scargill-house",
+   "name": "Scargill House family weeks",
+   "country": "UK",
+   "region": "Yorkshire Dales, England",
+   "for": "Families with children",
+   "what": "A friendly community house in the hills, with half-term family weeks, a playroom and somewhere to make snacks.",
+   "cost": "middle",
+   "cost_checked": true,
+   "honest": "Run by a Christian community, open to all faiths and none. 2027 family stays are listed from about £150.",
+   "url": "https://scargillmovement.org/programme/"
+  },
+  {
+   "id": "farm-stay-uk",
+   "name": "Farm Stay UK",
+   "country": "UK",
+   "region": "Across the UK",
+   "for": "Families who like animals and mud",
+   "what": "A website of farm B&Bs, cottages and glamping, with its own section for family-friendly places.",
+   "cost": "middle",
+   "cost_checked": false,
+   "honest": "It’s a listing, so each farm sets its own prices and rules. Wash hands after animals, and check pond safety.",
+   "url": "https://www.farmstay.co.uk/"
+  },
+  {
+   "id": "ymca-wanakita",
+   "name": "YMCA Wanakita Family Camp",
+   "country": "Canada",
+   "region": "Haliburton Highlands, Ontario",
+   "for": "Families who want someone else to cook",
+   "what": "A summer week by a lake, with a rustic cabin, all meals, and as many or few activities as you like.",
+   "cost": "middle",
+   "cost_checked": true,
+   "honest": "2026 prices: $950 an adult and $660 a child, plus tax. Under-threes free. Financial help exists, so ask early.",
+   "url": "https://www.ymcahbb.ca/node/158796"
+  },
+  {
+   "id": "ymca-cedar-glen",
+   "name": "YMCA of Greater Toronto Family Camp",
+   "country": "Canada",
+   "region": "Near Toronto, and Muskoka, Ontario",
+   "for": "City families wanting a short break",
+   "what": "Family camps through the year with meals, a cabin or lodge, and things to do for every age.",
+   "cost": "middle",
+   "cost_checked": false,
+   "honest": "Dates are few and the page we read shows no prices. Cedar Glen is about 45 minutes from downtown Toronto.",
+   "url": "https://www.ymcagta.org/camps-and-outdoor-education/family-camp"
+  },
+  {
+   "id": "sorrento-centre",
+   "name": "Sorrento Centre",
+   "country": "Canada",
+   "region": "Shuswap Lake, British Columbia",
+   "for": "Families and grandparents together",
+   "what": "A lakeside non-profit with weekly programmes for adults, teens and children, or a stay with no programme at all.",
+   "cost": "middle",
+   "cost_checked": true,
+   "honest": "Rooms and meals cost extra on top of weekly fees. Anglican roots, open to everyone.",
+   "url": "https://www.sorrentocentre.ca/stay"
+  },
+  {
+   "id": "saint-benoit-du-lac",
+   "name": "Saint-Benoît-du-Lac Abbey guesthouse",
+   "country": "Canada",
+   "region": "Eastern Townships, Quebec",
+   "for": "A parent or carer on their own",
+   "what": "A monastery above a lake where anyone, believer or not, can rest, walk and eat in silence.",
+   "cost": "low",
+   "cost_checked": false,
+   "honest": "Meals are silent, so it’s hard with children. Book by phone weeks ahead, and ask about the cost.",
+   "url": "https://www.abbaye.ca/en/guesthouse/"
+  },
+  {
+   "id": "parks-canada-otentik",
+   "name": "Parks Canada oTENTik",
+   "country": "Canada",
+   "region": "National parks across Canada",
+   "for": "Families new to camping",
+   "what": "Half tent, half cabin, with real beds and a raised floor. Sleeps five or six, in some of Canada’s loveliest places.",
+   "cost": "middle",
+   "cost_checked": false,
+   "honest": "Bring bedding and food, and check what cooking gear is there. Prices change by park and season.",
+   "url": "https://parks.canada.ca/voyage-travel/hebergement-accommodation/otentik"
+  },
+  {
+   "id": "ymca-rockies",
+   "name": "YMCA of the Rockies",
+   "country": "USA",
+   "region": "Estes Park and Winter Park, Colorado",
+   "for": "Big families and reunions",
+   "what": "Cabins and lodge rooms in the mountains, with archery, crafts, climbing and playgrounds on the doorstep.",
+   "cost": "middle",
+   "cost_checked": false,
+   "honest": "The page we read shows no prices. High altitude can make people feel unwell at first, so take it slowly.",
+   "url": "https://www.ymcarockies.org/blog/affordable-family-vacations-in-the-rockies"
+  },
+  {
+   "id": "silver-bay-respite",
+   "name": "Silver Bay YMCA respite stays",
+   "country": "USA",
+   "region": "Lake George, New York",
+   "for": "Foster, military, first-responder, clergy and cancer families",
+   "what": "Free stays beside a lake for families carrying a lot, paid for by donors.",
+   "cost": "free",
+   "cost_checked": true,
+   "honest": "Only for the groups listed on its page. Other families can book at the normal price.",
+   "url": "https://www.silverbay.org/respite/"
+  },
+  {
+   "id": "hole-in-the-wall-gang",
+   "name": "Hole in the Wall Gang Camp family weekends",
+   "country": "USA",
+   "region": "Northeast USA",
+   "for": "Families of a seriously ill child",
+   "what": "Weekend camps where the whole family can play, rest and meet others who understand.",
+   "cost": "free",
+   "cost_checked": true,
+   "honest": "For serious illnesses only, and places are limited. Talk to your child’s care team first.",
+   "url": "https://www.holeinthewallgang.org/"
+  },
+  {
+   "id": "gethsemani-retreats",
+   "name": "Abbey of Gethsemani retreats",
+   "country": "USA",
+   "region": "Kentucky",
+   "for": "A tired adult who wants quiet",
+   "what": "Two or three nights of silence in a working monastery. No programme, and all faiths are welcome.",
+   "cost": "low",
+   "cost_checked": true,
+   "honest": "Pay what you can. Long silence isn’t right for everyone, especially if you’re very low. Under-18s need an adult.",
+   "url": "https://monks.org/retreats/"
+  },
+  {
+   "id": "farmstay-us",
+   "name": "Farmstay",
+   "country": "USA",
+   "region": "Across the USA",
+   "for": "Families who want to meet their food",
+   "what": "A booking site for cabins, guest houses and tours on working farms. Some let children help with chores.",
+   "cost": "middle",
+   "cost_checked": false,
+   "honest": "It’s a marketplace, so quality and price vary. Ask about animals, allergies and raw milk before you go.",
+   "url": "https://farmstayus.com/"
+  }
+ ],
+ "community": [
+  {
+   "id": "parkrun",
+   "name": "parkrun and junior parkrun",
+   "countries": [
+    "GB",
+    "CA",
+    "US"
+   ],
+   "what": "A free weekly 5k in the park. Walk, run or help out. Junior parkrun is 2k, for ages 4 to 14.",
+   "why": "It’s regular, friendly and nobody minds if you’re slow. Junior events aren’t in every country.",
+   "cost": "free",
+   "cost_checked": true,
+   "url": "https://www.parkrun.com/",
+   "also": [
+    {
+     "name": "About junior parkrun (Warwickshire council)",
+     "url": "https://www.warwickshire.gov.uk/news/article/6636/parkrun"
+    }
+   ]
+  },
+  {
+   "id": "walk-with-a-doc",
+   "name": "Walk with a Doc",
+   "countries": [
+    "US"
+   ],
+   "what": "Free local walks led by a doctor, nurse or medical student, with a short chat about health.",
+   "why": "An easy first step, and good company. It isn’t a medical appointment.",
+   "cost": "free",
+   "cost_checked": true,
+   "url": "https://walkwithadoc.org/"
+  },
+  {
+   "id": "community-gardens",
+   "name": "Community gardens",
+   "countries": [
+    "US",
+    "GB"
+   ],
+   "what": "Shared plots where neighbours grow food and flowers together. Use the map to find one.",
+   "why": "Children try more when they’ve grown it. Some have waiting lists.",
+   "cost": "low",
+   "cost_checked": false,
+   "url": "https://www.communitygarden.org/garden",
+   "also": [
+    {
+     "name": "Social Farms & Gardens (UK)",
+     "url": "https://www.farmgarden.org.uk/"
+    }
+   ]
+  },
+  {
+   "id": "farm-shares",
+   "name": "Farm shares (CSA)",
+   "countries": [
+    "US",
+    "GB"
+   ],
+   "what": "Pay a local farm up front, then collect a box of whatever’s ready each week in season.",
+   "why": "You’ll cook new vegetables and know your farmer. If a crop fails, you share the loss.",
+   "cost": "middle",
+   "cost_checked": false,
+   "url": "https://www.localharvest.org/csa/",
+   "also": [
+    {
+     "name": "CSA Network UK",
+     "url": "https://communitysupportedagriculture.org.uk/"
+    }
+   ]
+  },
+  {
+   "id": "farmers-markets",
+   "name": "Farmers’ markets",
+   "countries": [
+    "US"
+   ],
+   "what": "The US government’s map of markets, with places, opening hours and ways to pay.",
+   "why": "Fresh, seasonal and fun with children. Not always cheaper, and not always organic.",
+   "cost": "free",
+   "cost_checked": false,
+   "url": "https://www.ams.usda.gov/node/5021"
+  },
+  {
+   "id": "too-good-to-go",
+   "name": "Too Good To Go",
+   "countries": [
+    "GB",
+    "CA",
+    "US"
+   ],
+   "what": "An app that sells surprise bags of unsold food from shops and cafés at half price or less.",
+   "why": "Saves food and money. Often bread and pastries, and risky with allergies because you can’t choose.",
+   "cost": "low",
+   "cost_checked": true,
+   "url": "https://www.toogoodtogo.com/en-us",
+   "also": [
+    {
+     "name": "What Which? testers found (UK)",
+     "url": "https://www.which.co.uk/news/article/how-to-bag-a-bargain-with-a-food-waste-app-aLt0x1J7um5P"
+    }
+   ]
+  },
+  {
+   "id": "repair-cafe",
+   "name": "Repair Cafés",
+   "countries": [
+    "GB",
+    "US"
+   ],
+   "what": "Bring a broken toaster, toy or coat. Volunteers help you mend it, with tools and a cup of tea.",
+   "why": "Less waste, new skills, good chat. They can’t fix everything.",
+   "cost": "free",
+   "cost_checked": true,
+   "url": "https://www.repaircafe.org/en/about/",
+   "also": [
+    {
+     "name": "Find one near you",
+     "url": "https://www.repaircafe.org/en/visit/"
+    }
+   ]
+  },
+  {
+   "id": "mens-sheds",
+   "name": "Men’s Sheds",
+   "countries": [
+    "GB",
+    "CA"
+   ],
+   "what": "Community workshops for making, mending and talking side by side. Many welcome women too.",
+   "why": "A gentle way out of loneliness, especially after retirement. Each Shed has its own rules.",
+   "cost": "low",
+   "cost_checked": false,
+   "url": "https://menssheds.org.uk/about/what-is-a-mens-shed/",
+   "also": [
+    {
+     "name": "Men’s Sheds Canada",
+     "url": "https://menssheds.ca/"
+    }
+   ]
+  },
+  {
+   "id": "incredible-edible",
+   "name": "Incredible Edible",
+   "countries": [
+    "GB"
+   ],
+   "what": "Neighbours plant herbs, fruit and vegetables in public places for anyone to pick and share.",
+   "why": "Free food and a friendlier street. Rinse what you pick, and plant away from busy roads.",
+   "cost": "free",
+   "cost_checked": false,
+   "url": "https://www.incredibleedible.org.uk/"
+  },
+  {
+   "id": "four-h",
+   "name": "4-H clubs",
+   "countries": [
+    "US",
+    "CA"
+   ],
+   "what": "Young people’s clubs with hands-on projects in farming, food, science and more, led by adult volunteers.",
+   "why": "Children learn by doing, and not only farm children. Costs and choice vary by club.",
+   "cost": "low",
+   "cost_checked": false,
+   "url": "https://4-h.org/about/",
+   "also": [
+    {
+     "name": "4-H Canada",
+     "url": "https://4-h-canada.ca/"
+    }
+   ]
+  },
+  {
+   "id": "scouts-guides",
+   "name": "Scouts and Guides",
+   "countries": [
+    "GB",
+    "CA"
+   ],
+   "what": "Weekly groups with camping, cooking and outdoor skills. UK Scouts starts at four, as does Girlguiding.",
+   "why": "Fresh air, friends and confidence. Groups run on volunteers, so there may be a wait.",
+   "cost": "low",
+   "cost_checked": false,
+   "url": "https://www.scouts.org.uk/",
+   "also": [
+    {
+     "name": "Girlguiding (UK)",
+     "url": "https://www.girlguiding.org.uk/"
+    },
+    {
+     "name": "Scouts Canada",
+     "url": "https://scouts.ca/"
+    }
+   ]
+  },
+  {
+   "id": "social-prescribing",
+   "name": "Social prescribing",
+   "countries": [
+    "GB"
+   ],
+   "what": "A link worker helps you find local groups, debt advice, exercise or company. Ask at your GP surgery.",
+   "why": "Health isn’t only medicine. What’s on offer depends on where you live, and research is still growing.",
+   "cost": "free",
+   "cost_checked": false,
+   "url": "https://socialprescribingacademy.org.uk/what-is-social-prescribing/"
+  },
+  {
+   "id": "toy-libraries",
+   "name": "Toy libraries",
+   "countries": [
+    "US",
+    "GB"
+   ],
+   "what": "Borrow toys and games like library books, then swap them. Some also run play sessions.",
+   "why": "Less plastic, less clutter, more play. There may be a small fee.",
+   "cost": "low",
+   "cost_checked": true,
+   "url": "https://www.usatla.org/toy-library-locations",
+   "also": [
+    {
+     "name": "How they work (Surrey council, UK)",
+     "url": "https://www.surreycc.gov.uk/children/support-and-advice/families/education-and-learning-advice-for-families/early-learning/toy-libraries"
+    }
+   ]
+  },
+  {
+   "id": "la-leche-league",
+   "name": "La Leche League",
+   "countries": [
+    "CA",
+    "GB",
+    "US"
+   ],
+   "what": "Breastfeeding support from trained leaders, in local groups, online and by phone.",
+   "why": "Kind, practical help. It favours breastfeeding, and formula or mixed feeding is fine too. For illness, see a professional.",
+   "cost": "free",
+   "cost_checked": true,
+   "url": "https://www.lllc.ca/",
+   "also": [
+    {
+     "name": "La Leche League GB",
+     "url": "https://laleche.org.uk/find-lll-support/"
+    },
+    {
+     "name": "Find a group worldwide",
+     "url": "https://llli.org/get-help/"
+    }
+   ]
+  }
+ ]
+}

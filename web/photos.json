@@ -466,5 +466,89 @@
   "by": "Mirtha Rodríguez Rojas",
   "source": "https://unsplash.com/photos/smiling-woman-sells-fresh-lettuce-at-a-market-jl7TB9Go2QI",
   "sha256": "20ea6d12416a3d8fd84132f7eb95ea39dcb4500559561261014a14430df8796b"
+ },
+ "kids-mud": {
+  "alt": "Four children stand in a row in wellies thick with mud, seen from the waist down",
+  "by": "Ben Wicks",
+  "source": "https://unsplash.com/photos/four-children-standing-on-dirt-during-daytime-iDCtsz-INHI",
+  "sha256": "b7ae564a94ce59e4782164d4e50a728050508140162208a1760c261cb49024e3"
+ },
+ "kids-farm": {
+  "alt": "A child in a straw hat, seen from behind, faces a white goat with a herd grazing beyond",
+  "by": "Kateryna Hliznitsova",
+  "source": "https://unsplash.com/photos/a-boy-in-a-straw-hat-is-looking-at-a-herd-of-goats-2hWS4ZSabk4",
+  "sha256": "fe0fb71cbe8b9b2a7b3a98e82b7e181fa28b29e0eb427bf2573ad623340733f1"
+ },
+ "kids-hens": {
+  "alt": "A child tips kitchen scraps from a metal bucket for four brown hens in long grass",
+  "by": "Laura Ohlman",
+  "source": "https://unsplash.com/photos/a-boy-holding-a-bucket-of-water-SO8FjbZRSW0",
+  "sha256": "118e7e8ea9fbc6928894e7fe1178f0be05b1341572f3e61c883de3acac5081d9"
+ },
+ "kids-garden": {
+  "alt": "A child's hands press a small seedling into dark soil with straw around it",
+  "by": "Nikoline Arns",
+  "source": "https://unsplash.com/photos/green-leafed-plant-VMNmf0aARuQ",
+  "sha256": "f28dfbce0d3366f287422cd9e44b425dd566d750394a08d549e6c8d040f3586f"
+ },
+ "kids-picking": {
+  "alt": "A small child in a cap and dungarees, seen from behind, holds a ripe strawberry in a strawberry field",
+  "by": "Samantha Fortney",
+  "source": "https://unsplash.com/photos/a-little-boy-standing-in-a-field-of-green-plants-1P--_tgU6xA",
+  "sha256": "941c6080b4a52c51568fd14626a178564ec6546dccd01695301628418cce70a6"
+ },
+ "kids-cooking": {
+  "alt": "A child in a red checked apron rubs floury hands together over a floured table",
+  "by": "Jonathan Borba",
+  "source": "https://unsplash.com/photos/a-child-with-flour-on-their-hands-and-apron-gkMqOhVzN9U",
+  "sha256": "189886782aacd767db871bd4aa632fec389dfd28166a170f40ff0ddbaba24865"
+ },
+ "kids-lunchbox": {
+  "alt": "A green lunchbox with apple, orange segments, small tomatoes, scrambled egg and shredded cabbage",
+  "by": "Dana Sarsenbekova",
+  "source": "https://unsplash.com/photos/a-tray-of-food-s4dOKRp86Ko",
+  "sha256": "979976c4fa87bdb91bcde6a6dc7c2dd822b308dd86337bd7942b056ff70be131"
+ },
+ "kids-firstfoods": {
+  "alt": "Cooked carrot sticks, broccoli, green beans and red pepper on a patterned plate",
+  "by": "The Design Lady",
+  "source": "https://unsplash.com/photos/a-plate-of-broccoli-and-carrots-on-a-table-m0tdvKoq0CU",
+  "sha256": "8e66b59d0bdf1a72fd7c3fc5a6685655c114de7e2d472d113eb68c7c1e2ab701"
+ },
+ "kids-vitamins": {
+  "alt": "A plain brown glass dropper bottle with no label on a round wooden plate, beside a sprig of pink flowers",
+  "by": "Andrzej Gdula",
+  "source": "https://unsplash.com/photos/a-bottle-of-perfume-on-a-wooden-table-66OgXiZ-pWk",
+  "sha256": "bab6c25781fdd41a60f9696dcfd2d483370994de6887fcc4b9b68a935ad544fd"
+ },
+ "kids-fussy": {
+  "alt": "A dinner plate laid out like a bear, with carrot slices for ears, mince and rice, broccoli, cauliflower, mash and pink cabbage",
+  "by": "mohanad karawanchy",
+  "source": "https://unsplash.com/photos/a-couple-of-bowls-full-of-food-0828pG9xywc",
+  "sha256": "18ff94f44df85b35ab9209f2657f05fa1a372e48d8a746fe277909a4ebc4283b"
+ },
+ "kids-sleep": {
+  "alt": "A brown teddy bear sits on a made bed with soft pillows and a bedside lamp",
+  "by": "Alicia Christin Gerald",
+  "source": "https://unsplash.com/photos/a-teddy-bear-sitting-on-top-of-a-bed-ow5X206_1nU",
+  "sha256": "7b5d28335ad1559334ed2a9eacc65b08be720d135cdd192eda7f05f8eeffd037"
+ },
+ "kids-woods": {
+  "alt": "Two small children, seen from behind in the distance, walk along a sunny woodland path",
+  "by": "K F",
+  "source": "https://unsplash.com/photos/little-child-walking-on-a-forest-path-S3to2bKyKyc",
+  "sha256": "e66da44420dfdc4d3a8dae2ed914fead96c5c77bdef5647bb57db7afac122f43"
+ },
+ "kids-rockpool": {
+  "alt": "A child in a blue raincoat and orange wellies, seen from behind, stands in a shallow pool on the beach",
+  "by": "Tom Jur",
+  "source": "https://unsplash.com/photos/a-person-in-a-blue-jacket-is-standing-in-a-puddle-jdjMnaVl1a4",
+  "sha256": "f7f2e5983052406d8e7455663f44a4fa0ae81de14faf1e113ad22e24b52ac9ef"
+ },
+ "kids-market": {
+  "alt": "A child and an older man, seen from behind, look over crates of vegetables at a market stall",
+  "by": "Bree Anne",
+  "source": "https://unsplash.com/photos/a-man-and-a-little-girl-standing-in-front-of-a-fruit-and-vegetable-stand-gTrfGlWvIEA",
+  "sha256": "0f6386266a80dd9f02b39826a847c27f4361c74104a7ddac401e9622ad75b6a4"
  }
 }
