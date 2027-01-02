@@ -2,102 +2,6 @@
  "checked": "2027-01-02",
  "list": [
   {
-   "id": "grassroots-naturopathic-calgary",
-   "name": "Grassroots Naturopathic Medicine Clinic",
-   "country": "CA",
-   "region": "Alberta",
-   "city": "Calgary",
-   "online": true,
-   "where_online": "Alberta",
-   "who": [
-    {
-     "name": "Dr. Jodie Murdoch",
-     "role": "Naturopathic doctor (ND)"
-    },
-    {
-     "name": "Dr. Brandon Testa",
-     "role": "Naturopathic doctor (ND)"
-    }
-   ],
-   "training": "Both trained with the Institute for Functional Medicine; the site lists functional medicine certificates for both.",
-   "helps_with": [
-    "Digestion",
-    "Hormones",
-    "Children",
-    "Mood and stress",
-    "Heart and blood sugar"
-   ],
-   "about": "Two naturopathic doctors who see children and adults in Calgary, or by video across Alberta.",
-   "ages": "Children and adults",
-   "fees": "First visit $280 CAD (1 hour); follow-up $140 CAD (30 minutes)",
-   "new_patients": "Accepting new patients",
-   "url": "https://www.drjodiemurdoch.com/",
-   "proof_url": "https://www.drjodiemurdoch.com/"
-  },
-  {
-   "id": "lotus-functional-medicine-edmonton",
-   "name": "Lotus Functional Medicine",
-   "country": "CA",
-   "region": "Alberta",
-   "city": "Edmonton",
-   "online": true,
-   "where_online": "",
-   "who": [
-    {
-     "name": "Stacey Dimock",
-     "role": "Pharmacist (RPh)"
-    }
-   ],
-   "training": "Lists the IFMCP credential from the Institute for Functional Medicine.",
-   "helps_with": [
-    "Hormones",
-    "Energy and sleep",
-    "Women’s health"
-   ],
-   "about": "A pharmacist-run practice in Edmonton and St. Albert, with a focus on women’s hormones and planning for pregnancy.",
-   "ages": "",
-   "fees": "",
-   "new_patients": "Free 15-minute introductory call",
-   "url": "https://www.lotusfunctionalmedicine.com/",
-   "proof_url": "https://www.lotusfunctionalmedicine.com/about"
-  },
-  {
-   "id": "red-leaf-wellness-edmonton",
-   "name": "Red Leaf Wellness",
-   "country": "CA",
-   "region": "Alberta",
-   "city": "Edmonton",
-   "online": true,
-   "where_online": "Alberta; some staff also see people in other provinces and territories",
-   "who": [
-    {
-     "name": "Allie Kusnierczyk",
-     "role": "Nurse practitioner (NP)"
-    },
-    {
-     "name": "Dr. Lorraine McCarthy",
-     "role": "Naturopathic doctor (ND)"
-    },
-    {
-     "name": "Dr. Riley Forbes",
-     "role": "Naturopathic doctor (ND)"
-    }
-   ],
-   "training": "Says its nurse practitioners and naturopathic doctors use functional medicine; no certificates are named.",
-   "helps_with": [
-    "Hormones",
-    "Digestion",
-    "Women’s health",
-    "Energy and sleep"
-   ],
-   "about": "An Edmonton team of nurse practitioners and naturopathic doctors, with in-person and video visits.",
-   "ages": "",
-   "fees": "Naturopathic first visit from $324 CAD; nurse practitioner first visit from $374 CAD",
-   "new_patients": "No referral needed",
-   "url": "https://redleafwellness.ca/",
-   "proof_url": "https://redleafwellness.ca/services/functional-medicine-edmonton/"
-  },
-  {
    "id": "connect-health-vancouver",
    "name": "Connect Health",
    "country": "CA",
@@ -145,7 +49,7 @@
      "role": "Medical doctor (MD)"
     }
    ],
-   "training": "Completed the Kalish Method, a functional medicine course, in 2015; also worked as a naturopath before medical school.",
+   "training": "Completed a functional medicine course, the Kalish Method, in 2015.",
    "helps_with": [
     "Hormones",
     "Mood and stress",
@@ -159,182 +63,32 @@
    "proof_url": "https://www.drbryn.ca/about/"
   },
   {
-   "id": "westcoast-integrative-health",
-   "name": "Westcoast Integrative Health",
-   "country": "CA",
-   "region": "British Columbia",
-   "city": "Roberts Creek",
-   "online": true,
-   "where_online": "",
-   "who": [
-    {
-     "name": "Dr. Brian Davies",
-     "role": "Naturopathic doctor (ND)"
-    }
-   ],
-   "training": "Says he practises functional medicine; no certificate is named.",
-   "helps_with": [
-    "Heart and blood sugar",
-    "Immune and allergies",
-    "Mood and stress",
-    "Long-term illness"
-   ],
-   "about": "A naturopathic practice on the Sunshine Coast using functional medicine for people with complex or long-lasting conditions.",
-   "ages": "",
-   "fees": "",
-   "new_patients": "Free introductory call offered",
-   "url": "https://westcoastintegrativehealth.janeapp.com/",
-   "proof_url": "https://westcoastintegrativehealth.janeapp.com/"
-  },
-  {
-   "id": "nature-doctors-winnipeg",
-   "name": "The Nature Doctors",
-   "country": "CA",
-   "region": "Manitoba",
-   "city": "Winnipeg",
-   "online": true,
-   "where_online": "Manitoba",
-   "who": [
-    {
-     "name": "Dr. Aminder Singh",
-     "role": "Naturopathic doctor (ND)"
-    },
-    {
-     "name": "Dr. Miranda Ball",
-     "role": "Naturopathic doctor (ND)"
-    },
-    {
-     "name": "Dr. Jessica Flamand",
-     "role": "Naturopathic doctor (ND)"
-    },
-    {
-     "name": "Dr. Lori Mae Janzen",
-     "role": "Naturopathic doctor (ND)"
-    }
-   ],
-   "training": "Describes functional medicine as part of its work; no certificate is named.",
-   "helps_with": [
-    "Digestion",
-    "Hormones",
-    "Women’s health"
-   ],
-   "about": "A group of naturopathic doctors in Winnipeg who also offer video visits across Manitoba.",
-   "ages": "",
-   "fees": "",
-   "new_patients": "",
-   "url": "https://www.thenaturedoctors.ca/",
-   "proof_url": "https://www.thenaturedoctors.ca/blog/root-cause-healing-functional-medicine-winnipeg"
-  },
-  {
-   "id": "south-shore-naturopathic-halifax",
-   "name": "Dr. Tara Lantz, ND (South Shore Naturopathic)",
-   "country": "CA",
-   "region": "Nova Scotia",
-   "city": "Halifax",
-   "online": false,
-   "where_online": "",
-   "who": [
-    {
-     "name": "Dr. Tara Lantz",
-     "role": "Naturopathic doctor (ND)"
-    }
-   ],
-   "training": "Says she takes a functional medicine approach; no functional medicine certificate is named.",
-   "helps_with": [
-    "Mood and stress",
-    "Digestion",
-    "Hormones",
-    "Energy and sleep",
-    "Healthy ageing"
-   ],
-   "about": "A naturopathic doctor serving Halifax and the South Shore, who also offers hands-on care for long-lasting pain.",
-   "ages": "",
-   "fees": "",
-   "new_patients": "",
-   "url": "https://southshorenaturopathic.com/",
-   "proof_url": "https://tara-lantz-7vqh.squarespace.com/dr-taralantz-naturopathicdoctor"
-  },
-  {
-   "id": "nutrichem-ottawa",
-   "name": "NutriChem",
+   "id": "manus-solis-toronto",
+   "name": "Manus Solis",
    "country": "CA",
    "region": "Ontario",
-   "city": "Ottawa",
+   "city": "Toronto",
    "online": true,
-   "where_online": "",
+   "where_online": "Ontario",
    "who": [
     {
-     "name": "Dr. Emma Pollon-MacLeod",
-     "role": "Naturopathic doctor (ND)"
-    },
-    {
-     "name": "Dr. Sophie Pollon-MacLeod",
-     "role": "Naturopathic doctor (ND)"
-    },
-    {
-     "name": "Dr. Owen Wiseman",
-     "role": "Naturopathic doctor (ND)"
-    },
-    {
-     "name": "Dr. Adam Livingston",
-     "role": "Pharmacist (PharmD, RPh)"
+     "name": "Dr. Handsun Xiao",
+     "role": "Medical doctor (MD)"
     }
    ],
-   "training": "Offers functional medicine through its naturopathic doctors; no functional medicine certificate is named.",
+   "training": "Says Dr. Xiao trained in functional medicine with the Institute for Functional Medicine, and separately in hormone therapy.",
    "helps_with": [
-    "Digestion",
     "Hormones",
-    "Mood and stress",
     "Women’s health",
+    "Men’s health",
     "Heart and blood sugar"
    ],
-   "about": "An Ottawa clinic with naturopathic doctors and a compounding pharmacy in the same place.",
+   "about": "A Toronto family doctor offering functional medicine and hormone care by video across Ontario.",
    "ages": "",
-   "fees": "",
-   "new_patients": "No referral needed; free 15-minute call",
-   "url": "https://nutrichem.com/",
-   "proof_url": "https://nutrichem.com/clinic/functional-medicine/"
-  },
-  {
-   "id": "centre-for-health-innovation-ottawa",
-   "name": "The Centre for Health Innovation",
-   "country": "CA",
-   "region": "Ontario",
-   "city": "Ottawa",
-   "online": true,
-   "where_online": "Ontario and Quebec",
-   "who": [
-    {
-     "name": "Dr. Adrienne Junek",
-     "role": "Medical doctor (MD)"
-    },
-    {
-     "name": "Dr. Tare Matiza",
-     "role": "Medical doctor (MD)"
-    },
-    {
-     "name": "Carolyn McGillis",
-     "role": "Nurse practitioner (NP)"
-    },
-    {
-     "name": "Lisa Underhill",
-     "role": "Nurse practitioner (NP)"
-    }
-   ],
-   "training": "One doctor and two nurse practitioners list the IFMCP credential; Dr. Matiza is still completing his training.",
-   "helps_with": [
-    "Digestion",
-    "Hormones",
-    "Immune and allergies",
-    "Mood and stress",
-    "Long-term illness"
-   ],
-   "about": "Doctors and nurse practitioners offer functional medicine in Ottawa and Toronto, next to a separate cancer support programme.",
-   "ages": "",
-   "fees": "",
-   "new_patients": "New patients welcome",
-   "url": "https://thechi.ca/",
-   "proof_url": "https://thechi.ca/integrative-functional-medicine-general-services/"
+   "fees": "First visit $690 (60 minutes); follow-up $345 (30 minutes); not covered by OHIP",
+   "new_patients": "Starts with a 15-minute call, listed at $50 and credited to the first visit",
+   "url": "https://www.manussolis.ca/",
+   "proof_url": "https://www.manussolis.ca/"
   },
   {
    "id": "cmie-quebec",
@@ -368,70 +122,6 @@
    "new_patients": "New registrations closed; waiting list open",
    "url": "https://www.clinique-cmie.com/",
    "proof_url": "https://www.clinique-cmie.com/fr/medecine-dexpertise/clinique-de-medecine-fonctionnelle/"
-  },
-  {
-   "id": "saskatoon-wellness-centre",
-   "name": "Saskatoon Wellness Centre",
-   "country": "CA",
-   "region": "Saskatchewan",
-   "city": "Saskatoon",
-   "online": false,
-   "where_online": "",
-   "who": [
-    {
-     "name": "Dr. Joseph Schnurr",
-     "role": "Medical doctor (MD)"
-    },
-    {
-     "name": "Dr. Alana Barmby",
-     "role": "Naturopathic doctor (ND)"
-    },
-    {
-     "name": "Dr. Naomi Whelan",
-     "role": "Naturopathic doctor (ND)"
-    }
-   ],
-   "training": "Dr. Barmby did a fellowship in functional and integrative psychiatry; no other certificate is named.",
-   "helps_with": [
-    "Digestion",
-    "Hormones",
-    "Mood and stress",
-    "Long-term illness"
-   ],
-   "about": "A Saskatoon clinic where a medical doctor and naturopathic doctors work alongside other practitioners.",
-   "ages": "",
-   "fees": "",
-   "new_patients": "Dr. Schnurr only takes new patients aged 18+ with a current cancer diagnosis and a Saskatchewan health card",
-   "url": "https://saskwellness.com/",
-   "proof_url": "https://saskwellness.com/functional-medicine-in-saskatoon/"
-  },
-  {
-   "id": "maple-functional-medicine",
-   "name": "Maple: functional medicine practitioner",
-   "country": "CA",
-   "region": "Several provinces",
-   "city": "Online",
-   "online": true,
-   "where_online": "British Columbia, New Brunswick, Nova Scotia, Ontario, Prince Edward Island",
-   "who": [
-    {
-     "name": "Noelle David",
-     "role": "Pharmacist"
-    }
-   ],
-   "training": "Calls her a functional medicine pharmacist; her functional medicine course is not named on this page.",
-   "helps_with": [
-    "Heart and blood sugar",
-    "Digestion",
-    "Hormones",
-    "Long-term illness"
-   ],
-   "about": "An online service where a pharmacist reviews your health and medicines by chat, phone or video.",
-   "ages": "",
-   "fees": "",
-   "new_patients": "No referral needed",
-   "url": "https://www.getmaple.ca/",
-   "proof_url": "https://www.getmaple.ca/providers/functional-medicine-practitioner"
   },
   {
    "id": "andrew-weil-center-clinic-tucson",
@@ -1114,6 +804,63 @@
    "proof_url": "https://www.uwhealth.org/news/providing-a-nudge-toward-healing-through-integrative-health"
   },
   {
+   "id": "about-you-medical-exeter",
+   "name": "About You Medical",
+   "country": "GB",
+   "region": "England",
+   "city": "Exeter",
+   "online": true,
+   "where_online": "Across the UK",
+   "who": [
+    {
+     "name": "Dr Matthew Dennison",
+     "role": "Medical doctor (GP)"
+    }
+   ],
+   "training": "Did advanced training with the Institute for Functional Medicine; lists the FMCP-M credential.",
+   "helps_with": [
+    "Energy and sleep",
+    "Digestion",
+    "Hormones",
+    "Immune and allergies"
+   ],
+   "about": "A private GP service in Devon that also offers functional medicine appointments and a membership.",
+   "ages": "",
+   "fees": "First call £27; first consultation £347 (60 to 90 minutes); membership £27 to £347 a month",
+   "new_patients": "Starts with a 20-minute call",
+   "url": "https://myprivategp.co.uk/",
+   "proof_url": "https://myprivategp.co.uk/dr-matthew-dennison/"
+  },
+  {
+   "id": "dr-sally-bramley",
+   "name": "Dr Sally Bramley (Tru Health)",
+   "country": "GB",
+   "region": "England",
+   "city": "London",
+   "online": false,
+   "where_online": "",
+   "who": [
+    {
+     "name": "Dr Sally Bramley",
+     "role": "Medical doctor"
+    }
+   ],
+   "training": "Says she is fully certified in functional medicine (IFMCP).",
+   "helps_with": [
+    "Digestion",
+    "Energy and sleep",
+    "Mood and stress",
+    "Heart and blood sugar",
+    "Immune and allergies"
+   ],
+   "about": "A London doctor offering functional and integrative medicine through a team programme called Tru Health.",
+   "ages": "",
+   "fees": "",
+   "new_patients": "Starts with a free introductory call",
+   "url": "https://drsallybramley.com/",
+   "proof_url": "https://drsallybramley.com/"
+  },
+  {
    "id": "dr-tatyana-london",
    "name": "Dr Tatyana Lemeshevskaya",
    "country": "GB",
@@ -1141,35 +888,6 @@
    "new_patients": "",
    "url": "https://www.drtatyana.co.uk/",
    "proof_url": "https://www.drtatyana.co.uk/"
-  },
-  {
-   "id": "eat-yourself-well",
-   "name": "Eat Yourself Well",
-   "country": "GB",
-   "region": "England",
-   "city": "Near Manchester",
-   "online": false,
-   "where_online": "",
-   "who": [
-    {
-     "name": "Dr Amanda Ellwood",
-     "role": "Registered nutritional therapist (BANT, CNHC); PhD, not a medical doctor"
-    }
-   ],
-   "training": "Took the Institute for Functional Medicine’s introductory course in 2018, and earlier short courses.",
-   "helps_with": [
-    "Digestion",
-    "Energy and sleep",
-    "Hormones",
-    "Immune and allergies",
-    "Heart and blood sugar"
-   ],
-   "about": "A nutritional therapist near Manchester with an earlier career in nursing and heart medicine research.",
-   "ages": "",
-   "fees": "",
-   "new_patients": "",
-   "url": "https://eatyourselfwell.co.uk/",
-   "proof_url": "https://eatyourselfwell.co.uk/about"
   },
   {
    "id": "functional-nexus",
@@ -1254,45 +972,32 @@
    "proof_url": "https://mosaic-medical.com/about-us/"
   },
   {
-   "id": "naturedoc",
-   "name": "NatureDoc Clinic",
+   "id": "maris-practice-twickenham",
+   "name": "The Maris Practice",
    "country": "GB",
    "region": "England",
-   "city": "London",
-   "online": true,
-   "where_online": "Worldwide except the US and Canada",
+   "city": "Twickenham",
+   "online": false,
+   "where_online": "",
    "who": [
     {
-     "name": "Melissa Rea",
-     "role": "Registered nutritional therapist (BANT, CNHC)"
-    },
-    {
-     "name": "Sarah Gullan-Whur",
-     "role": "Registered nutritional therapist (BANT, CNHC) and children’s nurse"
-    },
-    {
-     "name": "Emelia Ward",
-     "role": "Registered nutritional therapist (BANT, CNHC)"
-    },
-    {
-     "name": "Mariana Sheppard",
-     "role": "Registered nutritional therapist (BANT, CNHC)"
+     "name": "Dr Andrew Greenland",
+     "role": "Medical doctor (consultant in emergency medicine)"
     }
    ],
-   "training": "Melissa Rea lists the Institute for Functional Medicine’s introductory course; others trained at UK nutrition colleges.",
+   "training": "Dr Greenland is described as a certified functional medicine practitioner (FMCP-M).",
    "helps_with": [
-    "Children",
+    "Digestion",
     "Hormones",
     "Immune and allergies",
-    "Heart and blood sugar",
-    "Mood and stress"
+    "Long-term illness"
    ],
-   "about": "A UK nutritional therapy team for families, with rooms in several English towns and video visits.",
-   "ages": "From 6 weeks old to older adults",
-   "fees": "Fees vary by practitioner; ask reception",
-   "new_patients": "Book by email; some practitioners have waiting lists",
-   "url": "https://naturedoc.com/",
-   "proof_url": "https://naturedoc.com/consultations/adults/"
+   "about": "A Twickenham practice where a hospital doctor offers functional medicine alongside osteopaths and other therapists.",
+   "ages": "",
+   "fees": "From £395 for a first visit; from £395 for a follow-up",
+   "new_patients": "Free 15-minute introductory call",
+   "url": "https://themarispractice.com/",
+   "proof_url": "https://themarispractice.com/meet-the-team/dr-andrew-greenland/"
   },
   {
    "id": "beechill-clinic-belfast",
@@ -1323,119 +1028,6 @@
    "new_patients": "Apply first; each application is reviewed",
    "url": "https://beechillclinic.com/",
    "proof_url": "https://beechillclinic.com/functional-medicine-programme/"
-  },
-  {
-   "id": "claire-clerkin-belfast",
-   "name": "Claire Clerkin Nutrition",
-   "country": "GB",
-   "region": "Northern Ireland",
-   "city": "Belfast",
-   "online": true,
-   "where_online": "",
-   "who": [
-    {
-     "name": "Claire Clerkin",
-     "role": "Registered nutritional therapist (BANT, CNHC)"
-    }
-   ],
-   "training": "Calls herself a functional medicine practitioner; no certificate is named.",
-   "helps_with": [
-    "Digestion",
-    "Energy and sleep",
-    "Women’s health",
-    "Immune and allergies"
-   ],
-   "about": "A nutritional therapist seeing people online or at the Belfast Wellness Clinic.",
-   "ages": "",
-   "fees": "First month package £160; follow-up £65",
-   "new_patients": "Free 15-minute introductory call",
-   "url": "https://www.claireclerkin.com/",
-   "proof_url": "https://www.claireclerkin.com/"
-  },
-  {
-   "id": "sophie-mcgoldrick-nutrition",
-   "name": "Sophie McGoldrick Nutrition",
-   "country": "GB",
-   "region": "Scotland",
-   "city": "North Berwick",
-   "online": true,
-   "where_online": "Across the UK and beyond",
-   "who": [
-    {
-     "name": "Sophie McGoldrick",
-     "role": "Registered nutritional therapist (BANT, CNHC)"
-    }
-   ],
-   "training": "Says she takes a functional medicine approach; no functional medicine course is named.",
-   "helps_with": [
-    "Digestion",
-    "Mood and stress",
-    "Energy and sleep",
-    "Hormones",
-    "Women’s health"
-   ],
-   "about": "A nutritional therapist offering one-to-one sessions in North Berwick or by video.",
-   "ages": "",
-   "fees": "Packages £190 to £390; single follow-up £75",
-   "new_patients": "Free introductory call",
-   "url": "https://www.sophiemcgoldricknutrition.com/",
-   "proof_url": "https://www.sophiemcgoldricknutrition.com/"
-  },
-  {
-   "id": "wendy-urwin-nutrition",
-   "name": "Wendy Urwin Nutrition",
-   "country": "GB",
-   "region": "Scotland",
-   "city": "Inverness",
-   "online": true,
-   "where_online": "",
-   "who": [
-    {
-     "name": "Wendy Urwin",
-     "role": "Registered nutritional therapist (BANT, CNHC)"
-    }
-   ],
-   "training": "Completed the Institute for Functional Medicine’s introductory course.",
-   "helps_with": [
-    "Digestion",
-    "Hormones",
-    "Women’s health"
-   ],
-   "about": "A nutritional therapist in the Highlands who mostly works online, often with women around menopause.",
-   "ages": "Mostly women; also men and children",
-   "fees": "Starter packages £499 or £699 (3 months); follow-on from £295",
-   "new_patients": "Introductory call offered",
-   "url": "https://wunutrition.co.uk/",
-   "proof_url": "https://wunutrition.co.uk/about"
-  },
-  {
-   "id": "bloom-nutritional-therapy-cardiff",
-   "name": "Bloom Nutritional Therapy",
-   "country": "GB",
-   "region": "Wales",
-   "city": "Cardiff",
-   "online": true,
-   "where_online": "Across the UK",
-   "who": [
-    {
-     "name": "Angharad Davies",
-     "role": "Registered nutritional therapist (BANT)"
-    }
-   ],
-   "training": "Says her training follows functional medicine principles; no certificate is named.",
-   "helps_with": [
-    "Women’s health",
-    "Hormones",
-    "Digestion",
-    "Energy and sleep",
-    "Mood and stress"
-   ],
-   "about": "A Cardiff nutritional therapist working mainly with women, mostly by video.",
-   "ages": "",
-   "fees": "Hormone package £550; one-off review £150; tests cost extra",
-   "new_patients": "Free 20-minute introductory call",
-   "url": "https://bloomnutritionaltherapy.com/",
-   "proof_url": "https://bloomnutritionaltherapy.com/"
   }
  ],
  "licence": {
@@ -1501,7 +1093,7 @@
    {
     "name": "Institute for Functional Medicine",
     "url": "https://ifm.org/practitioners",
-    "say": "People who have taken at least its first course. It doesn’t recommend anyone."
+    "say": "People who have taken at least its first course, of many kinds. Look for MD, DO or GP, as it doesn’t recommend anyone."
    },
    {
     "name": "Academy of Pediatric Integrative Medicine",
@@ -1513,19 +1105,14 @@
    {
     "name": "Institute for Functional Medicine",
     "url": "https://ifm.org/practitioners",
-    "say": "People who have taken at least its first course. It doesn’t recommend anyone."
+    "say": "People who have taken at least its first course, of many kinds. Look for MD, DO or GP, as it doesn’t recommend anyone."
    }
   ],
   "GB": [
    {
-    "name": "British Association for Nutrition and Lifestyle Medicine",
-    "url": "https://www.bant.org.uk/bant/jsp/practitionerSearch.faces",
-    "say": "Nutritional therapists. This title isn’t protected by law, so check their register too."
-   },
-   {
     "name": "Institute for Functional Medicine",
     "url": "https://ifm.org/practitioners",
-    "say": "People who have taken at least its first course. It doesn’t recommend anyone."
+    "say": "People who have taken at least its first course, of many kinds. Look for MD, DO or GP, as it doesn’t recommend anyone."
    }
   ]
  }

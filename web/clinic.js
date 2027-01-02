@@ -2,7 +2,6 @@
 const AREA = { CA: "Province", US: "State", GB: "Nation" }, SURE = { good: "Good evidence", some: "Some evidence", early: "Early evidence" }, PAPERS_AT_ONCE = 24;
 const plain = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const allIn = (text, q) => plain(q).split(/[^\p{L}\d]+/u).filter(w => w.length > 1).every(w => text.includes(w.length > 4 ? w.replace(/(ies|es|s|y)$/, "") : w));
-const isDoctor = c => c.who.some(w => /medical doctor|\bMD\b|\bDO\b|osteopathic|\bGP\b|general practitioner|physician(?! (associate|assistant))/i.test(w.role));
 function options2(box, first, list, keep) { box.replaceChildren(...[["", first], ...list.map(x => [x, x])].map(([v, t]) => { const o = el("option", t); o.value = v; return o; })); box.value = list.includes(keep) ? keep : ""; }
 function clinicCard(c) {
   const li = el("li", null, "clin"), h = el("h3"), facts = el("dl"), row = (k, v) => { if (v) facts.append(el("dt", k), el("dd", v)); };
@@ -14,12 +13,12 @@ function clinicCard(c) {
 function drawClinics() {
   const here = CLINICS.list.filter(c => c.country === place()), q = $("clinq").value, near = $("clinwhere").value, need = $("clinneed").value, regions = [...new Set(here.map(c => c.region).filter(Boolean))].sort(), needs = [...new Set(here.flatMap(c => c.helps_with))].sort();
   $("clinwherelab").textContent = AREA[place()]; options2($("clinwhere"), "Anywhere", regions, near); options2($("clinneed"), "Anything", needs, need);
-  const rows = here.filter(c => (!$("clinwhere").value || c.region === $("clinwhere").value || $("clinonline").checked && c.online) && (!$("clinneed").value || c.helps_with.includes($("clinneed").value)) && (!$("clinonline").checked || c.online) && (!$("clindoctor").checked || isDoctor(c)) && allIn(plain([c.name, c.city, c.region, c.about, c.training, ...c.who.flatMap(w => [w.name, w.role]), ...c.helps_with].join(" ")), q));
+  const rows = here.filter(c => (!$("clinwhere").value || c.region === $("clinwhere").value || $("clinonline").checked && c.online) && (!$("clinneed").value || c.helps_with.includes($("clinneed").value)) && (!$("clinonline").checked || c.online) && allIn(plain([c.name, c.city, c.region, c.about, c.training, ...c.who.flatMap(w => [w.name, w.role]), ...c.helps_with].join(" ")), q));
   $("clinsay").textContent = rows.length ? `${rows.length} ${rows.length === 1 ? "clinic" : "clinics"} in ${{ CA: "Canada", US: "the USA", GB: "the UK" }[place()]}` : here.length ? "Nothing here matches. Try fewer choices, or look further below." : `We’re still checking clinics in ${{ CA: "Canada", US: "the USA", GB: "the UK" }[place()]}, so none are listed yet. The lists below can help now.`; $("clinform").hidden = document.querySelector(".ticks").hidden = !here.length;
   $("clinics").replaceChildren(...rows.map(clinicCard));
   for (const [id, list] of [["clincheck", CLINICS.licence[place()]], ["clinmore", CLINICS.more[place()]]]) $(id).replaceChildren(...list.map(x => { const li = el("li"); li.append(out(x.name, x.url)); if (x.say) li.append(`. ${x.say}`); return li; }));
 }
-for (const id of ["clinwhere", "clinneed", "clinonline", "clindoctor"]) $(id).addEventListener("change", drawClinics);
+for (const id of ["clinwhere", "clinneed", "clinonline"]) $(id).addEventListener("change", drawClinics);
 $("clinq").addEventListener("input", drawClinics); $("clinform").addEventListener("submit", e => e.preventDefault());
 
 // A standing line for topics where acting on one study alone could do harm.

@@ -133,6 +133,8 @@ class Clinic(unittest.TestCase):
         for x in c["list"]:
             self.assertIn(x["country"], ("CA", "US", "GB")); self.assertTrue(x["who"] and x["region"] and x["about"], x["name"])
             self.assertLessEqual(set(x["helps_with"]), areas, x["name"])
+            self.assertTrue(any(re.search(r"(?i)medical doctor|osteopathic doctor", w["role"]) for w in x["who"]), x["name"])  # Abraham's rule: a medical doctor in every clinic
+            self.assertNotRegex(json.dumps(x), r"(?i)naturopath", x["name"])
             for u in ("url", "proof_url"): self.assertTrue(x[u].startswith("https://"), x[u])
             self.assertNotRegex(json.dumps(x), r"(?i)\bbest\b|leading|world.class|\bcures?\b|star rating|\d{3}[- .]\d{3}[- .]\d{4}", x["name"])
         for part in ("licence", "more"):

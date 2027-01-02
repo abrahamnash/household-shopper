@@ -4,7 +4,7 @@
 
 **New**
 - **How you eat.** Choose no meat, vegetarian, vegan, halal or kosher, or leave out red meat, beef, pork or poultry. Dinners, shelves, ways of eating and the basket all follow. Halal and kosher homes get no meat, because a shop's page can't prove it.
-- **Clinic.** The page now shows the whole path: health check, pre-consult (later), and a consultation. **Find a practitioner** lists clinics from pages we opened, with links to their own sites.
+- **Clinic.** The page now shows the whole path: health check, pre-consult (later), and a consultation. **Find a practitioner** lists medical doctors who use functional medicine, from pages we opened, with links to their own sites.
 - **Research library.** 141 papers found through PubMed, each in one plain sentence, with its limits.
 - **64 more things to look for**, on eight new shelves, with more makers and better search words. Shelves now ask each shop for 18 results, not 8.
 - **More quality marks**, such as "says tested for heavy metals", Clean Label Project and OEKO-TEX. You can show one mark at a time.

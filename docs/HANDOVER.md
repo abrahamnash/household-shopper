@@ -103,7 +103,7 @@ The tests check that every ingredient is used, and that no recipe names a food t
 - Instacart is out, because it needs a developer account, a secret key and a server.
 - The health check is on the site, at Abraham's request on 2 January 2027. No clinician has signed off what it suggests. The list for a doctor to check is in the private pack.
 - No logo for now: the name on its own, with one plain line under it. Abraham was happy either way.
-- Practitioners are listed from pages we opened. We leave out clinics that push drips, peptides or "detox" cures. Nobody pays to be listed.
+- Practitioners are listed from pages we opened. We leave out clinics that push drips, peptides or "detox" cures. Nobody pays to be listed. Every clinic has a medical doctor, and naturopathic doctors are never listed (Abraham, 2 January 2027).
 - Halal and kosher homes get no meat, as a shop page can't prove it.
 - Honey stays out of the carts, as we leave out added sugar. Venison stays out too, as wild game can hold lead from shot.
 - The basket lives in the browser tab. The tick on the notice is never remembered.
