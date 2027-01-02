@@ -1,5 +1,7 @@
 # Contributing
 
+Taking over the project? Start with [docs/HANDOVER.md](docs/HANDOVER.md).
+
 The best contribution is a label the checker got wrong.
 
 1. Add it to `evals/tricky_labels.json`, or to `evals/allergy_phrases.json` if it misunderstood how an allergy was described. Run the tests and see it fail.

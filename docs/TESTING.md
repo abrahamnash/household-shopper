@@ -1,6 +1,6 @@
 # How it was tested
 
-Results for version 0.7.3, on 27 December 2026. The tests cover the checker, which is the code that decides what may go in a cart.
+First written for version 0.7.3, on 27 December 2026, and added to for 0.9. A score is from the day it was measured, so run the tests again before you rely on one. The tests cover the checker, which is the code that decides what may go in a cart.
 
 | Test | What it checks | Result |
 | --- | --- | --- |
@@ -50,6 +50,9 @@ On 27 December 2026 the web page's searches ran against all the shops, and a car
 
 ## Not tested yet
 
+- **A cart filled by the 0.9 page from the real shops.** The fill was only tested with saved listings. On 1 January 2027 a sample cart link opened at all nine shops, but nobody had run the new page from start to finish.
+- The 34 recipes. Nobody has cooked them, and no dietitian has read them.
+- The new foods at real shops: ground turkey, white fish, mushrooms, cauliflower, leeks, green beans and parsley have no saved listings yet.
 - Whether a label's dose is more than one pill. The strength check reads one pill, so follow the label.
 - A whole real order from the web page, delivered and eaten.
 
@@ -65,6 +68,9 @@ On 27 December 2026 the web page's searches ran against all the shops, and a car
 python3 -m unittest discover -s tests
 python3 evals/fuzz.py 20000
 python3 evals/exam.py path/to/ingredients.txt
+python3 tools/look.py pictures-folder
 ```
+
+The last one opens the page in a real browser and needs Playwright.
 
 The exam file isn't included because it has its own licence. It's `taxonomies/food/ingredients.txt` in the [Open Food Facts server project](https://github.com/openfoodfacts/openfoodfacts-server).

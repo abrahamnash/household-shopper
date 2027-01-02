@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1
+
+- Ready for someone else to pick up: a handover guide, one command to publish, and one to check every page in a real browser. Nothing changes for visitors.
+
 ## 0.9.0
 
 - The site is now called LivLyfe. Household Shopper is the part that fills the cart.
